@@ -307,3 +307,28 @@ test('grammar presents A1–C1 counts, topic search and a complete linked refere
   assert.match(content,/grammis.ids-mannheim.de/);
   assert.equal((content.match(/<table>/g)??[]).length,9);
 });
+
+test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hub, WebP home art and branded 404', async () => {
+  const courseHtml = await (await renderRoute('/course')).text();
+  assert.match(courseHtml, /"@type":"FAQPage"/);
+  const aboutHtml = await (await renderRoute('/about')).text();
+  assert.match(aboutHtml, /"@type":"AboutPage"/);
+  assert.match(aboutHtml, /"@type":"Person"/);
+  assert.match(aboutHtml, /Creator and editorial process/);
+  const storiesHtml = await (await renderRoute('/stories')).text();
+  assert.match(storiesHtml, /href="\/stories\/practice"/);
+  const homeHtml = await (await renderRoute('/')).text();
+  assert.match(homeHtml, /Your German, at a glance/);
+  assert.match(homeHtml, /\/illustrations\/reading-room\.webp/);
+  assert.doesNotMatch(homeHtml, /\/illustrations\/reading-room\.png/);
+  for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
+    const res = await renderRoute(path);
+    assert.equal(res.status, 200, path);
+    assert.match(await res.text(), /"@type":"BreadcrumbList"/, `missing BreadcrumbList on ${path}`);
+  }
+  const missing = await renderRoute('/this-page-does-not-exist');
+  assert.equal(missing.status, 404);
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /couldn&#x27;t find that page|couldn't find that page/i);
+  assert.match(missingHtml, /href="\/stories"/);
+});

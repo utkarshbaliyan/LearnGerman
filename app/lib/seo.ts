@@ -38,9 +38,30 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
   })) };
 }
 
+export function faqPage(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
+export const creator = {
+  '@type': 'Person',
+  '@id': `${SITE_ORIGIN}/about#creator`,
+  name: 'Utkarsh Baliyan',
+  url: 'https://github.com/utkarshbaliyan',
+  sameAs: ['https://github.com/utkarshbaliyan/LearnGerman'],
+  worksFor: { '@id': `${SITE_ORIGIN}/#organization` },
+};
+
 export const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: SITE_NAME,
-  url: SITE_ORIGIN, logo: absoluteUrl('/icon-192.png'), email: 'leselaut.team@gmail.com' };
-export const website = { '@context': 'https://schema.org', '@graph': [organization,
+  url: SITE_ORIGIN, logo: absoluteUrl('/icon-192.png'), email: 'leselaut.team@gmail.com', founder: { '@id': creator['@id'] } };
+export const website = { '@context': 'https://schema.org', '@graph': [organization, creator,
   { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#website`, url: SITE_ORIGIN, name: SITE_NAME,
     alternateName: 'LeseLaut German', description: SITE_DESCRIPTION, inLanguage: 'en', publisher: { '@id': organization['@id'] } },
 ] };

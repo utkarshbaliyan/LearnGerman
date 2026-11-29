@@ -20,7 +20,7 @@ export function VideoEmbed({ youtubeId, title, chapters }: { youtubeId: string; 
   if (!youtubeId) player = <div className="vc-video-soon-bar" role="note"><PlayCircle aria-hidden="true" /><span><strong>Video coming soon</strong> — all interactive practice below is ready now.</span></div>;
   else if (start !== null) player = <div className="vc-video"><iframe key={start} src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&start=${start}`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin" /></div>;
   else player = <button type="button" className="vc-video vc-video-poster" onClick={() => setStart(0)} aria-label={`Play video: ${title}`}>
-    <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" loading="lazy" /><PlayCircle aria-hidden="true" /><span>Play · loads YouTube</span>
+    <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt={`Video preview: ${title}`} width={480} height={360} loading="lazy" decoding="async" /><PlayCircle aria-hidden="true" /><span>Play · loads YouTube</span>
   </button>;
 
   return <div ref={box} className="vc-video-wrap">

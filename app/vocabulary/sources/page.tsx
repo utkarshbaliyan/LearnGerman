@@ -1,12 +1,14 @@
-import { pageMetadata } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
 import Link from 'next/link';
 import { SiteHeader } from '@/app/components/site-header';
+import { StructuredData } from '@/app/components/structured-data';
 
 export const metadata = pageMetadata('German Vocabulary Sources and Level Guide', 'See the dictionary sources, licensing and editorial level placement behind LeseLaut German vocabulary cards.', '/vocabulary/sources');
 
 export default function VocabularySources() {
   return <main className="site-shell vocabulary-sources-page">
     <SiteHeader active="vocabulary" />
+    <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German vocabulary', path: '/vocabulary' }, { name: 'Sources and level guidance', path: '/vocabulary/sources' }])} />
     <section className="vocabulary-sources-content">
       <Link href="/vocabulary">← Vocabulary library</Link>
       <h1>Sources and level guidance</h1>

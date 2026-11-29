@@ -6,17 +6,33 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Bebas Neue Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Impact");
+  size-adjust: 78%;
+  ascent-override: 90%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: "Noto Sans";
   src: url("/fonts/noto-sans.ttf") format("truetype");
-  font-weight: 100 900;
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Noto Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 100%;
+  ascent-override: 106.9%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
 
 :root {
-  --font-ui: "Noto Sans", Arial, sans-serif;
+  --font-ui: "Noto Sans", "Noto Sans Fallback", Arial, sans-serif;
   --font-sans: var(--font-ui);
-  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-display: "Bebas Neue", "Bebas Neue Fallback", Impact, sans-serif;
   --font-book: var(--font-ui);
 }
 
@@ -105,7 +121,7 @@ h1, h2, h3, h4 { font-optical-sizing: auto; }
 .reading-section .reading-story-card { display: flex; flex-direction: column; align-items: stretch; height: 100%; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--white); overflow: hidden; text-decoration: none; color: var(--ink); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
 .reading-section .reading-story-card:hover { color: var(--ink); transform: translateY(-4px); border-color: var(--orange); box-shadow: 0 10px 26px #3021410d; }
 .topic-art { display: grid; place-items: center; width: 100%; min-height: 180px; background: var(--art-tint, var(--art-lilac)); overflow: hidden; }
-.topic-art-picture { display: block; width: 180px; max-width: 90%; aspect-ratio: 1; background-image: url("/illustrations/topic-atlas.png"); background-size: 400% 300%; background-repeat: no-repeat; background-position: var(--art-x) var(--art-y); clip-path: inset(var(--art-clip-top, 0%) 0 0); }
+.topic-art-picture { display: block; width: 180px; max-width: 90%; aspect-ratio: 1; background-image: url("/illustrations/topic-atlas.webp"); background-size: 400% 300%; background-repeat: no-repeat; background-position: var(--art-x) var(--art-y); clip-path: inset(var(--art-clip-top, 0%) 0 0); }
 .reading-card-copy { display: flex; flex-direction: column; gap: 9px; padding: 18px; flex: 1; }
 .reading-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .reading-card-meta > span:first-child { padding: 3px 8px; border-radius: 6px; background: var(--accent); color: var(--orange-dark); font-size: 10px; font-weight: 750; }

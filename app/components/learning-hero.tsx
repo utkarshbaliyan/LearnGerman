@@ -11,7 +11,7 @@ export function LearningHero({ kind }: { kind: 'today' | 'review' }) {
       </div>
     </div>
     <div className="learning-hero-art" aria-hidden="true">
-      {today ? <img src="/illustrations/reading-room.png" alt="" width="1536" height="1024" decoding="async" /> : <><TopicArt kind="learn" className="learning-hero-book" /><TopicArt kind="nature" className="learning-hero-plant" /></>}
+      {today ? <img src="/illustrations/reading-room.webp" alt="" width="960" height="640" decoding="async" /> : <><TopicArt kind="learn" className="learning-hero-book" /><TopicArt kind="nature" className="learning-hero-plant" /></>}
     </div>
   </header>;
 }

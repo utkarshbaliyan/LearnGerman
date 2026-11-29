@@ -14,7 +14,9 @@ import { LessonReference } from "./lesson-reference";
 import { LessonGuide } from "./lesson-guide";
 import { uniqueGrammarTasks, grammarChoiceOptions, grammarTaskFocus } from "./practice-sequence";
 import { SiteHeader } from "@/app/components/site-header";
+import { StructuredData } from "@/app/components/structured-data";
 import { TopicArt } from "@/app/components/topic-art";
+import { breadcrumbs } from "@/app/lib/seo";
 import {
   ALL_GRAMMAR_LESSONS, GRAMMAR_LEVELS, GRAMMAR_MODULES, LIVE_GRAMMAR_LESSONS,
   getGrammarModuleForLesson, type GrammarExercise, type GrammarLevel,
@@ -312,6 +314,7 @@ export default function GrammarPage() {
   return (
     <main className="site-shell grammar-page" id="top">
       <SiteHeader active="grammar" />
+      <StructuredData data={breadcrumbs([{ name: "Home", path: "/" }, { name: "German grammar", path: "/grammar" }])} />
 
       <section className="grammar-hero">
         <div>

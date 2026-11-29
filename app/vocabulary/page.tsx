@@ -8,6 +8,8 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import { SiteHeader } from "@/app/components/site-header";
+import { StructuredData } from "@/app/components/structured-data";
+import { breadcrumbs } from "@/app/lib/seo";
 import { playVocabularyWord, stopVocabularyAudio } from "@/app/lib/vocabulary-audio";
 import { TopicArt } from "@/app/components/topic-art";
 import { useVocabularyProgress } from "@/app/hooks/use-vocabulary-progress";
@@ -166,6 +168,7 @@ export default function VocabularyPage() {
   return (
     <main className="site-shell vocabulary-page" id="top">
       <SiteHeader active="vocabulary" />
+      <StructuredData data={breadcrumbs([{ name: "Home", path: "/" }, { name: "German vocabulary", path: "/vocabulary" }])} />
 
       <section className="vocabulary-workspace vocabulary-organized">
         <header className="vocab-page-heading">
