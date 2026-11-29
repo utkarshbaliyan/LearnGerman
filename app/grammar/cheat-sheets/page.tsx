@@ -1,12 +1,14 @@
-import { pageMetadata } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
 import Link from "next/link";
 import { SiteHeader } from "@/app/components/site-header";
+import { StructuredData } from "@/app/components/structured-data";
 import { RECALL_SHEETS } from "./sheets";
 
 export const metadata = pageMetadata('German Cases Cheat Sheet — Articles and Endings', 'German case tables for nominative, accusative, dative and genitive. Review articles, pronouns, adjective endings, prepositions and verb patterns.', '/grammar/cheat-sheets');
 export default function GrammarCheatSheets() {
   return <main className="site-shell grammar-page" id="top">
     <SiteHeader active="grammar" />
+    <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German grammar', path: '/grammar' }, { name: 'Case cheat sheets', path: '/grammar/cheat-sheets' }])} />
     <div className="recall-page">
       <header className="recall-header"><Link href="/grammar">← Grammar lessons</Link><p className="recall-eyebrow">Grammar · Quick reference</p><h1>German case cheat sheets</h1><p>Find a form, recall the pattern, then use it in your own sentence. Core A1–B1 case grammar, with rarer forms clearly marked.</p><div className="recall-case-key"><span>Nominativ · who?</span><span>Akkusativ · whom / what?</span><span>Dativ · to whom?</span><span>Genitiv · whose?</span></div></header>
       <div className="recall-layout">

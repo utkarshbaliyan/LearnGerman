@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { createServer } from 'vite';
+import { template as awsStack } from '../deploy/aws/stack.mjs';
 
 test('sitemap covers the published catalog once and excludes private, filtered and retired URLs', async () => {
   const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false, watch: null } });
@@ -56,5 +58,23 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     const trail = seo.breadcrumbs([{ name: 'Stories', path: '/stories' }, { name: 'A1', path: '/stories/a1' }]);
     assert.equal(trail.itemListElement[1].position, 2);
     assert.equal(trail.itemListElement[1].item, 'https://leselaut.com/stories/a1');
+    const faq = seo.faqPage([{ question: 'Is it free?', answer: 'Yes.' }]);
+    assert.equal(faq['@type'], 'FAQPage');
+    assert.equal(faq.mainEntity[0].acceptedAnswer.text, 'Yes.');
+    assert.equal(seo.creator['@type'], 'Person');
   } finally { await vite.close(); }
+});
+
+test('public illustrations are optimized WebP, web fonts stay compact and CloudFront caches illustrations', () => {
+  const illustrations = readdirSync(new URL('../public/illustrations/', import.meta.url));
+  assert.ok(illustrations.length >= 5);
+  for (const file of illustrations) {
+    assert.match(file, /\.webp$/, `Illustration must be WebP: ${file}`);
+    const bytes = statSync(new URL(`../public/illustrations/${file}`, import.meta.url)).size;
+    assert.ok(bytes <= 600 * 1024, `Illustration too large (${bytes} bytes): ${file}`);
+  }
+  assert.ok(statSync(new URL('../public/fonts/noto-sans.ttf', import.meta.url)).size <= 120 * 1024, 'noto-sans.ttf must stay subsetted');
+  assert.ok(statSync(new URL('../public/fonts/bebas-neue.ttf', import.meta.url)).size <= 60 * 1024, 'bebas-neue.ttf must stay subsetted');
+  const behaviors = awsStack.Resources.Distribution.Properties.DistributionConfig.CacheBehaviors;
+  assert.ok(behaviors.some(b => b.PathPattern === '/illustrations/*'), 'CloudFront must cache /illustrations/*');
 });

@@ -58,7 +58,7 @@ export const template = {
         OriginCustomHeaders:[{HeaderName:'X-LeseLaut-Origin',HeaderValue:ref('OriginToken')}]}],
       DefaultCacheBehavior:{TargetOriginId:'web',ViewerProtocolPolicy:'redirect-to-https',AllowedMethods:['GET','HEAD','OPTIONS','PUT','PATCH','POST','DELETE'],
         CachedMethods:['GET','HEAD'],Compress:true,CachePolicyId:ref('CacheDisabledPolicy'),OriginRequestPolicyId:ref('OriginRequestPolicy')},
-      CacheBehaviors:['/assets/*','/audio/*','/images/*','/fonts/*','/media/*'].map(PathPattern=>({PathPattern,TargetOriginId:'web',ViewerProtocolPolicy:'redirect-to-https',AllowedMethods:['GET','HEAD','OPTIONS'],
+      CacheBehaviors:['/assets/*','/audio/*','/images/*','/illustrations/*','/fonts/*','/media/*'].map(PathPattern=>({PathPattern,TargetOriginId:'web',ViewerProtocolPolicy:'redirect-to-https',AllowedMethods:['GET','HEAD','OPTIONS'],
         CachedMethods:['GET','HEAD'],Compress:true,CachePolicyId:ref('CacheOptimizedPolicy')})),
       Aliases:{'Fn::If':['HasCustomDomain',[ref('CustomDomainName'),sub('www.${CustomDomainName}')],ref('AWS::NoValue')]},
       ViewerCertificate:{'Fn::If':['HasCustomDomain',{AcmCertificateArn:ref('CustomCertificateArn'),SslSupportMethod:'sni-only',MinimumProtocolVersion:'TLSv1.2_2021'},{CloudFrontDefaultCertificate:true}]},

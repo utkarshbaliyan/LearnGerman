@@ -1,6 +1,7 @@
-import { pageMetadata } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
 import Link from 'next/link';
 import { SiteHeader } from '@/app/components/site-header';
+import { StructuredData } from '@/app/components/structured-data';
 import { TopicArt } from '@/app/components/topic-art';
 import { BOOK_CATALOG } from '@/app/lib/book-catalog';
 
@@ -8,6 +9,7 @@ export const metadata = pageMetadata('Free German Books with Audio — A1, A2 an
 
 export default function BooksPage() {
   return <div className="site-shell"><SiteHeader active="books" /><main className="book-library">
+    <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German books', path: '/books' }])} />
     <header className="illustrated-intro"><div><h1>German books.<br /><em>Your next chapter.</em></h1><p>Three German readers. 200 pages each — about one minute per page. Read, listen, tap any word, and pick up where you left off.</p></div><TopicArt kind="learn" className="topic-art--intro" /></header>
     <div className="illustrated-bookshelf">
     {BOOK_CATALOG.map(book => <section className="book-shelf" key={book.id} aria-labelledby={`${book.level.toLowerCase()}-books-heading`}>

@@ -1,11 +1,12 @@
-import { pageMetadata } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
 export const metadata = pageMetadata('Privacy and Your Learning Data', 'How LeseLaut stores learning progress, handles authentication, uses optional analytics and supports data export and account deletion.', '/privacy');
 import Link from 'next/link';
 import { SiteHeader } from '@/app/components/site-header';
+import { StructuredData } from '@/app/components/structured-data';
 import { AccountDataExport } from '@/app/account/account-data-export';
 
 export default function PrivacyPage() {
-  return <main className="site-shell"><SiteHeader active="account" /><article className="information-page">
+  return <main className="site-shell"><SiteHeader active="account" /><StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy' }])} /><article className="information-page">
     <h1>Your data at LeseLaut</h1><p>Updated 30 October 2026. LeseLaut is a German-learning beta. Contact <a href="mailto:leselaut.team@gmail.com">leselaut.team@gmail.com</a> about privacy or your account.</p>
     <h2>What is saved</h2><p>Your account email, username and display name connect your learning history across devices. Saved data includes progress, tutor drafts, attempts, feedback, transcripts you submit and usage allowances. Supabase handles passwords and Google sign-in. LeseLaut does not store your password in its learner database.</p>
     <h2>AI practice</h2><p>AI features send the text, photo or recording needed for your requested task to Groq, or to OpenAI when configured. A recording is transcribed; its text can then be assessed. Original uploads are processed for the request rather than stored in LeseLaut’s learner database. Transcripts, extracted text and feedback can be saved in practice history. Provider processing and retention depend on their policies and account settings. Avoid submitting sensitive information or other people’s private data.</p>

@@ -35,7 +35,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
           const words = readingWordCount(story.text);
           return <li key={story.id}>
             <Link className="stories-card" href={`/stories/${story.id}`}>
-              <StoryArt storyId={story.id} className="stories-card-art" />
+              <StoryArt storyId={story.id} className="stories-card-art" alt={`${story.title} — ${story.level} German story illustration`} />
               <strong lang="de">{story.title}</strong>
               <span className="stories-card-goal">{story.goal}</span>
               <span>~{readingMinutes(words)} min · {words} words · Audio & quiz</span>
@@ -44,6 +44,6 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
         })}</ul>
       </section>;
     })}</div>
-    <section className="discovery-guide"><h2>How to practise German with a short story</h2><ol><li>Listen once without the translation and notice the situation and main idea.</li><li>Read the German text. Open a word meaning or English translation when a sentence is unclear.</li><li>Listen again while following the text, then answer the comprehension questions.</li><li>Save useful words for review and try describing the story in your own German.</li></ol><p>Start at A1 if you are new to German. If you can follow everyday conversations, try A2 or B1; B2 adds more detailed arguments and implied meaning. The level labels guide practice and are not an exam or certificate.</p><p>For a study routine, follow the <Link href="/course">German self-study course</Link>. For a longer read, explore our <Link href="/books">German books with audio</Link>.</p></section>
+    <section className="discovery-guide"><h2>How to practise German with a short story</h2><ol><li>Listen once without the translation and notice the situation and main idea.</li><li>Read the German text. Open a word meaning or English translation when a sentence is unclear.</li><li>Listen again while following the text, then answer the comprehension questions.</li><li>Save useful words for review and try describing the story in your own German.</li></ol><p>Start at A1 if you are new to German. If you can follow everyday conversations, try A2 or B1; B2 adds more detailed arguments and implied meaning. The level labels guide practice and are not an exam or certificate.</p><p>For a study routine, follow the <Link href="/course">German self-study course</Link>. For everyday messages and dialogues, try <Link href="/stories/practice">reading and listening practice</Link>. For a longer read, explore our <Link href="/books">German books with audio</Link>.</p></section>
   </main></div>;
 }

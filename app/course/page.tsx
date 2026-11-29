@@ -5,12 +5,18 @@ import { READING_LEVELS, READING_STORIES } from '@/app/lib/reading-path';
 import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 import { A1_EPISODES, PUBLISHED_EPISODES, episodePath } from '@/app/video-course/course';
-import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs, faqPage } from '@/app/lib/seo';
 export const metadata = pageMetadata('Free German Course — Learn with Stories from A1 to B2',
   'Follow a free German self-study course with A1–B2 stories, audio, vocabulary review and grammar practice. Choose a level and build a daily learning routine.', '/course');
+const COURSE_FAQS = [
+  { question: 'Can I use LeseLaut for free?', answer: 'The stories, narration, translations, vocabulary and grammar practice are free during the beta. Reading does not require an account.' },
+  { question: 'Which level should a beginner choose?', answer: 'Begin with A1 German stories. Move on when you can follow the situation and explain the main events without relying on every English translation.' },
+  { question: 'Is this a complete preparation course for a German exam?', answer: 'It provides practice material, not an official exam syllabus. Check your exam provider’s requirements and add timed tasks and speaking practice for that exam.' },
+];
 export default function CoursePage() {
   return <div className="site-shell"><SiteHeader active="course" /><main className="discovery-page">
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German course', path: '/course' }])} />
+    <StructuredData data={faqPage(COURSE_FAQS)} />
     <header className="discovery-intro"><h1>Learn German with a story-based course</h1><p>Build a routine around reading, listening and recall. LeseLaut brings together {READING_STORIES.length} German stories from A1 to B2, English support, vocabulary review and grammar exercises. Start reading without an account; sign in to sync your progress.</p></header>
     {VIDEO_COURSE_PUBLIC && <section className="discovery-level" aria-labelledby="course-video-heading"><h2 id="course-video-heading"><Link href="/video-course">A1 German Cartoon Video Course</Link></h2><p>Starting from zero? Follow {A1_EPISODES.length} animated A1 lessons in Frau Weber&apos;s class ({PUBLISHED_EPISODES.length} episodes with full interactive practice, native audio flashcards, and free downloadable PDF worksheets ready now).</p><nav className="discovery-actions" aria-label="A1 video course"><Link href={episodePath(1)}>Start Episode 1 →</Link><Link href="/video-course">Browse all A1 episodes →</Link></nav></section>}
     <section className="discovery-guide"><h2>A simple German study session</h2><ol><li><strong>Read and listen.</strong> Choose a story at your level. Listen for the main idea, then read it with the narration.</li><li><strong>Understand the details.</strong> Check a translation or word meaning and answer the comprehension quiz.</li><li><strong>Recall useful words.</strong> Save vocabulary from the story and revisit it in <Link href="/vocabulary">German vocabulary practice</Link>.</li><li><strong>Study one pattern.</strong> Use the <Link href="/grammar">grammar lessons</Link> and <Link href="/grammar/cheat-sheets">German case tables</Link> to understand a construction you noticed.</li><li><strong>Use your own words.</strong> Retell a few events aloud or write a short summary, then return to the story to compare.</li></ol><p>A short daily session is a starting routine, not a promise of fluency within a fixed time. Repeat a story when it still feels difficult.</p></section>

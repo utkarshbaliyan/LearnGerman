@@ -37,7 +37,7 @@
 .home-section-label { display: flex; align-items: center; gap: 7px; font-size: 10px; line-height: 1.6; font-weight: 600; color: var(--home-accent); }
 .home-section-copy h3 { font: 400 34px/1.05 var(--font-display), sans-serif; margin: 12px 0; }
 .home-section-copy p { font-size: 13px; line-height: 1.8; color: var(--ink-soft); margin: 0; }
-.home-section-progress { grid-column: 1 / -1; padding: 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.home-section-progress { grid-column: 1 / -1; padding: 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; min-height: 158px; }
 .home-section-stat { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .home-section-stat > strong { font: 400 42px/1 var(--font-display), sans-serif; color: var(--ink); }
 .home-section-stat > span { font-size: 12px; color: var(--ink-soft); }
