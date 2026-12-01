@@ -62,13 +62,26 @@ const themeScript = `(() => {
   } catch {}
 })();`;
 
+const GTM_ID = 'GTM-P5WGKKR9';
+const gtmScript = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const gtmEnabled = process.env.NODE_ENV === 'production' && !isStaging();
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {gtmEnabled && <>
+          <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
+          <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        </>}
         <script suppressHydrationWarning id="leselaut-analytics-boundary" src="/analytics-boundary.js" data-analytics-hosts={analytics.enabled && !isStaging() ? analytics.hosts.join(',') : ''} data-analytics-public-pattern={PUBLIC_ANALYTICS_PATH.source} data-analytics-stop-policy={analyticsStopPolicy} />
       </head>
       <body>
+        {gtmEnabled && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript>}
         {isStaging() && <aside role="status" style={{ padding: '12px 20px', background: '#fff2c7', color: '#322800', textAlign: 'center' }}>
           Test site — use a separate test account. Your main account is at <a href="https://leselaut.com" style={{ textDecoration: 'underline' }}>leselaut.com</a>.
         </aside>}
