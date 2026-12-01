@@ -10,7 +10,7 @@ import { BOOK_CATALOG, bookStructuredData } from '@/app/lib/book-catalog';
 const bookPath = '/books/a1/der-schluessel-im-blauen-korb';
 const info = BOOK_CATALOG[0];
 
-export const metadata = pageMetadata('Der Schlüssel im blauen Korb — A1 German Book', info.synopsis, bookPath);
+export const metadata = pageMetadata('Der Schlüssel im blauen Korb — A1 German Book', info.metaDescription, bookPath);
 
 export default function BookContentsPage() {
   return <div className="site-shell"><SiteHeader active="books" /><main className="book-reader book-reader--contents">
@@ -27,6 +27,13 @@ export default function BookContentsPage() {
         <nav className="book-chapters" aria-label="Book contents"><h2>Contents</h2><ol>{BOOK_CHAPTERS.map(chapter => <li className="book-chapter-item" key={chapter.number}>
           <Link href={`${bookPath}/${chapter.pages[0].number}`}><span>Chapter {chapter.number}</span><strong lang="de">{chapter.title}</strong><ArrowRight size={17} /></Link>
         </li>)}</ol></nav>
+        <section className="discovery-guide" aria-labelledby="about-a1-book">
+          <h2 id="about-a1-book">About this A1 German graded reader</h2>
+          <p>{info.readerGuide.audience}</p>
+          <p>{info.readerGuide.howToRead}</p>
+          <p>{info.readerGuide.languageFocus}</p>
+          <p>Want shorter daily practice alongside this novel? Pair it with our <Link href="/stories/a1">A1 German stories with audio</Link> and the <Link href="/vocabulary/a1">A1 German vocabulary list</Link>.</p>
+        </section>
       </section>
     </div>
   </main></div>;

@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import { BookOpen, Check, Flame, Sprout } from 'lucide-react';
 import { DAILY_WORD_GOAL, type dailyLearningSummary } from '@/app/lib/daily-learning';
-import type { ReadingSummary } from '@/app/lib/reading-path';
+import type { HomeStorySummary } from '@/app/lib/reading-path';
 
-export function DailyLearning({ summary, story, level, signedIn }: { summary: ReturnType<typeof dailyLearningSummary>; story?: ReadingSummary; level: string; signedIn: boolean }) {
+export function DailyLearning({ summary, story, level, signedIn }: { summary: ReturnType<typeof dailyLearningSummary>; story?: HomeStorySummary; level: string; signedIn: boolean }) {
   const goals = [
     { title: 'Discover a new story', detail: 'Complete one story you haven’t finished before.', count: summary.stories, target: 1, href: story ? `/stories/${story.id}` : '/stories', action: 'Read a story', Icon: BookOpen },
     { title: 'Make five words familiar', detail: 'Mark new words learned, or recall them correctly.', count: summary.words, target: DAILY_WORD_GOAL, href: `/vocabulary?level=${level}&goal=daily`, action: 'Learn words', Icon: Sprout },

@@ -6,7 +6,7 @@ import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 import { A1_EPISODES, PUBLISHED_EPISODES, episodePath } from '@/app/video-course/course';
 import { pageMetadata, breadcrumbs, faqPage } from '@/app/lib/seo';
-export const metadata = pageMetadata('Free German Course — Learn with Stories from A1 to B2',
+export const metadata = pageMetadata('Free German Self-Study Course (A1–B2)',
   'Follow a free German self-study course with A1–B2 stories, audio, vocabulary review and grammar practice. Choose a level and build a daily learning routine.', '/course');
 const COURSE_FAQS = [
   { question: 'Can I use LeseLaut for free?', answer: 'The stories, narration, translations, vocabulary and grammar practice are free during the beta. Reading does not require an account.' },
