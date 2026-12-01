@@ -8,7 +8,7 @@ import { ReadingText, ReadingCheck } from '@/app/components/reading-experience';
 import { ReadingAudio, ReadingNarrationProvider } from '@/app/components/reading-narration';
 import { getReadingContent } from '@/app/lib/reading-content';
 import { READING_STORIES, READING_SECTIONS, readingWordCount } from '@/app/lib/reading-path';
-import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, organization } from '@/app/lib/seo';
+import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, clampDescription, organization } from '@/app/lib/seo';
 import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
@@ -16,13 +16,21 @@ import artwork from '@/content/illustrations/story-art-manifest.json';
 
 type Cover = { url: string };
 
+function storyMetaTitle(title: string, level: string) {
+  const full = `${title} — ${level} German Story`;
+  if (full.length <= 49) return full;
+  const compact = `${title} (${level} Story)`;
+  if (compact.length <= 49) return compact;
+  return `${title.slice(0, 49 - level.length - 5).trimEnd()}… (${level})`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ storyId: string }> }) {
   const content = getReadingContent(currentReadingEditionId((await params).storyId));
   if (!content) return { title: 'Story not found', ...PRIVATE_PAGE_METADATA };
   const cover = (artwork as Record<string, Cover>)[content.story.id];
   return pageMetadata(
-    `${content.story.title} — ${content.story.level} German Story`,
-    `${content.story.level} German short story with audio, English translations and a comprehension quiz. ${content.story.goal}`,
+    storyMetaTitle(content.story.title, content.story.level),
+    clampDescription(`${content.story.level} German short story with audio, English translations and a comprehension quiz. ${content.story.goal}`),
     `/stories/${content.story.id}`,
     cover ? { url: cover.url, width: 1024, height: 1024, alt: `${content.story.title} — ${content.story.level} German story` } : undefined,
   );

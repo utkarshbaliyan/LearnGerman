@@ -1,0 +1,35 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:leselaut-com:leselaut-learning-catalog",
+      "displayName": "LeseLaut Learning Catalog",
+      "type": "text/markdown",
+      "url": "https://leselaut.com/llms.txt",
+      "representativeQueries": [
+        "TODO: a question LeseLaut Learning Catalog answers",
+        "TODO: a second question LeseLaut Learning Catalog answers"
+      ]
+    },
+    {
+      "identifier": "urn:air:leselaut-com:leselaut-full-catalog-reference",
+      "displayName": "LeseLaut Full Catalog Reference",
+      "type": "text/markdown",
+      "url": "https://leselaut.com/llms-full.txt",
+      "representativeQueries": [
+        "TODO: a question LeseLaut Full Catalog Reference answers",
+        "TODO: a second question LeseLaut Full Catalog Reference answers"
+      ]
+    },
+    {
+      "identifier": "urn:air:leselaut-com:leselaut-xml-sitemap",
+      "displayName": "LeseLaut XML Sitemap",
+      "type": "application/xml",
+      "url": "https://leselaut.com/sitemap.xml",
+      "representativeQueries": [
+        "TODO: a question LeseLaut XML Sitemap answers",
+        "TODO: a second question LeseLaut XML Sitemap answers"
+      ]
+    }
+  ]
+}

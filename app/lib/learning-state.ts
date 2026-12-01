@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { readDailyLearningSettings, mergeDailyLearningSettings, type DailyLearningSettings } from './daily-learning';
 import { TRANSLATION_LEVELS, sentenceKey } from './translation-practice';
-import type { ReadingSummary } from './reading-path';
+import type { HomeStorySummary } from './reading-path';
 import { readReviewCards, vocabularyCardKey, type VocabularyReviewCard } from './progress-sync';
 import { readRecallDecks, mergeRecallDecks, readReviewSession, mergeReviewSessions, type RecallDeck } from './recall-decks';
 
@@ -59,7 +59,7 @@ export function delayedRecallSummary(progress: LearningProgress) {
   return { correct: attempts.filter(r => r.correct).length, total: attempts.length, words: new Set(attempts.filter(r => r.correct).map(r => r.key.startsWith('word:') ? vocabularyCardKey({ german: r.key.slice(5), english: '' }) : r.key)).size };
 }
 export function localDay(now = new Date()) { return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; }
-export function recommendStory(stories: ReadingSummary[], prefs: LearningPreferences, completed: Set<string>, sessions: LearningSession[]) {
+export function recommendStory<T extends HomeStorySummary>(stories: T[], prefs: LearningPreferences, completed: Set<string>, sessions: LearningSession[]) {
   const level = prefs.level === 'C1' ? 'B2' : prefs.level;
   const goal = prefs.goal === 'work' ? /work|office|job/ : prefs.goal === 'study' ? /school|learning|college|study/ : /./;
   const recent = new Set(sessions.map(s => s.storyId));

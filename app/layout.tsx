@@ -68,11 +68,34 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`;
 
+const speculationRules = JSON.stringify({
+  prefetch: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/api/*' } },
+          { not: { href_matches: '/account*' } },
+          { not: { href_matches: '/auth/*' } },
+          { not: { href_matches: '/admin/*' } },
+          { not: { href_matches: '/active-learning*' } },
+          { not: { selector_matches: '[rel~=nofollow]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gtmEnabled = process.env.NODE_ENV === 'production' && !isStaging();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="text/markdown" href="/llms.txt" />
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {gtmEnabled && <>
           <script dangerouslySetInnerHTML={{ __html: gtmScript }} />

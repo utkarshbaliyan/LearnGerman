@@ -10,7 +10,7 @@ import { BOOK_CATALOG, bookStructuredData } from '@/app/lib/book-catalog';
 
 const info = BOOK_CATALOG[2];
 
-export const metadata = pageMetadata('Zwischen Hörsaal und Arbeitswelt — B1 German Book', info.synopsis, B1_BOOK_PATH);
+export const metadata = pageMetadata('Zwischen Hörsaal und Arbeitswelt (B1 Book)', info.metaDescription, B1_BOOK_PATH);
 
 export default function B1BookContents() {
   return <div className="site-shell"><SiteHeader active="books" /><main className="book-reader book-reader--contents">
@@ -27,6 +27,13 @@ export default function B1BookContents() {
         <nav className="book-chapters" aria-label="Book contents"><h2>Contents</h2><ol>{B1_BOOK_CHAPTERS.map(chapter => <li className="book-chapter-item" key={chapter.number}>
           <Link href={`${B1_BOOK_PATH}/${chapter.pages[0].number}`}><span>Chapter {chapter.number}</span><strong lang="de">{chapter.title}</strong><ArrowRight size={17} /></Link>
         </li>)}</ol></nav>
+        <section className="discovery-guide" aria-labelledby="about-b1-book">
+          <h2 id="about-b1-book">About this B1 German graded reader</h2>
+          <p>{info.readerGuide.audience}</p>
+          <p>{info.readerGuide.howToRead}</p>
+          <p>{info.readerGuide.languageFocus}</p>
+          <p>Keep building intermediate fluency with our <Link href="/stories/b1">B1 German stories with audio</Link> and <Link href="/vocabulary/b1">B1 German vocabulary list</Link>.</p>
+        </section>
       </section>
     </div>
   </main></div>;

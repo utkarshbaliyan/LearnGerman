@@ -8,14 +8,15 @@ import { READING_STORIES, READING_LEVELS, readingWordCount } from '@/app/lib/rea
 import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { absoluteUrl, pageMetadata, breadcrumbs } from '@/app/lib/seo';
-export const metadata = pageMetadata('German Stories with Audio and English Translations',
-  'Explore free German short stories from A1 to B2. Read and listen at your level, check English translations, learn words and test your understanding.', '/stories');
+export const metadata = pageMetadata('Free German Stories with Audio (A1–B2)',
+  'Explore 654 free German short stories from A1 to B2. Read and listen at your level, check English translations, learn words and test your understanding.', '/stories');
 export default async function StoriesPage({ searchParams }: { searchParams: Promise<{ level?: string }> }) {
   const requested = (await searchParams).level?.toUpperCase();
   const level = READING_LEVELS.find(item => item === requested);
   if (level) permanentRedirect(absoluteUrl(storyLevelPath(level)));
   return <div className="site-shell"><SiteHeader active="stories" /><main className="discovery-page">
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German stories', path: '/stories' }])} />
+    <StructuredData data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free German Stories with Audio (A1–B2)', url: absoluteUrl('/stories'), mainEntity: { '@type': 'ItemList', itemListElement: READING_LEVELS.map((lvl, idx) => ({ '@type': 'ListItem', position: idx + 1, name: `${lvl} German stories`, url: absoluteUrl(storyLevelPath(lvl)) })) } }} />
     <header className="discovery-intro"><h1>German stories with audio and English translations</h1><p>Explore {READING_STORIES.length} free German short stories about everyday life. Choose a level, listen to the narration and use the English translation or word meanings when you need help.</p></header>
     <nav className="story-level-nav" aria-label="Jump to a level">{READING_LEVELS.map(level => <a key={level} href={`#level-${level.toLowerCase()}`}>{level} · {STORY_LEVELS[level].label}</a>)}</nav>
     <p className="stories-start-hint">New to German? Start with <Link href={storyLevelPath('A1')}>A1</Link>. Every story has audio, tap-to-translate words and a short quiz.</p>

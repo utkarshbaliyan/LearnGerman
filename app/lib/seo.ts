@@ -56,13 +56,26 @@ export const creator = {
   name: 'Utkarsh Baliyan',
   url: 'https://github.com/utkarshbaliyan',
   sameAs: ['https://github.com/utkarshbaliyan/LearnGerman'],
+  knowsAbout: ['German language learning', 'CEFR graded readers', 'German grammar', 'Spaced repetition vocabulary'],
   worksFor: { '@id': `${SITE_ORIGIN}/#organization` },
 };
 
+export function clampDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s-]+$/, '');
+  return trimmed.endsWith('.') ? trimmed : `${trimmed}…`;
+}
+
 export const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: SITE_NAME,
-  url: SITE_ORIGIN, logo: absoluteUrl('/icon-192.png'), email: 'leselaut.team@gmail.com', founder: { '@id': creator['@id'] } };
+  alternateName: 'LeseLaut German', url: SITE_ORIGIN,
+  logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-192.png'), width: 192, height: 192 },
+  email: 'leselaut.team@gmail.com',
+  sameAs: ['https://github.com/utkarshbaliyan/LearnGerman'], founder: { '@id': creator['@id'] } };
 export const website = { '@context': 'https://schema.org', '@graph': [organization, creator,
   { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#website`, url: SITE_ORIGIN, name: SITE_NAME,
-    alternateName: 'LeseLaut German', description: SITE_DESCRIPTION, inLanguage: 'en', publisher: { '@id': organization['@id'] } },
+    alternateName: 'LeseLaut German', description: SITE_DESCRIPTION, inLanguage: ['en', 'de'], publisher: { '@id': organization['@id'] } },
 ] };
 export const serializeStructuredData = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
