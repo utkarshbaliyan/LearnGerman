@@ -1,0 +1,20 @@
+{
+  "format": "AAC-LC in fast-start MP4",
+  "bitrate": 48000,
+  "sampleRate": 24000,
+  "channels": 1,
+  "encoder": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "recordings": 600,
+  "books": [
+    "der-schluessel-im-blauen-korb",
+    "nicht-nur-ein-profil",
+    "zwischen-hoersaal-und-arbeitswelt"
+  ],
+  "source": "Existing release book recordings; source SHA-256 pinned per manifest entry",
+  "checks": [
+    "Source integrity",
+    "Full AAC decode",
+    "Duration within 150 ms of original",
+    "moov precedes mdat"
+  ]
+}

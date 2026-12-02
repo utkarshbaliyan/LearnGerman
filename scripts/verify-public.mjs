@@ -46,6 +46,7 @@ export async function verifyPublic(base, release, {healthOnly=false, request=fet
   assert.equal((await telemetry.json()).enabled,false,'Paid browser monitoring must stay off');
   for(const path of [
     '/audio/reception/reception-a1-01-v1-listening-guided.m4a',
+    '/media/books/compatible/der-schluessel-im-blauen-korb-p001-1a6ad65abb64-aac48-c311b34d2a35.m4a',
     '/media/books/zwischen-hoersaal-und-arbeitswelt/p001-page-50210d2788be-e23a3341-qwen-dialogue-opus16-814f62d9954c.webm',
   ]) {
     const audio=await get(path,{headers:{Range:'bytes=0-31'}});

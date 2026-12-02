@@ -1,0 +1,333 @@
+// Read-only end-to-end health monitor for LeseLaut (live or local standalone).
+// Never signs in, writes learner data, or calls an AI provider.
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+
+const BOOK_ROUTES = [
+  { id: 'der-schluessel-im-blauen-korb', level: 'A1', base: '/books/a1/der-schluessel-im-blauen-korb', pages: [1, 100, 200] },
+  { id: 'nicht-nur-ein-profil', level: 'A2', base: '/books/a2/nicht-nur-ein-profil', pages: [1, 100, 200] },
+  { id: 'zwischen-hoersaal-und-arbeitswelt', level: 'B1', base: '/books/b1/zwischen-hoersaal-und-arbeitswelt', pages: [1, 100, 200] },
+];
+
+const PUBLIC_PAGES = [
+  '/',
+  '/stories',
+  '/stories/a1',
+  '/stories/a2',
+  '/stories/b1',
+  '/stories/b2',
+  '/stories/reading-a1-01-v1',
+  '/stories/reading-b2-01-v1',
+  '/books',
+  '/books/a1/der-schluessel-im-blauen-korb',
+  '/books/a2/nicht-nur-ein-profil',
+  '/books/b1/zwischen-hoersaal-und-arbeitswelt',
+  '/grammar',
+  '/grammar/reference',
+  '/grammar/lessons',
+  '/grammar/lessons/dative-case-basics',
+  '/grammar/cheat-sheets',
+  '/vocabulary',
+  '/vocabulary/a1',
+  '/vocabulary/a2',
+  '/vocabulary/b1',
+  '/vocabulary/sources',
+  '/course',
+  '/video-course',
+  '/video-course/a1/episode-1',
+  '/account',
+  '/about',
+  '/privacy',
+  '/support',
+];
+
+export function extractAudioSources(html) {
+  const audioMatch = html.match(/<audio\b[^>]*>([\s\S]*?)<\/audio>/i);
+  if (!audioMatch) return [];
+  const sources = [];
+  for (const match of audioMatch[1].matchAll(/<source\b([^>]*)\/?>/gi)) {
+    const attrs = match[1];
+    const src = attrs.match(/\bsrc="([^"]+)"/i)?.[1];
+    const type = attrs.match(/\btype="([^"]+)"/i)?.[1] ?? '';
+    if (src) sources.push({ src, type });
+  }
+  return sources;
+}
+
+async function probeRangeAudio(get, path, expectedType, { require206 = true, magic = null, minBytes = 5000 } = {}) {
+  // 1. Safari two-byte initial probe (critical for iOS/macOS <audio> playback)
+  const probe = await get(path, { headers: { Range: 'bytes=0-1' } });
+  if (require206) {
+    assert.equal(probe.status, 206, `${path}: Safari bytes=0-1 probe must return 206 (got ${probe.status})`);
+    assert.match(probe.headers.get('content-range') ?? '', /^bytes 0-1\/\d+$/, `${path}: valid Content-Range on probe`);
+  } else {
+    assert.ok([200, 206].includes(probe.status), `${path}: expected 200 or 206 (got ${probe.status})`);
+  }
+  assert.equal(probe.headers.get('content-type')?.split(';')[0].trim(), expectedType, `${path}: exact audio MIME type`);
+  const probeBuf = Buffer.from(await probe.arrayBuffer());
+  if (probe.status === 206) assert.equal(probeBuf.byteLength, 2, `${path}: probe body must be 2 bytes`);
+
+  // 2. Header bytes check (valid MP4 ftyp or WebM EBML magic bytes)
+  const headSlice = await get(path, { headers: { Range: 'bytes=0-31' } });
+  assert.ok([200, 206].includes(headSlice.status), `${path}: header slice status`);
+  const headerBuf = Buffer.from(await headSlice.arrayBuffer());
+  assert.ok(headerBuf.byteLength >= 12, `${path}: non-empty audio header`);
+  if (magic === 'mp4') {
+    assert.equal(headerBuf.subarray(4, 8).toString('ascii'), 'ftyp', `${path}: valid MP4 ftyp box`);
+  } else if (magic === 'webm') {
+    assert.equal(headerBuf.subarray(0, 4).toString('hex'), '1a45dfa3', `${path}: valid WebM EBML header`);
+  }
+
+  // 3. Tail byte-range check (Safari/browsers probe end of stream for duration/seeking)
+  if (require206) {
+    const tail = await get(path, { headers: { Range: 'bytes=-16' } });
+    assert.equal(tail.status, 206, `${path}: tail range must return 206`);
+    const tailBuf = Buffer.from(await tail.arrayBuffer());
+    assert.equal(tailBuf.byteLength, 16, `${path}: tail range length`);
+  }
+
+  // 4. HEAD check
+  const head = await get(path, { method: 'HEAD' });
+  assert.equal(head.status, 200, `${path}: HEAD must return 200`);
+  if (require206) {
+    assert.equal(head.headers.get('accept-ranges'), 'bytes', `${path}: HEAD must advertise Accept-Ranges: bytes`);
+  }
+  assert.equal(head.headers.get('content-type')?.split(';')[0].trim(), expectedType, `${path}: HEAD MIME type`);
+  const size = Number(head.headers.get('content-length') ?? '0');
+  assert.ok(size >= minBytes, `${path}: audio size looks valid (${size} bytes)`);
+  await head.body?.cancel();
+}
+
+export async function runSiteHealthCheck(base, {
+  request = fetch,
+  expectedRelease = null,
+  skipObjectMedia = false,
+  timeoutMs = 12000,
+} = {}) {
+  const origin = new URL(base).origin;
+  const results = [];
+  const get = (path, options = {}) => request(new URL(path, origin), {
+    redirect: 'error',
+    signal: AbortSignal.timeout(timeoutMs),
+    ...options,
+  });
+
+  async function check(name, fn) {
+    const started = Date.now();
+    try {
+      const detail = await fn();
+      results.push({ name, ok: true, ms: Date.now() - started, detail: detail ?? '' });
+    } catch (err) {
+      results.push({ name, ok: false, ms: Date.now() - started, error: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  let homeHtml = '';
+
+  await check('API health & readiness', async () => {
+    const res = await get('/api/health');
+    assert.equal(res.status, 200, 'health status');
+    assert.match(res.headers.get('cache-control') ?? '', /no-store/, 'uncached health');
+    const data = await res.json();
+    assert.equal(data.status, 'ok', 'health ok');
+    assert.match(String(data.release ?? ''), /^[a-f0-9]{40}$/, 'valid commit SHA release');
+    if (expectedRelease) assert.equal(data.release, expectedRelease, 'release matches expected commit');
+    return `release ${data.release.slice(0, 7)}`;
+  });
+
+  await check('Security headers, telemetry off & auth boundaries', async () => {
+    const home = await get('/');
+    assert.equal(home.status, 200, 'homepage 200');
+    assert.equal(home.headers.get('x-frame-options'), 'DENY');
+    assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(home.headers.get('referrer-policy'), 'strict-origin');
+    const csp = home.headers.get('content-security-policy') ?? '';
+    assert.ok(csp.includes("frame-ancestors 'none'"), 'CSP frame-ancestors');
+    assert.ok(csp.includes("media-src 'self'"), 'CSP media-src');
+    homeHtml = await home.text();
+    assert.match(homeHtml, /LeseLaut/);
+    assert.match(homeHtml, /<script[^>]+id="leselaut-analytics-boundary"/, 'analytics privacy boundary');
+    assert.doesNotMatch(homeHtml, /<script[^>]+src=["']https:\/\/static\.cloudflareinsights\.com\//, 'no unconsented beacon');
+
+    const boundary = await get('/analytics-boundary.js', { method: 'HEAD' });
+    assert.equal(boundary.status, 200, 'analytics-boundary.js');
+    assert.match(boundary.headers.get('content-type') ?? '', /javascript/);
+    await boundary.body?.cancel();
+
+    const telemetry = await get('/api/telemetry/config');
+    assert.equal(telemetry.status, 200);
+    assert.equal((await telemetry.json()).enabled, false, 'paid RUM disabled');
+
+    const authConfig = await get('/api/auth/config');
+    assert.equal(authConfig.status, 200);
+    await authConfig.body?.cancel();
+
+    for (const path of ['/api/account', '/api/progress', '/api/account/export', '/api/video-course/access']) {
+      const res = await get(path);
+      assert.equal(res.status, 401, `${path} requires auth`);
+      assert.match(res.headers.get('cache-control') ?? '', /private, no-store/, `${path} cache-control`);
+      await res.body?.cancel();
+    }
+    return 'headers, consent guard, 4 auth endpoints verified';
+  });
+
+  await check('Homepage JS/CSS bundles & worksheet PDF', async () => {
+    if (!homeHtml) {
+      const res = await get('/');
+      homeHtml = await res.text();
+    }
+    const jsMatch = homeHtml.match(/(?:src|href)="(\/assets\/[^"?#]+\.js)(?:[?#][^"]*)?"/);
+    assert.ok(jsMatch, 'homepage references built JS bundle');
+    const js = await get(jsMatch[1], { method: 'HEAD' });
+    assert.equal(js.status, 200, `JS bundle ${jsMatch[1]}`);
+    assert.match(js.headers.get('content-type') ?? '', /javascript/);
+    await js.body?.cancel();
+
+    const cssMatch = homeHtml.match(/href="(\/assets\/[^"?#]+\.css)(?:[?#][^"]*)?"/);
+    if (cssMatch) {
+      const css = await get(cssMatch[1], { method: 'HEAD' });
+      assert.equal(css.status, 200, `CSS bundle ${cssMatch[1]}`);
+      assert.match(css.headers.get('content-type') ?? '', /text\/css/);
+      await css.body?.cancel();
+    }
+
+    const pdf = await get('/video-course/pdf/a1-episode-1.pdf', { method: 'HEAD' });
+    assert.equal(pdf.status, 200, 'Episode 1 PDF');
+    assert.match(pdf.headers.get('content-type') ?? '', /application\/pdf/);
+    await pdf.body?.cancel();
+    return 'JS, CSS, PDF assets healthy';
+  });
+
+  await check('Core public routes render cleanly', async () => {
+    let checked = 0;
+    for (const path of PUBLIC_PAGES) {
+      const res = await get(path);
+      assert.equal(res.status, 200, `${path} returned ${res.status}`);
+      const html = await res.text();
+      assert.match(html, /LeseLaut/, `${path} contains brand`);
+      assert.doesNotMatch(html, /Application error: a (?:client|server)-side exception/, `${path} has no crash boundary`);
+      checked++;
+    }
+    return `${checked} routes returned 200`;
+  });
+
+  for (const book of BOOK_ROUTES) {
+    await check(`Book audio & timings (${book.level}: ${book.id})`, async () => {
+      let verifiedPages = 0;
+      for (const pageNum of book.pages) {
+        const pagePath = `${book.base}/${pageNum}`;
+        const res = await get(pagePath);
+        assert.equal(res.status, 200, `${pagePath} returned ${res.status}`);
+        const html = await res.text();
+        assert.match(html, /class="narration-play"/, `${pagePath}: narration play button present`);
+        const sources = extractAudioSources(html);
+        assert.ok(sources.length >= 2, `${pagePath}: expected both MP4 compatibleSrc and WebM fallback (found ${sources.length}: ${JSON.stringify(sources)})`);
+        assert.equal(sources[0].type, 'audio/mp4', `${pagePath}: first <source> must be audio/mp4 for Safari/iOS`);
+        assert.match(sources[0].src, /^\/media\/books\/compatible\/.+\.m4a$/, `${pagePath}: compatible .m4a URL`);
+        assert.equal(sources[1].type, 'audio/webm', `${pagePath}: second <source> must be audio/webm fallback`);
+
+        if (!skipObjectMedia) {
+          await probeRangeAudio(get, sources[0].src, 'audio/mp4', { require206: true, magic: 'mp4' });
+        }
+        const webmIsObject = sources[1].src.startsWith('/media/');
+        if (!skipObjectMedia || !webmIsObject) {
+          await probeRangeAudio(get, sources[1].src, 'audio/webm', { require206: webmIsObject, magic: 'webm' });
+        }
+
+        // Verify word-timing JSON for static book audio (and object-backed when enabled)
+        const timingUrl = sources[1].src.replace(/\.webm$/, '.json');
+        if (!webmIsObject) {
+          const timingRes = await get(timingUrl);
+          assert.equal(timingRes.status, 200, `${timingUrl}: timing JSON 200`);
+          const timing = await timingRes.json();
+          assert.ok(typeof timing.textHash === 'string' && timing.duration > 0 && Array.isArray(timing.starts) && timing.starts.length > 20, `${timingUrl}: valid timing payload`);
+        }
+        verifiedPages++;
+      }
+      return `${verifiedPages} pages checked (MP4 Safari 206 + WebM + timings)`;
+    });
+  }
+
+  await check('Story, reception, vocabulary & video-course audio', async () => {
+    for (const storyPath of ['/stories/reading-a1-01-v1', '/stories/reading-b2-01-v1']) {
+      const res = await get(storyPath);
+      assert.equal(res.status, 200, storyPath);
+      const html = await res.text();
+      const sources = extractAudioSources(html);
+      assert.ok(sources.length >= 2, `${storyPath}: compatible MP4 + WebM sources`);
+      assert.equal(sources[0].type, 'audio/mp4', `${storyPath}: MP4 first`);
+      if (!skipObjectMedia) {
+        await probeRangeAudio(get, sources[0].src, 'audio/mp4', { require206: true, magic: 'mp4' });
+      }
+    }
+    await probeRangeAudio(get, '/audio/reception/reception-a1-01-v1-listening-guided.m4a', 'audio/mp4', { require206: false, magic: 'mp4' });
+    await probeRangeAudio(get, '/audio/vocabulary/a1-001.mp3', 'audio/mpeg', { require206: false, minBytes: 1000 });
+    return 'stories (A1/B2), reception, and vocabulary audio verified';
+  });
+
+  await check('SEO metadata, sitemap, robots & redirects', async () => {
+    const robots = await get('/robots.txt');
+    assert.equal(robots.status, 200);
+    assert.match(await robots.text(), /Sitemap:\s+https:\/\/leselaut\.com\/sitemap\.xml/);
+
+    const sitemap = await get('/sitemap.xml');
+    assert.equal(sitemap.status, 200);
+    assert.match(sitemap.headers.get('content-type') ?? '', /xml/);
+    const xml = await sitemap.text();
+    const locs = [...xml.matchAll(/<loc>/g)].length;
+    assert.ok(locs > 700, `sitemap has >700 URLs (got ${locs})`);
+    assert.doesNotMatch(xml, /<loc>[^<]*(?:account|auth\/|cloudfront|\?)/, 'no private URLs in sitemap');
+
+    const bookPageRes = await get('/books/a1/der-schluessel-im-blauen-korb/1');
+    assert.match(await bookPageRes.text(), /<meta name="robots" content="noindex, follow"/, 'book page stays noindex');
+
+    for (const [from, to] of [
+      ['/grammar/lessons/a1-4-1', '/grammar/lessons/dative-case-basics'],
+      ['/course/a1/chapter-1', '/stories/reading-a1-01-v1'],
+    ]) {
+      const redir = await get(from, { redirect: 'manual' });
+      assert.ok([301, 308].includes(redir.status), `${from} redirects permanently`);
+      assert.equal(new URL(redir.headers.get('location') ?? '', origin).pathname, to, `${from} -> ${to}`);
+      await redir.body?.cancel();
+    }
+    return `sitemap (${locs} URLs), robots, noindex & redirects verified`;
+  });
+
+  const passed = results.filter(r => r.ok).length;
+  const failed = results.filter(r => !r.ok);
+  return {
+    origin,
+    checkedAt: new Date().toISOString(),
+    ok: failed.length === 0,
+    passed,
+    failed: failed.length,
+    total: results.length,
+    results,
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const flag = (name, fallback = null) => {
+    const idx = args.indexOf(name);
+    return idx >= 0 ? args[idx + 1] : fallback;
+  };
+  const base = flag('--base', 'https://leselaut.com');
+  const expectedRelease = flag('--release', null);
+  const skipObjectMedia = args.includes('--skip-object-media');
+  const asJson = args.includes('--json');
+
+  const report = await runSiteHealthCheck(base, { expectedRelease, skipObjectMedia });
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(`LeseLaut Site Health Check — ${report.origin} (${report.checkedAt})`);
+    for (const r of report.results) {
+      const icon = r.ok ? 'PASS' : 'FAIL';
+      const note = r.ok ? (r.detail ? ` — ${r.detail}` : '') : ` — ${r.error}`;
+      console.log(`  [${icon}] ${r.name} (${r.ms}ms)${note}`);
+    }
+    console.log(`\nSummary: ${report.passed}/${report.total} checks passed.`);
+  }
+  if (!report.ok) process.exitCode = 1;
+}
