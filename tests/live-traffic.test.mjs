@@ -239,6 +239,43 @@ test('recorder passes non-prefetch requests to the history store and exposes his
   assert.equal(added[0].path, '/stories');
   assert.deepEqual(recorder.history(30), { days: 30 });
   assert.equal(createTrafficRecorder().history(30), null);
+  assert.equal(createTrafficRecorder().snapshot().daily, undefined);
+});
+
+test('live snapshot includes end-of-day daily user totals from the traffic store', async () => {
+  const { createTrafficStore } = await import('../deploy/aws/traffic-store.mjs');
+  let clock = Date.UTC(2026, 10, 14, 12, 0, 0); // 2026-11-14 17:30 IST
+  const store = createTrafficStore(':memory:', { now: () => clock });
+  const recorder = createTrafficRecorder({ now: () => clock, store });
+  try {
+    // Day 1 (2026-11-14): 2 unique real users + 1 bot
+    recorder.record({ url: '/stories', status: 200, address: '203.0.113.10', userAgent: browser });
+    recorder.record({ url: '/grammar', status: 200, address: '203.0.113.10', userAgent: browser });
+    recorder.record({ url: '/books', status: 200, address: '203.0.113.11', userAgent: browser });
+    recorder.record({ url: '/', status: 200, address: '192.0.2.5', userAgent: 'Googlebot/2.1' });
+
+    // Day 2 (2026-11-15): 1 real user
+    clock += 86_400_000;
+    recorder.record({ url: '/vocabulary', status: 200, address: '203.0.113.12', userAgent: browser });
+
+    const snapshot = recorder.snapshot();
+    assert.ok(snapshot.daily, 'snapshot includes daily summary when store is attached');
+    assert.equal(snapshot.daily.days, 14);
+    assert.equal(snapshot.daily.today, '2026-11-15');
+    assert.equal(snapshot.daily.series.length, 14);
+    const yesterday = snapshot.daily.series.find(row => row.day === '2026-11-14');
+    const today = snapshot.daily.series.find(row => row.day === '2026-11-15');
+    assert.deepEqual(
+      { visitors: yesterday.visitors, pageviews: yesterday.pageviews, bots: yesterday.bots },
+      { visitors: 2, pageviews: 3, bots: 1 },
+    );
+    assert.deepEqual(
+      { visitors: today.visitors, pageviews: today.pageviews, bots: today.bots },
+      { visitors: 1, pageviews: 1, bots: 0 },
+    );
+  } finally {
+    store.close();
+  }
 });
 
 test('clientAddress uses the CloudFront-appended hop and ignores spoofed leftmost X-Forwarded-For values', async () => {

@@ -212,7 +212,7 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     }
   }
 
-  function history(days) {
+  function dailySeries(days = 14) {
     flush();
     const span = Math.max(1, Math.min(Math.floor(days), 365)), to = trafficDay(now()), from = shiftDay(to, -(span - 1));
     const rows = new Map(q.days.all(from, to).map(row => [row.day, row]));
@@ -229,6 +229,15 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
         bots: Number(row?.bots ?? 0),
       });
     }
+    return { days: span, today: to, from, to, series };
+  }
+
+  function daily(days = 14) {
+    return dailySeries(days);
+  }
+
+  function history(days) {
+    const { days: span, from, to, series } = dailySeries(days);
     const total = field => series.reduce((sum, row) => sum + row[field], 0);
     const peak = series.reduce((best, row) => row.visitors > best.visitors ? row : best, series[0]);
     const pageRows = q.pages.all(from, to).map(row => [row.path, row.views]);
@@ -252,5 +261,5 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     };
   }
 
-  return { add, flush, history, close: () => { try { flush(); } finally { db.close(); } } };
+  return { add, flush, daily, history, close: () => { try { flush(); } finally { db.close(); } } };
 }
