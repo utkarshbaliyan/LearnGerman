@@ -1,16 +1,17 @@
 # LeseLaut
 
-> Free self-study German platform with 654 A1–B2 German stories with audio and English translations, 3 graded 200-page German novels (A1–B1), 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards.
+> Free self-study German platform with 654 A1–B2 German stories with audio and English translations, 3 graded 200-page German novels (A1–B1) with audio, an animated A1 cartoon video course, 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards.
 
 ## Core Learning Paths
 
 - [Home](https://leselaut.com/): Interactive German story preview and study overview
+- [A1 German Video Course](https://leselaut.com/video-course): Animated A1 cartoon lessons with audio flashcards, exercises, and free PDF worksheets
 - [German Stories (A1–B2)](https://leselaut.com/stories): 654 free German stories with narration, English translations, and quizzes
 - [A1 German Stories](https://leselaut.com/stories/a1): Beginner German reading practice with audio
 - [A2 German Stories](https://leselaut.com/stories/a2): Elementary German reading practice with audio
 - [B1 German Stories](https://leselaut.com/stories/b1): Intermediate German reading practice with audio
 - [B2 German Stories](https://leselaut.com/stories/b2): Upper-intermediate German reading practice with audio
-- [Graded German Books (A1–B1)](https://leselaut.com/books): Three 200-page German readers with audio and tap-to-save vocabulary
+- [Graded German Books (A1–B1)](https://leselaut.com/books): Three 200-page German readers with synced audio and tap-to-save vocabulary
 - [German Grammar Practice (A1–C1)](https://leselaut.com/grammar): 144 interactive grammar lessons across A1–C1
 - [All Grammar Lessons](https://leselaut.com/grammar/lessons): Index of canonical A1–C1 grammar lesson guides
 - [German Grammar Reference](https://leselaut.com/grammar/reference): Structured grammar reference and source attribution

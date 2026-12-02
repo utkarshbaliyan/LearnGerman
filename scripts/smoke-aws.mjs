@@ -74,6 +74,12 @@ try{
   const sitemap=await fetch(base+'/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/xml/);
   const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);
   const robots=await fetch(base+'/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
+  for(const path of ['/llms.txt','/llms-full.txt','/.well-known/ai-catalog.json']){
+    const res=await fetch(base+path);assert.equal(res.status,200,path);
+    const body=await res.text();
+    assert.ok(body.length>100,path);
+    if(path.endsWith('.json')) assert.doesNotMatch(body,/\bTODO\b/i,'ai-catalog.json has no TODO placeholders');
+  }
   for(const path of ['/video-course','/video-course/a1/episode-1','/video-course/a1/episode-7']){
     const response=await fetch(base+path);assert.equal(response.status,200,path);
     assert.equal(response.headers.get('x-frame-options'),'DENY',`framing protection: ${path}`);

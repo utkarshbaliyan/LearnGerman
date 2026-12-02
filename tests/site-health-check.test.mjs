@@ -43,7 +43,11 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
 
   function makeStub(includeBookMp4) {
     return async (url, init = {}) => {
-      const { pathname } = new URL(url);
+      const parsedUrl = new URL(url);
+      if (parsedUrl.hostname === 'www.leselaut.com') {
+        return new Response(null, { status: 308, headers: { location: 'https://leselaut.com/' } });
+      }
+      const { pathname } = parsedUrl;
       const method = init.method ?? 'GET';
       const range = init.headers?.Range ?? init.headers?.range;
       const secHeaders = {
@@ -76,9 +80,20 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
       if (pathname === '/robots.txt') {
         return new Response('User-agent: *\nSitemap: https://leselaut.com/sitemap.xml\n', { status: 200 });
       }
+      if (pathname === '/llms.txt' || pathname === '/llms-full.txt') {
+        return new Response('# LeseLaut\nhttps://leselaut.com/video-course\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      }
+      if (pathname === '/.well-known/ai-catalog.json') {
+        return new Response(JSON.stringify({ specVersion: '1.0', entries: [{ url: 'https://leselaut.com/llms.txt' }, { url: 'https://leselaut.com/llms-full.txt' }, { url: 'https://leselaut.com/sitemap.xml' }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
       if (pathname === '/sitemap.xml') {
+        const bookLocs = [
+          '/books/a1/der-schluessel-im-blauen-korb',
+          '/books/a2/nicht-nur-ein-profil',
+          '/books/b1/zwischen-hoersaal-und-arbeitswelt',
+        ].map(p => `<url><loc>https://leselaut.com${p}</loc></url>`).join('');
         const urls = Array.from({ length: 710 }, (_, i) => `<url><loc>https://leselaut.com/p/${i}</loc></url>`).join('');
-        return new Response(`<urlset>${urls}</urlset>`, { status: 200, headers: { 'content-type': 'application/xml' } });
+        return new Response(`<urlset>${bookLocs}${urls}</urlset>`, { status: 200, headers: { 'content-type': 'application/xml' } });
       }
       if (pathname === '/grammar/lessons/a1-4-1') {
         return new Response(null, { status: 308, headers: { location: 'https://leselaut.com/grammar/lessons/dative-case-basics' } });

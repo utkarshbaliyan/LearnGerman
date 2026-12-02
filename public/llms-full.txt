@@ -1,19 +1,26 @@
 # LeseLaut — Full Learning Catalog & Platform Overview
 
-> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1), 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards with spaced repetition (FSRS) — no account required to start.
+> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards with spaced repetition (FSRS) — no account required to start.
 
 ## Platform Summary
 
 - **Canonical URL:** https://leselaut.com
 - **Languages:** English interface teaching German (`en`, `de`)
-- **Pricing:** Free during beta, no sign-up required for reading, audio, vocabulary, or grammar practice; optional account sync via Supabase Auth
+- **Pricing:** Free during beta, no sign-up required for reading, audio, vocabulary, video course, or grammar practice; optional account sync via Supabase Auth
 - **Creator:** Utkarsh Baliyan (https://github.com/utkarshbaliyan)
 - **Source Repository:** https://github.com/utkarshbaliyan/LearnGerman
 - **Contact:** leselaut.team@gmail.com
 
+## A1 German Cartoon Video Course
+
+Animated A1 beginner lessons following Frau Weber's class, pairing YouTube episodes with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets.
+
+- [A1 German Video Course Hub](https://leselaut.com/video-course)
+- [Episode 1: Hallo! Wie heißt du?](https://leselaut.com/video-course/a1/episode-1)
+
 ## Graded German Stories (A1–B2)
 
-654 short stories written for progressive reading and listening comprehension. Every story includes audio narration with playback speed controls, tap-any-word English definitions, toggleable sentence translations, and a comprehension quiz.
+654 short stories written for progressive reading and listening comprehension. Every story includes cross-browser audio narration (fast-start MP4/AAC and WebM) with playback speed controls, tap-any-word English definitions, toggleable sentence translations, and a comprehension quiz.
 
 - [All German Stories (A1–B2)](https://leselaut.com/stories)
 - [A1 Beginner German Stories (104 stories)](https://leselaut.com/stories/a1)
@@ -24,7 +31,7 @@
 
 ## Graded German Books (A1–B1)
 
-Three complete 200-page novels (~1 minute per page) with audio narration, toggleable English translations, automatic bookmarks, and one-tap vocabulary saving.
+Three complete 200-page novels (~1 minute per page) with cross-browser synced audio narration (fast-start MP4/AAC and WebM), toggleable English translations, automatic bookmarks, and one-tap vocabulary saving.
 
 - [German Books Library](https://leselaut.com/books)
 - [Der Schlüssel im blauen Korb — A1 Graded Reader (200 pages)](https://leselaut.com/books/a1/der-schluessel-im-blauen-korb)
