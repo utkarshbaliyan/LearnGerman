@@ -16,11 +16,13 @@ type Snapshot = {
   last5: { requests: number; pages: number; api: number; bots: number; probes?: number; errors5xx: number; errors4xx: number; slow: number };
   lastHour: { requests: number; pages: number; bots?: number; probes?: number; errors4xx?: number; errors5xx: number; avgMs: number };
   series: Minute[];
+  daily?: DailySummary | null;
   sections?: SectionSummary[];
   topPages: TopPage[];
   recent: RecentRequest[];
 };
 type Day = { day: string; visitors: number; pageviews: number; requests: number; errors4xx?: number; errors5xx: number; bots: number };
+type DailySummary = { days: number; today?: string | null; from?: string | null; to?: string | null; series: Day[] };
 type History = {
   days: number; from: string; to: string; series: Day[];
   totals: {
@@ -36,10 +38,141 @@ type State = { kind: 'loading' } | { kind: 'signin' } | { kind: 'denied' } | { k
 const RANGES: { value: Range; label: string }[] = [{ value: 'live', label: 'Live' }, { value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }, { value: '90d', label: '90 days' }];
 
 const REFRESH_MS = 10_000, HISTORY_REFRESH_MS = 60_000;
-const dayLabel = (day: string, long = false) => new Date(`${day}T00:00:00Z`).toLocaleDateString([], { timeZone: 'UTC', day: 'numeric', month: 'short', ...(long ? { weekday: 'short' } : {}) });
+const dayLabel = (day: string, long = false, withYear = false) => new Date(`${day}T00:00:00Z`).toLocaleDateString([], {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'short',
+  ...(long ? { weekday: 'short' } : {}),
+  ...(withYear ? { year: 'numeric' } : {}),
+});
 const time = (value: number) => new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const shortTime = (value: number) => new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const count = (value: number) => value.toLocaleString('en');
+
+function DailyTotalsPanel({
+  title,
+  series,
+  today,
+  initialLimit = 14,
+  onSelectRange,
+}: {
+  title: string;
+  series: Day[];
+  today?: string;
+  initialLimit?: number;
+  onSelectRange?: (next: Range) => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const ordered = [...series].reverse();
+  const spansMultipleYears = series.length > 1 && series[0].day.slice(0, 4) !== series[series.length - 1].day.slice(0, 4);
+  const todayRow = today ? series.find(row => row.day === today) : undefined;
+  const completedDays = today ? ordered.filter(row => row.day !== today) : ordered;
+  const yesterdayRow = completedDays[0];
+  const peakCompleted = completedDays.reduce<Day | null>((best, row) => (row.visitors > (best?.visitors ?? 0) ? row : best), null);
+  const maxVisitors = Math.max(1, ...ordered.map(row => row.visitors));
+  const visible = expanded ? ordered : ordered.slice(0, initialLimit);
+  const canExpand = ordered.length > initialLimit;
+
+  return (
+    <section className="live-traffic-panel" aria-labelledby="traffic-daily-totals-title">
+      <div className="live-traffic-panel-head">
+        <h2 id="traffic-daily-totals-title">{title}</h2>
+        <div className="live-traffic-daily-actions">
+          {onSelectRange && (
+            <>
+              <button type="button" className="live-traffic-clear" onClick={() => onSelectRange('30d')}>
+                30 days
+              </button>
+              <button type="button" className="live-traffic-clear" onClick={() => onSelectRange('90d')}>
+                90 days
+              </button>
+            </>
+          )}
+          {canExpand && (
+            <button type="button" className="live-traffic-clear" onClick={() => setExpanded(value => !value)}>
+              {expanded ? `Show last ${initialLimit} days` : `Show all ${ordered.length} days`}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {ordered.length ? (
+        <>
+          {(todayRow || yesterdayRow) && (
+            <div className="live-traffic-daily-summary">
+              {todayRow && (
+                <span>
+                  Today so far: <strong>{count(todayRow.visitors)}</strong> users ({count(todayRow.pageviews)} views)
+                </span>
+              )}
+              {yesterdayRow && (
+                <span>
+                  Yesterday (end of day): <strong>{count(yesterdayRow.visitors)}</strong> users ({count(yesterdayRow.pageviews)} views)
+                </span>
+              )}
+              {peakCompleted && peakCompleted.visitors > 0 && (
+                <span>
+                  Best completed day: <strong>{count(peakCompleted.visitors)}</strong> ({dayLabel(peakCompleted.day)})
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="live-traffic-table-wrap">
+            <table className="live-traffic-daily-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Real users</th>
+                  <th>Page views</th>
+                  <th>Bots</th>
+                  <th>5xx</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map(row => {
+                  const isToday = Boolean(today && row.day === today);
+                  const isPeak = Boolean(!isToday && peakCompleted && row.day === peakCompleted.day && row.visitors > 0);
+                  const isEmpty = row.visitors === 0 && row.pageviews === 0;
+                  return (
+                    <tr
+                      key={row.day}
+                      data-today={isToday || undefined}
+                      data-empty={isEmpty || undefined}
+                      data-error={row.errors5xx > 0 || undefined}
+                    >
+                      <td>
+                        <span>{dayLabel(row.day, true, spansMultipleYears)}</span>
+                        {isToday && <small className="live-traffic-pill live-traffic-pill--live">Today · live</small>}
+                        {isPeak && <small className="live-traffic-pill">Peak</small>}
+                      </td>
+                      <td>
+                        <div className="live-traffic-day-users">
+                          <strong>{count(row.visitors)}</strong>
+                          <span className="live-traffic-meter live-traffic-meter--thin" aria-hidden="true">
+                            <i style={{ width: `${row.visitors ? Math.max(3, (row.visitors / maxVisitors) * 100) : 0}%` }} />
+                          </span>
+                        </div>
+                      </td>
+                      <td>{count(row.pageviews)}</td>
+                      <td>{count(row.bots)}</td>
+                      <td>{row.errors5xx > 0 ? count(row.errors5xx) : '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="live-traffic-note">
+            Each day closes at midnight India time (IST). Real users are counted once per day.
+          </p>
+        </>
+      ) : (
+        <p className="live-traffic-note">No daily totals recorded yet.</p>
+      )}
+    </section>
+  );
+}
 
 function SectionsPanel({
   title,
@@ -317,6 +450,16 @@ export function LiveTraffic() {
         </p>
       </section>
 
+      {data.daily?.series?.length ? (
+        <DailyTotalsPanel
+          title={`End-of-day users per day (last ${data.daily.days} days)`}
+          series={data.daily.series}
+          today={data.daily.today ?? data.daily.to ?? undefined}
+          initialLimit={14}
+          onSelectRange={selectRange}
+        />
+      ) : null}
+
       <div className="live-traffic-columns">
         <SectionsPanel
           title={`Most-used sections (${windowLabel})`}
@@ -470,6 +613,14 @@ function HistoryView({
           <span className="live-traffic-key live-traffic-key-views" /> page views · hover a bar for the day’s numbers
         </p>
       </section>
+
+      <DailyTotalsPanel
+        key={`${data.days}-${data.to}`}
+        title={`End-of-day users per day (last ${data.days} days)`}
+        series={data.series}
+        today={data.to}
+        initialLimit={14}
+      />
 
       <p className="live-traffic-note">
         Bots, exploit probes, 4xx/5xx responses, prefetches and owner <code>/admin</code> hits are excluded from real counts. Earlier days before this filter update have their <code>.rsc</code> suffixes merged and probe paths removed, though their historical daily totals may still include earlier auto-prefetches. Each user is counted once per day with no cross-day tracking.

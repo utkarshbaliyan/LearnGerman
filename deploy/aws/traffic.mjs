@@ -136,6 +136,24 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     }
     const { sections, topPages } = summarizePaths(paths, 30);
     const requests60 = sum(last60, 'requests');
+    let daily = null;
+    if (store) {
+      try {
+        if (typeof store.daily === 'function') daily = store.daily(14);
+        else if (typeof store.history === 'function') {
+          const recentHistory = store.history(14);
+          if (Array.isArray(recentHistory?.series)) {
+            daily = {
+              days: recentHistory.days ?? recentHistory.series.length,
+              today: recentHistory.to ?? recentHistory.series.at(-1)?.day ?? null,
+              from: recentHistory.from ?? recentHistory.series[0]?.day ?? null,
+              to: recentHistory.to ?? recentHistory.series.at(-1)?.day ?? null,
+              series: recentHistory.series,
+            };
+          }
+        }
+      } catch { /* daily summary is best effort */ }
+    }
     return {
       available: true,
       generatedAt: time,
@@ -162,6 +180,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
         avgMs: requests60 ? Math.round(sum(last60, 'totalMs') / requests60) : 0,
       },
       series,
+      ...(daily ? { daily } : {}),
       sections,
       topPages,
       recent: [...recent].reverse(),
