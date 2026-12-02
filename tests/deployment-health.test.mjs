@@ -17,6 +17,7 @@ function fixture(change) {
     ['/api/telemetry/config',()=>Response.json({enabled:false})],
     ['/audio/reception/reception-a1-01-v1-listening-guided.m4a',()=>new Response(new Uint8Array(32),{status:206,headers:{'content-type':'audio/mp4','content-range':'bytes 0-31/1024'}})],
   ]);
+  responses.set('/media/books/compatible/der-schluessel-im-blauen-korb-p001-1a6ad65abb64-aac48-c311b34d2a35.m4a',responses.get('/audio/reception/reception-a1-01-v1-listening-guided.m4a'));
   responses.set('/media/books/zwischen-hoersaal-und-arbeitswelt/p001-page-50210d2788be-e23a3341-qwen-dialogue-opus16-814f62d9954c.webm',responses.get('/audio/reception/reception-a1-01-v1-listening-guided.m4a'));
   change?.(responses);
   return async (url,options)=>{

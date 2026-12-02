@@ -1,0 +1,3002 @@
+{
+  "books/compatible/der-schluessel-im-blauen-korb-p001-1a6ad65abb64-aac48-c311b34d2a35.m4a": {
+    "bytes": 171506,
+    "sha256": "c311b34d2a35da5b69bf2ea57ab81435d1fb24610210330a5a5cfceb08bf10f7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p002-698b8dc716de-aac48-373238786a73.m4a": {
+    "bytes": 178436,
+    "sha256": "373238786a7356ae00bb8332910649736900df502e5f82ce08426589832eb68a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p003-abda050ae9fc-aac48-00ddcdf844c9.m4a": {
+    "bytes": 169483,
+    "sha256": "00ddcdf844c9d60640f7ed8c0d48d101dd0fa0ed4df23a61bc0ef989f0e5c5dc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p004-e7b9b9dab65f-aac48-b447d79e0720.m4a": {
+    "bytes": 161292,
+    "sha256": "b447d79e0720d34e9dffab8aa952cf83b4d82162e2b4038aeb1dd84dbd93f8c2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p005-96ab1b469703-aac48-21e585ce8a42.m4a": {
+    "bytes": 188576,
+    "sha256": "21e585ce8a42e835826dddc022b6059cbe100e4d5f44ec1bb8615af44b50413f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p006-cb7a9f7c1f21-aac48-d75ab6143600.m4a": {
+    "bytes": 201446,
+    "sha256": "d75ab6143600d2c7dcdc678847307b2ae3bb0e456c9ed36a2dac060be6b2eda6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p007-17570ed88c66-aac48-82d04845e3ee.m4a": {
+    "bytes": 165361,
+    "sha256": "82d04845e3eec113f9b18971195edf3dfba7894c10042145a5e480c3dc0ea5b7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p008-842ff18bcc07-aac48-e6d662717ac4.m4a": {
+    "bytes": 182679,
+    "sha256": "e6d662717ac411f5fe9f6fddd673609373bb0521418a02b5ed943f1b304bc637",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p009-206f3bd3a51f-aac48-f54f98792b72.m4a": {
+    "bytes": 185107,
+    "sha256": "f54f98792b72c9de19cfb96cef4860fc1b51877a66a071be0e0ed81296b94d87",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p010-2be7f3e92ba3-aac48-24c3fa619339.m4a": {
+    "bytes": 176312,
+    "sha256": "24c3fa61933945e3053d49f3adf211c9017ff7e9656d6df565846a317276879b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p011-8a65b828070a-aac48-6a5551b8c95a.m4a": {
+    "bytes": 179419,
+    "sha256": "6a5551b8c95a28aa48b65759e6398827e4d05ebc66568e6117764c42a0c34fda",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p012-bef56a0ea166-aac48-d58b32996980.m4a": {
+    "bytes": 179754,
+    "sha256": "d58b3299698030258eb2536af631734c23e186ff054e886efbe0ac2912f8ac89",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p013-0c23f6036c12-aac48-b29ffce53822.m4a": {
+    "bytes": 190390,
+    "sha256": "b29ffce53822b4e93f105f6db0e2fbd4de3c0cfe1af005ebe810d216d9bb058f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p014-abcea4910a2f-aac48-b81980580002.m4a": {
+    "bytes": 163256,
+    "sha256": "b819805800025f8bc27bb64607ca90ca2db620a9aa5730c4703e7cc1f559c4b2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p015-b66e673a8d05-aac48-f1ee7a1652d7.m4a": {
+    "bytes": 153164,
+    "sha256": "f1ee7a1652d7ca72656cfe5849176502f303934a0ba5156d44304c087ffb6035",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p016-ef7a134a9806-aac48-431fc51a2660.m4a": {
+    "bytes": 176888,
+    "sha256": "431fc51a26604f8c63d60744e9012546e6649b961181aaeb56530b2b914d79d2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p017-6307a8715f56-aac48-48ccdf46a097.m4a": {
+    "bytes": 175565,
+    "sha256": "48ccdf46a097f68ad01cd92b4490ff39dd590decd896422fd63de3ea1ad840ef",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p018-42e90500cbc9-aac48-3f2b3da2e96c.m4a": {
+    "bytes": 165664,
+    "sha256": "3f2b3da2e96cca0c019babc50899908a67a51e11b599d9ab87bf0dc8ac752319",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p019-43ea67acec10-aac48-f355c572341f.m4a": {
+    "bytes": 179830,
+    "sha256": "f355c572341f7a9bfe7f88084f71cf47f53f0a08c4068db99bf5ec965bea4ecf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p020-c8b4931c4925-aac48-c77c35858aa1.m4a": {
+    "bytes": 176862,
+    "sha256": "c77c35858aa18fb5d0c2ebed65f657b10fd76823172e2d3dc6434211d4d6243a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p021-ffedbd178f2a-aac48-74556804baed.m4a": {
+    "bytes": 256194,
+    "sha256": "74556804baeda6548ca647b23f4cc2608cef7e98948f973bf315ea61a70eb143",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p022-5a40bb155c64-aac48-42dc6709b30c.m4a": {
+    "bytes": 234310,
+    "sha256": "42dc6709b30c59b229ef95cd24bbd90f0a4b7987839b1799c97159d4f02a7394",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p023-94fbd1fca4a8-aac48-59dc9b447d33.m4a": {
+    "bytes": 213039,
+    "sha256": "59dc9b447d3371e14484711d3c60efebbc12c19030db66bef18a8f6f4b9ea1a2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p024-229e0cd467ff-aac48-4ffe81445698.m4a": {
+    "bytes": 253765,
+    "sha256": "4ffe81445698d7b330da75032810b9c5647b3da1d3c05599296c2f5ecdc3806d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p025-f43bcc407353-aac48-802d7a62efad.m4a": {
+    "bytes": 211659,
+    "sha256": "802d7a62efade376619113e7b611057103d9601e8dd1a08e8c7f91fc30228bdc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p026-d61c0e221f85-aac48-4885756633f3.m4a": {
+    "bytes": 246055,
+    "sha256": "4885756633f345f604a757623d1537f2091e77ae86e9737749ab189d72e57676",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p027-10d39e41991a-aac48-b8501877ac64.m4a": {
+    "bytes": 258362,
+    "sha256": "b8501877ac64ad770d5b26eb3250fc3edff56ddffe5a354d00d95f14eeb8d778",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p028-2e2d03574627-aac48-60492c85a6f3.m4a": {
+    "bytes": 243179,
+    "sha256": "60492c85a6f3923dc1a1f5af718d7eac5e20df06555bc7aa1c1a82e0761a77a8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p029-640738afbd70-aac48-14b845dd00a3.m4a": {
+    "bytes": 252935,
+    "sha256": "14b845dd00a39e1bbaa6ea2a6037aa69a17d015dfcd6bec60b076b33959faca9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p030-4dbfb4cd43f9-aac48-6c5f0b8ef752.m4a": {
+    "bytes": 237657,
+    "sha256": "6c5f0b8ef75202690e2d0c53a2b8f282d7befa94cf898a20b7c5e16803f6a70c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p031-210ea3a52441-aac48-682856e29830.m4a": {
+    "bytes": 274123,
+    "sha256": "682856e29830dd5bcdd67ba0d2cce7f365145571318b9cb621f6046ccd8970ea",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p032-052d374689a0-aac48-785f7a4e0fef.m4a": {
+    "bytes": 255106,
+    "sha256": "785f7a4e0fef85606bc5cebbc017148917c7136f8051d6e4bb67ac44d0e5d399",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p033-27bde20ea5cc-aac48-cdbc79e85700.m4a": {
+    "bytes": 239869,
+    "sha256": "cdbc79e8570085004d5971a9dc4e86e9d224ae322e3f5154d8ec24a602929e44",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p034-9ad94dbcc5fd-aac48-18adee9af5ca.m4a": {
+    "bytes": 236948,
+    "sha256": "18adee9af5ca54a8730ec28dbca1917ac533c206831ac424fa1bf52a9cf8fc9c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p035-c98627786666-aac48-9e8b6210dfba.m4a": {
+    "bytes": 257358,
+    "sha256": "9e8b6210dfba982cfd360adea3153d2c8be193b6e7e2a5d8bf8fe72a68bd6842",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p036-ec164862df9b-aac48-e99d88858cfb.m4a": {
+    "bytes": 234821,
+    "sha256": "e99d88858cfb138266a801f937fb30d416ac960dba23a743144e21516449b1a8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p037-164df5443e8a-aac48-0c9ff402613f.m4a": {
+    "bytes": 244603,
+    "sha256": "0c9ff402613f77432166710187b9c79115a12cd9559cc63da42ca0fa6b02e4a0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p038-e37793614a0c-aac48-a589522c8d9e.m4a": {
+    "bytes": 235503,
+    "sha256": "a589522c8d9e93fbee2aff3a4a338e3dc9d4c7ad96e4e385f864c65fa13ce97a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p039-bb20e861fdf2-aac48-a1100becdd6c.m4a": {
+    "bytes": 227507,
+    "sha256": "a1100becdd6cfed8406821f3c7daa8f69f974b05f4b5023fb6af9299f3820828",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p040-2fca2e8adaa0-aac48-6155285cc579.m4a": {
+    "bytes": 268530,
+    "sha256": "6155285cc579d7d2d411a3e4f3edd966991b620bbeddf68fd26ada1e84769e5d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p041-77da5db81f5d-aac48-3ea844023ad0.m4a": {
+    "bytes": 239126,
+    "sha256": "3ea844023ad0dc880b7963525afc89f6d4789a14206ea3e7b34986cd59f089e6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p042-7bbe87870dc7-aac48-895b5728b60b.m4a": {
+    "bytes": 222879,
+    "sha256": "895b5728b60b09b8b88e4dfb4786e5cfdce42262f4b23d6c2bcf360d7d347b41",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p043-465993d7980a-aac48-d8f390fae73f.m4a": {
+    "bytes": 259055,
+    "sha256": "d8f390fae73f32ac49683268041b664bdd557ed759445714e2542b3d73300b50",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p044-011644498821-aac48-9b279d344d39.m4a": {
+    "bytes": 261989,
+    "sha256": "9b279d344d3942369047a7e7b2e7d5274645c41c38f89914c6ec15cdee9ec660",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p045-d40dad560d67-aac48-936df30c2391.m4a": {
+    "bytes": 238197,
+    "sha256": "936df30c2391f64310a6cf843d7f414ca93c91f4ed6f286ed594f12b4ea7584e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p046-5281fdaf079a-aac48-0fa819d6af0b.m4a": {
+    "bytes": 242800,
+    "sha256": "0fa819d6af0b2c7a4a1144cf0090b76df56e07fb3a04612a3b0410d4a05c25f4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p047-245b6e9d351a-aac48-942e193b0153.m4a": {
+    "bytes": 261964,
+    "sha256": "942e193b0153a387562a897310a98250211beab22b3820c0579e02caaf562e1b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p048-cbf66edf5dfe-aac48-140752daee63.m4a": {
+    "bytes": 247626,
+    "sha256": "140752daee6385674d2be47bbba2009b4a54d1b8169aba35a8d07739e9e06ce7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p049-1a843fd128f8-aac48-0ff93a450647.m4a": {
+    "bytes": 247209,
+    "sha256": "0ff93a4506472afd30afdeaf86074c74f032f68a718c0144a0fbe6189e17b6a6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p050-353a649ab7b5-aac48-72187106034c.m4a": {
+    "bytes": 260580,
+    "sha256": "72187106034c85a6b6b9bb0d8ceaedd0cc534559647eff60f0ddcab7ee1cd71a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p051-823d17e27a25-aac48-42b655199cd3.m4a": {
+    "bytes": 230806,
+    "sha256": "42b655199cd3c07ebb2bd942667f164e92e2933ceab7bfe4b4c29ebe505e80b3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p052-8000619e8caf-aac48-11f0531482d1.m4a": {
+    "bytes": 242873,
+    "sha256": "11f0531482d14bccf06eb1753f1bbb1803fafe11f648179862625a2c96163761",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p053-744e58ad34f0-aac48-6bca6457a3bc.m4a": {
+    "bytes": 240909,
+    "sha256": "6bca6457a3bcb0ca036fcaf9ebe7e83554d4ac08325d59c4688072234d0ed5ec",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p054-7d49079476d9-aac48-99a443bb088d.m4a": {
+    "bytes": 233688,
+    "sha256": "99a443bb088da25891b3f45b8715602b840b71f5f1e5d1b439142ce61ee4628d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p055-36df1b92be62-aac48-3bad9c11eefb.m4a": {
+    "bytes": 228413,
+    "sha256": "3bad9c11eefbeea82cac8fda34f61526e38619eb4ed1e20172270829b602d303",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p056-33d0810e1d0d-aac48-97c57b8650fd.m4a": {
+    "bytes": 226778,
+    "sha256": "97c57b8650fd184e0add7456bc75d9fbacde07060d5a89ddf5e9c41c8ee25f99",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p057-e22942497129-aac48-c7e050d56cb6.m4a": {
+    "bytes": 229908,
+    "sha256": "c7e050d56cb676faf23ae454540efa98c77e78d2127982fbf5a7475aecf897e3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p058-9b986988ac5b-aac48-819b4bfff87d.m4a": {
+    "bytes": 218762,
+    "sha256": "819b4bfff87d8bea2c3b39f0042a560d52f1f62f94f10b0b3301d53f4d073a8a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p059-1087ddb8fc39-aac48-9d70c30497e6.m4a": {
+    "bytes": 252624,
+    "sha256": "9d70c30497e67c591b0ea4cc7bcdc9dec14149ad36fa51aa0bfcf5d656d2fe1a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p060-4d0d447d4e00-aac48-f9bc59d663cc.m4a": {
+    "bytes": 215042,
+    "sha256": "f9bc59d663cc629f8adfee9fbe658241ebc49f9db22dd7665eeb253b7295a1ff",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p061-0261a5adfd1a-aac48-6139ff976c62.m4a": {
+    "bytes": 211969,
+    "sha256": "6139ff976c62660e8d060bef899d0d84ca0993ade12c2be9e8214d6a874efcc6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p062-aef36b29042e-aac48-0bc15ca2165b.m4a": {
+    "bytes": 261698,
+    "sha256": "0bc15ca2165b1602d784a217206c40ad2a3b06ad33ca1c6f2f7200205040a190",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p063-24fd031cec62-aac48-3e2f9cddc054.m4a": {
+    "bytes": 250655,
+    "sha256": "3e2f9cddc054b4da199245ffcad6fa5271991477e1dc139fafe227c4d8f0c8ac",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p064-b0aea75756f6-aac48-825595795293.m4a": {
+    "bytes": 227035,
+    "sha256": "8255957952935130e209281d4804425d7288d66b5165a1719c8523c6a58e6c78",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p065-9cc4e72ba986-aac48-80dc7b0545e2.m4a": {
+    "bytes": 232783,
+    "sha256": "80dc7b0545e2d62ac70191668e3211b5ea6f9a194c02681b46067b88b05000d6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p066-4204a85a9a74-aac48-8d91b6b5e013.m4a": {
+    "bytes": 235130,
+    "sha256": "8d91b6b5e0132d5ccf93c6f936b965a3cc8ad8d008bf67b3b85609a9bbea3e5d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p067-03e028fb9270-aac48-1213abe23042.m4a": {
+    "bytes": 230279,
+    "sha256": "1213abe230428baf02688efbe34209eed01bebdce11821e621b7c9598842cd03",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p068-f650028af99e-aac48-414e05a2e063.m4a": {
+    "bytes": 223015,
+    "sha256": "414e05a2e063b219a15482e0f358cf2717e37a7e0625e7c8df53d1e085c341ca",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p069-bcfc70e99c9b-aac48-5bbeb8acb8c1.m4a": {
+    "bytes": 220476,
+    "sha256": "5bbeb8acb8c111e9632d26ac34aac156e6ae8a60a1465988412059c5b80cd879",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p070-f2f362a71deb-aac48-50a3db7f6df1.m4a": {
+    "bytes": 218465,
+    "sha256": "50a3db7f6df17b0b1f481afac0af6a66763d93b21367c5709f0e41c657771711",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p071-3f03d4d0064e-aac48-51e35add66df.m4a": {
+    "bytes": 223951,
+    "sha256": "51e35add66dfecc0ba847521185ba56a078b7ecea65dd6a3d0bb5d9848dbdfb5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p072-388a4f5cde53-aac48-a7073568043c.m4a": {
+    "bytes": 213544,
+    "sha256": "a7073568043c4d31f175bcaecb5b28375ee46735ad845431b41a275ac92b5d17",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p073-aaba93609beb-aac48-387b8ddc5df5.m4a": {
+    "bytes": 203951,
+    "sha256": "387b8ddc5df52d0859e792617c788761f34b61528617296578405fba2b37981f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p074-3700f9ae195b-aac48-61b3d3ea0a79.m4a": {
+    "bytes": 221967,
+    "sha256": "61b3d3ea0a799e714038dcfa462ca67dae9d3079176bcea70ccca4065f804f02",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p075-ffd94b47db0b-aac48-12de3fa2263c.m4a": {
+    "bytes": 222453,
+    "sha256": "12de3fa2263c8ca952a277b2aa090f97199a22c1a94a1de34c6e4d98213cd118",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p076-b2f399ecb26d-aac48-9ab16c60c91a.m4a": {
+    "bytes": 220060,
+    "sha256": "9ab16c60c91a9805c46a156057fce47935c79924e78989de40b4a4752f06b54a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p077-910846424b3b-aac48-0c13cc086446.m4a": {
+    "bytes": 238899,
+    "sha256": "0c13cc086446998076d7a107a2596e95bbe02d811fab7eebec2f39e46ac1689b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p078-21c432d50e2f-aac48-71d94c19c444.m4a": {
+    "bytes": 222917,
+    "sha256": "71d94c19c444f86d2be5116754fc3c0f1f2416fa5627ad02dab2abf398bb6803",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p079-f91e51f2b0cc-aac48-9b138e44e7ea.m4a": {
+    "bytes": 233076,
+    "sha256": "9b138e44e7ea883ca7425179594e9406e3bb72f547a5c61e46125b4ed80a6157",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p080-31e74d71eed7-aac48-af9809bd4fdf.m4a": {
+    "bytes": 245852,
+    "sha256": "af9809bd4fdfdb25f879cbb329d0a31401f019ea9c84dd66ee9dd287a027e988",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p081-a5febaa96384-aac48-e796d72ca250.m4a": {
+    "bytes": 223811,
+    "sha256": "e796d72ca2508345a4d9d418469b578a075af6e83975006cdd3e01485379c298",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p082-3cb1ee76ab98-aac48-9e00fc6bb85b.m4a": {
+    "bytes": 229203,
+    "sha256": "9e00fc6bb85b1f78e5c39853a279d97eba4a921dbc1ab4b7851e92eecc49a4ea",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p083-8c40e7bfd462-aac48-86eb095309bf.m4a": {
+    "bytes": 234256,
+    "sha256": "86eb095309bfbd5d9451e695e8e4ec013687345f3913eea5a3615bf5eab35cbd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p084-7dc9efda3ee2-aac48-7d7f909abd3f.m4a": {
+    "bytes": 204131,
+    "sha256": "7d7f909abd3f6c7233bf0723867578bf183821177c84e0e10e513bbf84dd38ce",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p085-6d5d1861b11f-aac48-1ba8c39d9f96.m4a": {
+    "bytes": 232946,
+    "sha256": "1ba8c39d9f96c2497b4168fb9c127073e81cebbf92d63ddb7b1cf49dda1b33c9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p086-b134f4e93969-aac48-e6108b18fd75.m4a": {
+    "bytes": 226992,
+    "sha256": "e6108b18fd756959c28cf6d62776b6cabd4ebc27bb8cc78c4d4576c6be97eaa1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p087-759f07258777-aac48-0abef7cb704b.m4a": {
+    "bytes": 192424,
+    "sha256": "0abef7cb704b14ffea8f15e0c3c34b2b58da41b3ab1f01d4f1f9ba323315a442",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p088-8f04ec003321-aac48-ff429fd19531.m4a": {
+    "bytes": 207822,
+    "sha256": "ff429fd195314ad1e36d89265ed3cf084cdb3b86edb370397d06cef4bac2b6ff",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p089-298c1168dc0e-aac48-1571b23111d0.m4a": {
+    "bytes": 213087,
+    "sha256": "1571b23111d0cc0e3d575f9e6a307f300f73c2fb397f3e9ecdcf3e9769b93742",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p090-1bc90f0706d6-aac48-128416f22c47.m4a": {
+    "bytes": 209853,
+    "sha256": "128416f22c47c7b0008a70035445aa0a18b96230b95130c35ee5c77ec1aea627",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p091-66427ac7270d-aac48-598ac472fea3.m4a": {
+    "bytes": 247504,
+    "sha256": "598ac472fea3181403b9fdb9b5530a2482ee6ac3f8ac4ba54819714cc798765a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p092-bdeb0d9698d8-aac48-0681d2448952.m4a": {
+    "bytes": 192543,
+    "sha256": "0681d2448952967022634a0180e5b5d2d15fd4622852bed085931045213cac58",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p093-4e3930d97706-aac48-01875a2491c4.m4a": {
+    "bytes": 239678,
+    "sha256": "01875a2491c4296c3439de8b358a908456f1056f33322363bdbb07166194abd5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p094-1deb03108b68-aac48-47d584e37b8a.m4a": {
+    "bytes": 224903,
+    "sha256": "47d584e37b8ad60a493f4ad413122234ef09f98f7903a2b8d11357c98231c84d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p095-d8f560b3692a-aac48-0b98365b7290.m4a": {
+    "bytes": 233230,
+    "sha256": "0b98365b729007a1cfc56a0440429ca262619f3acdba763e994067b36d44b79a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p096-d5229fbd7898-aac48-5cba6d09dd94.m4a": {
+    "bytes": 211578,
+    "sha256": "5cba6d09dd94da8e4f5148edb5983b1ed01f2fd8cb26e0b1e47f59632efffd58",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p097-e5146cd7f036-aac48-e37360447247.m4a": {
+    "bytes": 248969,
+    "sha256": "e373604472473cd1fb16dc1a578aba344cd5c03aa704d6535945acfa5e108c40",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p098-a9effff76527-aac48-bf55adcd83e2.m4a": {
+    "bytes": 199093,
+    "sha256": "bf55adcd83e259350cd00421544c58b04cd5560514b9afa02e67d4dc630dbdb0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p099-996764e25bb5-aac48-5e074090cf8a.m4a": {
+    "bytes": 202813,
+    "sha256": "5e074090cf8a502187938e1a85d58f44d24786efa70a22e26ec7ab9ec9d5e9cd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p100-586cb523bb70-aac48-7e4952cc9d77.m4a": {
+    "bytes": 249058,
+    "sha256": "7e4952cc9d77aa41e2923a573286ecbb3a0042c50f95691a5df7ec2ce8523d34",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p101-917b45064ebd-aac48-f8d2611b6a31.m4a": {
+    "bytes": 316341,
+    "sha256": "f8d2611b6a31b5147ef610d459c2fbede9157f0baed7bd7e61af94f7aff45d66",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p102-8b6bcb569701-aac48-dba2d3e11403.m4a": {
+    "bytes": 278937,
+    "sha256": "dba2d3e11403b96ea8aa7472d1eb22bc5e0d34b7a989535fa4ecd659e1d3f41c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p103-246c5052746c-aac48-fa16417ec780.m4a": {
+    "bytes": 280410,
+    "sha256": "fa16417ec7805a79338b748c427aa3f5c81944d280c3ddae333216981d4a58be",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p104-5df00aceb578-aac48-5b971fc33516.m4a": {
+    "bytes": 282422,
+    "sha256": "5b971fc3351699bb073b02d8b3df50cebacd34f471db6d452ab73b554398e6aa",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p105-315597cb7f81-aac48-dc1e880fb781.m4a": {
+    "bytes": 301105,
+    "sha256": "dc1e880fb7813dfc5185eb6987066ac49e57dbca7272e017b9c61235d79a0131",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p106-32a5b64a59c6-aac48-fd464ded2bfc.m4a": {
+    "bytes": 292196,
+    "sha256": "fd464ded2bfceabb27a22846352b55ca2a235b8906334a664d0b5efc68f80046",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p107-26a7e1e91f42-aac48-6aacdbf855f7.m4a": {
+    "bytes": 246489,
+    "sha256": "6aacdbf855f71e1b4591e7b4f49d49b70da1e61d34600a42123d06cc9dbc0a9e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p108-59ae4dab32b7-aac48-81601af6b516.m4a": {
+    "bytes": 261427,
+    "sha256": "81601af6b5165b0dc2266977f414efe49ab0040877094377bdb4f6ee74e9d66b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p109-d87e2d009e0f-aac48-cdd79c0aef21.m4a": {
+    "bytes": 290765,
+    "sha256": "cdd79c0aef2131f1baf38cd47db97200bc196f02c10f5efc05d40a536c1f5f0a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p110-eefed7dd2fe3-aac48-0c8960de76b8.m4a": {
+    "bytes": 270940,
+    "sha256": "0c8960de76b855e9cae639bae96810007fe368dfa63118ebf541c8f4d9eb55b3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p111-a38cf9b53844-aac48-4241caee14d6.m4a": {
+    "bytes": 278030,
+    "sha256": "4241caee14d6dd623357f2787cfb8b890726fd93f18849bb1157347819b87aaf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p112-b05a320e5405-aac48-b4a4a9aff68a.m4a": {
+    "bytes": 245118,
+    "sha256": "b4a4a9aff68aa3ee010e1b28b80f6268b0f0c63d520183af984594de7780bf78",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p113-7ff852a33a62-aac48-4fd77e7eb623.m4a": {
+    "bytes": 276615,
+    "sha256": "4fd77e7eb62338af61413879e2d75ad34f03b1c84992d9423e1ff4b6157479c6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p114-d68c44d52209-aac48-b7b49c079fc2.m4a": {
+    "bytes": 280709,
+    "sha256": "b7b49c079fc2160825cd7becbec92c1cbf9bdf5a8eef5936a3a8e9c40702def2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p115-61f2283a9fba-aac48-440045c57bcc.m4a": {
+    "bytes": 272735,
+    "sha256": "440045c57bcc7a9d5aa33621f2241776c851cfb714743a134c5615a89922de18",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p116-b04b42f60d4e-aac48-4db2a0f85068.m4a": {
+    "bytes": 250583,
+    "sha256": "4db2a0f8506847440fd4a3299b7686e39404111f951c26821528cd5e1032e6d5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p117-47b646acbdb7-aac48-d97cca75eaab.m4a": {
+    "bytes": 240936,
+    "sha256": "d97cca75eaab908c551cceff11c3dab550c4ea99a0425416e30e6e5619abf078",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p118-414727380774-aac48-5e1e8c5a4c80.m4a": {
+    "bytes": 300918,
+    "sha256": "5e1e8c5a4c8044f4bf6ab71cb1acac1c9ee3ca395cc3a55923f3440b5a2beab0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p119-0648ab15b042-aac48-0b8507c60c9b.m4a": {
+    "bytes": 258390,
+    "sha256": "0b8507c60c9b24159bea62762cc73d33216fe2f1de63221bc98f6f8b2f92b0dd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p120-69ccc259f1c2-aac48-7e57bfd3ef1c.m4a": {
+    "bytes": 239702,
+    "sha256": "7e57bfd3ef1cf7a86eacaaac0718dda0cf23ced90d9906e38b1c7c7d319bff5c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p121-4cc25d550686-aac48-15648cee3b0e.m4a": {
+    "bytes": 361820,
+    "sha256": "15648cee3b0e52a42c1432576b534e9697063af0024154d9d0db410f4da4a579",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p122-7f2b9e735dbd-aac48-75ae2e6bebf6.m4a": {
+    "bytes": 331105,
+    "sha256": "75ae2e6bebf6b2e4dc2fdc015e14b92a9932d1b4c53fe58705cb087919fcf596",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p123-19e67fc4b494-aac48-1f8ce9781894.m4a": {
+    "bytes": 300954,
+    "sha256": "1f8ce9781894d658c137756ce7a1b395f12084f65826d9b336f9d3a90fc0ace3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p124-a8f5c1a7c596-aac48-34bcde9a4024.m4a": {
+    "bytes": 328513,
+    "sha256": "34bcde9a4024e99e40b7b1da610c951ca7e050280f44a21577355f909272bcd4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p125-26d83044e88a-aac48-6771151f8dbc.m4a": {
+    "bytes": 257475,
+    "sha256": "6771151f8dbc87236776476e988e383fdff020832cc880950973a76db0250324",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p126-933cd593fb33-aac48-9fafc43c4ade.m4a": {
+    "bytes": 304688,
+    "sha256": "9fafc43c4ade2bc49b8ff13ced1445b307c44a661ad033af6cae6540f1b080db",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p127-2ce60e94fdab-aac48-fdd5d343b282.m4a": {
+    "bytes": 289209,
+    "sha256": "fdd5d343b282361ccedf4e0393c421f008413161024d3ad31a5315d203424a65",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p128-6beea5b7e5b0-aac48-173dd71b28d3.m4a": {
+    "bytes": 321329,
+    "sha256": "173dd71b28d34e593579e7042e8ac3654becb518967fc52b6c115eb2ae636f2f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p129-dbe24a2b6471-aac48-39ba201bcd2b.m4a": {
+    "bytes": 278670,
+    "sha256": "39ba201bcd2b57263aed126a01b68a3c7053b84d0c017a90b4ff400449bddf71",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p130-e2f59b8fdd33-aac48-2168100a566d.m4a": {
+    "bytes": 238846,
+    "sha256": "2168100a566d6b795e6c62b2c1e1d1329487ff578006f7029099ac77987963e1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p131-95dd5c14bc57-aac48-3ee6775a850d.m4a": {
+    "bytes": 234388,
+    "sha256": "3ee6775a850db35d06092175609f51c0614b6ccb1fa447de63b651a1ec9d9d9a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p132-f8ff982e5d28-aac48-d6d1e0ad2f18.m4a": {
+    "bytes": 250299,
+    "sha256": "d6d1e0ad2f18d13f63db386d62e25cb61d2fddb639eeaa5498dde46edbb20313",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p133-a09785f09854-aac48-669f39ff7fbf.m4a": {
+    "bytes": 269068,
+    "sha256": "669f39ff7fbf09e63d16240798f243992dfa1f00d77f59b6522a25285919492f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p134-85f0b0113614-aac48-b3b5463f7e22.m4a": {
+    "bytes": 267556,
+    "sha256": "b3b5463f7e2232e998d2642ec3f42bbfb2ceec9fa4bf7e6bce91fc0da45a4933",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p135-30347ddd4500-aac48-9c5056eb5384.m4a": {
+    "bytes": 272615,
+    "sha256": "9c5056eb538460076f54fec632e72603e42959643600d0025599ea2f8ba1ac99",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p136-177fc2ba1d94-aac48-8309f62a367a.m4a": {
+    "bytes": 264994,
+    "sha256": "8309f62a367a713235797823f9b42f1522351db8145d3392c3d323ad016aaea4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p137-634eb063c9f2-aac48-1eca5b6e2aff.m4a": {
+    "bytes": 268789,
+    "sha256": "1eca5b6e2aff2db86050955b3ca54023c5b652a25f7b7504f8c4876a783d3077",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p138-e59fd25a924b-aac48-71ec62cace4e.m4a": {
+    "bytes": 261740,
+    "sha256": "71ec62cace4e4648ad5174009439ec802d03fd407f8cba9509565e3889851c81",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p139-2ea1bfbe3eb0-aac48-979290a0a2d1.m4a": {
+    "bytes": 274444,
+    "sha256": "979290a0a2d159b1682e0dff043baa7e491c110f83bedbd60d2247da2c4cfbdf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p140-e23cd566eb63-aac48-993a475f61f8.m4a": {
+    "bytes": 253327,
+    "sha256": "993a475f61f8edbb4a4313fa0921d64d7574672d41a314cb9fde90521f8ae757",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p141-cbaeceec49a3-aac48-e19dbc1e89a2.m4a": {
+    "bytes": 334462,
+    "sha256": "e19dbc1e89a29cc5cbbc05fef388836c8c050ee53b64bc54a053e690a3f1cb8a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p142-014ee26926c0-aac48-e2d2be77edab.m4a": {
+    "bytes": 324342,
+    "sha256": "e2d2be77edab03b6f765e2487dcf9f135e25492784eb5b3fb8bb44d40e477f38",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p143-58a32ac9701e-aac48-7351d219bf16.m4a": {
+    "bytes": 256523,
+    "sha256": "7351d219bf16b7085e085d4aa1299a05b1ba0d90760af36c7e7d66424aa59038",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p144-35418ad4e471-aac48-a0acfbb79804.m4a": {
+    "bytes": 297605,
+    "sha256": "a0acfbb798044771838071ef5eb1a0c7c3a82cb1b6fa8bc7afbdc7baec82eca0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p145-2c3d9f2e4f03-aac48-40d7441eb50e.m4a": {
+    "bytes": 290167,
+    "sha256": "40d7441eb50e465c25bf4ae5d7a4eea318262cb816fd95527119cd85492ff5c1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p146-0597fd46c781-aac48-4ba599f8eb8c.m4a": {
+    "bytes": 258815,
+    "sha256": "4ba599f8eb8c3a772d2145fdedd6d4377be02220bdaf75d481e66c87baabc694",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p147-bfa63b77cb3b-aac48-1530e4c4b3d5.m4a": {
+    "bytes": 272539,
+    "sha256": "1530e4c4b3d5c8bf8f0cdf8459e511b1e2f41e2c95f865987472271dcb024d5b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p148-a98d58c92a2c-aac48-7219e9ef13d2.m4a": {
+    "bytes": 234277,
+    "sha256": "7219e9ef13d2c57f2613bbfe5af767258914df4fb63bfccbdee85e049944c075",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p149-0060d2456f45-aac48-f4e4de559ecb.m4a": {
+    "bytes": 262543,
+    "sha256": "f4e4de559ecb9df052d99ba94f28f668817112908d0b7512be850011c5ef8772",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p150-58eea0c7a0b7-aac48-ba346cd2bd1a.m4a": {
+    "bytes": 214541,
+    "sha256": "ba346cd2bd1a9304dd83f44fddfecec7e3bdeb68cfd753c2c709effdcf55003c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p151-d2bf5d931568-aac48-944db4a3e0bb.m4a": {
+    "bytes": 283511,
+    "sha256": "944db4a3e0bb7db9a69f65a4e19a7f0416ec9e6b96857866b2f36050fc1167e3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p152-8e39dd44bb67-aac48-d716bdf4d30e.m4a": {
+    "bytes": 278285,
+    "sha256": "d716bdf4d30e7d7ddd460b53d7bef7311340b899c398933bbd2c93a8c493fca8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p153-6c269fd7d6ac-aac48-6efa9d8dd98e.m4a": {
+    "bytes": 234988,
+    "sha256": "6efa9d8dd98e9326c602e74fe347302adcb00501f27d89a3198aa271e7b0c9ba",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p154-6c17317b4618-aac48-487dc5d7dddb.m4a": {
+    "bytes": 233296,
+    "sha256": "487dc5d7dddbcf2ee2948aa8aa7212ea710c452c7e32617190d87796777fb5ca",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p155-adc8b16582bc-aac48-e39b6802e3cb.m4a": {
+    "bytes": 259746,
+    "sha256": "e39b6802e3cbaf79f87b70df0ab161937016037433d23b740f95262f7492f44c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p156-11fe3a879974-aac48-0eef541d1efb.m4a": {
+    "bytes": 230509,
+    "sha256": "0eef541d1efba61f425f31c4acdf976361b84fa43ffad5c491f277648a1e768a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p157-2513a635d493-aac48-9f3971a036b3.m4a": {
+    "bytes": 258425,
+    "sha256": "9f3971a036b35af479ec32323630f48acf7d71cc3863fb8984a4480208434c52",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p158-1deace59bcba-aac48-6754a16ce3ea.m4a": {
+    "bytes": 251890,
+    "sha256": "6754a16ce3ea3618d9861809c5a4f686077767d1939df55d9b19247864f09ef9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p159-6b2cef546c27-aac48-0234464ccd5f.m4a": {
+    "bytes": 268720,
+    "sha256": "0234464ccd5ffc72610b5ea4f79d3389b81b2f0a3d23c432763ca987a407415c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p160-efb861f1fefc-aac48-65826a347773.m4a": {
+    "bytes": 287395,
+    "sha256": "65826a34777309589cd53687218805757174b749a0b9352b32943bc5f88f0496",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p161-2c47deee0ef4-aac48-09dadaf26f3d.m4a": {
+    "bytes": 314937,
+    "sha256": "09dadaf26f3df67007b0497ae9a44ce27c2488e65701eaa06c4bf28c5b06ec75",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p162-b4172c36dadb-aac48-cdc7753daefa.m4a": {
+    "bytes": 307896,
+    "sha256": "cdc7753daefa8bd0d4f9f45fb3be8dddc48eb5e1f58f779f0253b04ebdc0e3ab",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p163-39a85df9bcbb-aac48-e2dd61a5133b.m4a": {
+    "bytes": 282022,
+    "sha256": "e2dd61a5133b468cc5ebde1a7157d17172cb7a5fb75803cde27abbe56fe3ec79",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p164-5a601e77b7c6-aac48-ef3f27175a89.m4a": {
+    "bytes": 278630,
+    "sha256": "ef3f27175a898ca89874cdcadafe08e8fb3327813019e38f4304b9ff863f0b0b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p165-c5eb6cd34861-aac48-124e21853261.m4a": {
+    "bytes": 303556,
+    "sha256": "124e21853261083e3a900f72f2642ef95ebb89272b15c92e256e0377939c609f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p166-75382f7e7d00-aac48-47555be2f878.m4a": {
+    "bytes": 310877,
+    "sha256": "47555be2f87854fcec5701d0b95a19d8de5d3a1a8ede9ad41a82fb3d88879948",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p167-fea3b1adf5d2-aac48-86f9cf75fa9e.m4a": {
+    "bytes": 272298,
+    "sha256": "86f9cf75fa9edf014573fa12982704b56acf0641f9669ce537880e1cebd62bf0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p168-3df53d4dce24-aac48-0ee96ecc18e7.m4a": {
+    "bytes": 279397,
+    "sha256": "0ee96ecc18e7d18d536523891c69a20ee27f28b711761388f39b3098729bfa06",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p169-936f4b6cb831-aac48-dc4f657e2eca.m4a": {
+    "bytes": 279334,
+    "sha256": "dc4f657e2ecab15f6649cd30e61d8fa4065dbf7bb782c6887ec132cf0c61adcb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p170-dddcbf1fffd5-aac48-13551450d0f0.m4a": {
+    "bytes": 283041,
+    "sha256": "13551450d0f081f2b3dd49c765c91a989a8952bfeee3d0cf9c7b9c566cf49a96",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p171-73c35f4be7e8-aac48-c8fd034ee143.m4a": {
+    "bytes": 290770,
+    "sha256": "c8fd034ee143ba696c2dcb154726e082457bf75f4e5939e221f288bdca492284",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p172-7ed8c32e75b9-aac48-5ff345236748.m4a": {
+    "bytes": 251761,
+    "sha256": "5ff3452367485d6572022db953faf548157731278fe4e64a3eaeb515679b47b5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p173-95375726e682-aac48-2495df95e4b1.m4a": {
+    "bytes": 275301,
+    "sha256": "2495df95e4b121e348b77576b3278e4e496eebb1c748a8bc706cd11e1ee0e5e2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p174-640676b854fe-aac48-88e75c319451.m4a": {
+    "bytes": 253908,
+    "sha256": "88e75c3194510725fcff050aeed7a80887c92c387413efd4fd98b094c1169f51",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p175-e54e96059c65-aac48-908a858a2608.m4a": {
+    "bytes": 291826,
+    "sha256": "908a858a26081c27a7dde26ec3291d83532d710449bbc4fbc45e63d92e01a292",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p176-74428ba66a76-aac48-fe0d4fece112.m4a": {
+    "bytes": 274708,
+    "sha256": "fe0d4fece11276035fcd17edfbbb49b4bcfe7813ad261d44717738f175c3892a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p177-f37689b2d0c2-aac48-1336069be196.m4a": {
+    "bytes": 241709,
+    "sha256": "1336069be196dfb79ac664eba16cb1d8bfaa9331c2c81aca1c9fd86576495a5d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p178-fc0a347126cf-aac48-74867357d6d5.m4a": {
+    "bytes": 244632,
+    "sha256": "74867357d6d59695f37a4436c78e887dc593e52110361203439b53d2f92f160c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p179-8d6c0397751e-aac48-11f815af56f8.m4a": {
+    "bytes": 268229,
+    "sha256": "11f815af56f8f3af32300d4a193f6a4f1059b682c4627d88b7bc54b85ccac01d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p180-0ee1d2d85b94-aac48-f95ecd45bc3b.m4a": {
+    "bytes": 229392,
+    "sha256": "f95ecd45bc3bb4c231350808d32a15eff844977138dd8c0eb851491aec211a19",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p181-737bb66d0620-aac48-5ebd5d86b97b.m4a": {
+    "bytes": 288801,
+    "sha256": "5ebd5d86b97bbc3af2b7f4ba9d9949ecb7f4c64d244e620becb8d73eb13cec23",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p182-f74c07508e64-aac48-6aa5a74c4f3f.m4a": {
+    "bytes": 292996,
+    "sha256": "6aa5a74c4f3fac57a8779992776cf860869f8f697ed23b3981def5466fe1b6db",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p183-92baf407b2d1-aac48-362d075b0efa.m4a": {
+    "bytes": 301858,
+    "sha256": "362d075b0efa25d9cd9343bbb4ea864b60c05be3d7167db2a0e78ca35ce3278d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p184-e8280f1da172-aac48-3f2705f33ae6.m4a": {
+    "bytes": 296122,
+    "sha256": "3f2705f33ae6c4a371f200b411966cda28dacb34392f0d02f3dcda59cb7e2d75",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p185-cd6a1f51f6c4-aac48-db5b058aae54.m4a": {
+    "bytes": 302508,
+    "sha256": "db5b058aae54a450c0a5ca7f3fe5bdb37cc0741b55dbed6c3c89e48b4b95447c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p186-117755f1d8f7-aac48-248b16721549.m4a": {
+    "bytes": 316578,
+    "sha256": "248b1672154983bfe18ffe3abd869f0d8af50c768effdff3909f02144e22ed76",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p187-1cc788cbf7a0-aac48-307b34c2ce5c.m4a": {
+    "bytes": 274928,
+    "sha256": "307b34c2ce5ca823d969e0b8a01395e1af01b80702e479dd6d2770605a0bc1ef",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p188-b5fde710be4b-aac48-b21234d0ce72.m4a": {
+    "bytes": 290027,
+    "sha256": "b21234d0ce72ba098194e6165783b2eeaae8d2a28691a733c3236ba72a1d07aa",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p189-7480d68d3817-aac48-36b5cf010948.m4a": {
+    "bytes": 257313,
+    "sha256": "36b5cf0109489a4b627f2e1b628a4e3c57faf41cf1c270898eab5f049128eb82",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p190-e215ab85018f-aac48-199754381e23.m4a": {
+    "bytes": 255953,
+    "sha256": "199754381e239a8ca6d28164e9fc5a73a88b30cb3c41a57990033da0d3f9b765",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p191-fea3ea1f797b-aac48-f287dfa7f585.m4a": {
+    "bytes": 250299,
+    "sha256": "f287dfa7f585691d48137b43c29ca41f9d83fe7887266167360cb01d477b6a43",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p192-578d624a30db-aac48-23a62ffbedf3.m4a": {
+    "bytes": 273386,
+    "sha256": "23a62ffbedf3ea86bcab2b37d060f86e10e53e6b136909400c4e47ab4e5f0622",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p193-1edf5090830f-aac48-35a6b2decf10.m4a": {
+    "bytes": 264840,
+    "sha256": "35a6b2decf10c7a219198796ca502c6eb77ee0e1c599df6aa3b4bcc55ccc779b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p194-7e977e94df18-aac48-d899f41e6efc.m4a": {
+    "bytes": 256873,
+    "sha256": "d899f41e6efc980a0bd4955176bc66ff088e63d4448ca9d9bf734e2551ec842a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p195-2436522489cd-aac48-927418a9aa8f.m4a": {
+    "bytes": 269687,
+    "sha256": "927418a9aa8f7a91ccdfff8602fb363c6fd627b3d49c7f8ed16906f48c8a9923",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p196-4c4396c19253-aac48-44127c622d21.m4a": {
+    "bytes": 256373,
+    "sha256": "44127c622d212d9ff3a04d9328c377422e64cf3e3bc75ca32e3b159b145f434f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p197-ad1235d2227f-aac48-b0f23d02369f.m4a": {
+    "bytes": 282253,
+    "sha256": "b0f23d02369f255b5fb201719b5d1abcd559492dc4075351ee9479767ce84d07",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p198-880e7602c983-aac48-d0a1221d050e.m4a": {
+    "bytes": 268063,
+    "sha256": "d0a1221d050e00a5b549a157f7fb0382a28d4dac63316cddd47d5e5c438f1f2b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p199-6de6af6d7e18-aac48-863b3e1b0b21.m4a": {
+    "bytes": 302607,
+    "sha256": "863b3e1b0b21ef40a4f7601f71dade7deb7eb594bcdda3b3a378a1ea65b3b999",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/der-schluessel-im-blauen-korb-p200-b4b9221beae7-aac48-9703d9bf4688.m4a": {
+    "bytes": 263992,
+    "sha256": "9703d9bf46885c972f1560afb089b62302a92d8fc3f7b96f3ecde95c3742dd9a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p001-070c5cd86ac9-aac48-68582aef74c9.m4a": {
+    "bytes": 194439,
+    "sha256": "68582aef74c9eddb807c5a647843716eda4e5063b002f6075ded54d7596545de",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p002-adc70dd7c497-aac48-2d09cc0fb87c.m4a": {
+    "bytes": 183196,
+    "sha256": "2d09cc0fb87c0f251b5ad6109bc110ed4bacfe513e7cf67e2346b9c7199dc4aa",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p003-e9690fdf4130-aac48-25af45b77e24.m4a": {
+    "bytes": 210918,
+    "sha256": "25af45b77e24ec3a211029a794dfc4795109d23e855fa9620cf73b7cdab5ca2c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p004-6b7de49b3adf-aac48-29e7d0cd54a0.m4a": {
+    "bytes": 219551,
+    "sha256": "29e7d0cd54a0c91b16b20df6a4223f5e2b50f405bed632a1224fb71c698de36c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p005-16da23f7f1d9-aac48-438c15eb5ae5.m4a": {
+    "bytes": 210057,
+    "sha256": "438c15eb5ae5b9e1a6623ec8e27eed04b7bb9280d6299bced00b21b5b2952355",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p006-00a944974857-aac48-7776666c28af.m4a": {
+    "bytes": 200892,
+    "sha256": "7776666c28afc3a6610b834be7e1bcff7ef4c46fba702287f245f7a006fcb8f7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p007-ae326e292cb0-aac48-e2df0b6389fe.m4a": {
+    "bytes": 228088,
+    "sha256": "e2df0b6389fe9048239dce79458c34b6244afe853074eae795858e0c849345cd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p008-4214a18466e6-aac48-d92c7ba10033.m4a": {
+    "bytes": 195489,
+    "sha256": "d92c7ba10033547518c1af6f817c03adb897a941ae2fbe517166bf18aba10c05",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p009-9879c40acf86-aac48-c304469d0b2c.m4a": {
+    "bytes": 190853,
+    "sha256": "c304469d0b2c85ba8ec839dbd9a063a6d9e7dc48f73d504703f3e0187c383f6a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p010-8850544ba8a6-aac48-8a5539055518.m4a": {
+    "bytes": 202082,
+    "sha256": "8a55390555181622f5a29bf4216b6609cbf3017692a2f0329fd8a767b014139e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p011-af65321a22a1-aac48-1d7f904fbd47.m4a": {
+    "bytes": 193271,
+    "sha256": "1d7f904fbd475dc0675ff157e4381919f0160759ce732413fc7b601134d77405",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p012-e17fd224b870-aac48-906904db5533.m4a": {
+    "bytes": 190091,
+    "sha256": "906904db5533124c4ff9db317e3b03786d9bc4eaf9e5632265593fa974293b07",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p013-76c06ca6fdf4-aac48-9114f881b7c2.m4a": {
+    "bytes": 210496,
+    "sha256": "9114f881b7c2b24b2adbd392d15f112163f31b00178d86ba30a8f5dcdb7a3d9f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p014-6b0b78ca80dd-aac48-fccdf49f6f4e.m4a": {
+    "bytes": 184052,
+    "sha256": "fccdf49f6f4ebd9c000eb1e775165607af53c2b012cbbecbedb6d4de1609f0b8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p015-f38f6ad402fd-aac48-ba48893a1a5b.m4a": {
+    "bytes": 185903,
+    "sha256": "ba48893a1a5b92da745d3948e55b5524995ef3e1e8e26f9f17e4fe41ff5c8c4c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p016-351292042dea-aac48-82bdfc3d153f.m4a": {
+    "bytes": 188352,
+    "sha256": "82bdfc3d153fe0d9b4d4e4ead49e9f9f8b2d871eab2345864eb35d4471f1a33c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p017-55d7119b0209-aac48-2cc075bcc84c.m4a": {
+    "bytes": 216346,
+    "sha256": "2cc075bcc84cb0fb5c98c21d948001a60a9363fadf99e437e1e4ee371858f0c6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p018-8df10815ae68-aac48-6416064ea971.m4a": {
+    "bytes": 202048,
+    "sha256": "6416064ea9718b96b7f176738cda36bc3b4c6298fe9f0ddb4b95243edcbb85b2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p019-a2db1da06dd0-aac48-e5de4076f880.m4a": {
+    "bytes": 200739,
+    "sha256": "e5de4076f88040441c4c02ca6ce3c129905e5c07f36650b97dc9e8877eebd83e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p020-e1bbe0d2190b-aac48-1b3b635ac9b8.m4a": {
+    "bytes": 215319,
+    "sha256": "1b3b635ac9b8ca0e4fb0c7acd952cdbb2483f9199f087c00767eb212ebbf59d2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p021-3a3cd01764df-aac48-a787f76bb5ad.m4a": {
+    "bytes": 209579,
+    "sha256": "a787f76bb5ad242c57843bf0df6ae755028b904b31172a4d4c8594e25306af4e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p022-7af73882789d-aac48-9778c42ae615.m4a": {
+    "bytes": 194327,
+    "sha256": "9778c42ae61592131bec261526f9aef3a701b91715b4683dfc4f1f4acc035c33",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p023-4b6738df66e9-aac48-f9f858dab8ef.m4a": {
+    "bytes": 210251,
+    "sha256": "f9f858dab8efcda91322cc29a1c85e2f4135cc61b19a2e2f6ff48954b83a6f7a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p024-007435d3fa4e-aac48-ad7ed8901c54.m4a": {
+    "bytes": 206555,
+    "sha256": "ad7ed8901c54c75374a869f62f54d1d6ae209bf23d05c8bbbe7e9f6e04331a88",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p025-e45aaa7e2c48-aac48-e4af81a48f51.m4a": {
+    "bytes": 203454,
+    "sha256": "e4af81a48f5152e95da718797bbae5aae2a11a6923244a4d63c2c0cb880abec7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p026-2994b8b65270-aac48-d7a254073eeb.m4a": {
+    "bytes": 217785,
+    "sha256": "d7a254073eeb8430b933a9fabcfe5adabec4e450048059efc6e45dd9d16793fe",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p027-c10520c3b064-aac48-ab349446b336.m4a": {
+    "bytes": 193963,
+    "sha256": "ab349446b336d7fac5da2540599f37ef2a2315ac5e99de30d2613f0370b182f9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p028-2be23f0ee684-aac48-647a8f594689.m4a": {
+    "bytes": 190744,
+    "sha256": "647a8f59468945d85049a7f69cb40d4dc41057e3aace2c82f81a25e91030106c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p029-c62849098d4b-aac48-bea11436c8d7.m4a": {
+    "bytes": 218892,
+    "sha256": "bea11436c8d7de345736f5a15228c900ed97b06ef0f5cfec9452d88e8170cd5c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p030-b65e0d98b223-aac48-cb6c65f73a58.m4a": {
+    "bytes": 210433,
+    "sha256": "cb6c65f73a5886ef702bfe6726d64a2fffea2a76ae874c9a0098d7c1b717a220",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p031-abb844ae3c9e-aac48-de2ff34c754b.m4a": {
+    "bytes": 215315,
+    "sha256": "de2ff34c754b7b0ab78a01371ececefdc5c6258d5b52a793b2095c2904325a3e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p032-72dd1f5c6a23-aac48-c4f4a8a50f92.m4a": {
+    "bytes": 236991,
+    "sha256": "c4f4a8a50f92aeb1260c174697b72ccce885098917ff7b08df3195ae9da59456",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p033-a723d2441b17-aac48-92775e501d04.m4a": {
+    "bytes": 222943,
+    "sha256": "92775e501d04d2a39f4e444827d5c85e1cd75288a421a874229ec3a1baf071fd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p034-93ee6a627188-aac48-f829e2e63284.m4a": {
+    "bytes": 218860,
+    "sha256": "f829e2e63284c85de3332dcd3c8208cf2b9fd656d90f9c51d465a9941f0f150a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p035-eeb345ef88c1-aac48-e53b401d8890.m4a": {
+    "bytes": 231023,
+    "sha256": "e53b401d88909e3625574ed0ce4586d6a9f97373792135eee031ab8b530e3afc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p036-c6feb446e1d1-aac48-b9cbdab5afbc.m4a": {
+    "bytes": 221289,
+    "sha256": "b9cbdab5afbc330b9b12b2e695c7242d0adbc021448daaff47ee3a63fdc1b2c5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p037-f310185493cf-aac48-312ff054a55f.m4a": {
+    "bytes": 206658,
+    "sha256": "312ff054a55f94315a10b9152a4d1e15339a78486277d184311e5139cfa27e62",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p038-e751affa1158-aac48-e3d97c0605c9.m4a": {
+    "bytes": 183495,
+    "sha256": "e3d97c0605c939b65939ca59c1dfbc884c6d5bd2d431b1a8852683d309a4f335",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p039-9f168473378a-aac48-d5c5a08a7031.m4a": {
+    "bytes": 222601,
+    "sha256": "d5c5a08a7031204f98863cd4575354016f5be9e9a241199209e957a3a7490d48",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p040-de8edcf10ddc-aac48-dfc8207f2868.m4a": {
+    "bytes": 206926,
+    "sha256": "dfc8207f2868103ddc066474f28816df47231f49d93b5d5b20c8a345dd140b61",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p041-0e578f226879-aac48-7e9b8f85690a.m4a": {
+    "bytes": 205604,
+    "sha256": "7e9b8f85690a13a22487ba293a8a71cfbcd76cf08c7ae1c332206d771f05b689",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p042-d69ff9d99296-aac48-44f3bb48e009.m4a": {
+    "bytes": 224968,
+    "sha256": "44f3bb48e009d858f33c3e15e5593e20bef47ab6e1fad9f8f8fb6a6b1597a810",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p043-e19e4cefaf64-aac48-1fcc0e22fa9f.m4a": {
+    "bytes": 207206,
+    "sha256": "1fcc0e22fa9fca9861553d60403ba17a82aee3ad2c67ad444b402979b7a9ef23",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p044-69997accb0ed-aac48-67635e9c369e.m4a": {
+    "bytes": 201415,
+    "sha256": "67635e9c369e6e269d85bc51e225b82c721855a6202beb9eed090c6992823500",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p045-554e85ad3cba-aac48-96f01e81eb6f.m4a": {
+    "bytes": 206451,
+    "sha256": "96f01e81eb6fc9ff1894149f0294cfd29bc39f9938a58e6ff413d01d7ba010e6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p046-b86b67ff4999-aac48-4ed98a720da1.m4a": {
+    "bytes": 231968,
+    "sha256": "4ed98a720da180a8cc2bbf1b6365b1200163f7ffe5a20a374d48f767f482438d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p047-04386b1ab60c-aac48-593f7daeb15a.m4a": {
+    "bytes": 219894,
+    "sha256": "593f7daeb15ab60f2fcea86fe8d7d675816b21bab0a8fe708f17749ec2dc515d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p048-04e11b54711d-aac48-7e455ea4bcfc.m4a": {
+    "bytes": 202547,
+    "sha256": "7e455ea4bcfc296b1b238a751eb99ed7f63d8e8caac9d14b2d1a4d7001698868",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p049-c16f94107bb0-aac48-484dfa02e88d.m4a": {
+    "bytes": 200331,
+    "sha256": "484dfa02e88d41d1e3df65f9e8bfd1f40b0652a469acc078a87c56d21944e7e7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p050-e2d9df53c914-aac48-ceb86ed7a87f.m4a": {
+    "bytes": 207735,
+    "sha256": "ceb86ed7a87f123b5b8665d1167233a812cd2f88ab1dc2bd44fc884b3628d57e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p051-def95ca42d11-aac48-eb9da7666d30.m4a": {
+    "bytes": 198968,
+    "sha256": "eb9da7666d3041fc6db8b91df29f0df66f811a3e9104903f7c06f056c0d8bf76",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p052-8362ec30bcf6-aac48-d93e33e5737d.m4a": {
+    "bytes": 199418,
+    "sha256": "d93e33e5737d9b08701e9d58141e4ce79937df7bb92da3a32f79d509460e27ff",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p053-bdc2e35a91ff-aac48-a2a20f6ba6bd.m4a": {
+    "bytes": 206399,
+    "sha256": "a2a20f6ba6bd38100204e4acef5b8ff393d49b07304ba525eb6a56e171cfe9f0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p054-3473c25adfdf-aac48-28cd359df3ae.m4a": {
+    "bytes": 212198,
+    "sha256": "28cd359df3ae468b1f532275a464d47877a2f34864d92026813beac4c19ca60b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p055-583caec30f8b-aac48-b2d57a3a28ae.m4a": {
+    "bytes": 224007,
+    "sha256": "b2d57a3a28ae151428afd2955b9e017edd7fd6840e262a1e70c3a67f33d591f3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p056-92ace14cdb6d-aac48-f48ff04110d6.m4a": {
+    "bytes": 211812,
+    "sha256": "f48ff04110d676c328916d35903c06aa2fdd1016364c7dc716b571a5ed478b84",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p057-fd6c4dee2263-aac48-e1c30786513c.m4a": {
+    "bytes": 205655,
+    "sha256": "e1c30786513c75a43594d9effa175e66efe9be0f8956cc351c2bb90f555a3719",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p058-9f849ceefdaf-aac48-8b35d5fff0df.m4a": {
+    "bytes": 208281,
+    "sha256": "8b35d5fff0df2e6a4d6bd6ae0a9dd65819c21adf28f7e348fd8ed8b90e6efbe9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p059-0ac0eda00db5-aac48-3ec95fcfb853.m4a": {
+    "bytes": 207974,
+    "sha256": "3ec95fcfb853a829cffb8ff17e2a7c7855546ecfe8318e196ad1f4a52494b431",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p060-2d3711c2a6e5-aac48-df6c317e5e55.m4a": {
+    "bytes": 224940,
+    "sha256": "df6c317e5e55528fb0f7bad1779531de6781d073b27903185afee108a4cd3fe7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p061-bd9da53dd2a1-aac48-4434bf00ff2e.m4a": {
+    "bytes": 201493,
+    "sha256": "4434bf00ff2e675d90218353d560c52a1d4d8a9b51ba902ed9338d98bfba81bb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p062-f34a24115752-aac48-e4f89b812b2a.m4a": {
+    "bytes": 217861,
+    "sha256": "e4f89b812b2a2741ffe46cfb19b6f45f51f5d2c4f744616d0a2eae449310ca80",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p063-cb5b8b20bce9-aac48-48671a4a1b1f.m4a": {
+    "bytes": 222269,
+    "sha256": "48671a4a1b1fdeac3b67fa14ea1349e0077e2e72529389cd0f680f9500c114ab",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p064-19ab706f6935-aac48-d7b4e35bf007.m4a": {
+    "bytes": 224545,
+    "sha256": "d7b4e35bf007df789f4cc3d99c831d9717057718c6cbd68950b45470f1bea533",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p065-d24c263c8d40-aac48-672f09e70a7e.m4a": {
+    "bytes": 224607,
+    "sha256": "672f09e70a7e29acd76262e69549564edb733fa168f1990f86fee0df85a0f9c5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p066-37bd359540c2-aac48-f1c9879cc24c.m4a": {
+    "bytes": 199480,
+    "sha256": "f1c9879cc24c4119476f703610aa3180e4cd2819d7254d2c651c1d3374c71228",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p067-77ebdd24e559-aac48-faed5482bb0d.m4a": {
+    "bytes": 231386,
+    "sha256": "faed5482bb0dee31d6a5b441c774b3bf5c38d94be3d1adeaf2a017a6f02e268e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p068-c21f849958bd-aac48-3758938d8131.m4a": {
+    "bytes": 211188,
+    "sha256": "3758938d813125948d8a9ee0c325bac8dfb10b92d585c1765055bc336995a0fd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p069-67a3e63c809e-aac48-b18e96b39e08.m4a": {
+    "bytes": 219583,
+    "sha256": "b18e96b39e08e6325fbccb82e81fb0d68fbcac972d3be1a37bbd5caf0c2efae2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p070-41240239e352-aac48-cdb97d985a5f.m4a": {
+    "bytes": 215990,
+    "sha256": "cdb97d985a5f2ed5964a08d684d2b1504299d96e6f1d5b731c73c3bd9e473107",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p071-560c799a6235-aac48-2b03d590a509.m4a": {
+    "bytes": 218293,
+    "sha256": "2b03d590a509d8eba5ca1f69f1a8ec0d0e7cad7e410de2f1223af384c6b8a3c6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p072-5590ddce656d-aac48-b6a4db5d8c0f.m4a": {
+    "bytes": 210185,
+    "sha256": "b6a4db5d8c0f9a95fa26933a8796d0303e8e2c2a20edcbd02a2f56d4b6fec0bb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p073-dba9ced8ed5a-aac48-59850e1b9bc2.m4a": {
+    "bytes": 197957,
+    "sha256": "59850e1b9bc226823efcea2a991f269af113c5aee633b2d612d8aa7503c0af7a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p074-cbcbe3c3e0a9-aac48-46f63775eefe.m4a": {
+    "bytes": 223987,
+    "sha256": "46f63775eefe4261cff39c0c5f755089c8e09a2934d6a0e7fa23f752ea1d6b89",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p075-249f93b9569c-aac48-a52aae41eb87.m4a": {
+    "bytes": 203929,
+    "sha256": "a52aae41eb877f744326241ba2287c254b18f88239c65e2dee9a078ad89d3d34",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p076-e1d741137045-aac48-b7ff611b77b8.m4a": {
+    "bytes": 216552,
+    "sha256": "b7ff611b77b8d9e3405b137f9038174b627e4f06390a704e8dd5bb59e82a18fd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p077-e414991b3375-aac48-4997d0e2b46d.m4a": {
+    "bytes": 218456,
+    "sha256": "4997d0e2b46d0f274b2b886e2c769bb572c21ffab29b3d941ad4b4c42ff54b1c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p078-fef30aaa5985-aac48-dfb647468df3.m4a": {
+    "bytes": 225779,
+    "sha256": "dfb647468df3a4f1aba390ed96dfc30a47ff8e9ec3f518233089562164d4ce71",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p079-71eb1a5e09fa-aac48-65170a50b78f.m4a": {
+    "bytes": 210696,
+    "sha256": "65170a50b78f2ee79c311e643236f9913c43fbb6fd5f86b4a0b1c476c341c257",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p080-18e014bc2cea-aac48-3598697cc6b6.m4a": {
+    "bytes": 205500,
+    "sha256": "3598697cc6b6e59bb8243aec3c1957281ef89c7a0c38c28c705334b1aa029059",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p081-b4f9d42e9d0f-aac48-21c4eb669591.m4a": {
+    "bytes": 222840,
+    "sha256": "21c4eb6695917d08442c617d1ddaf43d26550ce8405260255497eafb8dccb992",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p082-4cd08670265a-aac48-c4af51900078.m4a": {
+    "bytes": 205473,
+    "sha256": "c4af51900078c4ee30cc10785a08b58f6ce541f7c49d47cdf35d53680f49c022",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p083-2467350209b5-aac48-00e5bf7fb07a.m4a": {
+    "bytes": 223556,
+    "sha256": "00e5bf7fb07afe450578a5242c43269220e25f6da1f8e832c1948132ce570c03",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p084-5ec3477e6932-aac48-d82976a6ece6.m4a": {
+    "bytes": 219094,
+    "sha256": "d82976a6ece6e393aaa60d45e34706b2ae42675a03f1e9365beed1bd3995074d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p085-30c2a3a31a34-aac48-30b2251cdf5b.m4a": {
+    "bytes": 198571,
+    "sha256": "30b2251cdf5b6cf018f8d35c9fb221b133bd6ce65c7dfb4f7abeb1b52f6ef8c5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p086-1c1520f8c912-aac48-2c235e728b7d.m4a": {
+    "bytes": 192663,
+    "sha256": "2c235e728b7d2c4207ceea1952be2d746ecb2a5e660270bc921b30107cb14c29",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p087-309eec518214-aac48-a7f12af77ab3.m4a": {
+    "bytes": 231970,
+    "sha256": "a7f12af77ab3a34f31eade4dee06694cc8ad031e51822b65931ffb32a3966d82",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p088-e272e9b74c06-aac48-274207d6ec54.m4a": {
+    "bytes": 204345,
+    "sha256": "274207d6ec54eee743a168f232fbf13a79cbcaa98230ae18cde9ada0af1d3876",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p089-53ba4ac80f54-aac48-70c85fc59587.m4a": {
+    "bytes": 224479,
+    "sha256": "70c85fc595871d1d9cd0eb3b3cb07b1d845ae046bad85d12985389e49fcdc062",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p090-6db8c4279b0f-aac48-53d95364752e.m4a": {
+    "bytes": 236259,
+    "sha256": "53d95364752e6eb306b94013c05017bbf50394e08c9c8609eee8a462d23aefa1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p091-4c34f7a9ccf5-aac48-abf89cc36e5f.m4a": {
+    "bytes": 214772,
+    "sha256": "abf89cc36e5ff24704605b012bc223139887f7693364773a496fab85031aba7f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p092-2747f10c5b74-aac48-56f2a43885f2.m4a": {
+    "bytes": 203726,
+    "sha256": "56f2a43885f2f1054293ea3cc59e878e2f4dbf6dba6fb5f643ad7d3da7fbbc42",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p093-4bcb27e30f4b-aac48-530660b3d983.m4a": {
+    "bytes": 211155,
+    "sha256": "530660b3d983dcef03bd5a6e4f2130e3cda6d8114a4cfee648a7ca83d54dc847",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p094-ddd75fd9efc5-aac48-ad3414ad61ea.m4a": {
+    "bytes": 208132,
+    "sha256": "ad3414ad61ea572ccf471e4f8457ce8184ca2ac42a211bfbec0a8546bbc134fd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p095-9c219ee7478b-aac48-c682004afcf7.m4a": {
+    "bytes": 218791,
+    "sha256": "c682004afcf7d4a40c04e46b296fbc9b67442129b60b94d9aae40148c3ff2fe6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p096-a9acf5acb585-aac48-e68e7bc4bef3.m4a": {
+    "bytes": 208906,
+    "sha256": "e68e7bc4bef302b2c3ed40ab990c49aade5b02d073f23b776f898b4c0424f2ea",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p097-b95352c544d1-aac48-d470b4c3c8f1.m4a": {
+    "bytes": 204694,
+    "sha256": "d470b4c3c8f1c0030a078af4658206daeb5d723ac6a3a4dafc19631159cc976f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p098-d108eb0ad806-aac48-2ef0a8ce2257.m4a": {
+    "bytes": 222221,
+    "sha256": "2ef0a8ce2257068e23f2da5562e5ed38cd81b2f63fa18182f5d456f4bee9442a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p099-c66f86d24209-aac48-74d6ecb03432.m4a": {
+    "bytes": 220184,
+    "sha256": "74d6ecb03432981a69b249c3404cbd843d14bacb1c223e88d08cd7c22ca2ffc5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p100-a2bd2f1dec75-aac48-8d44abead16a.m4a": {
+    "bytes": 223046,
+    "sha256": "8d44abead16aa165535927103de1177840252bf02110e9592b1af7e4543e15c9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p101-9314777c02d9-aac48-0ae3e4a1a261.m4a": {
+    "bytes": 219314,
+    "sha256": "0ae3e4a1a2618429da167b660e723277ccc73b519f562e955f40a0a2f38fd83a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p102-a3e1e448bc6f-aac48-4d78a21c51d1.m4a": {
+    "bytes": 205852,
+    "sha256": "4d78a21c51d1bddd94b62a2849e14329f0487a6672e3c8ab7972965d3dca1c40",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p103-427477955ea2-aac48-06250c301057.m4a": {
+    "bytes": 215277,
+    "sha256": "06250c3010576fb17b28a740458dc0a3f888f37ab2751f090e12fd87ec2fa26c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p104-0e58b6c20c95-aac48-00d5e1b5d180.m4a": {
+    "bytes": 214904,
+    "sha256": "00d5e1b5d18033b1d218056baad13aacc3fa05374efa72e82425619698364473",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p105-fd23aa3dd2a6-aac48-844b66a8eafb.m4a": {
+    "bytes": 211403,
+    "sha256": "844b66a8eafb55b76bea629d885661eebf59477fb8b59aedab0935db11335080",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p106-d5b90b0f5c98-aac48-3e50232dfcd8.m4a": {
+    "bytes": 214597,
+    "sha256": "3e50232dfcd88ef319878e27f03fcde43ddc9a72339e788c8dd8bd7e731b527f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p107-a63e28ff9f19-aac48-2f4ff3700d87.m4a": {
+    "bytes": 218261,
+    "sha256": "2f4ff3700d87369ac8abf5e5e8410d440a91d557ccf3e7d42200f60060c20de2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p108-1717bef74224-aac48-e507c9ccdc33.m4a": {
+    "bytes": 225882,
+    "sha256": "e507c9ccdc338aa7f604a72e0e8923155b3a897680f4c5ed6c991da1b8a900e4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p109-a3d34f9267ff-aac48-f00c58b80510.m4a": {
+    "bytes": 206446,
+    "sha256": "f00c58b80510182f049a38806c07b9b3604292d4dc31cf5688b97d5f5d9ad8f9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p110-81d21ce4d182-aac48-090e15f18c73.m4a": {
+    "bytes": 218335,
+    "sha256": "090e15f18c73d1bc3032f766fd7013c7313d88ba5ec31e648bb23a0439c63774",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p111-ab73fb6de493-aac48-b85fd941ddb6.m4a": {
+    "bytes": 239985,
+    "sha256": "b85fd941ddb61555c2c00303062604b403045a509e718605288c1971bec1732f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p112-3d7fb5b66718-aac48-a17ed84de34b.m4a": {
+    "bytes": 225407,
+    "sha256": "a17ed84de34bb08a6b4756fc795c1fdd0ed620bf274d96c9e1edca5cc630ee46",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p113-87ef8c219f1d-aac48-960b6abe5566.m4a": {
+    "bytes": 208050,
+    "sha256": "960b6abe5566f5d8f84bba6befd1482dc96be157724b14c6a883872325666106",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p114-f42a101f3faa-aac48-538a35bc2a55.m4a": {
+    "bytes": 218448,
+    "sha256": "538a35bc2a550038fbd48c4692115a285efb7ee3b733532714fa32d139ecf999",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p115-46ce975e6f87-aac48-025b50a98e3a.m4a": {
+    "bytes": 216185,
+    "sha256": "025b50a98e3abdeda0b7939a4e067a2138750e5f288eeae89515681c7184b307",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p116-d9ebf4c8650d-aac48-e42d2c95dd93.m4a": {
+    "bytes": 216542,
+    "sha256": "e42d2c95dd938c7e5d4c1c0f1c17ce75894505dee0a524adf5766c88b4b06b12",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p117-a291934b5067-aac48-ff886f566a9b.m4a": {
+    "bytes": 211457,
+    "sha256": "ff886f566a9baa763100d40ecfb1abd6ad0b3e63b44cc6c18776c3a653f4be45",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p118-dbd746d84e34-aac48-5cbbc03f4b33.m4a": {
+    "bytes": 221170,
+    "sha256": "5cbbc03f4b3363167a4494d0766b37520feaba91fb80b61a0bd230c6a4d85bd7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p119-2303923a39fa-aac48-3db8462b650e.m4a": {
+    "bytes": 214855,
+    "sha256": "3db8462b650e583282204a85ec11b77c2ca2d9e1305169ba4b51c2c01918e8a7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p120-1051d91ae1f4-aac48-912b3f644692.m4a": {
+    "bytes": 207508,
+    "sha256": "912b3f64469283a9a402b20458ce0fa86d3de8c15fe65a87b64663b207d0b419",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p121-9cf143d323f0-aac48-4c131dd2e827.m4a": {
+    "bytes": 214834,
+    "sha256": "4c131dd2e8271bae0a6cf49492911054db60469ad1c8e1bffb042f6beecb5e5c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p122-699742d2dafe-aac48-a2dd1aabb10e.m4a": {
+    "bytes": 213640,
+    "sha256": "a2dd1aabb10eed34e055606ecb9020907d284dbf6e919933c4c3b7c6f3707ff1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p123-ae2b39b7dc50-aac48-8ac3ddc52df7.m4a": {
+    "bytes": 198980,
+    "sha256": "8ac3ddc52df7d5f807aae0e3d9ef2def7e437057608ae6bfe69539d8e6c22b07",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p124-d17aa6eda759-aac48-20d13fcd24c4.m4a": {
+    "bytes": 216962,
+    "sha256": "20d13fcd24c4532d042fcebbe9eba7d31ab5adb702e123ecefaf2b69f366665d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p125-57acb3384dd9-aac48-e48e3cccdd6a.m4a": {
+    "bytes": 225695,
+    "sha256": "e48e3cccdd6a0502aa2c3f6279c7b9dcab68fc62a1cf46c574aa520d5f061a8d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p126-894253836396-aac48-0f6579e65941.m4a": {
+    "bytes": 214201,
+    "sha256": "0f6579e6594110fa4b3df4d8d28eb1de6dd05aaeb4161c0b14bb59dc702842ba",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p127-6606a835fd7d-aac48-66b9b30bbdad.m4a": {
+    "bytes": 218374,
+    "sha256": "66b9b30bbdad1ebe0d587c333221dba2a8a1a5e81170af8524b9cdfa6e4a627c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p128-2448b6fa6b94-aac48-0df61ed748e3.m4a": {
+    "bytes": 218579,
+    "sha256": "0df61ed748e32cd9197db7f25a2e58305ea4353f1fd0767268521c3ac2f67ce6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p129-7e6d4d40d2f2-aac48-ac9b072fcaa0.m4a": {
+    "bytes": 223642,
+    "sha256": "ac9b072fcaa005411000bd93370a7e2d3526b2e749d9aea7252ca92238824932",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p130-02f3bb9d99c8-aac48-7ddcfae547f2.m4a": {
+    "bytes": 216906,
+    "sha256": "7ddcfae547f2da57481db0477b12d0865ecf7c9ae8a82bcbe67d73f3aeaa38dd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p131-c52c88a68420-aac48-01664d6bb9b9.m4a": {
+    "bytes": 236707,
+    "sha256": "01664d6bb9b9010ed10e47a4ee674c1d83e0295738d2cf7b4085682c633abbc4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p132-c8f22873b245-aac48-36cf5cd8cfbf.m4a": {
+    "bytes": 207451,
+    "sha256": "36cf5cd8cfbf7df58c43b942bb77592f24947f3451b1054bde729e4792bf2e4e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p133-ceb340bd031a-aac48-3c1faa964840.m4a": {
+    "bytes": 211111,
+    "sha256": "3c1faa9648409e09a42e7d3185bcd3a85f1c24bf4a7429bd6659d0f36128cb9e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p134-5a612496359c-aac48-bb4e240751cb.m4a": {
+    "bytes": 244205,
+    "sha256": "bb4e240751cbdf5a6483bea55194c3cd94f2b7ae25a779c913e15b6bc0d9e9b9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p135-aad3083d6cab-aac48-a39e0646cd5a.m4a": {
+    "bytes": 234635,
+    "sha256": "a39e0646cd5a580fd6c1cfbeef6cd55e8a9175d2ef6cd226697051686e61ed5a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p136-94e882ee53ac-aac48-c44a07096b23.m4a": {
+    "bytes": 210621,
+    "sha256": "c44a07096b2310dacad5a1d7c3ce363397cbb00548d9d84347885be0b432089f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p137-8ffd54e41a92-aac48-d1986c89c1dc.m4a": {
+    "bytes": 211269,
+    "sha256": "d1986c89c1dcc54d46a2556f24bd2b71f3981a5143630a9fe0f598931f5356b9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p138-c0bc1d51f1e2-aac48-ee73792b30bb.m4a": {
+    "bytes": 212582,
+    "sha256": "ee73792b30bb56f895ee7f37f55f3016819cb8ceec6daf839af8a40dd1e913e5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p139-cd3a8a870e7d-aac48-b5582ea5423c.m4a": {
+    "bytes": 238109,
+    "sha256": "b5582ea5423cbadc7ce71566e57a9cacdf4ab2e32ca0431e2a850db943e97fbe",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p140-38b4197c54f5-aac48-3c56cd2504c6.m4a": {
+    "bytes": 215115,
+    "sha256": "3c56cd2504c6f1e665a89ff38480317bed94d5fae9e8bf0159a0a2bd792fb024",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p141-3e07715af307-aac48-f63dbc0b00fb.m4a": {
+    "bytes": 190645,
+    "sha256": "f63dbc0b00fb4776fd84e921ae9f21af751f7d68b70f17f4f341b7e769890178",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p142-68ac83dc426c-aac48-24d1c12e9497.m4a": {
+    "bytes": 220715,
+    "sha256": "24d1c12e949770c969ab8a3a08a7e8094037a459fd741256b06ab1f32cfa06ad",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p143-097e4aff68b8-aac48-cda5cd678204.m4a": {
+    "bytes": 225274,
+    "sha256": "cda5cd678204d48535d60a3540a4fd1ddb0f860885c584f6b57feb1ed58d2a3f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p144-2efcbb8b5446-aac48-8367588a2ba0.m4a": {
+    "bytes": 226027,
+    "sha256": "8367588a2ba0bcf208d5790f30af76e1706a2cb5f462f425177ce8a9cd32224f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p145-3cc0bcdc35aa-aac48-78922036854a.m4a": {
+    "bytes": 239684,
+    "sha256": "78922036854abc95a324128fc2b58d39a3f38c9ab09de8c7e6f0bd49c1a221f1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p146-74ccf1d91300-aac48-ef8575ba4045.m4a": {
+    "bytes": 216890,
+    "sha256": "ef8575ba40455e40dd6f916fe7889d6890255ed16a7b64a47f1ec4c383358fbd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p147-d0e246947db9-aac48-a87fa9c12d70.m4a": {
+    "bytes": 242921,
+    "sha256": "a87fa9c12d708119206db7466726f6b2f4a282168ac1675ba12221ef0c719dd1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p148-fed342e370a8-aac48-486149b3f243.m4a": {
+    "bytes": 217603,
+    "sha256": "486149b3f2431228405d8e9810f83bdb651eb43126dc746f4ad25d454af50ad0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p149-88405dd6ff22-aac48-9faa3621a814.m4a": {
+    "bytes": 206686,
+    "sha256": "9faa3621a814a15e7c7bc4f92fefb9329a7df2ca4f0bb839bd3fcf3c25264b06",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p150-5c9158626018-aac48-e07a9a9991f0.m4a": {
+    "bytes": 206725,
+    "sha256": "e07a9a9991f0bde820d55871678dea447524ac8bd9bad63b00ef9f7c1aea8a40",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p151-41e04413c7b6-aac48-e193e6dd7090.m4a": {
+    "bytes": 225702,
+    "sha256": "e193e6dd7090fe17c6a810189b23981f861f1685208d9a86b5a359a76b5c1c78",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p152-f1627cd2df90-aac48-90efb34e6dcb.m4a": {
+    "bytes": 215898,
+    "sha256": "90efb34e6dcb527ff2b5571a01d689d692a7a0a9e314d1328f4be91c25fe562c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p153-78d9fc8bdf9f-aac48-e2b6370fb495.m4a": {
+    "bytes": 220240,
+    "sha256": "e2b6370fb4954a27d4bf04873776d05ec5e869000491dbac6dbbd3aad1dd5ff7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p154-2d71cbc32eb5-aac48-4ff1ceb33659.m4a": {
+    "bytes": 230606,
+    "sha256": "4ff1ceb33659b8b52de32173c40f3293501f9f0265bf2a3add58ee650bd90264",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p155-53fa403e1178-aac48-7a3d884dc825.m4a": {
+    "bytes": 230106,
+    "sha256": "7a3d884dc825b7bac9abaaf7b3cb38e66618902236576e90dce2cf766846d731",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p156-760f79c104c1-aac48-8c6ae7173991.m4a": {
+    "bytes": 211598,
+    "sha256": "8c6ae71739917d88f2145edf9ff5587392369368903098ab1544e9dfae0a83e6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p157-c77a8e83e309-aac48-d4da14ebd975.m4a": {
+    "bytes": 220391,
+    "sha256": "d4da14ebd9751e063fe6bd7d7aadef29b8460504313b3413ea263bda0e42ce94",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p158-44e195147438-aac48-04abb69c96dd.m4a": {
+    "bytes": 216967,
+    "sha256": "04abb69c96dd2c2bf9e713f5e852b950d3c9d69bd00287e7d3ca30fee75da536",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p159-24563d2a4283-aac48-f81326e184c8.m4a": {
+    "bytes": 214561,
+    "sha256": "f81326e184c836644e10ef000e210e00c255e8684720fc88c6b28e1f348aac2b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p160-b15b234b5919-aac48-e44c677b88e6.m4a": {
+    "bytes": 222938,
+    "sha256": "e44c677b88e637f6e07bd6b78afe3f87356b4389229acdb2c7e1f0531e97a64f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p161-c972c9116172-aac48-e7c9f6689cab.m4a": {
+    "bytes": 221712,
+    "sha256": "e7c9f6689caba69161ef8f28554ba28cb01c75cf4ee3c6a702302da36b4be4de",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p162-320e7a56fd69-aac48-df27ea197bda.m4a": {
+    "bytes": 208613,
+    "sha256": "df27ea197bdabf28727b717a90f9423e545ddc17d4aeaa180ebbb1d123f29547",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p163-7f13b325f1b0-aac48-e13c46f0dda3.m4a": {
+    "bytes": 236011,
+    "sha256": "e13c46f0dda3cd3da57aa83737bd663ef8cc56af879d4906ab019fc3c9b60659",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p164-fea3eb7cd5d2-aac48-f9dbdcdb5ee3.m4a": {
+    "bytes": 232741,
+    "sha256": "f9dbdcdb5ee399d5f540d0bf1d51e2ade2bf6b352a489367cd99936648425c85",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p165-2353a15aba40-aac48-651151655718.m4a": {
+    "bytes": 232010,
+    "sha256": "65115165571890be2bc4a8b828aebe2c364d4c1cff5bdabf10208d25444d2a61",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p166-3c199c9193e0-aac48-100a7ca342d9.m4a": {
+    "bytes": 220463,
+    "sha256": "100a7ca342d94bb2cbb0333642a08c215d443ed9b90bed051b21fd08ab4cecaf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p167-ab1fc0d7c60f-aac48-de3adc680ec3.m4a": {
+    "bytes": 225190,
+    "sha256": "de3adc680ec33db2e97b536f1462cf2e208937b3342289b3b98ae6734a114db8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p168-216698d7a041-aac48-f002542e9203.m4a": {
+    "bytes": 225116,
+    "sha256": "f002542e9203c19242baf86f1d303387a66a304df60a60f4998bdc8094a2f2bf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p169-a5df6b2e1665-aac48-b2a2ab6b9636.m4a": {
+    "bytes": 221710,
+    "sha256": "b2a2ab6b9636d50b087e05d6183f7b7737ca23844753b36a302756f8c80b17a5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p170-fd8e9f651090-aac48-28233fab8f2b.m4a": {
+    "bytes": 227035,
+    "sha256": "28233fab8f2b326fb1b78e05e154f9f03e8c8245f49909c0b2371fa0cbc020a5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p171-c32ea5bb93e0-aac48-c370566c6de8.m4a": {
+    "bytes": 232981,
+    "sha256": "c370566c6de84457a9b113ede8bc13d03e9b8ee3adf7004a9e48da1839c855c3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p172-7f6b9a004353-aac48-8df47ca8a3b0.m4a": {
+    "bytes": 224104,
+    "sha256": "8df47ca8a3b0894903fded5d6c6b1851b7691b892a9d6d65cc9eaac5cf89c851",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p173-df29e96859b3-aac48-8b7686816919.m4a": {
+    "bytes": 206951,
+    "sha256": "8b768681691975577b416b4f76e6f6585ccab6837b39c805ff62bfdd372cc8f8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p174-7c66df0a98cd-aac48-b1c29d9dd12f.m4a": {
+    "bytes": 212232,
+    "sha256": "b1c29d9dd12fe95638082f2341a45976f689af228673104de61d5eaaf831c83e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p175-19b7feb3f991-aac48-8fb0bd8020eb.m4a": {
+    "bytes": 207161,
+    "sha256": "8fb0bd8020ebbbac88d184b1b52efa1cf3d36e87049dfcc7d0e0b953640f36af",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p176-52551446a0d1-aac48-be04931c6cc8.m4a": {
+    "bytes": 218070,
+    "sha256": "be04931c6cc88db7be09ebabb4aa925d0802b5b9a7061bc0d211e81895496dac",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p177-029f7eeadc04-aac48-d2f356aaa87c.m4a": {
+    "bytes": 253655,
+    "sha256": "d2f356aaa87c9104217a9bc6359ef8f49164217a6896037e52a1db8a9356f4f9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p178-f3765da993a5-aac48-525b3fe34805.m4a": {
+    "bytes": 227736,
+    "sha256": "525b3fe34805648897de5e9206dd10ac2279ab521440122eece621ecf5648ca4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p179-220fc6f0e003-aac48-8d726b2d085c.m4a": {
+    "bytes": 211709,
+    "sha256": "8d726b2d085c769838a2a588b823c1c9b9a62b752b554bfec7558622cf03bcd7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p180-f216c713859b-aac48-909c96664f5e.m4a": {
+    "bytes": 217691,
+    "sha256": "909c96664f5e0e612368ce81d882a1dfa7cd6badc0189bb2b6bd89cef14e2843",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p181-650599e2faa8-aac48-3f1d7f7c7caf.m4a": {
+    "bytes": 205908,
+    "sha256": "3f1d7f7c7caf971c793185e9e1246c727ea3f367306ce7a6ffd9fad824ef72b2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p182-1da342482293-aac48-2ba423cad50f.m4a": {
+    "bytes": 236868,
+    "sha256": "2ba423cad50f49dfcda3a0366d1b0e699bcfd915c1bdfbc55b9abcf741e7a7d5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p183-14afaf1d1ed1-aac48-a54fd947989d.m4a": {
+    "bytes": 219940,
+    "sha256": "a54fd947989df5bbabf65b8d0090f8a6b71d200ca8fa78b665e7924cd585056a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p184-4acf4d2eede5-aac48-e421fdd1b645.m4a": {
+    "bytes": 217062,
+    "sha256": "e421fdd1b6454f7f8d41648ede20b76ca69e0bf0a45190dbb6ad5df79763d492",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p185-492406ab459d-aac48-d29c09afe301.m4a": {
+    "bytes": 217660,
+    "sha256": "d29c09afe301a5a71651e88a996bafc91a8706de546131782bdcb84f1b027556",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p186-1d51a7cfaf9e-aac48-34a944dc0a71.m4a": {
+    "bytes": 218010,
+    "sha256": "34a944dc0a71b88ff8dc567b3358f38cf99e0f87b4632bb67e886ab25c5b2077",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p187-2a7f2271e1e9-aac48-3b5361e40df1.m4a": {
+    "bytes": 227192,
+    "sha256": "3b5361e40df19e09b0e842605117a0632922e3a35172849ca4310dbb858d335b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p188-ad0661519d6b-aac48-74deedf03504.m4a": {
+    "bytes": 223783,
+    "sha256": "74deedf0350416b6105b0a8b1dd45c3b54a0d39ffd34f94e1c511eb70ab6611a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p189-60cd545ee0dc-aac48-757707cd2ff2.m4a": {
+    "bytes": 217880,
+    "sha256": "757707cd2ff2e2e1012a98c4d76211d03592383ffb694aab91a76d74e045472e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p190-59e6b49850f7-aac48-f2f54919c914.m4a": {
+    "bytes": 224388,
+    "sha256": "f2f54919c91413126dbc09fd388edb9d005530e946ab2f985d3e75e901cc6d4f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p191-81a28d359f6d-aac48-317f4e7623e4.m4a": {
+    "bytes": 208973,
+    "sha256": "317f4e7623e4684f6a7076d91520169caf3298b67a61d440fcaf39e754ba970d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p192-fb400cb3e819-aac48-89a444018273.m4a": {
+    "bytes": 232299,
+    "sha256": "89a4440182732e59a18245bb5754630638e273f47d10f32f149b9a5e9d70c0f9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p193-473cf237da05-aac48-997296cd7c2a.m4a": {
+    "bytes": 225010,
+    "sha256": "997296cd7c2af482e56da2279027cab6079273e7cbf67a7359e2a6ca944445b2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p194-92f355b627ac-aac48-3fec5ea0237f.m4a": {
+    "bytes": 218329,
+    "sha256": "3fec5ea0237f1b8546cec2fc87c130f70755ce9f62b492ba1cd4fa74466fa1f4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p195-ef21501e53f1-aac48-ec0424c71954.m4a": {
+    "bytes": 207205,
+    "sha256": "ec0424c71954cc51cbf515904742a7d611783dedc3cce028f9429bb9b8e60ad3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p196-699620512dff-aac48-ce366349d2f8.m4a": {
+    "bytes": 227700,
+    "sha256": "ce366349d2f8f52b035287701601f27d1df07f65ece61e64a7f642fa6df8cd4d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p197-f1cd5e6afcba-aac48-3bdb2ab89a6c.m4a": {
+    "bytes": 218577,
+    "sha256": "3bdb2ab89a6cbbc8f8999ae947e3ddf0fa5230796a70d8a53609daf3f08d8ab6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p198-0b453c6a4000-aac48-10173315d860.m4a": {
+    "bytes": 245074,
+    "sha256": "10173315d860779eecefb49832824845a8a35d69fff0d1adc661e33c697dc029",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p199-7d466fa03ca7-aac48-a68039b3a4ed.m4a": {
+    "bytes": 216081,
+    "sha256": "a68039b3a4ed64bc791ed07e83019e2c858e0d533fb58bcb99609476c8b61ab2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/nicht-nur-ein-profil-p200-c62074f9a4e5-aac48-5759a874c3e1.m4a": {
+    "bytes": 222424,
+    "sha256": "5759a874c3e1dbdc12f48f0e5b32b033abe66e0203afe035cbf9f02d2d7f832b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p001-50210d2788be-aac48-9f31c9eac4bf.m4a": {
+    "bytes": 294272,
+    "sha256": "9f31c9eac4bff7d750eb4841ba3d4e2437811fc0a07093d9f6a48cf9e79d038e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p002-2a12a91cced1-aac48-a142fbbfef03.m4a": {
+    "bytes": 309024,
+    "sha256": "a142fbbfef03e0e4b6716a04b8c51278699cebbbeaa708a4dca86bc616bd368c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p003-e4e2737f67b2-aac48-8d97eda46792.m4a": {
+    "bytes": 340772,
+    "sha256": "8d97eda467927851c76b31acae48b7a0d3eced53554760d65c0f8592eba7abab",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p004-baca9d823c5f-aac48-05af88d48b7b.m4a": {
+    "bytes": 347124,
+    "sha256": "05af88d48b7b2da6c229853d40f7bbc5705b5975ff1028d2730c15038acfa367",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p005-dca8d8f89ef9-aac48-552bc4d7231d.m4a": {
+    "bytes": 308060,
+    "sha256": "552bc4d7231d253d56b91facee07010006d2facdb2e9474e146d1015bfe7a58d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p006-aa681265507d-aac48-4750156d60c0.m4a": {
+    "bytes": 367605,
+    "sha256": "4750156d60c0170f50b4afa498e669e8a36d6f1d505adcd64363605948c193cb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p007-4a557df5565d-aac48-e3d08684808a.m4a": {
+    "bytes": 338462,
+    "sha256": "e3d08684808a67c771dd6d8f0bc104804ab1b9a03d8e587c11a62728877054fb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p008-97a4b39e7358-aac48-0ed0356c53a1.m4a": {
+    "bytes": 338681,
+    "sha256": "0ed0356c53a18f2230cd85381dbc6f654f556d9a5eb9cdafa172ee1b07a08fee",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p009-9b89b7c737bc-aac48-d62bc1ea7383.m4a": {
+    "bytes": 385815,
+    "sha256": "d62bc1ea7383e6991292787ae14129087a81deed98bf0d238440e2c03427a06f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p010-f16e3a097d6c-aac48-869e2933d5c1.m4a": {
+    "bytes": 305693,
+    "sha256": "869e2933d5c1e2f55882007d1a79b5397b508e27ee9bad014f24f91c9659c777",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p011-222114943f0c-aac48-62a9e5289815.m4a": {
+    "bytes": 353953,
+    "sha256": "62a9e52898156463471c9d1ba257a5f78ef70c898fbbe810ed365f5c6df7024d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p012-c0bf12c601c5-aac48-fb8d3d45884e.m4a": {
+    "bytes": 345041,
+    "sha256": "fb8d3d45884e1b7a93447b5263a5c9dca2dee3b4e5204bc37ed48297663011d7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p013-98e769911446-aac48-8eb55dc74f43.m4a": {
+    "bytes": 359670,
+    "sha256": "8eb55dc74f43e3093356f0465d110cd45e79ef3f05b13d83f66a66e1c1f0354f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p014-66a540595ac6-aac48-262f46c5927f.m4a": {
+    "bytes": 349244,
+    "sha256": "262f46c5927fbb27158b04e030385b22053bd1e5206534cb4b6d2f1899bce8e2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p015-5897bc8f5d23-aac48-d8e9338362ed.m4a": {
+    "bytes": 341533,
+    "sha256": "d8e9338362ed3cd97891a670ed55d56cc099f66fbb81300ef3d4693cab64ddf4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p016-30cbc6e8b56e-aac48-70d2aa652354.m4a": {
+    "bytes": 357572,
+    "sha256": "70d2aa652354b7a34035eb624df7f3a050d2e4bf1bf2a80540ad2bf0302df9ae",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p017-c264817011bd-aac48-27bca019db2e.m4a": {
+    "bytes": 344748,
+    "sha256": "27bca019db2e7dc8338c67e3499d9b60724dc8aeb0ac2142bff81f6adc90f2b0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p018-d6f907561f89-aac48-bb571b8cab3a.m4a": {
+    "bytes": 360838,
+    "sha256": "bb571b8cab3a143f45981139f117426147567f0b8390c748100f140f5a584469",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p019-b97c2710ebfc-aac48-7d70b185e931.m4a": {
+    "bytes": 361170,
+    "sha256": "7d70b185e931d50403c99d19ff3672f7438a98ba9eafb67b3ea3b338fc201eb6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p020-8ed1b76d8766-aac48-81d84063a56e.m4a": {
+    "bytes": 353543,
+    "sha256": "81d84063a56e580b75cf8178d2b86c80c56360790099f8463ec68071130a44e3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p021-f9e7ada5032b-aac48-f661fcb6d374.m4a": {
+    "bytes": 326626,
+    "sha256": "f661fcb6d374c186df7fae6cdb4ef3d7bfbf975045ef86b4806facc025c86e1c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p022-5bb18f91740a-aac48-1cdb31207af9.m4a": {
+    "bytes": 361874,
+    "sha256": "1cdb31207af90a014f7916f08237ff903f4371215f88bbdab758bb1c851531d8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p023-832b127fe91e-aac48-601a8d9cd2eb.m4a": {
+    "bytes": 387635,
+    "sha256": "601a8d9cd2eb69054af938a1fd600e3d23af263ba01926af50a619976df46ab9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p024-57ce3831fbf0-aac48-1e58f4729119.m4a": {
+    "bytes": 338366,
+    "sha256": "1e58f4729119dc5c6c418f6212618949d06da5b583afa11ad4070d7eb0b0cd58",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p025-fce044db095f-aac48-df4c7dd3655c.m4a": {
+    "bytes": 373782,
+    "sha256": "df4c7dd3655c565e345166c50d4f0cc5e90c42513395370f5e766ee11854d883",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p026-344549d909e8-aac48-e8149b397d22.m4a": {
+    "bytes": 340756,
+    "sha256": "e8149b397d2228493a0854e857911fba1152ca7018bd3512232328ca749d623d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p027-c84e3524a561-aac48-633ebd01fc18.m4a": {
+    "bytes": 347604,
+    "sha256": "633ebd01fc188869c1fde3ef2772f0f9d55b9201603bf36fa731a9a6a2c9b6c7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p028-f6c560dd9c4b-aac48-3b6242b79a6f.m4a": {
+    "bytes": 362541,
+    "sha256": "3b6242b79a6f8ea7852e5cb893269d0842396b2df5ccda3b0733a680598bae88",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p029-6d56fc70bedd-aac48-39bdb2920f31.m4a": {
+    "bytes": 364098,
+    "sha256": "39bdb2920f31a929460142708073b4793909b1f395e913bf49f78e8579ccaaa7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p030-d20efe593cc0-aac48-0f96090d779f.m4a": {
+    "bytes": 386750,
+    "sha256": "0f96090d779fa8c8f2f97a0007c25a6a98aff09623bf7f9728c9273a52f0acca",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p031-fd827e5883d8-aac48-fa797b15fa1d.m4a": {
+    "bytes": 387776,
+    "sha256": "fa797b15fa1d4e05aa60968132f3221b0c2c5fd27a375402233740a20beb4120",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p032-f4b411d7366d-aac48-3c40f7c633cc.m4a": {
+    "bytes": 405825,
+    "sha256": "3c40f7c633cce5cc7d64740f91bf1f48097c1022dc37cf011868168f096c64a3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p033-116fd8d65a71-aac48-a3931540f200.m4a": {
+    "bytes": 370891,
+    "sha256": "a3931540f200e67abe69f82f1c6504209dcf320b00bb12e519461729439beb96",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p034-d38fe87f8d5a-aac48-d61b410c6536.m4a": {
+    "bytes": 395705,
+    "sha256": "d61b410c653621c05b15a19bf663772a9a4e447ed05f67610b2b9a0751b928d9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p035-2239f5e30cb4-aac48-16fc2810f6bd.m4a": {
+    "bytes": 396252,
+    "sha256": "16fc2810f6bd2875f08f0ee18ebd049301be7f215a04c9e5f5db48175c0f4d8a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p036-9187f696e232-aac48-ac8e5726f2a6.m4a": {
+    "bytes": 399757,
+    "sha256": "ac8e5726f2a637afe9d52563dc7267120c9062c7f90987d7882e3ef8a5d584c3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p037-aac0cbcfc5cd-aac48-e8319693101a.m4a": {
+    "bytes": 411778,
+    "sha256": "e8319693101a31971084306268570ab554ab9c38d24e327dba5f9b8e936b3a91",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p038-444cf38f8b10-aac48-2ab3748ccb90.m4a": {
+    "bytes": 365205,
+    "sha256": "2ab3748ccb900629f3d7e0d6c3662dbec2f56e6d88365c85fb4abaac6f458f9a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p039-a7e316c63cc8-aac48-af1657df1334.m4a": {
+    "bytes": 409416,
+    "sha256": "af1657df1334a35c682b65d96b9d29a5f4897c5ad0d838e53af968c02a579e79",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p040-09661ee44551-aac48-87d506ead2f8.m4a": {
+    "bytes": 357355,
+    "sha256": "87d506ead2f8749f543c13e4965f9a8f86c1faea05a1cb48f5a788be4b0206ac",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p041-abd2f6ed2c0c-aac48-532e835906d9.m4a": {
+    "bytes": 353154,
+    "sha256": "532e835906d96bec233d1a6b368498a3d8ee278f4ff81a96634bfa47fe34903b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p042-f6ed528487c4-aac48-318b1a77e346.m4a": {
+    "bytes": 376625,
+    "sha256": "318b1a77e34646fbafdf01b3a1689bdf867d91192497253c0fcb9e9993ddf255",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p043-db1fe29be714-aac48-a0fddc0c1e66.m4a": {
+    "bytes": 344491,
+    "sha256": "a0fddc0c1e668e13b416012403566d28bbda49aed994ac3f98ca3c267de9d5dc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p044-c3fa1d33777e-aac48-94c0076dcea2.m4a": {
+    "bytes": 408675,
+    "sha256": "94c0076dcea25d5c61623ad82287fce8a4ad921b256fd361d13ba94c7b1d61e6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p045-ec3e17a5c3cb-aac48-70f2b888d0ab.m4a": {
+    "bytes": 400765,
+    "sha256": "70f2b888d0abd0162540ddf0211efe6b03779b0e6452e5429d6eb37de99c74fb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p046-87b0dd7c17af-aac48-806e1bcb0a14.m4a": {
+    "bytes": 391646,
+    "sha256": "806e1bcb0a149e0c17e8e7ef1b4f985c094347283c8a6cb58141df688ec2f4a2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p047-e8ec70f3bc80-aac48-c4c6e42ae081.m4a": {
+    "bytes": 414950,
+    "sha256": "c4c6e42ae08128f12d6d01e3f8799f006b35acfa003539d31dcbf57843d34235",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p048-f2461d364c2a-aac48-76384b404a31.m4a": {
+    "bytes": 402674,
+    "sha256": "76384b404a31591443a3e5b215e0732983a9dbe5a18ec6c41a36fda807b05153",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p049-e760198bb50c-aac48-9881fd54e9f0.m4a": {
+    "bytes": 409772,
+    "sha256": "9881fd54e9f0b5e903ba3e6cb78d7834b64d3e643a2c2c5836bf423e69016a27",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p050-199a5a020c98-aac48-a0180620e1cd.m4a": {
+    "bytes": 394673,
+    "sha256": "a0180620e1cd5796a469683740511cbd295ecc29f70ff537ada3c6508a0b0fef",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p051-2409ea5adde9-aac48-1ab595829cde.m4a": {
+    "bytes": 398468,
+    "sha256": "1ab595829cdea531937237927e13d84ca83e2a633e7d951198f8237f39d2342b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p052-466b2fea41ff-aac48-53c0be6a469e.m4a": {
+    "bytes": 369656,
+    "sha256": "53c0be6a469e797619947aca0442fa1c9339f0b38208a5ab0b8ab3ffc79cb98e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p053-883ce119721b-aac48-8aec40113517.m4a": {
+    "bytes": 400264,
+    "sha256": "8aec4011351719fad7c63d0bac10f662e09589cdda89fb9ef015c0a158e19f02",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p054-9a7e5ef99b6b-aac48-734b84fe704e.m4a": {
+    "bytes": 380423,
+    "sha256": "734b84fe704e9d91f3a631952ea868951d779f7bdc42a3f1768dde5c5051385f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p055-251e67f350b4-aac48-8ac7ca840589.m4a": {
+    "bytes": 405460,
+    "sha256": "8ac7ca840589300f75c625fe0701d0cb74388f0f89fc2f462917b55e701a218c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p056-b38bede03e21-aac48-80e5485752fa.m4a": {
+    "bytes": 377190,
+    "sha256": "80e5485752fad80614cc9ebfd1faf2e26938e443d51f546f4e1c2155760e3abe",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p057-2dd2d29da170-aac48-8c5261099d47.m4a": {
+    "bytes": 394016,
+    "sha256": "8c5261099d476b9a241211334b22971a779a9f14a2e91a028f457231ac79ddce",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p058-b2ba0393f3da-aac48-ba9bc285dbd0.m4a": {
+    "bytes": 375643,
+    "sha256": "ba9bc285dbd07b95a315aa85d28e8915a0e1a4f145a4046f8aec9f261fe852f7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p059-791e0a13f13e-aac48-46b33a03d63a.m4a": {
+    "bytes": 390307,
+    "sha256": "46b33a03d63aaa63d0793554743b341f1b13df8d5eedf7ef9f71c5196c47785e",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p060-5e237d04ace0-aac48-5135e4600acf.m4a": {
+    "bytes": 404076,
+    "sha256": "5135e4600acf093b59a04769710f93b5dceb062c6ffa4ec7cc0bc21b17e20645",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p061-71f94758bc12-aac48-0f59321378b8.m4a": {
+    "bytes": 400556,
+    "sha256": "0f59321378b82fe27efecf909ac1037d53e12f2128c37f1db9b5dfe8795813c3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p062-4a58ffcf9641-aac48-aaaabc9f2206.m4a": {
+    "bytes": 401735,
+    "sha256": "aaaabc9f2206b6b58f4333129c565b25161cfd7d28aa33bac5cfb12ee647599c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p063-a558244e735e-aac48-27fdf6530e46.m4a": {
+    "bytes": 398080,
+    "sha256": "27fdf6530e467984d364d90db995ca5ad524a197e3f3f759825319c1bcc0169a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p064-ffdd2cc4dd0f-aac48-74c61ad9c7ae.m4a": {
+    "bytes": 392287,
+    "sha256": "74c61ad9c7ae308bfa09d4840cfaf95badbcc84374b01223125bd3b281a9c2eb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p065-7422bf8ca9ca-aac48-393e3a3663e7.m4a": {
+    "bytes": 400030,
+    "sha256": "393e3a3663e7e62a479c6cb7c6bc21456590d464d6dc729b300e33e23af34b75",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p066-69234f4b2ef6-aac48-aedeccf3affd.m4a": {
+    "bytes": 416408,
+    "sha256": "aedeccf3affd470afced17bcab12890cb94ea0abb0be49b63d90e8baa6b0550a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p067-01c481e2bd7f-aac48-fb8afc573821.m4a": {
+    "bytes": 336301,
+    "sha256": "fb8afc573821e601f1bc73257ec87662022e1bf19491f641cf67ab5b0971f4bd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p068-205d4935d396-aac48-4477fe597cde.m4a": {
+    "bytes": 398469,
+    "sha256": "4477fe597cdef3c7c6c9aab2d6352e9dd3ca6f4f5af71e3efacfca26ccd9be24",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p069-44013033250f-aac48-056491abe20f.m4a": {
+    "bytes": 415533,
+    "sha256": "056491abe20f563894013a26409d989026eee52b5e641083932d1394d77cc7ee",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p070-cb011dd47d96-aac48-43abb5485c65.m4a": {
+    "bytes": 417178,
+    "sha256": "43abb5485c6518b62fc1181d3c9dfa8c98407fc6c39878f5bdb19cc4bdb4c55a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p071-20b73b4ed1b4-aac48-7b57333591d7.m4a": {
+    "bytes": 375179,
+    "sha256": "7b57333591d7186d6d11b0e73d7b6d94adbcb3d4c7a84f5f9c8ddacf3544226d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p072-eb11d963fc12-aac48-f577dda6604a.m4a": {
+    "bytes": 395232,
+    "sha256": "f577dda6604a3e2514a8cb6217bef539fb973c928115c40b0d4da9acb55778e4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p073-6c4daf6fa775-aac48-6aa15c077fb3.m4a": {
+    "bytes": 401477,
+    "sha256": "6aa15c077fb3c2194b6708e33b247a7379857644a7c13bfe1088abbac495a9a0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p074-e91c54d1f1fb-aac48-c61aafb29979.m4a": {
+    "bytes": 402429,
+    "sha256": "c61aafb2997938052695790b28beaaefe7f4b70140c7ecceeb4238fbba31afcd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p075-99b55d9e10d1-aac48-68999d946709.m4a": {
+    "bytes": 413513,
+    "sha256": "68999d94670932c6b9ae5aeee67e3c19e18ba3cf3d3d1c140b3a194b937f25bf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p076-b227cb732200-aac48-3532c4b4c05b.m4a": {
+    "bytes": 418583,
+    "sha256": "3532c4b4c05b614dee726d6356914225a6cac7ffed984b7a8a30c91987ad1a23",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p077-6abb5bc2a993-aac48-5b770a6f00c4.m4a": {
+    "bytes": 420762,
+    "sha256": "5b770a6f00c42589c7566e2a85634f4acb98ca7d8981052bce1cdfafa4d83e70",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p078-7ff822ebda57-aac48-27547bdc1c45.m4a": {
+    "bytes": 398689,
+    "sha256": "27547bdc1c45b10dcc0de5038a549c8ba2ad55533ec9d1340850b27ced25e9bd",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p079-f263f669dd78-aac48-2893e6973b01.m4a": {
+    "bytes": 370126,
+    "sha256": "2893e6973b017ce5a6c7d55a02cb8b10dc8bb01912a162f38c1d28de086497c7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p080-e33a93ca4661-aac48-750e005020cf.m4a": {
+    "bytes": 399185,
+    "sha256": "750e005020cf768c58b86b3606adae47c424c73619a165676a36bfd1a92d94a4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p081-5d253582c75f-aac48-9cb1c79e8d4a.m4a": {
+    "bytes": 408649,
+    "sha256": "9cb1c79e8d4a970cf2c6fd66e200b51dd74fbebb8ed28b79dcd1f0e7b8fd245b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p082-77d5ed1a46ef-aac48-34a97b1e8507.m4a": {
+    "bytes": 398049,
+    "sha256": "34a97b1e85076cd9ac475dd0b5f0edf04fb00c1412bff3f2c82e8da2684194d9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p083-7975b0d3c666-aac48-5c82e0492d1a.m4a": {
+    "bytes": 409650,
+    "sha256": "5c82e0492d1afadbbc304c9818e750046e3b8e2eed885fea081c245f017bdf9b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p084-71f03867f629-aac48-67d139668e30.m4a": {
+    "bytes": 394084,
+    "sha256": "67d139668e3008619012abf877fae5d2351de69c2c74f9c9d31d2e1e3888dd78",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p085-c5ba0414ef6d-aac48-2bd8233b0d82.m4a": {
+    "bytes": 401073,
+    "sha256": "2bd8233b0d823c4fab6ad8b8c9c0347d13e3af337e10ce6ac1ca755a10243e32",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p086-7c2ba1bc3e92-aac48-454d02c33f10.m4a": {
+    "bytes": 373340,
+    "sha256": "454d02c33f1023ae9cef9435916af0940e2f690428eb51c92ece73b3d72400db",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p087-94df22e8648f-aac48-6acb12451d6f.m4a": {
+    "bytes": 376352,
+    "sha256": "6acb12451d6ff14881d893753cbcb8e6eae6b880611775b368098e6402d498c6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p088-9ef3f9261003-aac48-1efeee1a375b.m4a": {
+    "bytes": 424051,
+    "sha256": "1efeee1a375b4da5673de85b55394594fcf9c329e8eb185bbcf9c651a26f6c37",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p089-06c043c8c67d-aac48-ca5e14b0e3fa.m4a": {
+    "bytes": 404127,
+    "sha256": "ca5e14b0e3fa1c694bf86f08c3511656438586aba0e77387b84f2c8b7d49b1fc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p090-6e55bc8093e3-aac48-38292f54a496.m4a": {
+    "bytes": 400315,
+    "sha256": "38292f54a49665d41040b42b4019ea4c276768578c39ad4032127d1bc97ca013",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p091-ea620a1827ff-aac48-2dc06c0f8618.m4a": {
+    "bytes": 408387,
+    "sha256": "2dc06c0f8618af830a24b909989fcb08743433ff2c6c1c72a09b34cbacf71b8f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p092-9ab64cd50304-aac48-15a8d3fd634c.m4a": {
+    "bytes": 371321,
+    "sha256": "15a8d3fd634cd776df99ed045d4c8bcb6033ce386fc61cc839baa8742515df21",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p093-8c0248be50b9-aac48-51ac0b4d999d.m4a": {
+    "bytes": 350237,
+    "sha256": "51ac0b4d999d2b30d1b60fda502c3656ecc6a63b7e497e5430e8acd366f7bdbb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p094-1db53b5eadbe-aac48-6694029f2535.m4a": {
+    "bytes": 381219,
+    "sha256": "6694029f2535945d72754d99f542cd0e8f67afbd2540e7520a3cf503fc844d3a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p095-28dd56ff98c7-aac48-64ef5b51a5dc.m4a": {
+    "bytes": 398818,
+    "sha256": "64ef5b51a5dce3ced88949ae7918a4acb32189aaf038f1e637362f96fb354679",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p096-bc339441375a-aac48-ca4849dd87bb.m4a": {
+    "bytes": 418816,
+    "sha256": "ca4849dd87bbfb097d29c9432ae35834e08b4597ff47fe1d29ed050abda75765",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p097-939bcc35e208-aac48-3cfdc8deceb5.m4a": {
+    "bytes": 376786,
+    "sha256": "3cfdc8deceb5b62125284ba5498573daba5f1ce2924edd116bc371dc4be3dbc0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p098-fdb48a2940ce-aac48-b9afa325f1fc.m4a": {
+    "bytes": 400018,
+    "sha256": "b9afa325f1fcda5f68d3544c20e435765bba813a867ac2089607e9c42cd15b66",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p099-2a07bef789ff-aac48-99d62c25074f.m4a": {
+    "bytes": 411670,
+    "sha256": "99d62c25074f6e7e823e2938d3d54b07b8127a4f586c6e2771ac9d233c2f183f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p100-0a1afcd72bd2-aac48-c87d38e65a13.m4a": {
+    "bytes": 395350,
+    "sha256": "c87d38e65a13636f4d563c5e4dd7cf437fe27a10b9ccc1fd8f45907e0c4cf5c8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p101-181f9fdb63e5-aac48-b72972d38e20.m4a": {
+    "bytes": 439365,
+    "sha256": "b72972d38e206c6e548ae454b0d0470bc6d25c9d1a3c8d8d44c2e82efd16e89d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p102-703b39666ab7-aac48-83a3009877b8.m4a": {
+    "bytes": 391952,
+    "sha256": "83a3009877b8afc2f024f4a828b96e92269c888d51ed3a3658713c55344abfad",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p103-60335761ef3c-aac48-634cb0cd2a5e.m4a": {
+    "bytes": 401605,
+    "sha256": "634cb0cd2a5eef6a7beaf2e6369405f57d83b55754029283d53a3f9cd87739f8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p104-2f502c44ef59-aac48-21a2aa5442a1.m4a": {
+    "bytes": 408209,
+    "sha256": "21a2aa5442a1f1d45d73bed9f50e503bb532793ab24477097728c2291cb06c43",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p105-2f3a6301d6aa-aac48-abd2dfe1ae45.m4a": {
+    "bytes": 425834,
+    "sha256": "abd2dfe1ae453d3d7beab38b4005e1de847ea2e45668aaeb5edf79024642b187",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p106-e82fb35fad57-aac48-7196343257a8.m4a": {
+    "bytes": 413272,
+    "sha256": "7196343257a80fb3876e6f392749639ce3b8793fa52ea2a7db8c4880d8ff5033",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p107-56df61089a2a-aac48-71e5eed6ea78.m4a": {
+    "bytes": 393623,
+    "sha256": "71e5eed6ea78c0d26a7693497bb6cca5d27ad9a01e97bb2ba3e19e29c098c926",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p108-63b12fb329d8-aac48-04ec63e7ba9d.m4a": {
+    "bytes": 373705,
+    "sha256": "04ec63e7ba9dc60913fd283ff676b9ad48137032454ec49b9d89d78e774f8a68",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p109-ec38a239f68a-aac48-7d7d968a3d8e.m4a": {
+    "bytes": 378542,
+    "sha256": "7d7d968a3d8efedb5120d7364416daa999213391d5e90e65ae458b8fb1c0f443",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p110-06207ddc177b-aac48-fd4539d38afe.m4a": {
+    "bytes": 377029,
+    "sha256": "fd4539d38afe92fc9146f321234ed12d97399db2f2fbe4ce6b80863074e79fb0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p111-ed0d7ac412cf-aac48-1b5a58f57018.m4a": {
+    "bytes": 415088,
+    "sha256": "1b5a58f57018d9703c11d8c365b2c47efff53b4e98043a3b628ea517040d6d4a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p112-edfd5df96f8f-aac48-74effb5f6048.m4a": {
+    "bytes": 423741,
+    "sha256": "74effb5f60480da6ba2b38088e7ca88dae9681ba707f916cc20b9ecd109e86c8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p113-841facf68cbb-aac48-81db351a1368.m4a": {
+    "bytes": 414871,
+    "sha256": "81db351a1368fa114c6636cde5adc13a369fcfada3eb3ce41f2ce399960006ea",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p114-1074bf276f62-aac48-9b9d81b90e1e.m4a": {
+    "bytes": 411144,
+    "sha256": "9b9d81b90e1efb76f0e418c14752bb4fc7c71c1512539067dac0f1f0d69a88d6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p115-e329325c4fce-aac48-49472a485e71.m4a": {
+    "bytes": 380218,
+    "sha256": "49472a485e71ab1402f195bf581672cd2d9ee284edb35eafebe9927da4cc0f85",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p116-2c405ce68038-aac48-3a2049bbc817.m4a": {
+    "bytes": 387168,
+    "sha256": "3a2049bbc8178bef2f9522d3db1d6385c18f8a9171d627c953b07d2248dc6069",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p117-df21481efc0c-aac48-9ee0def37990.m4a": {
+    "bytes": 409070,
+    "sha256": "9ee0def3799017b6594917fbb3a51b51184b8994eb5b361f77084cc5dfd5030d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p118-d156501b3288-aac48-5eae777b174f.m4a": {
+    "bytes": 373629,
+    "sha256": "5eae777b174f655366451d24dcdaf06e9b4b9cba1807e0962050e9a133b87ee6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p119-0dd9f8548ecc-aac48-91ffca15889b.m4a": {
+    "bytes": 396510,
+    "sha256": "91ffca15889bcd77c61099b50be9aca0b41bae8ac51d00af407d318d2c1cbfdc",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p120-515dc7fdedd1-aac48-042ebe00c2a6.m4a": {
+    "bytes": 386287,
+    "sha256": "042ebe00c2a623991834e603fe76679a5d31a7c724c1c244feca867b5c887d76",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p121-20e7c7021a46-aac48-9d3d0a3b1f9d.m4a": {
+    "bytes": 393625,
+    "sha256": "9d3d0a3b1f9d92e7d84549de044d067f535dd292aabea2b8ab55eec25166aaa3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p122-44c1ecee3576-aac48-6dad19f89f24.m4a": {
+    "bytes": 399626,
+    "sha256": "6dad19f89f24483e11f732b99f4fcb4d0f1a02b4370bd3652d2914db6f20ec39",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p123-9925497648ff-aac48-e18bca7dfbb7.m4a": {
+    "bytes": 416028,
+    "sha256": "e18bca7dfbb7e63862a5dd04fc931e790e0c1e40ac7b6e9872e15e9ece87a3e1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p124-4d33487acccb-aac48-1c2fdf8f1349.m4a": {
+    "bytes": 404382,
+    "sha256": "1c2fdf8f1349f75f9d72b0d8b39fd8514b589649bb64d08b71d286bca94942b0",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p125-6a9cc929e098-aac48-bafd51e78191.m4a": {
+    "bytes": 428288,
+    "sha256": "bafd51e7819120e86de364cd004cb85d4eace381c06d6ce7afc3d80298ef2ae1",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p126-fbe6cb3f1f57-aac48-c0fc33b46c41.m4a": {
+    "bytes": 455586,
+    "sha256": "c0fc33b46c41b61128a595c1e1ec2f8aa8e2f4d3f08fdc0f627d294150b00ec3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p127-0ba99f24659b-aac48-d899a80fa5d9.m4a": {
+    "bytes": 401522,
+    "sha256": "d899a80fa5d9df643c87c900aa1fe788f7dfb481683a465680e86943aab0c9f9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p128-c36c71258de0-aac48-7ed3cc7ea3a5.m4a": {
+    "bytes": 389206,
+    "sha256": "7ed3cc7ea3a56e338ed28e9b7361e6ef6e859a2d35b36184bccd01e6c8e2b4eb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p129-a6a7f8408c91-aac48-21e47d13ddc9.m4a": {
+    "bytes": 397785,
+    "sha256": "21e47d13ddc9336be970006d166c9f801a84a0f721f65f5e3b124ecf521ae67d",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p130-3d225ca9d697-aac48-0e9fbed77c1f.m4a": {
+    "bytes": 393264,
+    "sha256": "0e9fbed77c1f01c2645cf3cc37a6c9bf8180d748b9c84ceeedccd4c953d0fc2b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p131-f84887c9144c-aac48-2780b712824b.m4a": {
+    "bytes": 434081,
+    "sha256": "2780b712824b2e59c2be48739ad1f9ab0a609c1b40014c9a8e2155951767ea1a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p132-d9b59ca4bcd5-aac48-5ede077416a7.m4a": {
+    "bytes": 408301,
+    "sha256": "5ede077416a774d63aaa609483b831ee8fe8d5ea62c796c578a407e59d5e23ff",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p133-51002944a908-aac48-a00930769233.m4a": {
+    "bytes": 442520,
+    "sha256": "a00930769233a5e1d9fd9f46607deec6731b46ae5390075ce2548f42bcefc87c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p134-a95e94add943-aac48-3a04d0dc8bae.m4a": {
+    "bytes": 424579,
+    "sha256": "3a04d0dc8bae6f9b1ad6e698e5895a681fcc89513706684357431810ebd7696f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p135-c49de9a7939d-aac48-90db203c19b9.m4a": {
+    "bytes": 409635,
+    "sha256": "90db203c19b9fe8fe722099d43255e6047302017276affd222a4b1c9d2d40e05",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p136-b7ad774b47dd-aac48-63fb15e533b5.m4a": {
+    "bytes": 379343,
+    "sha256": "63fb15e533b52ff8805b93c098fe03e77c346661b41625d03b8e1a65b20dcef9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p137-3c0c23856ad6-aac48-89682d4e9839.m4a": {
+    "bytes": 420035,
+    "sha256": "89682d4e9839bdc0fd736d59343e9b3227a76eacee9307ca11bf6fc4942d1496",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p138-1bca35e67f8a-aac48-3fe5fa348057.m4a": {
+    "bytes": 365340,
+    "sha256": "3fe5fa34805789e3fa4301b08cd2c4d6871509dee8f395274192b5c5ca568754",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p139-94b02d43d174-aac48-bd741b9a34f2.m4a": {
+    "bytes": 367226,
+    "sha256": "bd741b9a34f2c5b805767876889701e3bef20f837b14f1a2b0c845e6980b2da7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p140-bc540a5437c1-aac48-977f3c990b0a.m4a": {
+    "bytes": 426126,
+    "sha256": "977f3c990b0abb96a499cbf616da77790ff292a0d8a976cf8b4cc3358453ac76",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p141-2f3b61545188-aac48-0c1e51afa633.m4a": {
+    "bytes": 416131,
+    "sha256": "0c1e51afa633cc327d5b93aea479522ead7ebc69d4022d5a27f8d64de1e3a8b3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p142-b676dfa519da-aac48-4bc164f404c5.m4a": {
+    "bytes": 393626,
+    "sha256": "4bc164f404c5c8cd9ad8d9fbd862eb8923e694d6071a253e5e3527beb03bee92",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p143-cb79ab4052a9-aac48-01cfbb270bb5.m4a": {
+    "bytes": 366313,
+    "sha256": "01cfbb270bb5ef0de15dd98cb7dc564ee372269a54aeba84c12f60bc214b5c3a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p144-685cc63f04e9-aac48-6d216d55c644.m4a": {
+    "bytes": 378928,
+    "sha256": "6d216d55c6442247a343da7cbe553ceb0b47ac26183d69f7a6122412715842b6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p145-3b313a5f5ae8-aac48-abce604524cf.m4a": {
+    "bytes": 379593,
+    "sha256": "abce604524cfcce4cb46726c55645fcf040bbe36d5cf9e4b14a83a72282198e5",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p146-4c1571a85b78-aac48-c6ec2874a37d.m4a": {
+    "bytes": 395197,
+    "sha256": "c6ec2874a37d1aefb2fa3ca6a9553ee3eab44be90f9665ec0dc8912390c9fdf8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p147-993311e74e30-aac48-142a4b6628a3.m4a": {
+    "bytes": 425315,
+    "sha256": "142a4b6628a335f0312b843d4ba572d0c0839d6a9e12ea13f9dca2b1849de813",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p148-42f888df6c39-aac48-0fe6264c3681.m4a": {
+    "bytes": 392001,
+    "sha256": "0fe6264c3681f9661a79a97f79c3c3f7b7903ac177653e565b63f2b375f68c67",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p149-c243ed4b7d22-aac48-1f5c51508b26.m4a": {
+    "bytes": 379172,
+    "sha256": "1f5c51508b26da0b0ae9697a1db9e4d078897d1f5b5d1399833123e400bdea59",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p150-2a5b4615850b-aac48-dcfd125107eb.m4a": {
+    "bytes": 434116,
+    "sha256": "dcfd125107eb163a930a7cc0f2632321cd630a6aec933ac9c96983222b39bda3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p151-7b0e7eabee16-aac48-01cb69224877.m4a": {
+    "bytes": 390304,
+    "sha256": "01cb69224877a3cf79186fbb2b67f32580f8b87ed4653a9e1e0c693863ad0cf2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p152-1f8a72c0603a-aac48-3d4381dff557.m4a": {
+    "bytes": 377372,
+    "sha256": "3d4381dff557f9f35206f985bff8f652ba0c1825cb62e43b2e3656b2d2721896",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p153-b6abb75a038d-aac48-8a0dca1588ac.m4a": {
+    "bytes": 423498,
+    "sha256": "8a0dca1588ac22d32bc3a4252c4b215e54f51f81014828f30da8c8b09ce0d609",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p154-d926bc6e96b6-aac48-db3eb3d0d75b.m4a": {
+    "bytes": 396774,
+    "sha256": "db3eb3d0d75b9897773413b3e5bdd5ed7ef5cc2ebf9d797c54e52de9228355de",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p155-a2df1a850650-aac48-d1e5e3165528.m4a": {
+    "bytes": 400047,
+    "sha256": "d1e5e31655280842f0419fa3b89089ef82e8c453369c96b2c3e38d8bb601bc1a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p156-fef0af0094a6-aac48-a739f5a75201.m4a": {
+    "bytes": 415211,
+    "sha256": "a739f5a75201dc396a8a2fd730d5f951baa81e40475dfe518eb5ea785decf04a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p157-5381eb460fff-aac48-1f6d8940be48.m4a": {
+    "bytes": 420289,
+    "sha256": "1f6d8940be48cfc4e5910072983fa19cb1991446f668267bd25da90c789ff388",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p158-cdd534f48d64-aac48-bcb51ef64318.m4a": {
+    "bytes": 402678,
+    "sha256": "bcb51ef64318e5759ac8ffa0151ffc326dae119f2ff5f117d6ef49d0b89e84d8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p159-e216a5c8cdfa-aac48-12773455d15f.m4a": {
+    "bytes": 424976,
+    "sha256": "12773455d15f3ee25411f3ae199f135968f8313670119b5d919b97b6032d65c6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p160-7afa3390fb4e-aac48-a33797507ca5.m4a": {
+    "bytes": 414136,
+    "sha256": "a33797507ca51bf5951a7335cc955973749a347a73f15b2517e819128d52e89f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p161-a326e7c5609e-aac48-ca01c79cb654.m4a": {
+    "bytes": 413597,
+    "sha256": "ca01c79cb65462de90d2f456047591260de3fb18174d94716bc5de4cabba44bf",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p162-d68768ad637c-aac48-164dbdf965b1.m4a": {
+    "bytes": 425427,
+    "sha256": "164dbdf965b100e3cb0354100d83a7dc35ef1e7e78a05a5a36fedd990ef5c6fa",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p163-fd17d70ab82b-aac48-2893fc740e64.m4a": {
+    "bytes": 418542,
+    "sha256": "2893fc740e64453a41366355b43589adb59c90e6b7bbdf424a859ac6e8ce4482",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p164-68ca4c8234a6-aac48-3988b6c7b595.m4a": {
+    "bytes": 407136,
+    "sha256": "3988b6c7b595852849d99d9a8dc59e3ac57ad22cc5424f61c91afcc8540dba74",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p165-798644b1145c-aac48-bc0fb29d4801.m4a": {
+    "bytes": 381317,
+    "sha256": "bc0fb29d4801dcc041c26daf8bd5531a16b5b0b99773fa723478e09f5f2eb360",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p166-6e9bc16ff451-aac48-9ec94558a417.m4a": {
+    "bytes": 408977,
+    "sha256": "9ec94558a417f9d9941084d4f6ec54bc6f9891a9b19a1acdca59f9171d96f4ae",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p167-b7ecee34afa2-aac48-53314093df4b.m4a": {
+    "bytes": 426938,
+    "sha256": "53314093df4b9cbf3214a8d10f5ef5d4f28cafbe6fee4096f906941638afa672",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p168-c7d75b2d6d2c-aac48-f96adac1140d.m4a": {
+    "bytes": 408138,
+    "sha256": "f96adac1140df263296a450877aef544735826c84ef0d9a85e4ded7623fe5951",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p169-54a2dc0115b2-aac48-f786bda7e615.m4a": {
+    "bytes": 423579,
+    "sha256": "f786bda7e6159cb59305add56f96b821b80e84fa2d5f397081da0324706054da",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p170-5a040faa4092-aac48-352a6a34722c.m4a": {
+    "bytes": 381660,
+    "sha256": "352a6a34722c31d48628799969c293395b1597be1a39aad0c6d13495e723c877",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p171-5e742f300c17-aac48-964347e17fa7.m4a": {
+    "bytes": 397090,
+    "sha256": "964347e17fa789c6d4e32f3be52de779a4c5f0ff4b89f7e53e72d3597e3b3b15",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p172-6b7d45618249-aac48-78ebafadfef0.m4a": {
+    "bytes": 368497,
+    "sha256": "78ebafadfef06b43b68470ed3e0afd4a0b0ddce71109f6365ad6a2d88124bd84",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p173-546132b12ba4-aac48-07f60798bd4b.m4a": {
+    "bytes": 414597,
+    "sha256": "07f60798bd4baf2272e1cef0be9ce7e37e60fb49571f3f8e0970d58c8899e9d9",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p174-1a3637243e5b-aac48-ebc54965fcf0.m4a": {
+    "bytes": 414957,
+    "sha256": "ebc54965fcf02a028526d919a16b3f147949b8f0cfd1dcd118d4b0aa587346c7",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p175-32315186c8b8-aac48-357aad249c1b.m4a": {
+    "bytes": 405795,
+    "sha256": "357aad249c1b57ac432d1cfe6e20ec768eb55464c9b01b49a67f9e149a3aa4a2",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p176-5d06930e3bc4-aac48-0846d3ce5010.m4a": {
+    "bytes": 389284,
+    "sha256": "0846d3ce501053f3eaf50b0003bd69a3240ff98d957f31d92eb664bc8af2f876",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p177-e9704afd6a04-aac48-2a04f9e46897.m4a": {
+    "bytes": 404453,
+    "sha256": "2a04f9e46897be1959b975e4e48cd9823cb1ffb6ec47880125f1ec9dd4bcc56f",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p178-a10556f65f9f-aac48-5d97f2dcbbb4.m4a": {
+    "bytes": 406165,
+    "sha256": "5d97f2dcbbb427ad87b1371602a89e6395bcea28fc397a21d2c59185a076d31b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p179-e9cdf527d454-aac48-5d4ca72ad472.m4a": {
+    "bytes": 418387,
+    "sha256": "5d4ca72ad472a3c01dfbe4ed5ff6bb0281dcaffad165825e07797f2816e2fada",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p180-a5a500030344-aac48-471e8f0039cd.m4a": {
+    "bytes": 394244,
+    "sha256": "471e8f0039cdf39b3dd873e5cb9f09d64e21b2b938a5f067109ed9a46dbabf77",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p181-b822293f7132-aac48-290951d9ca32.m4a": {
+    "bytes": 370436,
+    "sha256": "290951d9ca32f0a50b31d1aa047ccbcc33cbcf400e8164eb56d5f68bbbd4942a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p182-f1fe436737c2-aac48-cdc4ed1d0f8f.m4a": {
+    "bytes": 408937,
+    "sha256": "cdc4ed1d0f8f8338ddd3d56a1d6812d1142db758b68183536121b2da4ba9103b",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p183-aad4db74866e-aac48-85136cd6505b.m4a": {
+    "bytes": 434886,
+    "sha256": "85136cd6505b53007965b4fd4e7b46c8c606097f73745593546ee687ea73131a",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p184-167449580cf1-aac48-4bb1ef181e1a.m4a": {
+    "bytes": 400763,
+    "sha256": "4bb1ef181e1add71302e0cb09dee7c3ea267c2aa81ef2317c00d86e0e4333484",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p185-923c994f8b6e-aac48-1f7e7e14cd31.m4a": {
+    "bytes": 385701,
+    "sha256": "1f7e7e14cd319d2cff7c8f7ead0b570e8aa664acf08ea321d7e91bd15b76db67",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p186-edb5d9b7d468-aac48-d0e69a48f49d.m4a": {
+    "bytes": 397917,
+    "sha256": "d0e69a48f49daecca36a42149fff88bf5fd3d50f998415bcdc5c7d124a30cf2c",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p187-9d661129c62a-aac48-2a24dc3c18be.m4a": {
+    "bytes": 433085,
+    "sha256": "2a24dc3c18be5c7dd92734cf1336db3d655d7491d14735516cf5c5fa08a11ea4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p188-ab532aa4cec8-aac48-99ecd82a8da7.m4a": {
+    "bytes": 431768,
+    "sha256": "99ecd82a8da7de87200561475a91a99aecaf9be40753c7e68fa9ebd00619c4ac",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p189-e30c004a14fc-aac48-121308b31cbc.m4a": {
+    "bytes": 383263,
+    "sha256": "121308b31cbc353d4999c58f27f2ef9ab5192cf8f1d3e1182c4f3308994eb688",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p190-ded73fa3b125-aac48-9d0bdd4cd1ea.m4a": {
+    "bytes": 432881,
+    "sha256": "9d0bdd4cd1eaf9d200b973f33d9bca44bdcbad90202204eb6fde5676e6e27cb4",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p191-c0735bb4450a-aac48-cd0169253a4d.m4a": {
+    "bytes": 376388,
+    "sha256": "cd0169253a4d66180df5ffad866c7d91676fefd0112cb424e27da97ec5309291",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p192-76fd912b277d-aac48-c0d1613779a3.m4a": {
+    "bytes": 367521,
+    "sha256": "c0d1613779a3300a46c67cee7077b52dc9c3974c391fd13af2913da0650051c8",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p193-7e3c395a883d-aac48-b7a8e7051315.m4a": {
+    "bytes": 381500,
+    "sha256": "b7a8e705131507753682244785cce9d86485298898ae218f55233d575b16b547",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p194-be92e950178f-aac48-7cc27228d8c1.m4a": {
+    "bytes": 368825,
+    "sha256": "7cc27228d8c1efa3ba09198bf00e95db1b7ae541a1f82e76bdacba42cf1963a3",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p195-9df2756cd542-aac48-10aae0589067.m4a": {
+    "bytes": 373291,
+    "sha256": "10aae0589067b0301249a0a191babb341808cbfb725955b73c5ce3fa1cf9a102",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p196-acc7bdd2a45e-aac48-1059c94894da.m4a": {
+    "bytes": 396979,
+    "sha256": "1059c94894daa509ac598cc751ec6d15c911f4bcd6d8a56a8711e2cedfac23cb",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p197-0863f330da2d-aac48-92556b3f4844.m4a": {
+    "bytes": 405391,
+    "sha256": "92556b3f4844941ae3ad1fefcd10beab041ec6dadbee60cad17dfe0bcc20e471",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p198-4d814a198bf1-aac48-c40d3fc10167.m4a": {
+    "bytes": 405609,
+    "sha256": "c40d3fc10167b6396a8c27814dd34f54116f07068997343725e30def2b487da6",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p199-0e8fd407e9ea-aac48-cab31cd8f720.m4a": {
+    "bytes": 382951,
+    "sha256": "cab31cd8f7201484d6fee09575c58a593d2dc6ea5ab6398e4bd4568555458312",
+    "contentType": "audio/mp4"
+  },
+  "books/compatible/zwischen-hoersaal-und-arbeitswelt-p200-6a858f00d195-aac48-3601607fac6b.m4a": {
+    "bytes": 417901,
+    "sha256": "3601607fac6b719f06958ff8804c291814ac16e04a3c36a38e4f55cdf7c84894",
+    "contentType": "audio/mp4"
+  }
+}

@@ -4,6 +4,7 @@ import audio from './book-audio-manifest.json';
 import summaries from './book-summaries.json';
 import translations from './book-translations.json';
 import type { NarrationAsset } from './reading-narration';
+import { withCompatibleBookAudio } from './compatible-book-audio';
 import { glossesForText } from './reading-glossary';
 
 export const A1_BOOK = book;
@@ -22,7 +23,7 @@ export function getBookPage(pageNumber: number) {
   return {
     ...page,
     glosses: glossesForText(page.paragraphs.join(' '), bookGlosses),
-    audio: BOOK_AUDIO[String(pageNumber)],
+    audio: withCompatibleBookAudio(book.id, pageNumber, BOOK_AUDIO[String(pageNumber)]),
     translations: translated?.length === page.paragraphs.length && translated.every((p, index) => p.source === page.paragraphs[index]) ? translated.map(p => p.en) : [],
     summaries: summaries[pageNumber - 1],
   };

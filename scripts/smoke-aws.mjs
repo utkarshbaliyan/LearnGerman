@@ -62,6 +62,11 @@ try{
   assert.equal(new URL(moved.headers.get('location'),base).pathname,'/grammar/lessons/dative-case-basics');
   const bookPage=await (await fetch(base+'/books/a1/der-schluessel-im-blauen-korb/1')).text();
   assert.match(bookPage,/<meta name="robots" content="noindex, follow"/,'single book pages stay out of the index');
+  for(const path of ['/books/a1/der-schluessel-im-blauen-korb/1','/books/a2/nicht-nur-ein-profil/1','/books/b1/zwischen-hoersaal-und-arbeitswelt/1']) {
+    const html=await(await fetch(base+path)).text();
+    const mp4=html.indexOf('type="audio/mp4"'), webm=html.indexOf('type="audio/webm"');
+    assert.ok(mp4>0 && webm>mp4, `book page renders compatible MP4 audio before WebM fallback: ${path}`);
+  }
   for(const path of ['/account','/auth/confirm','/auth/reset-password','/active-learning','/practice/tutor']) {
     const html=await(await fetch(base+path)).text();
     assert.match(html,/<meta name="robots" content="[^"]*noindex/,`private ${path}`);

@@ -1,0 +1,35 @@
+name: Periodic site health check
+
+on:
+  schedule:
+    # Run every 6 hours to verify pages, security headers, SEO, and book/story audio playback.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Target base URL to verify'
+        required: false
+        default: 'https://leselaut.com'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leselaut-site-monitor
+  cancel-in-progress: false
+
+jobs:
+  site-health:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Run read-only website and audio health check
+        env:
+          TARGET_URL: ${{ inputs.base_url || 'https://leselaut.com' }}
+        run: node scripts/site-health-check.mjs --base "$TARGET_URL"

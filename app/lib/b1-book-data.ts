@@ -3,6 +3,7 @@ import translations from '../../content/books/zwischen-hoersaal-und-arbeitswelt/
 import glosses from '../../content/books/zwischen-hoersaal-und-arbeitswelt/glosses.json';
 import audio from '../../content/books/zwischen-hoersaal-und-arbeitswelt/object-manifest.json';
 import { glossesForText } from './reading-glossary';
+import { withCompatibleBookAudio } from './compatible-book-audio';
 import type { NarrationAsset } from './reading-narration';
 
 export const B1_BOOK = book;
@@ -16,7 +17,7 @@ export const B1_BOOK_CHAPTERS = Array.from({ length: 10 }, (_, index) => ({
 export function getB1BookPage(number: number) {
   if (!Number.isInteger(number) || number < 1 || number > book.pages.length) return null;
   const page = book.pages[number - 1], translated = english[String(number)];
-  return { ...page, audio: recordings[String(number)],
+  return { ...page, audio: withCompatibleBookAudio(book.id, number, recordings[String(number)]),
     glosses: glossesForText(page.paragraphs.join(' '), glosses),
     translations: translated?.length === 4 && translated.every((row, i) => row.source === page.paragraphs[i])
       ? translated.map(row => row.en) : [],
