@@ -301,8 +301,10 @@ test('grammar presents A1–C1 counts, topic search and a complete linked refere
   const reference=await renderRoute('/grammar/reference');
   assert.equal(reference.status,200);
   const content=await reference.text();
-  assert.match(content,/href="\/grammar\?lesson=c1-6-6"/);
-  assert.match(content,/href="\/grammar\?lesson=b2-6-6"/);
+  assert.match(content,/href="\/grammar\/lessons\/personal-pronouns-and-sein"/);
+  assert.match(content,/href="\/grammar\/lessons\/c1-6-6"/);
+  assert.match(content,/href="\/grammar\/lessons\/b2-6-6"/);
+  assert.doesNotMatch(content,/href="\/grammar\?lesson=/);
   assert.match(content,/lexical exceptions/);
   assert.match(content,/grammis.ids-mannheim.de/);
   assert.equal((content.match(/<table>/g)??[]).length,9);
@@ -320,7 +322,15 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   const homeHtml = await (await renderRoute('/')).text();
   assert.match(homeHtml, /Your German, at a glance/);
   assert.match(homeHtml, /\/illustrations\/reading-room\.webp/);
+  assert.match(homeHtml, /src="\/illustrations\/reading-room\.webp"[^>]*loading="eager"/);
   assert.doesNotMatch(homeHtml, /\/illustrations\/reading-room\.png/);
+  const { default: worker } = await workerModule;
+  const wwwHome = await worker.fetch(new Request('https://www.leselaut.com/', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
+  assert.ok([301, 308].includes(wwwHome.status), `www root should permanently redirect, got ${wwwHome.status}`);
+  assert.equal(wwwHome.headers.get('location'), 'https://leselaut.com/');
+  const wwwSub = await worker.fetch(new Request('https://www.leselaut.com/stories/a1', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
+  assert.ok([301, 308].includes(wwwSub.status), `www subpath should permanently redirect, got ${wwwSub.status}`);
+  assert.equal(wwwSub.headers.get('location'), 'https://leselaut.com/stories/a1');
   for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
     const res = await renderRoute(path);
     assert.equal(res.status, 200, path);

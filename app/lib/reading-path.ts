@@ -31,3 +31,8 @@ export function readingSummary(story: ReadingStory) {
   return { id, level, number, section, title, goal, topics, grammar: story.grammar, hasAudio: Object.hasOwn(audio, id) || Object.hasOwn(b2Audio, id), wordCount: readingWordCount(story.text) };
 }
 export type ReadingSummary = ReturnType<typeof readingSummary>;
+export function homeStorySummary(story: ReadingStory) {
+  const { id, level, number, title, topics } = story;
+  return { id, level, number, title, topics };
+}
+export type HomeStorySummary = ReturnType<typeof homeStorySummary>;

@@ -62,6 +62,21 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     assert.equal(faq['@type'], 'FAQPage');
     assert.equal(faq.mainEntity[0].acceptedAnswer.text, 'Yes.');
     assert.equal(seo.creator['@type'], 'Person');
+    assert.ok(Array.isArray(seo.organization.sameAs) && seo.organization.sameAs.includes('https://github.com/utkarshbaliyan/LearnGerman'));
+    assert.deepEqual(seo.website['@graph'][2].inLanguage, ['en', 'de']);
+    assert.ok(seo.clampDescription('A '.repeat(120)).length <= 155);
+    assert.ok(statSync(new URL('../public/llms.txt', import.meta.url)).size > 200, 'public/llms.txt must be present');
+    assert.ok(statSync(new URL('../public/llms-full.txt', import.meta.url)).size > 500, 'public/llms-full.txt must be present');
+    assert.ok(statSync(new URL('../public/.well-known/ai-catalog.json', import.meta.url)).size > 100, 'ai-catalog.json must be present');
+    assert.ok(Array.isArray(seo.creator.knowsAbout) && seo.creator.knowsAbout.length >= 3);
+    assert.equal(seo.organization.logo['@type'], 'ImageObject');
+    const { matchRedirect } = await import('../node_modules/vinext/dist/config/config-matchers.js');
+    const { default: nextConfig } = await vite.ssrLoadModule('/next.config.ts');
+    const redirects = await nextConfig.redirects();
+    const mkCtx = host => ({ headers: new Headers({ host }), cookies: {}, query: new URLSearchParams(), host });
+    assert.deepEqual(matchRedirect('/', redirects, mkCtx('www.leselaut.com')), { destination: 'https://leselaut.com/', permanent: true });
+    assert.deepEqual(matchRedirect('/stories/a1', redirects, mkCtx('www.leselaut.com')), { destination: 'https://leselaut.com/stories/a1', permanent: true });
+    assert.equal(matchRedirect('/', redirects, mkCtx('leselaut.com')), null);
   } finally { await vite.close(); }
 });
 

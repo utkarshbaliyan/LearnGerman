@@ -10,7 +10,7 @@ import { useVocabularyProgress } from '@/app/hooks/use-vocabulary-progress';
 import { useStoryProgress } from '@/app/hooks/use-story-progress';
 import { useTranslationMemory } from '@/app/hooks/use-translation-memory';
 import { localDay, recommendStory, type LearningPreferences, type LearningSession } from '@/app/lib/learning-state';
-import type { ReadingSummary } from '@/app/lib/reading-path';
+import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { getReadingContent } from '@/app/lib/reading-content';
 import { TRANSLATION_LEVELS, type TranslationRecord } from '@/app/lib/translation-practice';
 import { vocabularyCardKey, type VocabularyIdentity } from '@/app/lib/progress-sync';
@@ -35,7 +35,7 @@ function Setup({ preferences, onSave }: { preferences?: LearningPreferences; onS
   const [level, setLevel] = useState(preferences?.level ?? 'A1'), [goal, setGoal] = useState(preferences?.goal ?? 'everyday'), [minutes, setMinutes] = useState(preferences?.minutes ?? 15);
   return <form className="learning-setup" onSubmit={e => { e.preventDefault(); onSave({ level, goal, minutes, updatedAt: Date.now() }); }}><h2>{preferences ? 'Your session preferences' : 'Make German part of your day'}</h2><p>Choose a starting level. You can change it as you find what feels useful.</p><div className="learning-setup-fields"><label>Your level<select value={level} onChange={e => setLevel(e.target.value as typeof level)}>{TRANSLATION_LEVELS.map(l => <option key={l}>{l}</option>)}</select></label><label>Your goal<select value={goal} onChange={e => setGoal(e.target.value as typeof goal)}><option value="everyday">Everyday life</option><option value="work">Work & professional life</option><option value="study">Study & learning</option></select></label><label>Available time<select value={minutes} onChange={e => setMinutes(Number(e.target.value) as typeof minutes)}>{[10, 15, 20].map(m => <option key={m} value={m}>{m} minutes</option>)}</select></label></div><Button type="submit">{preferences ? 'Save preferences' : 'Save and get started'}</Button></form>;
 }
-export function TodayDashboard({ stories, grammarLessons, initialReview = false, preview }: { preview?: StoryPreviewData; stories: ReadingSummary[]; grammarLessons: HomeGrammarLesson[]; initialReview?: boolean }) {
+export function TodayDashboard({ stories, grammarLessons, initialReview = false, preview }: { preview?: StoryPreviewData; stories: HomeStorySummary[]; grammarLessons: HomeGrammarLesson[]; initialReview?: boolean }) {
   const { progress, hydrated, update, storageError } = useLearningProgress(), { progress: vocabulary, hydrated: vocabReady, storageError: vocabularyError } = useVocabularyProgress(), { progress: storyProgress, completedIds, hydrated: storiesReady, storageError: storyError } = useStoryProgress();
   const reviewWords = useReviewWords(vocabulary, hydrated && vocabReady && !storageError && !vocabularyError);
   useEffect(() => {

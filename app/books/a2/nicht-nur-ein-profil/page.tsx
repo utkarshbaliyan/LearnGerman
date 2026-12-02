@@ -10,7 +10,7 @@ import { BOOK_CATALOG, bookStructuredData } from '@/app/lib/book-catalog';
 
 const info = BOOK_CATALOG[1];
 
-export const metadata = pageMetadata('Nicht nur ein Profil — A2 German Book', info.synopsis, A2_BOOK_PATH);
+export const metadata = pageMetadata('Nicht nur ein Profil — A2 German Book', info.metaDescription, A2_BOOK_PATH);
 
 export default function A2BookContents() {
   return <div className="site-shell"><SiteHeader active="books" /><main className="book-reader book-reader--contents">
@@ -27,6 +27,13 @@ export default function A2BookContents() {
         <nav className="book-chapters" aria-label="Book contents"><h2>Contents</h2><ol>{A2_BOOK_CHAPTERS.map(chapter => <li className="book-chapter-item" key={chapter.number}>
           <Link href={`${A2_BOOK_PATH}/${chapter.pages[0].number}`}><span>Chapter {chapter.number}</span><strong lang="de">{chapter.title}</strong><ArrowRight size={17} /></Link>
         </li>)}</ol></nav>
+        <section className="discovery-guide" aria-labelledby="about-a2-book">
+          <h2 id="about-a2-book">About this A2 German graded novel</h2>
+          <p>{info.readerGuide.audience}</p>
+          <p>{info.readerGuide.howToRead}</p>
+          <p>{info.readerGuide.languageFocus}</p>
+          <p>Pair this reader with our <Link href="/stories/a2">A2 German short stories</Link> and <Link href="/vocabulary/a2">A2 German vocabulary list</Link> to reinforce new words.</p>
+        </section>
       </section>
     </div>
   </main></div>;

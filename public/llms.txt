@@ -1,0 +1,29 @@
+# LeseLaut
+
+> Free self-study German platform with 654 A1–B2 German stories with audio and English translations, 3 graded 200-page German novels (A1–B1), 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards.
+
+## Core Learning Paths
+
+- [Home](https://leselaut.com/): Interactive German story preview and study overview
+- [German Stories (A1–B2)](https://leselaut.com/stories): 654 free German stories with narration, English translations, and quizzes
+- [A1 German Stories](https://leselaut.com/stories/a1): Beginner German reading practice with audio
+- [A2 German Stories](https://leselaut.com/stories/a2): Elementary German reading practice with audio
+- [B1 German Stories](https://leselaut.com/stories/b1): Intermediate German reading practice with audio
+- [B2 German Stories](https://leselaut.com/stories/b2): Upper-intermediate German reading practice with audio
+- [Graded German Books (A1–B1)](https://leselaut.com/books): Three 200-page German readers with audio and tap-to-save vocabulary
+- [German Grammar Practice (A1–C1)](https://leselaut.com/grammar): 144 interactive grammar lessons across A1–C1
+- [All Grammar Lessons](https://leselaut.com/grammar/lessons): Index of canonical A1–C1 grammar lesson guides
+- [German Grammar Reference](https://leselaut.com/grammar/reference): Structured grammar reference and source attribution
+- [German Case Cheat Sheets](https://leselaut.com/grammar/cheat-sheets): Quick tables for Nominative, Accusative, Dative, and Genitive
+- [German Vocabulary Practice (A1–C1)](https://leselaut.com/vocabulary): Free flashcards and CEFR word lists
+- [A1 German Vocabulary List](https://leselaut.com/vocabulary/a1): 917 A1 German words with der/die/das and English meanings
+- [A2 German Vocabulary List](https://leselaut.com/vocabulary/a2): 1,079 A2 German words with der/die/das and English meanings
+- [B1 German Vocabulary List](https://leselaut.com/vocabulary/b1): 2,148 B1 German words with der/die/das and English meanings
+- [Self-Study German Course](https://leselaut.com/course): Structured daily path combining stories, grammar, and review
+
+## Optional
+
+- [About LeseLaut](https://leselaut.com/about): Creator and platform overview
+- [Vocabulary Sources](https://leselaut.com/vocabulary/sources): Dictionary sources and CEFR level guidance
+- [Help & Contact](https://leselaut.com/support): Support and content correction reporting
+- [Privacy Policy](https://leselaut.com/privacy): Data handling and privacy commitments

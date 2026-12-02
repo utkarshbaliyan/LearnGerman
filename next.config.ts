@@ -4,6 +4,14 @@ import securityHeaders from './deploy/security-headers.json';
 const nextConfig: NextConfig = {
   ...(process.env.LESELAUT_BUILD_TARGET === 'aws' ? { output: 'standalone' as const } : {}),
   poweredByHeader: false,
+  async redirects() {
+    const wwwHost = [{ type: 'host' as const, value: 'www.leselaut.com' }];
+    // Keep both / and /:path* rules to match Vinext's path matcher behavior.
+    return [
+      { source: '/', has: wwwHost, destination: 'https://leselaut.com/', permanent: true },
+      { source: '/:path*', has: wwwHost, destination: 'https://leselaut.com/:path*', permanent: true },
+    ];
+  },
   async headers() {
     // Local dev runs on plain http://localhost: Safari would upgrade every asset to https and the page loads
     // without CSS/JS, so drop the HTTPS-only parts there. Production headers are unchanged.
