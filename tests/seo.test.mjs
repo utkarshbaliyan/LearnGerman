@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { createServer } from 'vite';
 import { template as awsStack } from '../deploy/aws/stack.mjs';
@@ -67,7 +67,21 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     assert.ok(seo.clampDescription('A '.repeat(120)).length <= 155);
     assert.ok(statSync(new URL('../public/llms.txt', import.meta.url)).size > 200, 'public/llms.txt must be present');
     assert.ok(statSync(new URL('../public/llms-full.txt', import.meta.url)).size > 500, 'public/llms-full.txt must be present');
-    assert.ok(statSync(new URL('../public/.well-known/ai-catalog.json', import.meta.url)).size > 100, 'ai-catalog.json must be present');
+    const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+    const llmsFullTxt = readFileSync(new URL('../public/llms-full.txt', import.meta.url), 'utf8');
+    for (const requiredUrl of ['https://leselaut.com/video-course', 'https://leselaut.com/stories', 'https://leselaut.com/books', 'https://leselaut.com/grammar', 'https://leselaut.com/vocabulary']) {
+      assert.ok(llmsTxt.includes(requiredUrl), `llms.txt includes ${requiredUrl}`);
+      assert.ok(llmsFullTxt.includes(requiredUrl), `llms-full.txt includes ${requiredUrl}`);
+    }
+    const aiCatalogRaw = readFileSync(new URL('../public/.well-known/ai-catalog.json', import.meta.url), 'utf8');
+    assert.ok(aiCatalogRaw.length > 100, 'ai-catalog.json must be present');
+    assert.doesNotMatch(aiCatalogRaw, /\bTODO\b/i, 'ai-catalog.json must not contain TODO placeholders');
+    const aiCatalog = JSON.parse(aiCatalogRaw);
+    assert.ok(Array.isArray(aiCatalog.entries) && aiCatalog.entries.length >= 3, 'ai-catalog.json must list core entries');
+    for (const entry of aiCatalog.entries) {
+      assert.match(entry.url, /^https:\/\/leselaut\.com\//, `valid catalog URL: ${entry.url}`);
+      assert.ok(Array.isArray(entry.representativeQueries) && entry.representativeQueries.length >= 2, `representativeQueries for ${entry.identifier}`);
+    }
     assert.ok(Array.isArray(seo.creator.knowsAbout) && seo.creator.knowsAbout.length >= 3);
     assert.equal(seo.organization.logo['@type'], 'ImageObject');
     const { matchRedirect } = await import('../node_modules/vinext/dist/config/config-matchers.js');

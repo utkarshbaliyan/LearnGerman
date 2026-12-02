@@ -7,8 +7,8 @@
       "type": "text/markdown",
       "url": "https://leselaut.com/llms.txt",
       "representativeQueries": [
-        "TODO: a question LeseLaut Learning Catalog answers",
-        "TODO: a second question LeseLaut Learning Catalog answers"
+        "Where can I find free A1 to B2 German short stories with audio and English translations?",
+        "What free graded German books, grammar lessons, and vocabulary lists does LeseLaut offer?"
       ]
     },
     {
@@ -17,8 +17,8 @@
       "type": "text/markdown",
       "url": "https://leselaut.com/llms-full.txt",
       "representativeQueries": [
-        "TODO: a question LeseLaut Full Catalog Reference answers",
-        "TODO: a second question LeseLaut Full Catalog Reference answers"
+        "How does LeseLaut structure its CEFR A1 to C1 German self-study platform and video course?",
+        "Which 200-page German graded novels, grammar references, and FSRS vocabulary decks are available on LeseLaut?"
       ]
     },
     {
@@ -27,8 +27,8 @@
       "type": "application/xml",
       "url": "https://leselaut.com/sitemap.xml",
       "representativeQueries": [
-        "TODO: a question LeseLaut XML Sitemap answers",
-        "TODO: a second question LeseLaut XML Sitemap answers"
+        "List all canonical German story, graded book, grammar lesson, and video course URLs on leselaut.com",
+        "Find canonical indexable pages for LeseLaut German lessons and reading practice"
       ]
     }
   ]

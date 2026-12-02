@@ -265,7 +265,7 @@ export async function runSiteHealthCheck(base, {
     return 'stories (A1/B2), reception, and vocabulary audio verified';
   });
 
-  await check('SEO metadata, sitemap, robots & redirects', async () => {
+  await check('SEO metadata, sitemap, robots, AI discovery & redirects', async () => {
     const robots = await get('/robots.txt');
     assert.equal(robots.status, 200);
     assert.match(await robots.text(), /Sitemap:\s+https:\/\/leselaut\.com\/sitemap\.xml/);
@@ -277,6 +277,30 @@ export async function runSiteHealthCheck(base, {
     const locs = [...xml.matchAll(/<loc>/g)].length;
     assert.ok(locs > 700, `sitemap has >700 URLs (got ${locs})`);
     assert.doesNotMatch(xml, /<loc>[^<]*(?:account|auth\/|cloudfront|\?)/, 'no private URLs in sitemap');
+    for (const book of BOOK_ROUTES) {
+      assert.ok(xml.includes(`<loc>https://leselaut.com${book.base}</loc>`), `sitemap includes ${book.base}`);
+    }
+
+    const llms = await get('/llms.txt');
+    assert.equal(llms.status, 200, '/llms.txt');
+    const llmsText = await llms.text();
+    assert.match(llmsText, /LeseLaut/);
+    assert.match(llmsText, /https:\/\/leselaut\.com\/video-course/);
+
+    const llmsFull = await get('/llms-full.txt');
+    assert.equal(llmsFull.status, 200, '/llms-full.txt');
+    assert.match(await llmsFull.text(), /LeseLaut/);
+
+    const aiCatalogRes = await get('/.well-known/ai-catalog.json');
+    assert.equal(aiCatalogRes.status, 200, '/.well-known/ai-catalog.json');
+    const aiCatalogRaw = await aiCatalogRes.text();
+    assert.doesNotMatch(aiCatalogRaw, /\bTODO\b/i, 'ai-catalog.json must have no TODO placeholders');
+    const aiCatalog = JSON.parse(aiCatalogRaw);
+    assert.ok(Array.isArray(aiCatalog.entries) && aiCatalog.entries.length >= 3, 'ai-catalog.json entries');
+
+    const grammarRefRes = await get('/grammar/reference');
+    assert.equal(grammarRefRes.status, 200);
+    assert.doesNotMatch(await grammarRefRes.text(), /href="\/grammar\?lesson=/, 'grammar reference uses canonical lesson links');
 
     const bookPageRes = await get('/books/a1/der-schluessel-im-blauen-korb/1');
     assert.match(await bookPageRes.text(), /<meta name="robots" content="noindex, follow"/, 'book page stays noindex');
@@ -290,7 +314,14 @@ export async function runSiteHealthCheck(base, {
       assert.equal(new URL(redir.headers.get('location') ?? '', origin).pathname, to, `${from} -> ${to}`);
       await redir.body?.cancel();
     }
-    return `sitemap (${locs} URLs), robots, noindex & redirects verified`;
+
+    if (origin === 'https://leselaut.com') {
+      const www = await request('https://www.leselaut.com/', { redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
+      assert.ok([301, 308].includes(www.status), `www root redirects permanently (got ${www.status})`);
+      assert.equal(www.headers.get('location'), 'https://leselaut.com/', 'www redirects to apex');
+      await www.body?.cancel();
+    }
+    return `sitemap (${locs} URLs), robots, llms.txt, ai-catalog, canonical links & redirects verified`;
   });
 
   const passed = results.filter(r => r.ok).length;
