@@ -1,0 +1,1549 @@
+{
+ "episode": 8,
+ "blocks": [
+  {
+   "id": "words",
+   "title": "Words",
+   "intro": "Learn the bakery, market and taste words with the flashcards, then use them. Got one wrong? Rewatch the part of the video where Frau Weber teaches it.",
+   "flashcards": true,
+   "sections": [
+    {
+     "id": "listen-pick",
+     "title": "Listen and pick",
+     "instructions": "Press play. Which word does Frau Weber say?",
+     "at": "0:54",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Bäckerei",
+        "die Brezel",
+        "die Butter"
+       ],
+       "answer": "die Bäckerei",
+       "audio": {
+        "who": "T",
+        "text": "die Bäckerei"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "das Brötchen",
+        "das Brot",
+        "das Obst"
+       ],
+       "answer": "das Brötchen",
+       "audio": {
+        "who": "T",
+        "text": "das Brötchen"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Brezel",
+        "die Birne",
+        "die Zwiebel"
+       ],
+       "answer": "die Brezel",
+       "audio": {
+        "who": "T",
+        "text": "die Brezel"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Butter",
+        "bitter",
+        "die Birne"
+       ],
+       "answer": "die Butter",
+       "audio": {
+        "who": "T",
+        "text": "die Butter"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "der Kuchen",
+        "der Kaffee",
+        "der Hunger"
+       ],
+       "answer": "der Kuchen",
+       "audio": {
+        "who": "T",
+        "text": "der Kuchen"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Erdbeere",
+        "die Birne",
+        "die Bäckerei"
+       ],
+       "answer": "die Erdbeere",
+       "audio": {
+        "who": "T",
+        "text": "die Erdbeere"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Zwiebel",
+        "die Brezel",
+        "die Butter"
+       ],
+       "answer": "die Zwiebel",
+       "audio": {
+        "who": "T",
+        "text": "die Zwiebel"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "bitter",
+        "die Butter",
+        "lecker"
+       ],
+       "answer": "bitter",
+       "audio": {
+        "who": "T",
+        "text": "bitter"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bakery-vocab",
+     "title": "Bakery, meals & taste",
+     "instructions": "Pick the right German word for each food, meal or everyday phrase.",
+     "at": "2:00",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Morning meal (often rolls with butter): das ___",
+       "options": [
+        "Frühstück",
+        "Mittagessen",
+        "Abendessen"
+       ],
+       "answer": "Frühstück"
+      },
+      {
+       "type": "choice",
+       "prompt": "Midday meal: das ___",
+       "options": [
+        "Mittagessen",
+        "Frühstück",
+        "Abendessen"
+       ],
+       "answer": "Mittagessen"
+      },
+      {
+       "type": "choice",
+       "prompt": "Evening meal: das ___",
+       "options": [
+        "Abendessen",
+        "Frühstück",
+        "Mittagessen"
+       ],
+       "answer": "Abendessen"
+      },
+      {
+       "type": "choice",
+       "prompt": "One slice of cake: ein ___ Kuchen",
+       "options": [
+        "Stück",
+        "Gramm",
+        "Brot"
+       ],
+       "answer": "Stück"
+      },
+      {
+       "type": "choice",
+       "prompt": "You want something to drink — Ich habe ___.",
+       "options": [
+        "Durst",
+        "Hunger",
+        "Kuchen"
+       ],
+       "answer": "Durst"
+      },
+      {
+       "type": "choice",
+       "prompt": "You want something to eat — Ich habe ___.",
+       "options": [
+        "Hunger",
+        "Durst",
+        "Tee"
+       ],
+       "answer": "Hunger"
+      },
+      {
+       "type": "choice",
+       "prompt": "Coffee with no milk: Kaffee ___ Milch",
+       "options": [
+        "ohne",
+        "für",
+        "nur"
+       ],
+       "answer": "ohne"
+      },
+      {
+       "type": "choice",
+       "prompt": "The cake tastes great! — Der Kuchen ___ lecker!",
+       "options": [
+        "schmeckt",
+        "riecht",
+        "trinkt"
+       ],
+       "answer": "schmeckt"
+      }
+     ]
+    },
+    {
+     "id": "taste-match",
+     "title": "Match the pairs",
+     "instructions": "Tap a German card on the left, then its English meaning on the right.",
+     "at": "2:51",
+     "items": [
+      {
+       "type": "match",
+       "prompt": "Taste, hunger & bakery words",
+       "pairs": [
+        [
+         "der Hunger",
+         "hunger"
+        ],
+        [
+         "der Durst",
+         "thirst"
+        ],
+        [
+         "süß",
+         "sweet"
+        ],
+        [
+         "salzig",
+         "salty"
+        ],
+        [
+         "lecker",
+         "tasty"
+        ],
+        [
+         "frisch",
+         "fresh"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ich-ach",
+     "title": "Sort · ach-Laut vs ich-Laut",
+     "instructions": "After a, o, u → back of the throat (ach). After i, e, ä, ö, ü → soft and forward (ich).",
+     "at": "4:13",
+     "items": [
+      {
+       "type": "sort",
+       "prompt": "Sort each ch-word by its sound:",
+       "buckets": [
+        {
+         "id": "ach",
+         "label": "ach (back: a, o, u)",
+         "tone": "butter"
+        },
+        {
+         "id": "ich",
+         "label": "ich (soft: i, e, ö)",
+         "tone": "sky"
+        }
+       ],
+       "cards": [
+        {
+         "text": "Kuchen",
+         "bucket": "ach",
+         "note": "ch after u"
+        },
+        {
+         "text": "noch",
+         "bucket": "ach",
+         "note": "ch after o"
+        },
+        {
+         "text": "auch",
+         "bucket": "ach",
+         "note": "ch after au"
+        },
+        {
+         "text": "Brötchen",
+         "bucket": "ich",
+         "note": "suffix -chen"
+        },
+        {
+         "text": "riechen",
+         "bucket": "ich",
+         "note": "ch after ie"
+        },
+        {
+         "text": "nichts",
+         "bucket": "ich",
+         "note": "ch after i"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "articles",
+     "title": "Sort · der, die or das?",
+     "instructions": "Sort each bakery or market noun into its article bucket.",
+     "at": "0:54",
+     "items": [
+      {
+       "type": "sort",
+       "prompt": "Place every noun in the right bucket:",
+       "buckets": [
+        {
+         "id": "der",
+         "label": "der (→ keinen)",
+         "tone": "sky"
+        },
+        {
+         "id": "die",
+         "label": "die",
+         "tone": "peach"
+        },
+        {
+         "id": "das",
+         "label": "das",
+         "tone": "sage"
+        }
+       ],
+       "cards": [
+        {
+         "text": "Kuchen",
+         "bucket": "der",
+         "note": "cake"
+        },
+        {
+         "text": "Kaffee",
+         "bucket": "der",
+         "note": "coffee"
+        },
+        {
+         "text": "Tee",
+         "bucket": "der",
+         "note": "tea"
+        },
+        {
+         "text": "Bäckerei",
+         "bucket": "die",
+         "note": "bakery"
+        },
+        {
+         "text": "Brezel",
+         "bucket": "die",
+         "note": "pretzel"
+        },
+        {
+         "text": "Erdbeere",
+         "bucket": "die",
+         "note": "strawberry"
+        },
+        {
+         "text": "Brot",
+         "bucket": "das",
+         "note": "bread"
+        },
+        {
+         "text": "Brötchen",
+         "bucket": "das",
+         "note": "bread roll"
+        },
+        {
+         "text": "Obst",
+         "bucket": "das",
+         "note": "fruit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "recall",
+     "title": "Say it in German",
+     "instructions": "Type the German. Use the ä ö ü ß buttons if you need them.",
+     "at": "0:54",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "bakery (with article)",
+       "answer": "die Bäckerei"
+      },
+      {
+       "type": "type",
+       "prompt": "pretzel (with article)",
+       "answer": "die Brezel"
+      },
+      {
+       "type": "type",
+       "prompt": "cake (with article)",
+       "answer": "der Kuchen"
+      },
+      {
+       "type": "type",
+       "prompt": "bread roll (with article)",
+       "answer": "das Brötchen"
+      },
+      {
+       "type": "type",
+       "prompt": "onion (with article)",
+       "answer": "die Zwiebel"
+      },
+      {
+       "type": "type",
+       "prompt": "sweet",
+       "answer": "süß"
+      },
+      {
+       "type": "type",
+       "prompt": "tasty",
+       "answer": "lecker"
+      },
+      {
+       "type": "type",
+       "prompt": "fresh",
+       "answer": "frisch"
+      },
+      {
+       "type": "type",
+       "prompt": "without",
+       "answer": "ohne"
+      },
+      {
+       "type": "type",
+       "prompt": "nothing",
+       "answer": "nichts"
+      }
+     ]
+    },
+    {
+     "id": "bonus",
+     "title": "Bonus words · not in the video",
+     "instructions": "More German bakery and weekly-market words. Learn them with the bonus flashcards above.",
+     "bonus": true,
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "The person who bakes your bread: der ___",
+       "options": [
+        "Bäcker",
+        "Wochenmarkt",
+        "Kuchen"
+       ],
+       "answer": "Bäcker",
+       "note": "baker"
+      },
+      {
+       "type": "choice",
+       "prompt": "Dark, hearty wholemeal bread: das ___",
+       "options": [
+        "Vollkornbrot",
+        "Croissant",
+        "Gebäck"
+       ],
+       "answer": "Vollkornbrot",
+       "note": "wholemeal bread"
+      },
+      {
+       "type": "choice",
+       "prompt": "Outdoor market for fresh fruit & veg: der ___",
+       "options": [
+        "Wochenmarkt",
+        "Bäcker",
+        "Hunger"
+       ],
+       "answer": "Wochenmarkt",
+       "note": "weekly market"
+      },
+      {
+       "type": "choice",
+       "prompt": "Southern German & Munich word for Brötchen: die ___",
+       "options": [
+        "Semmel",
+        "Tüte",
+        "Kirsche"
+       ],
+       "answer": "Semmel",
+       "note": "bread roll (South Germany)"
+      },
+      {
+       "type": "choice",
+       "prompt": "Long green salad vegetable: die ___",
+       "options": [
+        "Gurke",
+        "Kirsche",
+        "Birne"
+       ],
+       "answer": "Gurke",
+       "note": "cucumber"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ordering coffee to go (not sitting inside): ___",
+       "options": [
+        "zum Mitnehmen",
+        "Guten Appetit!",
+        "ohne"
+       ],
+       "answer": "zum Mitnehmen",
+       "note": "to take away"
+      },
+      {
+       "type": "choice",
+       "prompt": "Paper bag for your bread rolls: die ___",
+       "options": [
+        "Tüte",
+        "Semmel",
+        "Paprika"
+       ],
+       "answer": "Tüte",
+       "note": "bag"
+      },
+      {
+       "type": "choice",
+       "prompt": "What you wish someone before a meal: ___",
+       "options": [
+        "Guten Appetit!",
+        "zum Mitnehmen",
+        "Sonst noch etwas?"
+       ],
+       "answer": "Guten Appetit!",
+       "note": "Enjoy your meal!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grammar",
+   "title": "Grammar",
+   "intro": "Order politely with möchten / ich hätte gern · Say general likes with mögen (ich mag, er mag) · Negate nouns with kein / keinen, verbs & adjectives with nicht · Answer negative questions with Doch!",
+   "sections": [
+    {
+     "id": "nicht-vs-kein",
+     "title": "Sort · nicht vs kein / keinen",
+     "instructions": "Negate nouns with kein / keine / keinen (masculine Akk.). Negate verbs, adjectives and gern with nicht.",
+     "at": "6:02",
+     "items": [
+      {
+       "type": "sort",
+       "prompt": "Sort each phrase into the right negation bucket:",
+       "buckets": [
+        {
+         "id": "kein",
+         "label": "kein / keine / keinen (Nouns)",
+         "tone": "lilac"
+        },
+        {
+         "id": "nicht",
+         "label": "nicht (Verbs, Adj. & gern)",
+         "tone": "butter"
+        }
+       ],
+       "cards": [
+        {
+         "text": "___ Fisch (Ich mag …)",
+         "bucket": "kein",
+         "note": "keinen Fisch"
+        },
+        {
+         "text": "___ Zwiebeln (Ich mag …)",
+         "bucket": "kein",
+         "note": "keine Zwiebeln"
+        },
+        {
+         "text": "___ Kaffee (Er trinkt …)",
+         "bucket": "kein",
+         "note": "keinen Kaffee"
+        },
+        {
+         "text": "___ Obst (Sie isst …)",
+         "bucket": "kein",
+         "note": "kein Obst"
+        },
+        {
+         "text": "___ gern Kaffee (Ich trinke …)",
+         "bucket": "nicht",
+         "note": "nicht gern"
+        },
+        {
+         "text": "___ zu süß (Der Kuchen ist …)",
+         "bucket": "nicht",
+         "note": "adjective"
+        },
+        {
+         "text": "___ bitter (Der Tee ist …)",
+         "bucket": "nicht",
+         "note": "adjective"
+        },
+        {
+         "text": "___ teuer (Das Brot ist …)",
+         "bucket": "nicht",
+         "note": "adjective"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "moechten-moegen-gap",
+     "title": "möchten, hätte gern, mögen & Doch!",
+     "instructions": "Complete each sentence with the right verb form or reply.",
+     "at": "4:53",
+     "items": [
+      {
+       "type": "gap",
+       "before": "Ich",
+       "after": "gern zwei Brötchen.",
+       "answer": [
+        "hätte",
+        "möchte"
+       ],
+       "hint": "hätte / möchte"
+      },
+      {
+       "type": "gap",
+       "before": "Ich",
+       "after": "keinen Fisch.",
+       "answer": "mag",
+       "hint": "mögen"
+      },
+      {
+       "type": "gap",
+       "before": "Was",
+       "after": "Sie?",
+       "answer": "möchten",
+       "hint": "möchten (Sie)"
+      },
+      {
+       "type": "gap",
+       "before": "Er",
+       "after": "keine Zwiebeln.",
+       "answer": "mag",
+       "hint": "mögen (er)"
+      },
+      {
+       "type": "gap",
+       "before": "Du",
+       "after": "eine Brezel, oder?",
+       "answer": "möchtest",
+       "hint": "möchten (du)"
+      },
+      {
+       "type": "gap",
+       "before": "Wir",
+       "after": "frisches Brot sehr gern.",
+       "answer": "mögen",
+       "hint": "mögen (wir)"
+      },
+      {
+       "type": "gap",
+       "before": "Ich trinke",
+       "after": "gern Kaffee.",
+       "answer": "nicht",
+       "hint": "nicht / kein"
+      },
+      {
+       "type": "gap",
+       "before": "Trinkst du keinen Tee? –",
+       "after": "!",
+       "answer": "Doch",
+       "hint": "Yes, I do!"
+      }
+     ]
+    },
+    {
+     "id": "choose-grammar",
+     "title": "Pick the right German",
+     "instructions": "Check möchten vs mögen, nicht vs kein/keinen, and Doch!",
+     "at": "6:02",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "I don't like fish. (der Fisch)",
+       "options": [
+        "Ich mag keinen Fisch.",
+        "Ich mag nicht Fisch.",
+        "Ich mag kein Fisch."
+       ],
+       "answer": "Ich mag keinen Fisch.",
+       "note": "Noun + masculine Akkusativ → keinen."
+      },
+      {
+       "type": "choice",
+       "prompt": "I don't like drinking coffee.",
+       "options": [
+        "Ich trinke nicht gern Kaffee.",
+        "Ich trinke kein gern Kaffee.",
+        "Ich trinke keinen gern Kaffee."
+       ],
+       "answer": "Ich trinke nicht gern Kaffee.",
+       "note": "Negating gern / a verb always uses nicht."
+      },
+      {
+       "type": "choice",
+       "prompt": "Trinkst du keinen Kaffee? (You actually DO drink coffee!)",
+       "options": [
+        "Doch!",
+        "Ja!",
+        "Nichts!"
+       ],
+       "answer": "Doch!",
+       "note": "To contradict a negative question, German uses Doch!"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ordering politely at the bakery: I'd like a pretzel, please. (die Brezel)",
+       "options": [
+        "Ich hätte gern eine Brezel, bitte.",
+        "Ich hätte gern ein Brezel, bitte.",
+        "Ich mag eine Brezel, bitte."
+       ],
+       "answer": "Ich hätte gern eine Brezel, bitte."
+      },
+      {
+       "type": "choice",
+       "prompt": "The cake isn't too sweet.",
+       "options": [
+        "Der Kuchen ist nicht zu süß.",
+        "Der Kuchen ist kein zu süß.",
+        "Der Kuchen ist keinen zu süß."
+       ],
+       "answer": "Der Kuchen ist nicht zu süß."
+      },
+      {
+       "type": "choice",
+       "prompt": "The baker asks: Sonst noch etwas? You don't want anything else:",
+       "options": [
+        "Nein, danke. Das ist alles.",
+        "Doch! Das ist nichts.",
+        "Ich habe keinen Durst."
+       ],
+       "answer": "Nein, danke. Das ist alles."
+      }
+     ]
+    },
+    {
+     "id": "talk",
+     "title": "Order & respond",
+     "instructions": "Write the natural German sentence for each situation.",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "Order politely from him: I'd like two rolls. (hätte gern)",
+       "answer": "Ich hätte gern zwei Brötchen.",
+       "image": "oezdemir"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell him politely: No thanks. That's all.",
+       "answer": "Nein, danke. Das ist alles.",
+       "image": "oezdemir"
+      },
+      {
+       "type": "type",
+       "prompt": "Ask the customer politely: Anything else?",
+       "answer": "Sonst noch etwas?",
+       "image": "schulz"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell him: I don't like onions. (die Zwiebeln)",
+       "answer": "Ich mag keine Zwiebeln.",
+       "image": "arjun"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell her: I don't like fish. (der Fisch)",
+       "answer": "Ich mag keinen Fisch.",
+       "image": "amara"
+      },
+      {
+       "type": "type",
+       "prompt": "He asks: Trinkst du keinen Kaffee? Answer: Yes, I do! (1 word)",
+       "answer": [
+        "Doch!",
+        "Doch"
+       ],
+       "image": "mateo"
+      }
+     ]
+    },
+    {
+     "id": "fix",
+     "title": "Fix the sentence",
+     "instructions": "Each sentence has one mistake. Write the correct sentence.",
+     "at": "6:54",
+     "items": [
+      {
+       "type": "fix",
+       "wrong": "Ich mag nicht Fisch.",
+       "answer": "Ich mag keinen Fisch."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich möchte ein Brezel.",
+       "answer": "Ich möchte eine Brezel."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich trinke kein gern Tee.",
+       "answer": "Ich trinke nicht gern Tee."
+      },
+      {
+       "type": "fix",
+       "wrong": "Er mag kein Kaffee.",
+       "answer": "Er mag keinen Kaffee."
+      },
+      {
+       "type": "fix",
+       "wrong": "Magst du kein Obst? – Ja!",
+       "answer": "Magst du kein Obst? – Doch!"
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich magt keine Zwiebeln.",
+       "answer": "Ich mag keine Zwiebeln."
+      },
+      {
+       "type": "fix",
+       "wrong": "Der Kuchen ist kein zu süß.",
+       "answer": "Der Kuchen ist nicht zu süß."
+      }
+     ]
+    },
+    {
+     "id": "order",
+     "title": "Build the sentence",
+     "instructions": "Tap the words in the right order.",
+     "at": "7:44",
+     "items": [
+      {
+       "type": "order",
+       "tokens": [
+        "zwei Brötchen",
+        "hätte gern",
+        "Ich"
+       ],
+       "answer": "Ich hätte gern zwei Brötchen.",
+       "en": "I'd like two bread rolls."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "noch",
+        "Sonst",
+        "etwas"
+       ],
+       "answer": "Sonst noch etwas?",
+       "en": "Anything else?"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "ist",
+        "Das",
+        "Nein, danke.",
+        "alles"
+       ],
+       "answer": "Nein, danke. Das ist alles.",
+       "en": "No thanks. That's all."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "keine",
+        "Ich",
+        "Zwiebeln",
+        "mag"
+       ],
+       "answer": "Ich mag keine Zwiebeln.",
+       "en": "I don't like onions."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "keinen Kaffee",
+        "du",
+        "Trinkst"
+       ],
+       "answer": "Trinkst du keinen Kaffee?",
+       "en": "Don't you drink coffee?"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "nicht gern",
+        "trinke",
+        "Ich",
+        "Kaffee"
+       ],
+       "answer": "Ich trinke nicht gern Kaffee.",
+       "en": "I don't like drinking coffee."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "title": "Exam skills",
+   "intro": "In Speaking Part 3 of the A1 exam, you draw a picture card and make a polite request (Ich hätte gern … / Kann ich bitte … haben?). Practise listening, reading a menu, ordering, and speaking!",
+   "sections": [
+    {
+     "id": "hoeren",
+     "title": "Hören · Listening (At the bakery & market)",
+     "instructions": "Read the question first, then play the clip. You can play it twice, like in the exam.",
+     "at": "8:43",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "What does the customer order?",
+       "options": [
+        "2 bread rolls and 1 pretzel",
+        "1 bread roll and 2 pretzels",
+        "2 pieces of cake"
+       ],
+       "answer": "2 bread rolls and 1 pretzel",
+       "audio": {
+        "who": "N",
+        "text": "Guten Morgen! Ich hätte gern zwei Brötchen und eine Brezel, bitte."
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "How is the cake?",
+       "options": [
+        "fresh and not too sweet",
+        "bitter and salty",
+        "very sweet and expensive"
+       ],
+       "answer": "fresh and not too sweet",
+       "audio": {
+        "who": "O",
+        "text": "Nein, er ist ganz frisch und nicht zu süß!"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "Does she want coffee?",
+       "options": [
+        "No — she doesn't like drinking coffee",
+        "Yes — coffee without milk",
+        "Yes — two coffees"
+       ],
+       "answer": "No — she doesn't like drinking coffee",
+       "audio": {
+        "who": "N",
+        "text": "Wunderbar! Und keinen Kaffee — ich trinke nicht gern Kaffee."
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "How much is the bakery order?",
+       "options": [
+        "6,20 €",
+        "2,60 €",
+        "16,20 €"
+       ],
+       "answer": "6,20 €",
+       "audio": {
+        "who": "O",
+        "text": "Sehr gut! Das macht sechs Euro zwanzig."
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "How much would two kilos of strawberries cost?",
+       "options": [
+        "16,00 €",
+        "6,00 €",
+        "2,40 €"
+       ],
+       "answer": "16,00 €",
+       "audio": {
+        "who": "S",
+        "text": "Zwei Kilo Erdbeeren?! Das macht sechzehn Euro!"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "How many grams of strawberries does he actually want?",
+       "options": [
+        "200 grams",
+        "2 kilos",
+        "20 grams"
+       ],
+       "answer": "200 grams",
+       "audio": {
+        "who": "A",
+        "text": "Oh nein! Nicht zwei Kilo — zweihundert Gramm, bitte!"
+       }
+      }
+     ]
+    },
+    {
+     "id": "diktat",
+     "title": "Diktat · Write what you hear",
+     "instructions": "Play the clip and type the German sentence.",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Ich hätte gern zwei Brötchen.",
+       "audio": {
+        "who": "T",
+        "text": "Ich hätte gern zwei Brötchen."
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Was möchten Sie?",
+       "audio": {
+        "who": "O",
+        "text": "Was möchten Sie?"
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Sonst noch etwas?",
+       "audio": {
+        "who": "T",
+        "text": "Sonst noch etwas?"
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Nein, danke. Das ist alles.",
+       "audio": {
+        "who": "T",
+        "text": "Nein, danke. Das ist alles."
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Ich mag keine Zwiebeln.",
+       "audio": {
+        "who": "T",
+        "text": "Ich mag keine Zwiebeln."
+       }
+      }
+     ]
+    },
+    {
+     "id": "roleplay",
+     "title": "Roleplay · Ordering at Bäckerei Özdemir",
+     "instructions": "Order breakfast from Herr Özdemir. Play each clip and pick the natural German reply.",
+     "at": "8:43",
+     "items": [
+      {
+       "type": "chat",
+       "title": "In der Bäckerei Özdemir",
+       "setting": "Saturday morning breakfast order",
+       "turns": [
+        {
+         "who": "O",
+         "text": "Guten Morgen! Was möchten Sie?",
+         "en": "Good morning! What would you like?",
+         "audio": {
+          "who": "O",
+          "text": "Guten Morgen! Was möchten Sie?"
+         },
+         "reply": {
+          "prompt": "Order politely: Two bread rolls and a pretzel, please.",
+          "options": [
+           "Guten Morgen! Ich hätte gern zwei Brötchen und eine Brezel, bitte.",
+           "Guten Morgen! Ich hätte gern zwei Brötchen und ein Brezel, bitte.",
+           "Guten Morgen! Ich mag zwei Brötchen und eine Brezel."
+          ],
+          "answer": "Guten Morgen! Ich hätte gern zwei Brötchen und eine Brezel, bitte.",
+          "note": "die Brezel → eine Brezel."
+         }
+        },
+        {
+         "who": "O",
+         "text": "Gern! Sonst noch etwas?",
+         "en": "Gladly! Anything else?",
+         "audio": {
+          "who": "O",
+          "text": "Gern! Sonst noch etwas?"
+         },
+         "reply": {
+          "prompt": "Ask for a piece of cake and ask if it is very sweet:",
+          "options": [
+           "Ja, ein Stück Kuchen, bitte. Ist der Kuchen sehr süß?",
+           "Ja, einen Stück Kuchen, bitte. Ist der Kuchen sehr süß?",
+           "Ja, ein Stück Kuchen. Hat der Kuchen sehr süß?"
+          ],
+          "answer": "Ja, ein Stück Kuchen, bitte. Ist der Kuchen sehr süß?"
+         }
+        },
+        {
+         "who": "O",
+         "text": "Nein, er ist ganz frisch und nicht zu süß! Trinken Sie auch keinen Tee?",
+         "en": "No, it's completely fresh and not too sweet! Don't you drink tea either?",
+         "audio": {
+          "who": "O",
+          "text": "Trinken Sie auch keinen Tee?"
+         },
+         "reply": {
+          "prompt": "Contradict the negative question: Yes I do! I like tea a lot — but today that's all.",
+          "options": [
+           "Doch! Tee mag ich sehr! Aber heute nein, danke, das ist alles.",
+           "Ja! Tee mag ich nicht! Das ist alles.",
+           "Nein, ich trinke kein gern Tee."
+          ],
+          "answer": "Doch! Tee mag ich sehr! Aber heute nein, danke, das ist alles.",
+          "note": "Use Doch! to say 'Yes, I do!' after a negative question."
+         }
+        },
+        {
+         "who": "O",
+         "text": "Sehr gut! Das macht sechs Euro zwanzig. Wunderbar! Guten Appetit!",
+         "en": "Very good! That's six euros twenty. Wonderful! Enjoy your meal!",
+         "audio": {
+          "who": "O",
+          "text": "Sehr gut! Das macht sechs Euro zwanzig."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lesen",
+     "title": "Lesen · Reading a bakery menu",
+     "instructions": "Read the German bakery menu board. Richtig (true) or falsch (false)?",
+     "text": {
+      "style": "menu",
+      "meta": "BÄCKEREI & CAFÉ ÖZDEMIR · Täglich ab 6:30 Uhr",
+      "title": "Frühstückskarte · Alles frisch gebacken!",
+      "body": "Brötchen / Semmel ............. 0,65 €\nBrezel (salzig & frisch) ...... 1,20 €\nVollkornbrot (500 Gramm) ...... 3,40 €\nApfelkuchen (1 Stück) ......... 3,20 €\nKaffee (groß, auch ohne Milch)  3,10 €\nTee (schwarz oder grün) ....... 2,50 €\nFrühstück für zwei: 4 Brötchen, Butter, Käse, 2x Kaffee oder Tee — 14,90 €.\nAlle Getränke auch zum Mitnehmen!",
+      "glossary": [
+       [
+        "täglich",
+        "daily"
+       ],
+       [
+        "frisch gebacken",
+        "freshly baked"
+       ],
+       [
+        "schwarz / grün",
+        "black / green"
+       ],
+       [
+        "Getränke",
+        "drinks"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Eine Brezel kostet 1,20 Euro.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ein halbes Kilo (500 Gramm) Vollkornbrot kostet 3,40 Euro.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Es gibt keinen Kaffee ohne Milch.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Falsch",
+       "note": "Menu says: auch ohne Milch."
+      },
+      {
+       "type": "choice",
+       "prompt": "Ein Stück Apfelkuchen ist billiger als ein Tee.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Falsch",
+       "note": "Apfelkuchen = 3,20 €, Tee = 2,50 €."
+      },
+      {
+       "type": "choice",
+       "prompt": "Im Frühstück für zwei sind vier Brötchen und Butter.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Man kann Kaffee und Tee zum Mitnehmen kaufen.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      }
+     ]
+    },
+    {
+     "id": "schreiben-1",
+     "title": "Schreiben 1 · Fill in the bakery order slip",
+     "instructions": "Read the message from Yuki, then fill in the bakery pre-order card.",
+     "text": {
+      "style": "chat",
+      "meta": "Yuki · 07:30",
+      "title": "Vorbestellung für den Deutschkurs",
+      "body": "Guten Morgen! Ich bestelle Frühstück für unseren Kurs am Samstag:\nWir möchten 6 Brötchen, 2 Brezeln und 1 Stück Kuchen.\nDazu 1 Kaffee ohne Milch (zum Mitnehmen). Keine Zwiebeln, bitte!",
+      "glossary": [
+       [
+        "Vorbestellung",
+        "pre-order"
+       ],
+       [
+        "bestelle",
+        "order"
+       ],
+       [
+        "Dazu",
+        "In addition"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "type": "form",
+       "prompt": "Bäckerei-Bestellung",
+       "fields": [
+        {
+         "label": "Tag",
+         "answer": "Samstag"
+        },
+        {
+         "label": "Brötchen (Anzahl)",
+         "answer": "6"
+        },
+        {
+         "label": "Brezeln (Anzahl)",
+         "answer": "2"
+        },
+        {
+         "label": "Kaffee (mit / ohne Milch)",
+         "answer": "ohne Milch"
+        },
+        {
+         "label": "Hier essen oder zum Mitnehmen?",
+         "answer": "zum Mitnehmen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "schreiben-2",
+     "title": "Schreiben 2 · Your bakery order & tastes",
+     "instructions": "The checklist ticks itself while you write.",
+     "items": [
+      {
+       "type": "write",
+       "prompt": "Write 4–5 short German sentences about your bakery order and food tastes: order politely with Ich hätte gern or Ich möchte, name a food or drink, say one thing you don't like (using kein / keine / keinen or nicht gern), and use a taste word (süß, salzig, lecker, frisch or bitter).",
+       "checks": [
+        {
+         "label": "A polite order (Ich hätte gern … or Ich möchte …)",
+         "pattern": "\\b(hätte\\s+gern|haette\\s+gern|möchte|moechte)\\b"
+        },
+        {
+         "label": "A bakery, fruit or drink word (Brot, Brötchen, Brezel, Kuchen, Kaffee, Tee, Obst, Erdbeeren)",
+         "pattern": "\\b(brot|brötchen|broetchen|brezeln?|kuchen|kaffee|tee|obst|gemüse|gemuese|erdbeeren?|birnen?|zwiebeln?|butter)\\b"
+        },
+        {
+         "label": "A negation (kein / keine / keinen or nicht)",
+         "pattern": "\\b(keinen?|keine|nicht)\\b"
+        },
+        {
+         "label": "A taste or quality word (süß, salzig, lecker, frisch, bitter)",
+         "pattern": "\\b(süß|suess|süss|salzig|lecker|frisch|bitter)\\b"
+        }
+       ],
+       "warnings": [
+        {
+         "pattern": "\\bich\\s+mag\\s+nicht\\s+(fisch|kaffee|tee|käse|kaese|kuchen|brot|obst|gemüse|gemuese|zwiebeln?)\\b",
+         "message": "Before a noun, never use nicht — use kein / keine / keinen (e.g. Ich mag keinen Fisch / keine Zwiebeln)!"
+        },
+        {
+         "pattern": "\\bein\\s+brezel\\b",
+         "message": "Brezel is feminine (die Brezel) → eine Brezel!"
+        },
+        {
+         "pattern": "\\bkeinen?\\s+gern\\b",
+         "message": "Use nicht before gern: Ich trinke nicht gern Kaffee (never kein gern)!"
+        },
+        {
+         "pattern": "\\bich\\s+magt\\b",
+         "message": "ich mag has no -t ending! (ich mag, er/sie mag)"
+        }
+       ],
+       "model": "Guten Morgen! Ich hätte gern zwei Brötchen und eine Brezel, bitte. Der Kuchen sieht sehr frisch und lecker aus! Ich trinke gern Tee, aber ich trinke nicht gern Kaffee. Ich mag auch keinen Fisch."
+      }
+     ]
+    },
+    {
+     "id": "sprechen",
+     "title": "Sprechen · Speaking (Exam Part 3: Polite requests)",
+     "instructions": "Herr Özdemir serves you at the bakery. Record your answer, listen back, then compare with the model.",
+     "at": "11:59",
+     "items": [
+      {
+       "type": "speak",
+       "prompt": "Picture card: bread rolls (Brötchen). Make a polite request!",
+       "audio": {
+        "who": "O",
+        "text": "Guten Morgen! Was möchten Sie?"
+       },
+       "modelText": "Ich hätte gern zwei Brötchen, bitte!",
+       "model": {
+        "who": "N",
+        "text": "Ich hätte gern zwei Brötchen, bitte!"
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Say politely: No thanks, that's all.",
+       "audio": {
+        "who": "O",
+        "text": "Gern! Sonst noch etwas?"
+       },
+       "modelText": "Nein, danke. Das ist alles.",
+       "model": {
+        "who": "T",
+        "text": "Nein, danke. Das ist alles."
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Answer his negative question (say 'Yes, I do!' with Doch! or say you don't like coffee).",
+       "audio": {
+        "who": "O",
+        "text": "Trinkst du keinen Kaffee?"
+       },
+       "modelText": "Doch! / Nein, ich mag keinen Kaffee.",
+       "model": {
+        "who": "T",
+        "text": "Trinkst du keinen Kaffee? – Doch!"
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Name one food you don't like at all (use keinen / keine / kein).",
+       "audio": {
+        "who": "O",
+        "text": "Und was magst du gar nicht?"
+       },
+       "modelText": "Ich mag keine Zwiebeln. / Ich mag keinen Fisch.",
+       "model": {
+        "who": "T",
+        "text": "Ich mag keine Zwiebeln."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "Test",
+   "intro": "15 questions on the whole episode. 80 % passes Episode 8.",
+   "sections": [
+    {
+     "id": "checkpoint",
+     "title": "Episode 8 test",
+     "instructions": "No hints this time.",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Ich mag ___ Fisch. (der Fisch)",
+       "options": [
+        "keinen",
+        "nicht",
+        "kein"
+       ],
+       "answer": "keinen"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ich trinke ___ gern Kaffee.",
+       "options": [
+        "nicht",
+        "kein",
+        "keinen"
+       ],
+       "answer": "nicht"
+      },
+      {
+       "type": "choice",
+       "prompt": "Trinkst du keinen Tee? – ___! (Yes, I do!)",
+       "options": [
+        "Doch",
+        "Ja",
+        "Nichts"
+       ],
+       "answer": "Doch"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ich ___ gern zwei Brötchen, bitte.",
+       "options": [
+        "hätte",
+        "mag",
+        "bin"
+       ],
+       "answer": "hätte"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ich möchte ___ Brezel. (die Brezel)",
+       "options": [
+        "eine",
+        "ein",
+        "einen"
+       ],
+       "answer": "eine"
+      },
+      {
+       "type": "gap",
+       "before": "Er",
+       "after": "keine Zwiebeln.",
+       "answer": "mag"
+      },
+      {
+       "type": "type",
+       "prompt": "No thanks. That's all.",
+       "answer": "Nein, danke. Das ist alles."
+      },
+      {
+       "type": "choice",
+       "prompt": "___ Kuchen",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "answer": "der"
+      },
+      {
+       "type": "choice",
+       "prompt": "___ Brötchen",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "answer": "das"
+      },
+      {
+       "type": "choice",
+       "prompt": "___ Erdbeere",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "answer": "die"
+      },
+      {
+       "type": "choice",
+       "prompt": "Which word has the back-of-the-throat ach-sound?",
+       "options": [
+        "Kuchen",
+        "Brötchen",
+        "riechen"
+       ],
+       "answer": "Kuchen"
+      },
+      {
+       "type": "choice",
+       "prompt": "Der Kuchen ist ___ zu süß.",
+       "options": [
+        "nicht",
+        "kein",
+        "keinen"
+       ],
+       "answer": "nicht"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "noch",
+        "Sonst",
+        "etwas"
+       ],
+       "answer": "Sonst noch etwas?",
+       "en": "Anything else?"
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich mag nicht Fisch.",
+       "answer": "Ich mag keinen Fisch."
+      },
+      {
+       "type": "choice",
+       "prompt": "Listen to the baker: How much does the order cost?",
+       "options": [
+        "6,20 €",
+        "2,60 €",
+        "16,20 €"
+       ],
+       "answer": "6,20 €",
+       "audio": {
+        "who": "O",
+        "text": "Sehr gut! Das macht sechs Euro zwanzig."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

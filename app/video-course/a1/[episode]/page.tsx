@@ -3,9 +3,9 @@ import { ArrowDown, Download } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
-import { pageMetadata, breadcrumbs, absoluteUrl, organization } from '@/app/lib/seo';
+import { pageMetadata, breadcrumbs, clampDescription, absoluteUrl, organization } from '@/app/lib/seo';
 import { getReadingStory } from '@/app/lib/reading-path';
-import { A1_EPISODES, blocksFor, episodePath, getEpisode, hasFullPractice, isEpisodeIndexable, youtubeIdFor } from '@/app/video-course/course';
+import { A1_EPISODES, blocksFor, episodePath, episodeThumbnail, getEpisode, hasFullPractice, isEpisodeIndexable, youtubeIdFor } from '@/app/video-course/course';
 import { courseWords } from '@/app/video-course/course-vocab';
 import { LessonWords } from '@/app/video-course/lesson-words';
 import { VideoEmbed } from '@/app/video-course/video-embed';
@@ -26,8 +26,14 @@ export async function generateMetadata({ params }: Props) {
     : isEpisodeIndexable(e.n, VIDEO_COURSE_PUBLIC)
       ? undefined
       : { index: false, follow: true };
+  const thumb = episodeThumbnail(e.n);
   return {
-    ...pageMetadata(`A1 Episode ${e.n}: ${e.title} — German Video Lesson`, `${e.goal} Watch the A1 German video lesson, then practise the vocabulary and grammar (${e.grammarTitle}).`.slice(0, 165), episodePath(e.n)),
+    ...pageMetadata(
+      `A1 Episode ${e.n}: ${e.title} — German Video Lesson`,
+      clampDescription(`${e.goal} Watch the A1 German video lesson, then practise vocabulary and grammar (${e.grammarTitle}).`, 155),
+      episodePath(e.n),
+      thumb ? { url: thumb, width: 1280, height: 720, alt: `LeseLaut A1 Episode ${e.n}: ${e.title}` } : undefined,
+    ),
     ...(robots ? { robots } : {}),
   };
 }
@@ -61,22 +67,38 @@ export default async function EpisodePage({ params }: Props) {
     grammar: <GrammarCard e={e} />,
   };
 
+  const ytId = youtubeIdFor(e.n);
+  const thumb = episodeThumbnail(e.n);
   const lessonSchema = {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
     name: `A1 Episode ${e.n}: ${e.title}`,
     description: `${e.english}. ${e.goal}`,
     url: absoluteUrl(episodePath(e.n)),
+    ...(thumb ? { image: absoluteUrl(thumb) } : {}),
     inLanguage: ['de', 'en'],
     educationalLevel: 'CEFR A1',
     learningResourceType: ['Video lesson', 'Interactive exercises', 'Worksheet'],
     isAccessibleForFree: true,
     provider: { '@id': organization['@id'] },
   };
+  const videoSchema = ytId ? {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: `LeseLaut German A1 Episode ${e.n}: ${e.title} (${e.english})`,
+    description: `${e.goal} Includes dual German–English subtitles, vocabulary flashcards, and interactive practice.`,
+    thumbnailUrl: [thumb ? absoluteUrl(thumb) : `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`],
+    embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${ytId}`,
+    inLanguage: 'de',
+    isAccessibleForFree: true,
+    publisher: { '@id': organization['@id'] },
+  } : null;
 
   return <div className="site-shell"><SiteHeader active="course" /><main className="discovery-page vc-page">
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Video course', path: '/video-course' }, { name: `Episode ${e.n}`, path: episodePath(e.n) }])} />
     <StructuredData data={lessonSchema} />
+    {videoSchema && <StructuredData data={videoSchema} />}
     <VideoCourseGate>
     <nav className="vc-crumbs"><Link href="/video-course">← A1 video course</Link></nav>
     <header className="vc-head vc-hero"><span className="reading-eyebrow">A1 · Episode {e.n} · {e.location}</span><h1 lang="de">{e.title}</h1>
@@ -86,7 +108,7 @@ export default async function EpisodePage({ params }: Props) {
         {pdf && <a className="vc-btn-ghost vc-download-ghost" href={pdf} download><Download aria-hidden="true" /> Worksheet PDF</a>}
       </div></header>
 
-    <VideoEmbed youtubeId={youtubeIdFor(e.n)} title={`LeseLaut A1 Episode ${e.n}: ${e.title}`} chapters={e.chapters} />
+    <VideoEmbed youtubeId={ytId} title={`LeseLaut A1 Episode ${e.n}: ${e.title}`} chapters={e.chapters} posterUrl={thumb} />
 
     <EpisodeBlocks episode={e.n} blocks={blocks} extras={extras}
       next={next ? { href: episodePath(next.n), title: `Episode ${next.n}: ${next.title}` } : undefined}

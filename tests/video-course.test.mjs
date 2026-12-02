@@ -80,11 +80,12 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const publicPaths = course.videoCourseSitemapPaths(true);
     assert.equal(publicPaths[0], '/video-course');
     assert.ok(publicPaths.includes('/video-course/a1/episode-1'));
-    assert.ok(publicPaths.includes('/video-course/a1/episode-6'));
-    assert.ok(!publicPaths.includes('/video-course/a1/episode-7'), 'thin coming-soon episodes stay out of sitemap.xml');
+    assert.ok(publicPaths.includes('/video-course/a1/episode-8'));
+    assert.ok(!publicPaths.includes('/video-course/a1/episode-9'), 'thin coming-soon episodes stay out of sitemap.xml');
     assert.equal(course.isEpisodeIndexable(1, false), false);
     assert.equal(course.isEpisodeIndexable(1, true), true);
-    assert.equal(course.isEpisodeIndexable(7, true), false);
+    assert.equal(course.isEpisodeIndexable(8, true), true);
+    assert.equal(course.isEpisodeIndexable(9, true), false);
 
     const { default: VideoCoursePage } = await vite.ssrLoadModule('/app/video-course/page.tsx');
     const courseHtml = renderToStaticMarkup(React.createElement(VideoCoursePage));
@@ -94,8 +95,8 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const epModule = await vite.ssrLoadModule('/app/video-course/a1/[episode]/page.tsx');
     const ep1Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-1' }) });
     assert.equal(ep1Meta.alternates.canonical, 'https://leselaut.com/video-course/a1/episode-1');
-    const ep7Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-7' }) });
-    assert.equal(ep7Meta.robots?.index, false, 'coming-soon episode must stay noindex');
+    const ep9Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-9' }) });
+    assert.equal(ep9Meta.robots?.index, false, 'coming-soon episode must stay noindex');
     const ep1Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-1' }) }));
     assert.match(ep1Html, /"@type":"LearningResource"/);
 

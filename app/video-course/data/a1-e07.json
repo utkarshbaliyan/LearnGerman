@@ -1,0 +1,1506 @@
+{
+ "episode": 7,
+ "blocks": [
+  {
+   "id": "words",
+   "title": "Words",
+   "intro": "Learn the supermarket words with the flashcards, then use them. Got one wrong? Rewatch the part of the video where Frau Weber teaches it.",
+   "flashcards": true,
+   "sections": [
+    {
+     "id": "listen-pick",
+     "title": "Listen and pick",
+     "instructions": "Press play. Which word does Frau Weber say?",
+     "at": "0:56",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Lebensmittel",
+        "die Flasche",
+        "die Kasse"
+       ],
+       "answer": "die Lebensmittel",
+       "audio": {
+        "who": "T",
+        "text": "die Lebensmittel"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "der Preis",
+        "der Reis",
+        "der Fisch"
+       ],
+       "answer": "der Preis",
+       "audio": {
+        "who": "T",
+        "text": "der Preis"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "das Geld",
+        "das Salz",
+        "das Öl"
+       ],
+       "answer": "das Geld",
+       "audio": {
+        "who": "T",
+        "text": "das Geld"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Kasse",
+        "der Käse",
+        "die Flasche"
+       ],
+       "answer": "die Kasse",
+       "audio": {
+        "who": "T",
+        "text": "die Kasse"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "die Milch",
+        "das Fleisch",
+        "der Fisch"
+       ],
+       "answer": "die Milch",
+       "audio": {
+        "who": "T",
+        "text": "die Milch"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "das Ei",
+        "das Öl",
+        "der Reis"
+       ],
+       "answer": "das Ei",
+       "audio": {
+        "who": "T",
+        "text": "das Ei"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "der Apfel",
+        "die Kartoffel",
+        "die Banane"
+       ],
+       "answer": "der Apfel",
+       "audio": {
+        "who": "T",
+        "text": "der Apfel"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "",
+       "options": [
+        "der Saft",
+        "das Salz",
+        "das Wasser"
+       ],
+       "answer": "der Saft",
+       "audio": {
+        "who": "T",
+        "text": "der Saft"
+       }
+      }
+     ]
+    },
+    {
+     "id": "supermarket-vocab",
+     "title": "At the supermarket",
+     "instructions": "Pick the right German word for each everyday supermarket item or concept.",
+     "at": "2:05",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "You pay for your groceries here: die ___",
+       "options": [
+        "Kasse",
+        "Flasche",
+        "Packung"
+       ],
+       "answer": "Kasse"
+      },
+      {
+       "type": "choice",
+       "prompt": "Paying with notes and coins (not card): ___",
+       "options": [
+        "bar",
+        "billig",
+        "mehr"
+       ],
+       "answer": "bar"
+      },
+      {
+       "type": "choice",
+       "prompt": "White drink sold by the litre: die ___",
+       "options": [
+        "Milch",
+        "Kartoffel",
+        "Tomate"
+       ],
+       "answer": "Milch"
+      },
+      {
+       "type": "choice",
+       "prompt": "Pasta (always plural in German): die ___",
+       "options": [
+        "Nudeln",
+        "Lebensmittel",
+        "Flaschen"
+       ],
+       "answer": "Nudeln"
+      },
+      {
+       "type": "choice",
+       "prompt": "1,000 grams of tomatoes = ein ___ Tomaten",
+       "options": [
+        "Kilo",
+        "Liter",
+        "Cent"
+       ],
+       "answer": "Kilo"
+      },
+      {
+       "type": "choice",
+       "prompt": "Water comes in this: die ___",
+       "options": [
+        "Flasche",
+        "Kasse",
+        "Banane"
+       ],
+       "answer": "Flasche"
+      },
+      {
+       "type": "choice",
+       "prompt": "Small cost, good deal: ___",
+       "options": [
+        "billig",
+        "teuer",
+        "wenig"
+       ],
+       "answer": "billig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Asking for the price: ___ kostet das?",
+       "options": [
+        "Wie viel",
+        "Wenig",
+        "Mehr"
+       ],
+       "answer": "Wie viel"
+      }
+     ]
+    },
+    {
+     "id": "opposites-amounts",
+     "title": "Match the pairs",
+     "instructions": "Tap a German card on the left, then its English meaning or opposite on the right.",
+     "at": "3:38",
+     "items": [
+      {
+       "type": "match",
+       "prompt": "Prices, amounts & opposites",
+       "pairs": [
+        [
+         "billig",
+         "teuer (opposite)"
+        ],
+        [
+         "viel",
+         "wenig (opposite)"
+        ],
+        [
+         "die Flasche",
+         "bottle"
+        ],
+        [
+         "die Packung",
+         "packet"
+        ],
+        [
+         "bar",
+         "in cash"
+        ],
+        [
+         "die Kasse",
+         "till, checkout"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "food-categories",
+     "title": "Sort · Supermarket aisles",
+     "instructions": "Sort each food or drink into the right supermarket aisle.",
+     "at": "2:05",
+     "items": [
+      {
+       "type": "sort",
+       "prompt": "Where do you find each item?",
+       "buckets": [
+        {
+         "id": "produce",
+         "label": "Obst & Gemüse",
+         "tone": "sage"
+        },
+        {
+         "id": "protein",
+         "label": "Fleisch, Fisch & Basics",
+         "tone": "peach"
+        },
+        {
+         "id": "drinks",
+         "label": "Getränke",
+         "tone": "sky"
+        }
+       ],
+       "cards": [
+        {
+         "text": "der Apfel",
+         "bucket": "produce",
+         "note": "apple"
+        },
+        {
+         "text": "die Banane",
+         "bucket": "produce",
+         "note": "banana"
+        },
+        {
+         "text": "die Tomate",
+         "bucket": "produce",
+         "note": "tomato"
+        },
+        {
+         "text": "die Kartoffel",
+         "bucket": "produce",
+         "note": "potato"
+        },
+        {
+         "text": "der Fisch",
+         "bucket": "protein",
+         "note": "fish"
+        },
+        {
+         "text": "das Hähnchen",
+         "bucket": "protein",
+         "note": "chicken"
+        },
+        {
+         "text": "der Käse",
+         "bucket": "protein",
+         "note": "cheese"
+        },
+        {
+         "text": "das Wasser",
+         "bucket": "drinks",
+         "note": "water"
+        },
+        {
+         "text": "der Saft",
+         "bucket": "drinks",
+         "note": "juice"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "articles",
+     "title": "Sort · der, die or das?",
+     "instructions": "Knowing der is essential for the accusative (der → den)! Sort each noun into its article bucket.",
+     "at": "0:56",
+     "items": [
+      {
+       "type": "sort",
+       "prompt": "Place every noun in the right bucket:",
+       "buckets": [
+        {
+         "id": "der",
+         "label": "der (→ den)",
+         "tone": "sky"
+        },
+        {
+         "id": "die",
+         "label": "die",
+         "tone": "peach"
+        },
+        {
+         "id": "das",
+         "label": "das",
+         "tone": "sage"
+        }
+       ],
+       "cards": [
+        {
+         "text": "Apfel",
+         "bucket": "der",
+         "note": "apple"
+        },
+        {
+         "text": "Käse",
+         "bucket": "der",
+         "note": "cheese"
+        },
+        {
+         "text": "Fisch",
+         "bucket": "der",
+         "note": "fish"
+        },
+        {
+         "text": "Milch",
+         "bucket": "die",
+         "note": "milk"
+        },
+        {
+         "text": "Tomate",
+         "bucket": "die",
+         "note": "tomato"
+        },
+        {
+         "text": "Flasche",
+         "bucket": "die",
+         "note": "bottle"
+        },
+        {
+         "text": "Ei",
+         "bucket": "das",
+         "note": "egg"
+        },
+        {
+         "text": "Fleisch",
+         "bucket": "das",
+         "note": "meat"
+        },
+        {
+         "text": "Wasser",
+         "bucket": "das",
+         "note": "water"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "recall",
+     "title": "Say it in German",
+     "instructions": "Type the German. Use the ä ö ü ß buttons if you need them.",
+     "at": "0:56",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "cheap",
+       "answer": "billig"
+      },
+      {
+       "type": "type",
+       "prompt": "expensive",
+       "answer": "teuer"
+      },
+      {
+       "type": "type",
+       "prompt": "in cash",
+       "answer": "bar"
+      },
+      {
+       "type": "type",
+       "prompt": "to buy",
+       "answer": "kaufen"
+      },
+      {
+       "type": "type",
+       "prompt": "to need",
+       "answer": "brauchen"
+      },
+      {
+       "type": "type",
+       "prompt": "to pay",
+       "answer": "zahlen"
+      },
+      {
+       "type": "type",
+       "prompt": "how much",
+       "answer": "wie viel"
+      },
+      {
+       "type": "type",
+       "prompt": "apple (with article)",
+       "answer": "der Apfel"
+      },
+      {
+       "type": "type",
+       "prompt": "milk (with article)",
+       "answer": "die Milch"
+      },
+      {
+       "type": "type",
+       "prompt": "egg (with article)",
+       "answer": "das Ei"
+      }
+     ]
+    },
+    {
+     "id": "bonus",
+     "title": "Bonus words · not in the video",
+     "instructions": "More everyday German supermarket words. Learn them with the bonus flashcards above.",
+     "bonus": true,
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "You push this through the aisles (usually needs a €1 coin): der ___",
+       "options": [
+        "Einkaufswagen",
+        "Einkaufszettel",
+        "Beutel"
+       ],
+       "answer": "Einkaufswagen",
+       "note": "shopping trolley"
+      },
+      {
+       "type": "choice",
+       "prompt": "Smaller than a trolley — you carry it by hand: der ___",
+       "options": [
+        "Korb",
+        "Knoblauch",
+        "Zucker"
+       ],
+       "answer": "Korb",
+       "note": "basket"
+      },
+      {
+       "type": "choice",
+       "prompt": "Paper bill the cashier hands you after paying: die ___",
+       "options": [
+        "Quittung",
+        "Dose",
+        "Kasse"
+       ],
+       "answer": "Quittung",
+       "note": "receipt"
+      },
+      {
+       "type": "choice",
+       "prompt": "The paper list of things you need to buy: der ___",
+       "options": [
+        "Einkaufszettel",
+        "Einkaufswagen",
+        "Joghurt"
+       ],
+       "answer": "Einkaufszettel",
+       "note": "shopping list"
+      },
+      {
+       "type": "choice",
+       "prompt": "Tomatoes or soup in a metal tin: die ___",
+       "options": [
+        "Dose",
+        "Quittung",
+        "Flasche"
+       ],
+       "answer": "Dose",
+       "note": "tin, can"
+      },
+      {
+       "type": "choice",
+       "prompt": "25-cent bottle deposit you get back at the supermarket machine: das ___",
+       "options": [
+        "Pfand",
+        "Mehl",
+        "Geld"
+       ],
+       "answer": "Pfand",
+       "note": "bottle deposit"
+      },
+      {
+       "type": "choice",
+       "prompt": "White powder for baking cakes and bread: das ___",
+       "options": [
+        "Mehl",
+        "Pfand",
+        "Öl"
+       ],
+       "answer": "Mehl",
+       "note": "flour"
+      },
+      {
+       "type": "choice",
+       "prompt": "Cloth or plastic bag for carrying groceries home: der ___",
+       "options": [
+        "Beutel",
+        "Korb",
+        "Zucker"
+       ],
+       "answer": "Beutel",
+       "note": "bag, pouch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grammar",
+   "title": "Grammar",
+   "intro": "Accusative (direct object after kaufen, brauchen, nehmen, haben, möchten): ONLY masculine changes — der → den, ein → einen. Die, das and plural stay the same!",
+   "sections": [
+    {
+     "id": "akkusativ-gap",
+     "title": "Fill in the Accusative article",
+     "instructions": "Write den / die / das or einen / eine / ein. Check the noun's gender first!",
+     "at": "4:56",
+     "items": [
+      {
+       "type": "gap",
+       "before": "Ich kaufe",
+       "after": "Käse.",
+       "answer": "den",
+       "hint": "der Käse (the)"
+      },
+      {
+       "type": "gap",
+       "before": "Ich möchte",
+       "after": "Apfel.",
+       "answer": "einen",
+       "hint": "der Apfel (a/an)"
+      },
+      {
+       "type": "gap",
+       "before": "Ich brauche",
+       "after": "Liter Milch.",
+       "answer": "einen",
+       "hint": "der Liter (a)"
+      },
+      {
+       "type": "gap",
+       "before": "Er nimmt",
+       "after": "Fisch.",
+       "answer": "den",
+       "hint": "der Fisch (the)"
+      },
+      {
+       "type": "gap",
+       "before": "Ich kaufe",
+       "after": "Banane.",
+       "answer": "eine",
+       "hint": "die Banane (a)"
+      },
+      {
+       "type": "gap",
+       "before": "Sie braucht",
+       "after": "Ei.",
+       "answer": "ein",
+       "hint": "das Ei (a/an)"
+      },
+      {
+       "type": "gap",
+       "before": "Wir kaufen",
+       "after": "Milch.",
+       "answer": "die",
+       "hint": "die Milch (the)"
+      },
+      {
+       "type": "gap",
+       "before": "Arjun nimmt",
+       "after": "Reis.",
+       "answer": "den",
+       "hint": "der Reis (the)"
+      }
+     ]
+    },
+    {
+     "id": "choose-grammar",
+     "title": "Pick the right German",
+     "instructions": "Watch out for masculine objects (der → den, ein → einen) and verb forms.",
+     "at": "6:05",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "I'd like an apple. (der Apfel)",
+       "options": [
+        "Ich möchte einen Apfel.",
+        "Ich möchte ein Apfel.",
+        "Ich möchte eine Apfel."
+       ],
+       "answer": "Ich möchte einen Apfel.",
+       "note": "Masculine object: ein → einen."
+      },
+      {
+       "type": "choice",
+       "prompt": "I need a litre of milk. (der Liter)",
+       "options": [
+        "Ich brauche einen Liter Milch.",
+        "Ich brauche ein Liter Milch.",
+        "Ich brauche eine Liter Milch."
+       ],
+       "answer": "Ich brauche einen Liter Milch.",
+       "note": "der Liter is masculine → einen Liter."
+      },
+      {
+       "type": "choice",
+       "prompt": "I buy the cheese and the juice. (der Käse, der Saft)",
+       "options": [
+        "Ich kaufe den Käse und den Saft.",
+        "Ich kaufe der Käse und der Saft.",
+        "Ich kaufe die Käse und das Saft."
+       ],
+       "answer": "Ich kaufe den Käse und den Saft."
+      },
+      {
+       "type": "choice",
+       "prompt": "She buys a banana and an egg. (die Banane, das Ei)",
+       "options": [
+        "Sie kauft eine Banane und ein Ei.",
+        "Sie kauft einen Banane und einen Ei.",
+        "Sie kauft ein Banane und eine Ei."
+       ],
+       "answer": "Sie kauft eine Banane und ein Ei.",
+       "note": "die and das never change in the accusative!"
+      },
+      {
+       "type": "choice",
+       "prompt": "Separable verb einkaufen: I'm shopping for groceries today.",
+       "options": [
+        "Ich kaufe heute Lebensmittel ein.",
+        "Ich einkaufe heute Lebensmittel.",
+        "Ich kaufe ein heute Lebensmittel."
+       ],
+       "answer": "Ich kaufe heute Lebensmittel ein.",
+       "note": "Prefix ein goes to the very end!"
+      },
+      {
+       "type": "choice",
+       "prompt": "How much does a kilo of tomatoes cost?",
+       "options": [
+        "Was kostet ein Kilo Tomaten?",
+        "Was kosten ein Kilo Tomaten?",
+        "Wie viel kosten ein Kilo Tomaten?"
+       ],
+       "answer": "Was kostet ein Kilo Tomaten?",
+       "note": "ein Kilo is singular → kostet."
+      }
+     ]
+    },
+    {
+     "id": "talk",
+     "title": "Say it at the shop",
+     "instructions": "Write the German sentence for each situation.",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "Tell him: I need an apple. (der Apfel)",
+       "answer": "Ich brauche einen Apfel.",
+       "image": "arjun"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell her: I buy the cheese. (der Käse)",
+       "answer": "Ich kaufe den Käse.",
+       "image": "amara"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell her politely: Do you have rice?",
+       "answer": "Haben Sie Reis?",
+       "image": "schulz"
+      },
+      {
+       "type": "type",
+       "prompt": "Ask her: How much is a kilo of tomatoes? (Was ...)",
+       "answer": "Was kostet ein Kilo Tomaten?",
+       "image": "schulz"
+      },
+      {
+       "type": "type",
+       "prompt": "Tell him: I'll take two bottles of water. (nehmen)",
+       "answer": "Ich nehme zwei Flaschen Wasser.",
+       "image": "oezdemir"
+      },
+      {
+       "type": "type",
+       "prompt": "Ask the customer: Cash or card?",
+       "answer": "Bar oder mit Karte?",
+       "image": "mateo"
+      }
+     ]
+    },
+    {
+     "id": "fix",
+     "title": "Fix the sentence",
+     "instructions": "Each sentence has one mistake. Write the correct sentence.",
+     "at": "6:48",
+     "items": [
+      {
+       "type": "fix",
+       "wrong": "Ich möchte ein Apfel.",
+       "answer": "Ich möchte einen Apfel."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich kaufe der Käse.",
+       "answer": "Ich kaufe den Käse."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich brauche ein Liter Milch.",
+       "answer": "Ich brauche einen Liter Milch."
+      },
+      {
+       "type": "fix",
+       "wrong": "Er nimmt der Fisch.",
+       "answer": "Er nimmt den Fisch."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich kaufe einen Banane.",
+       "answer": "Ich kaufe eine Banane."
+      },
+      {
+       "type": "fix",
+       "wrong": "Sie braucht einen Ei.",
+       "answer": "Sie braucht ein Ei."
+      },
+      {
+       "type": "fix",
+       "wrong": "Was kosten ein Kilo Tomaten?",
+       "answer": "Was kostet ein Kilo Tomaten?"
+      }
+     ]
+    },
+    {
+     "id": "order",
+     "title": "Build the sentence",
+     "instructions": "Tap the words in the right order.",
+     "at": "7:37",
+     "items": [
+      {
+       "type": "order",
+       "tokens": [
+        "einen Liter",
+        "brauche",
+        "Milch",
+        "Ich"
+       ],
+       "answer": "Ich brauche einen Liter Milch.",
+       "en": "I need a litre of milk."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "ein Kilo",
+        "Was",
+        "Tomaten",
+        "kostet"
+       ],
+       "answer": "Was kostet ein Kilo Tomaten?",
+       "en": "How much is a kilo of tomatoes?"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "zwei Flaschen",
+        "nehme",
+        "Wasser",
+        "Ich"
+       ],
+       "answer": "Ich nehme zwei Flaschen Wasser.",
+       "en": "I'll take two bottles of water."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "den Käse",
+        "Er",
+        "und",
+        "kauft",
+        "den Reis"
+       ],
+       "answer": "Er kauft den Käse und den Reis.",
+       "en": "He buys the cheese and the rice."
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "mit Karte",
+        "Bar",
+        "oder"
+       ],
+       "answer": "Bar oder mit Karte?",
+       "en": "Cash or card?"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "heute",
+        "Ich",
+        "Lebensmittel",
+        "kaufe",
+        "ein"
+       ],
+       "answer": "Ich kaufe heute Lebensmittel ein.",
+       "en": "I'm shopping for groceries today."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "title": "Exam skills",
+   "intro": "In Listening Part 1 of the A1 exam, you often catch prices and quantities at a shop or checkout. Listen carefully to numbers like 14 vs 40 and 18 vs 80!",
+   "sections": [
+    {
+     "id": "hoeren",
+     "title": "Hören · Listening (Prices & amounts)",
+     "instructions": "Read the question first, then play the clip. You can play it twice, like in the exam.",
+     "at": "12:33",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Was kostet ein Kilo Tomaten heute?",
+       "options": [
+        "2,40 €",
+        "2,14 €",
+        "4,20 €"
+       ],
+       "answer": "2,40 €",
+       "audio": {
+        "who": "S",
+        "text": "Ein Kilo Tomaten kostet heute zwei Euro vierzig."
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "Wie viel Saft möchte der Kunde?",
+       "options": [
+        "1 Flasche",
+        "2 Flaschen",
+        "3 Flaschen"
+       ],
+       "answer": "2 Flaschen",
+       "audio": {
+        "who": "A",
+        "text": "Ich möchte zwei Flaschen Saft und eine Packung Reis, bitte."
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "Wie viel kostet der Einkauf?",
+       "options": [
+        "8,50 €",
+        "18,50 €",
+        "80,50 €"
+       ],
+       "answer": "18,50 €",
+       "audio": {
+        "who": "S",
+        "text": "Das macht achtzehn Euro fünfzig. Bar oder mit Karte?"
+       },
+       "note": "achtzehn = 18 (not acht = 8, not achtzig = 80)."
+      },
+      {
+       "type": "choice",
+       "prompt": "Catch the checkout price:",
+       "options": [
+        "3,50 €",
+        "3,15 €",
+        "13,50 €"
+       ],
+       "answer": "3,50 €",
+       "audio": {
+        "who": "S",
+        "text": "Das macht drei Euro fünfzig!"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "Catch the checkout price:",
+       "options": [
+        "7,20 €",
+        "7,12 €",
+        "17,20 €"
+       ],
+       "answer": "7,20 €",
+       "audio": {
+        "who": "S",
+        "text": "Das macht sieben Euro zwanzig!"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": "Catch the checkout price:",
+       "options": [
+        "14,90 €",
+        "4,90 €",
+        "40,90 €"
+       ],
+       "answer": "14,90 €",
+       "audio": {
+        "who": "S",
+        "text": "Das macht vierzehn Euro neunzig!"
+       }
+      }
+     ]
+    },
+    {
+     "id": "diktat",
+     "title": "Diktat · Write what you hear",
+     "instructions": "Play the clip and type the German sentence.",
+     "items": [
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Ich brauche einen Liter Milch.",
+       "audio": {
+        "who": "T",
+        "text": "Ich brauche einen Liter Milch."
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Was kostet ein Kilo Tomaten?",
+       "audio": {
+        "who": "T",
+        "text": "Was kostet ein Kilo Tomaten?"
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Haben Sie Reis?",
+       "audio": {
+        "who": "T",
+        "text": "Haben Sie Reis?"
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Ich nehme zwei Flaschen Wasser.",
+       "audio": {
+        "who": "T",
+        "text": "Ich nehme zwei Flaschen Wasser."
+       }
+      },
+      {
+       "type": "type",
+       "prompt": "",
+       "answer": "Bar oder mit Karte?",
+       "audio": {
+        "who": "T",
+        "text": "Bar oder mit Karte?"
+       }
+      }
+     ]
+    },
+    {
+     "id": "roleplay",
+     "title": "Roleplay · At the supermarket checkout",
+     "instructions": "You are shopping at a German supermarket. Listen to Frau Schulz and pick the natural German reply.",
+     "at": "8:38",
+     "items": [
+      {
+       "type": "chat",
+       "title": "Im Supermarkt · An der Kasse",
+       "setting": "Finding rice, checking prices & paying",
+       "turns": [
+        {
+         "who": "S",
+         "text": "Ja, natürlich! Der Reis ist links im Regal.",
+         "en": "Yes, of course! The rice is on the shelf on the left.",
+         "audio": {
+          "who": "S",
+          "text": "Ja, natürlich! Der Reis ist links im Regal."
+         },
+         "reply": {
+          "prompt": "Now ask: And how much is a kilo of tomatoes?",
+          "options": [
+           "Und was kostet ein Kilo Tomaten?",
+           "Und wer ist ein Kilo Tomaten?",
+           "Und was kosten ein Kilo Tomaten?"
+          ],
+          "answer": "Und was kostet ein Kilo Tomaten?",
+          "note": "ein Kilo takes singular kostet."
+         }
+        },
+        {
+         "who": "S",
+         "text": "Zwei Euro neunzig. Ganz billig heute!",
+         "en": "Two euros ninety. Very cheap today!",
+         "audio": {
+          "who": "S",
+          "text": "Zwei Euro neunzig. Ganz billig heute!"
+         },
+         "reply": {
+          "prompt": "Say: Great! I'll take two bottles of water, the tomatoes and the rice.",
+          "options": [
+           "Super! Ich nehme zwei Flaschen Wasser, die Tomaten und den Reis.",
+           "Super! Ich nehme zwei Flaschen Wasser, die Tomaten und der Reis.",
+           "Super! Ich nehme zwei Flaschen Wasser, den Tomaten und das Reis."
+          ],
+          "answer": "Super! Ich nehme zwei Flaschen Wasser, die Tomaten und den Reis.",
+          "note": "der Reis becomes den Reis after nehmen."
+         }
+        },
+        {
+         "who": "S",
+         "text": "Alles zusammen? Das macht 12,40 Euro! Bar oder mit Karte?",
+         "en": "All together? That's 12.40 euros! Cash or card?",
+         "audio": {
+          "who": "S",
+          "text": "Alles zusammen? Das macht zwölf Euro vierzig! Bar oder mit Karte?"
+         },
+         "reply": {
+          "prompt": "She spoke too fast — ask her politely to repeat it!",
+          "options": [
+           "Wie bitte? Noch einmal, bitte!",
+           "Tschüss! Bis morgen!",
+           "Ich brauche einen Apfel."
+          ],
+          "answer": "Wie bitte? Noch einmal, bitte!"
+         }
+        },
+        {
+         "who": "S",
+         "text": "Zwölf Euro vierzig. Zwei Flaschen Wasser — fünfzig Cent Pfand!",
+         "en": "Twelve euros forty. Two bottles of water — fifty cents bottle deposit!",
+         "audio": {
+          "who": "S",
+          "text": "Zwölf Euro vierzig. Zwei Flaschen Wasser — fünfzig Cent Pfand!"
+         },
+         "reply": {
+          "prompt": "Pay by card politely:",
+          "options": [
+           "Kein Problem! Mit Karte, bitte!",
+           "Kein Problem! Ich bin Karte!",
+           "Nein, ich kaufe der Reis."
+          ],
+          "answer": "Kein Problem! Mit Karte, bitte!"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lesen",
+     "title": "Lesen · Reading a supermarket receipt",
+     "instructions": "Read the German supermarket receipt carefully. Richtig (true) or falsch (false)?",
+     "text": {
+      "style": "receipt",
+      "meta": "FRISCHMARKT MÜNCHEN · Kasse 3 · Samstag 11:15",
+      "title": "Kassenbon · Frischmarkt",
+      "body": "1x Milch (1 Liter) ............ 1,29 €\n1x Käse ....................... 2,80 €\n1x Tomaten (1 Kilo) ........... 2,90 €\n1x Reis (1 Packung) ........... 1,91 €\n2x Wasser (Flasche) ........... 3,00 €\n2x Pfand (0,25 €) ............. 0,50 €\n--------------------------------------\nSUMME ....................... 12,40 €\nGezahlt: EC-Karte · Vielen Dank!",
+      "glossary": [
+       [
+        "Kassenbon",
+        "receipt"
+       ],
+       [
+        "Summe",
+        "total"
+       ],
+       [
+        "Gezahlt",
+        "paid"
+       ],
+       [
+        "EC-Karte",
+        "debit card"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Ein Liter Milch kostet 1,29 Euro.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Der Käse kostet mehr als die Tomaten.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Falsch",
+       "note": "Käse = 2,80 €, Tomaten = 2,90 €."
+      },
+      {
+       "type": "choice",
+       "prompt": "Auf dem Kassenbon stehen zwei Flaschen Wasser.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Das Pfand für eine Flasche kostet 50 Cent.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Falsch",
+       "note": "0,25 € per bottle (0,50 € for 2 bottles)."
+      },
+      {
+       "type": "choice",
+       "prompt": "Alles zusammen kostet 12,40 Euro.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Richtig"
+      },
+      {
+       "type": "choice",
+       "prompt": "Der Kunde zahlt bar.",
+       "options": [
+        "Richtig",
+        "Falsch"
+       ],
+       "answer": "Falsch",
+       "note": "Gezahlt: EC-Karte (by card)."
+      }
+     ]
+    },
+    {
+     "id": "schreiben-1",
+     "title": "Schreiben 1 · Fill in the shopping list",
+     "instructions": "Read the message from Amara, then complete the shopping list.",
+     "text": {
+      "style": "chat",
+      "meta": "Amara · 16:40",
+      "title": "Einkauf für heute Abend",
+      "body": "Hallo! Kannst du bitte im Supermarkt einkaufen?\nWir brauchen einen Liter Milch, ein Kilo Kartoffeln, zwei Packungen Nudeln und drei Flaschen Saft.\nBitte zahl mit Karte und bring die Quittung mit!",
+      "glossary": [
+       [
+        "Kannst du",
+        "Can you"
+       ],
+       [
+        "bring … mit",
+        "bring along"
+       ]
+      ]
+     },
+     "items": [
+      {
+       "type": "form",
+       "prompt": "Einkaufszettel",
+       "fields": [
+        {
+         "label": "Milch (Menge)",
+         "answer": "1 Liter"
+        },
+        {
+         "label": "Kartoffeln (Menge)",
+         "answer": "1 Kilo"
+        },
+        {
+         "label": "Nudeln (Menge)",
+         "answer": "2 Packungen"
+        },
+        {
+         "label": "Saft (Menge)",
+         "answer": "3 Flaschen"
+        },
+        {
+         "label": "Zahlung (bar / mit Karte)",
+         "answer": "mit Karte"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "schreiben-2",
+     "title": "Schreiben 2 · Write your shopping note",
+     "instructions": "The checklist ticks itself while you write.",
+     "items": [
+      {
+       "type": "write",
+       "prompt": "You are cooking dinner tonight. Write 4–5 short German sentences: say at least 3 things you need or buy (include at least one masculine noun with einen or den!), mention an amount (Liter, Kilo, Flasche or Packung), ask a price (Was kostet …? / Wie viel kostet …?), and say how you pay (bar or mit Karte).",
+       "checks": [
+        {
+         "label": "An accusative verb (brauche, kaufe, nehme, möchte)",
+         "pattern": "\\b(brauche|kaufe|nehme|möchte|moechte)\\b"
+        },
+        {
+         "label": "Masculine accusative (einen or den)",
+         "pattern": "\\b(einen|den)\\s+[a-zäöüß]+"
+        },
+        {
+         "label": "An amount or container (Liter, Kilo, Flasche/Flaschen, Packung/Packungen)",
+         "pattern": "\\b(liter|kilo|flaschen?|packung(en)?)\\b"
+        },
+        {
+         "label": "A price question or payment method (kostet, bar, mit Karte)",
+         "pattern": "\\b(kostet|bar|mit karte)\\b"
+        }
+       ],
+       "warnings": [
+        {
+         "pattern": "\\b(brauche|kaufe|nehme|möchte|moechte)\\s+(ein|der)\\s+(apfel|käse|kaese|fisch|reis|saft|schinken|liter)\\b",
+         "message": "Masculine nouns change in the accusative: der → den, ein → einen (e.g. einen Apfel, den Käse, einen Liter)!"
+        },
+        {
+         "pattern": "\\beinen\\s+(banane|tomate|kartoffel|milch|flasche|packung|ei|wasser|brot|fleisch)\\b",
+         "message": "Only masculine der-nouns take einen! Use eine for die-nouns and ein for das-nouns."
+        },
+        {
+         "pattern": "\\bwas\\s+kosten\\s+ein\\s+(kilo|liter)\\b",
+         "message": "ein Kilo / ein Liter is singular: Was kostet ein Kilo …?"
+        }
+       ],
+       "model": "Ich kaufe heute Lebensmittel ein. Ich brauche einen Liter Milch, einen Apfel und eine Packung Reis. Ich nehme auch zwei Flaschen Wasser. Was kostet ein Kilo Tomaten? An der Kasse zahle ich mit Karte."
+      }
+     ]
+    },
+    {
+     "id": "sprechen",
+     "title": "Sprechen · Speaking",
+     "instructions": "Practise shopping at the supermarket out loud. Record your answer, listen back, then compare with the model.",
+     "items": [
+      {
+       "type": "speak",
+       "prompt": "Say you need a litre of milk.",
+       "audio": {
+        "who": "A",
+        "text": "Also, wir kochen heute Abend! Was brauchen wir?"
+       },
+       "modelText": "Ich brauche einen Liter Milch.",
+       "model": {
+        "who": "T",
+        "text": "Ich brauche einen Liter Milch."
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Ask politely how much a kilo of tomatoes costs.",
+       "audio": {
+        "who": "S",
+        "text": "Ja, natürlich! Der Reis ist links im Regal."
+       },
+       "modelText": "Was kostet ein Kilo Tomaten?",
+       "model": {
+        "who": "T",
+        "text": "Was kostet ein Kilo Tomaten?"
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Say you'll take two bottles of water.",
+       "audio": {
+        "who": "S",
+        "text": "Zwei Euro neunzig. Ganz billig heute!"
+       },
+       "modelText": "Ich nehme zwei Flaschen Wasser.",
+       "model": {
+        "who": "T",
+        "text": "Ich nehme zwei Flaschen Wasser."
+       }
+      },
+      {
+       "type": "speak",
+       "prompt": "Say you'll pay by card (or in cash).",
+       "audio": {
+        "who": "S",
+        "text": "Bar oder mit Karte?"
+       },
+       "modelText": "Mit Karte, bitte! / Bar, bitte!",
+       "model": {
+        "who": "A",
+        "text": "Kein Problem! Mit Karte, bitte!"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "Test",
+   "intro": "15 questions on the whole episode. 80 % passes Episode 7.",
+   "sections": [
+    {
+     "id": "checkpoint",
+     "title": "Episode 7 test",
+     "instructions": "No hints this time.",
+     "items": [
+      {
+       "type": "choice",
+       "prompt": "Ich kaufe ___ Apfel. (der Apfel)",
+       "options": [
+        "einen",
+        "ein",
+        "eine"
+       ],
+       "answer": "einen"
+      },
+      {
+       "type": "choice",
+       "prompt": "Ich brauche ___ Liter Milch. (der Liter)",
+       "options": [
+        "einen",
+        "ein",
+        "eine"
+       ],
+       "answer": "einen"
+      },
+      {
+       "type": "choice",
+       "prompt": "Er nimmt ___ Fisch. (the fish)",
+       "options": [
+        "den",
+        "der",
+        "das"
+       ],
+       "answer": "den"
+      },
+      {
+       "type": "choice",
+       "prompt": "Sie kauft ___ Banane. (die Banane)",
+       "options": [
+        "eine",
+        "einen",
+        "ein"
+       ],
+       "answer": "eine"
+      },
+      {
+       "type": "choice",
+       "prompt": "Wir brauchen ___ Ei. (das Ei)",
+       "options": [
+        "ein",
+        "einen",
+        "eine"
+       ],
+       "answer": "ein"
+      },
+      {
+       "type": "gap",
+       "before": "Ich kaufe",
+       "after": "Käse und den Reis.",
+       "answer": "den"
+      },
+      {
+       "type": "type",
+       "prompt": "I need a litre of milk.",
+       "answer": "Ich brauche einen Liter Milch."
+      },
+      {
+       "type": "choice",
+       "prompt": "___ Milch",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "answer": "die"
+      },
+      {
+       "type": "choice",
+       "prompt": "___ Reis",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "answer": "der"
+      },
+      {
+       "type": "choice",
+       "prompt": "Opposite of billig:",
+       "options": [
+        "teuer",
+        "wenig",
+        "bar"
+       ],
+       "answer": "teuer"
+      },
+      {
+       "type": "choice",
+       "prompt": "In Germany, plastic bottles have a 25-cent deposit called:",
+       "options": [
+        "das Pfand",
+        "die Kasse",
+        "der Preis"
+       ],
+       "answer": "das Pfand"
+      },
+      {
+       "type": "choice",
+       "prompt": "Was ___ ein Kilo Tomaten?",
+       "options": [
+        "kostet",
+        "kosten",
+        "koste"
+       ],
+       "answer": "kostet"
+      },
+      {
+       "type": "order",
+       "tokens": [
+        "zwei Flaschen",
+        "Ich",
+        "Wasser",
+        "nehme"
+       ],
+       "answer": "Ich nehme zwei Flaschen Wasser.",
+       "en": "I'll take two bottles of water."
+      },
+      {
+       "type": "fix",
+       "wrong": "Ich kaufe der Käse.",
+       "answer": "Ich kaufe den Käse."
+      },
+      {
+       "type": "choice",
+       "prompt": "Listen to the cashier: How much is the total?",
+       "options": [
+        "18,50 €",
+        "8,50 €",
+        "80,50 €"
+       ],
+       "answer": "18,50 €",
+       "audio": {
+        "who": "S",
+        "text": "Das macht achtzehn Euro fünfzig. Bar oder mit Karte?"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

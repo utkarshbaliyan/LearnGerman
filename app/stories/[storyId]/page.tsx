@@ -13,6 +13,8 @@ import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
 import artwork from '@/content/illustrations/story-art-manifest.json';
+import { getPodcastCompanion, PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { PodcastCompanionView } from './podcast-companion-view';
 
 type Cover = { url: string };
 
@@ -25,8 +27,19 @@ function storyMetaTitle(title: string, level: string) {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ storyId: string }> }) {
-  const content = getReadingContent(currentReadingEditionId((await params).storyId));
-  if (!content) return { title: 'Story not found', ...PRIVATE_PAGE_METADATA };
+  const { storyId } = await params;
+  const content = getReadingContent(currentReadingEditionId(storyId));
+  if (!content) {
+    const podcast = getPodcastCompanion(storyId);
+    if (podcast) {
+      return pageMetadata(
+        `${podcast.title} — ${podcast.level} German Podcast`,
+        clampDescription(`Interactive ${podcast.level} German podcast companion for ${podcast.title}: dual-subtitle transcript, ${podcast.vocab.length} color-coded vocabulary words, real Germany survival rules, and Kiki's listening quiz.`),
+        `/stories/${podcast.slug}`,
+      );
+    }
+    return { title: 'Story not found', ...PRIVATE_PAGE_METADATA };
+  }
   const cover = (artwork as Record<string, Cover>)[content.story.id];
   return pageMetadata(
     storyMetaTitle(content.story.title, content.story.level),
@@ -40,7 +53,38 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
   const currentId = currentReadingEditionId(storyId);
   const content = getReadingContent(currentId);
   if (content && currentId !== storyId) permanentRedirect(absoluteUrl(`/stories/${currentId}`));
-  if (!content) notFound();
+  if (!content) {
+    const podcast = getPodcastCompanion(storyId);
+    if (!podcast) notFound();
+    const others = PODCAST_COMPANIONS.filter((ep) => ep.slug !== podcast.slug);
+    return (
+      <div className="site-shell">
+        <SiteHeader active="stories" />
+        <StructuredData
+          data={breadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: 'German stories & podcasts', path: '/stories' },
+            { name: podcast.title, path: `/stories/${podcast.slug}` },
+          ])}
+        />
+        <StructuredData
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'LearningResource',
+            name: podcast.title,
+            description: `${podcast.level} German podcast companion with dual-subtitle transcript, vocabulary, real Germany rules, and quiz.`,
+            url: absoluteUrl(`/stories/${podcast.slug}`),
+            inLanguage: 'de',
+            educationalLevel: podcast.level,
+            learningResourceType: 'Podcast transcript and listening practice',
+            isAccessibleForFree: true,
+            publisher: organization,
+          }}
+        />
+        <PodcastCompanionView companion={podcast} otherEpisodes={others} />
+      </div>
+    );
+  }
   const { story, glosses, sentenceTranslations } = content;
   const companion = RECEPTION_CATALOG.find(item => item.level === story.level && item.chapter === story.courseChapter);
   const next = READING_STORIES[READING_STORIES.findIndex(item => item.id === story.id) + 1];
