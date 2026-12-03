@@ -1,0 +1,612 @@
+{
+  "id": "B1-P01",
+  "slug": "b1-brutto-vs-netto-2027",
+  "kind": "podcast",
+  "level": "B1",
+  "publishDate": "2026-12-12",
+  "title": "Real Cost of Living in Germany 2027: Brutto vs Netto & Tax Classes",
+  "youtubeTitle": "Real Cost of Living in Germany 2027: Brutto vs Netto & Tax Classes | B1 Podcast",
+  "thumbHook": "BRUTTO VS NETTO",
+  "pillar": "Immigrant Process & Struggles",
+  "grammarFocus": "b1-1-1 Complete adj endings",
+  "hosts": [
+    "Frau Weber",
+    "Arjun"
+  ],
+  "guests": [
+    "Frau Schulz"
+  ],
+  "durationSec": 970,
+  "storySpeed": 0.95,
+  "dualSubtitles": true,
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Cold Open"
+    },
+    {
+      "t": "0:50",
+      "title": "Spot the Mistake Challenge"
+    },
+    {
+      "t": "1:03",
+      "title": "Act 1: Café Talk & Key Words"
+    },
+    {
+      "t": "2:00",
+      "title": "Key Vocabulary (der / die / das)"
+    },
+    {
+      "t": "3:19",
+      "title": "Act 2: Real-Life Story (95% Speed · Dual Subs)"
+    },
+    {
+      "t": "3:26",
+      "title": "Szene 1: Die erste Gehaltsabrechnung"
+    },
+    {
+      "t": "5:01",
+      "title": "Szene 2: Steuer-ID & Kirchensteuer klären"
+    },
+    {
+      "t": "6:08",
+      "title": "Szene 3: Echte Lebenshaltungskosten 2027"
+    },
+    {
+      "t": "7:18",
+      "title": "Act 3: What Would YOU Do? & Breakdown"
+    },
+    {
+      "t": "7:37",
+      "title": "What Would YOU Do? (Interactive Dilemma)"
+    },
+    {
+      "t": "8:20",
+      "title": "Authentic Spoken Phrases & Grammar"
+    },
+    {
+      "t": "10:18",
+      "title": "Real Germany Survival Rules"
+    },
+    {
+      "t": "11:16",
+      "title": "Act 4: Kiki's Listening Sprint Quiz"
+    },
+    {
+      "t": "12:35",
+      "title": "Natural-Speed Replay (German-Only Subtitles)"
+    },
+    {
+      "t": "15:44",
+      "title": "Practice on leselaut.com & Comment Question"
+    }
+  ],
+  "spotTheMistake": {
+    "prompt": "Watch closely in Scene 1 & Scene 2 — Arjun made ONE simple onboarding mistake on his first week at work that cost him over €400 on his very first payslip! Comment the exact reason when you catch it.",
+    "reveal": "Arjun forgot to hand his 11-digit Steuer-ID (tax identification number) to HR before payroll ran! When HR doesn't have your Steuer-ID, German law automatically puts you into Steuerklasse 6 — the highest withholding bracket — until you submit it!"
+  },
+  "evidenceCards": [
+    {
+      "id": "ev1",
+      "type": "card",
+      "badge": "REAL PAYSLIP · €55,000/YR",
+      "title": "BRUTTO → NETTO (SK 1)",
+      "subtitle": "Approximate monthly breakdown for a single employee (no church tax)",
+      "rows": [
+        [
+          "Brutto (Gross)",
+          "€4,583 / month"
+        ],
+        [
+          "Lohnsteuer (Income Tax)",
+          "−€730 / month"
+        ],
+        [
+          "Sozialabgaben (Health+Pension)",
+          "−€960 / month"
+        ],
+        [
+          "Netto (Take-Home Pay)",
+          "≈ €2,893 / month (~63%)"
+        ]
+      ],
+      "accent": "#d97706"
+    },
+    {
+      "id": "ev2",
+      "type": "sign",
+      "badge": "GERMAN TAX CLASSES",
+      "title": "STEUERKLASSEN 1–6",
+      "subtitle": "Your Steuerklasse decides your monthly withholding!",
+      "rows": [
+        [
+          "Klasse 1",
+          "Single / unmarried (standard)"
+        ],
+        [
+          "Klasse 3/5 or 4/4",
+          "Married couples in Germany"
+        ],
+        [
+          "Klasse 6 (TRAP!)",
+          "2nd job OR missing Steuer-ID!"
+        ]
+      ],
+      "accent": "#c62828"
+    },
+    {
+      "id": "ev3",
+      "type": "card",
+      "badge": "2027 REALISTIC BUDGET",
+      "title": "MONTHLY COSTS (CITY)",
+      "subtitle": "What €2,893 Netto buys in Munich, Berlin, or Hamburg",
+      "rows": [
+        [
+          "Warmmiete + Strom/Wi-Fi",
+          "€1,050 – €1,350"
+        ],
+        [
+          "Groceries + D-Ticket + GEZ",
+          "€400 – €480"
+        ],
+        [
+          "Remaining / Monthly Savings",
+          "€1,000 – €1,350+"
+        ]
+      ],
+      "accent": "#1f8f4e"
+    }
+  ],
+  "vocab": [
+    {
+      "de": "das Bruttogehalt",
+      "article": "das",
+      "en": "gross salary (before deductions)",
+      "example_de": "Ein hohes Bruttogehalt klingt am Anfang fantastisch.",
+      "example_en": "A high gross salary sounds fantastic at first."
+    },
+    {
+      "de": "das Nettogehalt",
+      "article": "das",
+      "en": "net salary (take-home pay)",
+      "example_de": "Am Ende zählt das monatliche Nettogehalt auf dem Konto.",
+      "example_en": "In the end, the monthly net salary in your account counts."
+    },
+    {
+      "de": "die Gehaltsabrechnung",
+      "article": "die",
+      "en": "payslip / salary statement",
+      "example_de": "Ich prüfe jeden Monat meine neue Gehaltsabrechnung.",
+      "example_en": "I check my new payslip every month."
+    },
+    {
+      "de": "die Steuerklasse",
+      "article": "die",
+      "en": "tax class (1 to 6)",
+      "example_de": "Als lediger Arbeitnehmer bin ich in der ersten Steuerklasse.",
+      "example_en": "As a single employee I am in the first tax class."
+    },
+    {
+      "de": "die Lohnsteuer",
+      "article": "die",
+      "en": "wage / income tax",
+      "example_de": "Die monatliche Lohnsteuer wird direkt vom Arbeitgeber überwiesen.",
+      "example_en": "The monthly income tax is transferred directly by the employer."
+    },
+    {
+      "de": "die Sozialabgaben",
+      "article": "plural",
+      "en": "social security contributions",
+      "example_de": "Zu den Sozialabgaben gehören Kranken- und Rentenversicherung.",
+      "example_en": "Social contributions include health and pension insurance."
+    },
+    {
+      "de": "die Krankenversicherung",
+      "article": "die",
+      "en": "health insurance",
+      "example_de": "Die gesetzliche Krankenversicherung deckt fast alle Arztbesuche ab.",
+      "example_en": "Public health insurance covers almost all doctor visits."
+    },
+    {
+      "de": "die Rentenversicherung",
+      "article": "die",
+      "en": "pension insurance",
+      "example_de": "Jeden Monat zahle ich in die deutsche Rentenversicherung ein.",
+      "example_en": "Every month I pay into the German pension insurance."
+    },
+    {
+      "de": "die Steuer-ID",
+      "article": "die",
+      "en": "11-digit tax identification number",
+      "example_de": "Ohne deine persönliche Steuer-ID landest du in Steuerklasse sechs.",
+      "example_en": "Without your personal tax ID you land in Tax Class Six."
+    },
+    {
+      "de": "die Lebenshaltungskosten",
+      "article": "plural",
+      "en": "cost of living",
+      "example_de": "Die hohen Lebenshaltungskosten in München überraschen viele Expats.",
+      "example_en": "The high cost of living in Munich surprises many expats."
+    },
+    {
+      "de": "die Steuererklärung",
+      "article": "die",
+      "en": "annual tax return",
+      "example_de": "Mit einer jährlichen Steuererklärung bekommt man oft über tausend Euro zurück.",
+      "example_en": "With an annual tax return you often get over a thousand euros back."
+    },
+    {
+      "de": "abziehen",
+      "article": "verb",
+      "en": "to deduct / subtract",
+      "example_de": "Fast achtunddreißig Prozent werden direkt vom Brutto abgezogen.",
+      "example_en": "Almost thirty-eight percent is deducted directly from gross pay."
+    }
+  ],
+  "wordGlosses": {
+    "das Bruttogehalt": "gross salary (before deductions)",
+    "das Nettogehalt": "net salary (take-home pay)",
+    "die Gehaltsabrechnung": "payslip / salary statement",
+    "die Steuerklasse": "tax class (1 to 6)",
+    "die Lohnsteuer": "wage / income tax",
+    "die Sozialabgaben": "social security contributions",
+    "die Krankenversicherung": "health insurance",
+    "die Rentenversicherung": "pension insurance",
+    "die Steuer-ID": "11-digit tax identification number",
+    "die Lebenshaltungskosten": "cost of living",
+    "die Steuererklärung": "annual tax return",
+    "abziehen": "to deduct / subtract"
+  },
+  "storyText": "Szene 1: Die erste Gehaltsabrechnung\nArjun: Entschuldigung, Frau Schulz, haben Sie kurz fünf Minuten Zeit? Es geht um meine erste Gehaltsabrechnung.\nFrau Schulz: Natürlich, Herr Arjun! Kommen Sie herein. Lassen Sie mich einen Blick darauf werfen.\nArjun: In meinem Arbeitsvertrag steht ein jährliches Bruttogehalt von fünfundfünfzigtausend Euro — also viertausendfünfhundertdreiundachtzig Euro pro Monat.\nFrau Schulz: Richtig! Und hier unten sehen Sie alle gesetzlichen Abzüge: Lohnsteuer, Krankenversicherung, Rentenversicherung, Pflege- und Arbeitslosenversicherung.\nArjun: Aber warten Sie mal! Bei meinem Kollegen mit dem gleichen Gehalt bleiben fast zweitausendneunhundert Euro netto übrig. Bei mir nur zweitausendvierhundertfünfzig!\nFrau Schulz: Aha! Schauen Sie mal oben rechts in das kleine Feld: Da steht Steuerklasse sechs!\nArjun: Steuerklasse sechs?! Ich bin doch ledig und habe keinen Zweitjob!\nFrau Schulz: Genau — aber Sie haben uns Ihre elfstellige Steuer-ID noch nicht abgegeben! Ohne Steuer-ID müssen wir Sie automatisch in Klasse sechs einstufen.\nArjun: Oh nein! Ist das Geld jetzt für immer weg?!\nFrau Schulz: Keine Sorge! Sobald Sie mir den Brief vom Bundeszentralamt für Steuern bringen, korrigieren wir es rückwirkend!\n\nSzene 2: Steuer-ID & Kirchensteuer klären\nArjun: Guten Tag! Nach meiner Anmeldung habe ich heute endlich meine persönliche Steuer-ID per Post bekommen.\nFrau Schulz: Wunderbar! Ich trage Ihre Nummer sofort ins System ein. Ab sofort sind Sie in der richtigen Steuerklasse eins.\nArjun: Und eine kleine Frage noch: Auf meiner Abrechnung steht nichts bei Kirchensteuer. Ist das richtig?\nFrau Schulz: Ja! Nur wenn man bei der Anmeldung eine steuerpflichtige Kirche angibt, werden zusätzlich acht bis neun Prozent der Lohnsteuer abgezogen.\nArjun: Gut zu wissen! Und lohnt sich am Jahresende trotzdem eine freiwillige Steuererklärung?\nFrau Schulz: Auf jeden Fall! Gerade im ersten Jahr in Deutschland können Sie Umzugskosten, Laptop und Arbeitsweg absetzen — oft über tausend Euro Erstattung!\n\nSzene 3: Echte Lebenshaltungskosten 2027\nFrau Weber: Also, Arjun — jetzt hast du dein echtes Nettogehalt von rund zweitausendneunhundert Euro. Wie sieht dein realistisches Monatsbudget aus?\nArjun: Mein größter Posten ist natürlich die Miete: Für meine helle Einzimmerwohnung zahle ich tausendfünfzig Euro warm, plus hundert Euro für Strom, WLAN und GEZ.\nFrau Weber: Das sind elfhundertfünfzig Euro fürs Wohnen — für München sogar richtig gut! Und was gibst du für Einkäufe und Transport aus?\nArjun: Wenn ich selbst koche und bei Aldi oder Lidl einkaufe, brauche ich ungefähr dreihundert Euro für frische Lebensmittel. Dazu kommt das Deutschlandticket für achtundfünfzig Euro.\nFrau Weber: Stark! Plus etwa zweihundertfünfzig Euro für Freizeit, Kaffee im Café Özdemir und eine günstige Haftpflichtversicherung — dann bleiben dir über tausend Euro zum Sparen!\nArjun: Ja! Am Anfang wirken die hohen Steuern krass — aber mit kostenloser Krankenversicherung, sicherem Verkehr und gutem Gehalt lebt man hier wirklich entspannt!",
+  "transcript": [
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Entschuldigung, Frau Schulz, haben Sie kurz fünf Minuten Zeit? Es geht um meine erste Gehaltsabrechnung.",
+      "en": "Excuse me, Frau Schulz, do you have five quick minutes? It is about my first payslip."
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Natürlich, Herr Arjun! Kommen Sie herein. Lassen Sie mich einen Blick darauf werfen.",
+      "en": "Of course, Mr. Arjun! Come on in. Let me take a look at it."
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "In meinem Arbeitsvertrag steht ein jährliches Bruttogehalt von fünfundfünfzigtausend Euro — also viertausendfünfhundertdreiundachtzig Euro pro Monat.",
+      "en": "In my work contract it says an annual gross salary of fifty-five thousand euros — so 4,583 euros per month."
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Richtig! Und hier unten sehen Sie alle gesetzlichen Abzüge: Lohnsteuer, Krankenversicherung, Rentenversicherung, Pflege- und Arbeitslosenversicherung.",
+      "en": "Right! And down here you see all statutory deductions: income tax, health insurance, pension insurance, nursing care, and unemployment insurance."
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Aber warten Sie mal! Bei meinem Kollegen mit dem gleichen Gehalt bleiben fast zweitausendneunhundert Euro netto übrig. Bei mir nur zweitausendvierhundertfünfzig!",
+      "en": "But wait a second! For my colleague with the same salary, almost 2,900 euros net remain. For me only 2,450!"
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Aha! Schauen Sie mal oben rechts in das kleine Feld: Da steht Steuerklasse sechs!",
+      "en": "Aha! Look at the small box in the top right: It says Tax Class Six!"
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Steuerklasse sechs?! Ich bin doch ledig und habe keinen Zweitjob!",
+      "en": "Tax Class Six?! I am single and I don't have a second job!"
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Genau — aber Sie haben uns Ihre elfstellige Steuer-ID noch nicht abgegeben! Ohne Steuer-ID müssen wir Sie automatisch in Klasse sechs einstufen.",
+      "en": "Exactly — but you haven't given us your eleven-digit tax ID yet! Without a tax ID we must automatically classify you in Class Six."
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh nein! Ist das Geld jetzt für immer weg?!",
+      "en": "Oh no! Is that money gone forever now?!"
+    },
+    {
+      "scene": "Szene 1: Die erste Gehaltsabrechnung",
+      "location": "office",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Keine Sorge! Sobald Sie mir den Brief vom Bundeszentralamt für Steuern bringen, korrigieren wir es rückwirkend!",
+      "en": "Don't worry! As soon as you bring me the letter from the Federal Central Tax Office, we will correct it retroactively!"
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Tag! Nach meiner Anmeldung habe ich heute endlich meine persönliche Steuer-ID per Post bekommen.",
+      "en": "Good day! After my city registration I finally received my personal tax ID by mail today."
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Wunderbar! Ich trage Ihre Nummer sofort ins System ein. Ab sofort sind Sie in der richtigen Steuerklasse eins.",
+      "en": "Wonderful! I am entering your number into the system immediately. From now on you are in the right Tax Class One."
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Und eine kleine Frage noch: Auf meiner Abrechnung steht nichts bei Kirchensteuer. Ist das richtig?",
+      "en": "And one more small question: On my payslip there is nothing under church tax. Is that right?"
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Ja! Nur wenn man bei der Anmeldung eine steuerpflichtige Kirche angibt, werden zusätzlich acht bis neun Prozent der Lohnsteuer abgezogen.",
+      "en": "Yes! Only if you declare a taxable church at registration are an extra eight to nine percent of your income tax deducted."
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Gut zu wissen! Und lohnt sich am Jahresende trotzdem eine freiwillige Steuererklärung?",
+      "en": "Good to know! And is a voluntary tax return still worth it at the end of the year?"
+    },
+    {
+      "scene": "Szene 2: Steuer-ID & Kirchensteuer klären",
+      "location": "amt",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Auf jeden Fall! Gerade im ersten Jahr in Deutschland können Sie Umzugskosten, Laptop und Arbeitsweg absetzen — oft über tausend Euro Erstattung!",
+      "en": "Definitely! Especially in your first year in Germany you can deduct moving costs, a laptop, and commuting — often over a thousand euros refund!"
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "T",
+      "speaker": "Frau Weber",
+      "de": "Also, Arjun — jetzt hast du dein echtes Nettogehalt von rund zweitausendneunhundert Euro. Wie sieht dein realistisches Monatsbudget aus?",
+      "en": "So, Arjun — now you have your real net salary of around 2,900 euros. What does your realistic monthly budget look like?"
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Mein größter Posten ist natürlich die Miete: Für meine helle Einzimmerwohnung zahle ich tausendfünfzig Euro warm, plus hundert Euro für Strom, WLAN und GEZ.",
+      "en": "My biggest item is of course rent: For my bright one-room flat I pay 1,050 euros warm, plus 100 euros for electricity, Wi-Fi, and GEZ."
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "T",
+      "speaker": "Frau Weber",
+      "de": "Das sind elfhundertfünfzig Euro fürs Wohnen — für München sogar richtig gut! Und was gibst du für Einkäufe und Transport aus?",
+      "en": "That is 1,150 euros for housing — for Munich that is actually really good! And what do you spend on groceries and transport?"
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Wenn ich selbst koche und bei Aldi oder Lidl einkaufe, brauche ich ungefähr dreihundert Euro für frische Lebensmittel. Dazu kommt das Deutschlandticket für achtundfünfzig Euro.",
+      "en": "When I cook myself and shop at Aldi or Lidl, I need about 300 euros for fresh groceries. On top comes the Deutschlandticket for 58 euros."
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "T",
+      "speaker": "Frau Weber",
+      "de": "Stark! Plus etwa zweihundertfünfzig Euro für Freizeit, Kaffee im Café Özdemir und eine günstige Haftpflichtversicherung — dann bleiben dir über tausend Euro zum Sparen!",
+      "en": "Strong! Plus about 250 euros for free time, coffee at Café Özdemir, and a cheap liability insurance — then you still have over a thousand euros left to save!"
+    },
+    {
+      "scene": "Szene 3: Echte Lebenshaltungskosten 2027",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja! Am Anfang wirken die hohen Steuern krass — aber mit kostenloser Krankenversicherung, sicherem Verkehr und gutem Gehalt lebt man hier wirklich entspannt!",
+      "en": "Yes! At first the high taxes feel intense — but with free healthcare, safe transport, and a good salary, you really live comfortably here!"
+    }
+  ],
+  "dilemma": {
+    "prompt_en": "Your first German payslip shows Steuerklasse 6 instead of Steuerklasse 1 — €450 extra was deducted! What should you do?",
+    "options": [
+      "Panic and assume your employer cheated you on salary",
+      "Give HR your 11-digit Steuer-ID immediately for retroactive correction + file a Steuererklärung",
+      "Do nothing — the Finanzamt refunds it automatically next month"
+    ],
+    "best_index": 1,
+    "reveal_lines": [
+      {
+        "who": "T",
+        "lang": "en",
+        "de": "Option B! Never panic — HR is legally required to use Steuerklasse 6 until they receive your Steuer-ID. Hand it in, and if the year already ended, claim every single cent back via your Steuererklärung!",
+        "en": "",
+        "expr": "happy"
+      },
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "Pro tip: Your Steuer-ID arrives automatically by post 2–3 weeks after your Anmeldung — keep that letter safe forever!",
+        "en": "",
+        "expr": "proud"
+      }
+    ]
+  },
+  "breakdown": [
+    {
+      "phrase_de": "Es geht um meine erste Gehaltsabrechnung.",
+      "phrase_en": "It is about my first payslip.",
+      "note": "'Es geht um + Accusative' is the cleanest, most professional B1 opener for workplace emails and HR meetings.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Guten Tag, es geht um meine erste Gehaltsabrechnung.",
+          "en": "Good day, it is about my first payslip.",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Wie viel bleibt am Ende netto übrig?",
+      "phrase_en": "How much remains net in the end?",
+      "note": "'übrig bleiben' (separable verb: to remain / be left over) is pure native-sounding German!",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Wie viel bleibt bei fünfundfünfzigtausend Euro netto übrig?",
+          "en": "How much remains net from fifty-five thousand euros?",
+          "expr": "confused"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Können wir das rückwirkend korrigieren?",
+      "phrase_en": "Can we correct that retroactively?",
+      "note": "'rückwirkend' (retroactively) is a magic B1 word for HR, health insurance, and Finanzamt.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Hier ist meine Steuer-ID. Können wir das rückwirkend korrigieren?",
+          "en": "Here is my tax ID. Can we correct that retroactively?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Lohnt sich eine freiwillige Steuererklärung?",
+      "phrase_en": "Is a voluntary tax return worth it?",
+      "note": "'sich lohnen' (to be worth it) — use it everywhere at B1: 'Das lohnt sich wirklich!'",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Lohnt sich im ersten Jahr eine freiwillige Steuererklärung?",
+          "en": "Is a voluntary tax return worth it in the first year?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Man kann Umzugskosten und Arbeitsweg absetzen.",
+      "phrase_en": "You can deduct moving costs and commuting.",
+      "note": "'von der Steuer absetzen' = to deduct from taxes. Essential vocabulary for every employee in Germany!",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Ich kann meinen neuen Laptop von der Steuer absetzen.",
+          "en": "I can deduct my new laptop from taxes.",
+          "expr": "proud"
+        }
+      ]
+    }
+  ],
+  "grammarTakeaway": {
+    "title": "Complete B1 Adjective Endings (der / ein / Dative)",
+    "summary": "After definite articles (der/die/das), adjectives take -e or -en. After indefinite articles (ein/mein), the adjective shows the gender (-er, -e, -es) in Nominative/Accusative — and in Dative or Plural, almost EVERY adjective simply takes -en!",
+    "examples": [
+      [
+        "ein hohes Bruttogehalt (neuter, ein -> -es)",
+        "a high gross salary"
+      ],
+      [
+        "das hohe Bruttogehalt (neuter, das -> -e)",
+        "the high gross salary"
+      ],
+      [
+        "mit einem guten Gehalt (Dative -> always -en!)",
+        "with a good salary"
+      ]
+    ],
+    "lines": [
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "Notice the shortcut: whenever you are in Dative (mit einem, in der, auf dem) or Plural with an article, slap '-en' on the adjective and you are right 100% of the time!",
+        "en": "",
+        "expr": "proud"
+      }
+    ]
+  },
+  "germanyFacts": [
+    {
+      "title": "Use a Brutto-Netto-Rechner Before Signing Any Offer",
+      "detail": "Always plug your gross offer into a free German Brutto-Netto-Rechner with your exact Tax Class and state before negotiating."
+    },
+    {
+      "title": "Your Employer Pays ~50% of Social Security On Top",
+      "detail": "Health, pension, nursing, and unemployment contributions are split almost 50/50 between you and your employer."
+    },
+    {
+      "title": "Submit Your 11-Digit Steuer-ID to HR Immediately",
+      "detail": "Without it, German payroll software forces you into Steuerklasse 6 — withholding hundreds of extra euros until corrected."
+    },
+    {
+      "title": "Always File Your First-Year Steuererklärung",
+      "detail": "Moving to Germany mid-year, relocation costs, work equipment, and commuting often generate a €1,000–€2,500+ tax refund."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Roughly how much Netto remains from €55,000 Brutto (€4,583/mo) in Tax Class 1?",
+      "options": [
+        "About €3,950/month",
+        "About €2,890/month",
+        "About €1,800/month"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Why did Arjun accidentally land in Steuerklasse 6 on his first payslip?",
+      "options": [
+        "He earns too much",
+        "He didn't give HR his Steuer-ID yet",
+        "He lives in Munich"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Pick the right B1 adjective ending: 'Ein ___ (hoch) Bruttogehalt (das).'",
+      "options": [
+        "hoher",
+        "hohe",
+        "hohes"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "listenerQuestion": "What shocked you most about your first German payslip — or what salary do you think is comfortable in Germany in 2027? Tell us in the comments!",
+  "aiTutorPrompt": "Roleplay as a German HR manager explaining a B1 learner's first payslip (Brutto vs Netto, Steuerklasse 1 vs 6, Sozialabgaben) and encouraging them to use correct B1 adjective endings."
+}

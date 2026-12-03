@@ -8,6 +8,7 @@ import { READING_STORIES, READING_LEVELS, readingWordCount } from '@/app/lib/rea
 import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { absoluteUrl, pageMetadata, breadcrumbs } from '@/app/lib/seo';
+import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 export const metadata = pageMetadata('Free German Stories with Audio (A1–B2)',
   'Explore 654 free German short stories from A1 to B2. Read and listen at your level, check English translations, learn words and test your understanding.', '/stories');
 export default async function StoriesPage({ searchParams }: { searchParams: Promise<{ level?: string }> }) {
@@ -21,6 +22,23 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
     <nav className="story-level-nav" aria-label="Jump to a level">{READING_LEVELS.map(level => <a key={level} href={`#level-${level.toLowerCase()}`}>{level} · {STORY_LEVELS[level].label}</a>)}</nav>
     <p className="stories-start-hint">New to German? Start with <Link href={storyLevelPath('A1')}>A1</Link>. Every story has audio, tap-to-translate words and a short quiz.</p>
     <LevelFinder />
+    <section className="podcast-shelf" aria-labelledby="podcast-companions-heading">
+      <header className="podcast-shelf-header">
+        <h2 id="podcast-companions-heading">LeseLaut Café Podcast Companions</h2>
+        <p>Interactive transcripts, color-coded vocabulary, real Germany survival rules, and quizzes for our A1, A2, and B1 YouTube podcast episodes.</p>
+      </header>
+      <ul className="podcast-shelf-grid">
+        {PODCAST_COMPANIONS.map(ep => (
+          <li key={ep.slug}>
+            <Link className="podcast-shelf-card" href={`/stories/${ep.slug}`}>
+              <span className={`pod-level-badge pod-level-${ep.level.toLowerCase()}`}>{ep.level} · {ep.id}</span>
+              <strong>{ep.title}</strong>
+              <span>{ep.vocab.length} key words · Dual transcript · Dilemma &amp; quiz</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
     <div className="stories-levels">{READING_LEVELS.map(level => {
       const stories = READING_STORIES.filter(story => story.level === level), info = STORY_LEVELS[level];
       return <section className="stories-level" id={`level-${level.toLowerCase()}`} key={level} aria-labelledby={`stories-${level}`}>

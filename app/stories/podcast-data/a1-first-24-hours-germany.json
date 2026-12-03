@@ -1,0 +1,697 @@
+{
+  "id": "A1-P01",
+  "slug": "a1-first-24-hours-germany",
+  "kind": "podcast",
+  "level": "A1",
+  "publishDate": "2026-12-07",
+  "title": "First 24 Hours in Germany: Airport, SIM Card & Cash Shock",
+  "youtubeTitle": "First 24 Hours in Germany: Airport, SIM Card & Cash Shock | A1 Podcast",
+  "thumbHook": "CASH ONLY?!",
+  "pillar": "Immigrant Process & Struggles",
+  "grammarFocus": "ich/du/Sie + sein/heißen",
+  "hosts": [
+    "Frau Weber",
+    "Arjun"
+  ],
+  "guests": [
+    "Herr Özdemir",
+    "Frau Schulz"
+  ],
+  "durationSec": 833,
+  "storySpeed": 0.78,
+  "dualSubtitles": true,
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Cold Open"
+    },
+    {
+      "t": "0:36",
+      "title": "Spot the Mistake Challenge"
+    },
+    {
+      "t": "0:47",
+      "title": "Act 1: Café Talk & Key Words"
+    },
+    {
+      "t": "1:35",
+      "title": "Key Vocabulary (der / die / das)"
+    },
+    {
+      "t": "2:30",
+      "title": "Act 2: Real-Life Story (78% Speed · Dual Subs)"
+    },
+    {
+      "t": "2:37",
+      "title": "Szene 1: Am Flughafen München"
+    },
+    {
+      "t": "3:50",
+      "title": "Szene 2: Eine SIM-Karte kaufen"
+    },
+    {
+      "t": "5:04",
+      "title": "Szene 3: Nur Barzahlung in der Bäckerei"
+    },
+    {
+      "t": "6:15",
+      "title": "Act 3: What Would YOU Do? & Breakdown"
+    },
+    {
+      "t": "6:32",
+      "title": "What Would YOU Do? (Interactive Dilemma)"
+    },
+    {
+      "t": "7:12",
+      "title": "Authentic Spoken Phrases & Grammar"
+    },
+    {
+      "t": "8:49",
+      "title": "Real Germany Survival Rules"
+    },
+    {
+      "t": "9:45",
+      "title": "Act 4: Kiki's Listening Sprint Quiz"
+    },
+    {
+      "t": "10:57",
+      "title": "Natural-Speed Replay (German-Only Subtitles)"
+    },
+    {
+      "t": "13:29",
+      "title": "Practice on leselaut.com & Comment Question"
+    }
+  ],
+  "spotTheMistake": {
+    "prompt": "Watch closely in Scene 2 when Arjun walks into the phone shop — he makes one classic Day-1 politeness mistake in German! Comment the exact timestamp when you spot it.",
+    "reveal": "In Scene 2 at the phone shop, Arjun said 'Hallo, wie heißt du?' to Frau Schulz, a stranger working behind the counter! In Germany, you always use formal 'Sie' with strangers and staff — never 'du' unless invited."
+  },
+  "evidenceCards": [
+    {
+      "id": "ev1",
+      "type": "sign",
+      "badge": "REAL GERMANY EVIDENCE",
+      "title": "NUR BARZAHLUNG",
+      "subtitle": "Card only from €10 — very common in German bakeries, kiosks & cafés",
+      "rows": [
+        [
+          "Under €10",
+          "Bargeld (cash) only"
+        ],
+        [
+          "Girocard / EC",
+          "Preferred over foreign Visa/Mastercard"
+        ],
+        [
+          "Day-1 Rule",
+          "Always carry €30–€50 in notes & coins"
+        ]
+      ],
+      "accent": "#c62828"
+    },
+    {
+      "id": "ev2",
+      "type": "card",
+      "badge": "GERMAN SIM LAW",
+      "title": "PREPAID SIM-KARTE",
+      "subtitle": "You CANNOT activate a German SIM without ID verification!",
+      "rows": [
+        [
+          "Required",
+          "Reisepass (Passport) or Ausweis"
+        ],
+        [
+          "Activation",
+          "PostIdent or Video-Ident required by law"
+        ],
+        [
+          "Where to buy",
+          "Aldi Talk, Telekom, Vodafone, O2"
+        ]
+      ],
+      "accent": "#1e63b8"
+    },
+    {
+      "id": "ev3",
+      "type": "card",
+      "badge": "DAY-1 POLITENESS",
+      "title": "DU vs. SIE",
+      "subtitle": "Using the right 'you' avoids awkward stares immediately",
+      "rows": [
+        [
+          "Strangers / Staff",
+          "Sie (Wie heißen Sie? / Sprechen Sie...?)"
+        ],
+        [
+          "Friends / Students",
+          "du (Wie heißt du? / Woher kommst du?)"
+        ],
+        [
+          "Safe Default",
+          "Always start with Sie + Guten Tag!"
+        ]
+      ],
+      "accent": "#1f8f4e"
+    }
+  ],
+  "vocab": [
+    {
+      "de": "der Flughafen",
+      "article": "der",
+      "en": "airport",
+      "example_de": "Ich bin am Flughafen in München.",
+      "example_en": "I am at the airport in Munich."
+    },
+    {
+      "de": "der Reisepass",
+      "article": "der",
+      "en": "passport",
+      "example_de": "Hier ist mein Reisepass, bitte.",
+      "example_en": "Here is my passport, please."
+    },
+    {
+      "de": "die SIM-Karte",
+      "article": "die",
+      "en": "SIM card",
+      "example_de": "Ich brauche eine SIM-Karte mit Internet.",
+      "example_en": "I need a SIM card with internet."
+    },
+    {
+      "de": "das Bargeld",
+      "article": "das",
+      "en": "cash",
+      "example_de": "Ich habe leider kein Bargeld.",
+      "example_en": "Unfortunately I have no cash."
+    },
+    {
+      "de": "die Karte",
+      "article": "die",
+      "en": "card (debit/credit card)",
+      "example_de": "Kann man hier mit Karte zahlen?",
+      "example_en": "Can you pay by card here?"
+    },
+    {
+      "de": "der Geldautomat",
+      "article": "der",
+      "en": "ATM / cash machine",
+      "example_de": "Entschuldigung, wo ist der Geldautomat?",
+      "example_en": "Excuse me, where is the ATM?"
+    },
+    {
+      "de": "die Bäckerei",
+      "article": "die",
+      "en": "bakery",
+      "example_de": "Die Bäckerei ist direkt am Bahnhof.",
+      "example_en": "The bakery is right at the train station."
+    },
+    {
+      "de": "die Brezel",
+      "article": "die",
+      "en": "pretzel",
+      "example_de": "Ich möchte bitte eine Brezel und einen Kaffee.",
+      "example_en": "I would like a pretzel and a coffee, please."
+    },
+    {
+      "de": "die Quittung",
+      "article": "die",
+      "en": "receipt",
+      "example_de": "Brauchen Sie eine Quittung?",
+      "example_en": "Do you need a receipt?"
+    },
+    {
+      "de": "der Ausgang",
+      "article": "der",
+      "en": "exit",
+      "example_de": "Wo ist der Ausgang zur S-Bahn?",
+      "example_en": "Where is the exit to the S-Bahn?"
+    },
+    {
+      "de": "heißen",
+      "article": "verb",
+      "en": "to be called / named",
+      "example_de": "Guten Tag, ich heiße Arjun.",
+      "example_en": "Good day, my name is Arjun."
+    },
+    {
+      "de": "zahlen",
+      "article": "verb",
+      "en": "to pay",
+      "example_de": "Ich möchte bitte bar zahlen.",
+      "example_en": "I would like to pay in cash, please."
+    }
+  ],
+  "wordGlosses": {
+    "der Flughafen": "airport",
+    "der Reisepass": "passport",
+    "die SIM-Karte": "SIM card",
+    "das Bargeld": "cash",
+    "die Karte": "card (debit/credit card)",
+    "der Geldautomat": "ATM / cash machine",
+    "die Bäckerei": "bakery",
+    "die Brezel": "pretzel",
+    "die Quittung": "receipt",
+    "der Ausgang": "exit",
+    "heißen": "to be called / named",
+    "zahlen": "to pay"
+  },
+  "storyText": "Szene 1: Am Flughafen München\nArjun: Guten Tag! Entschuldigung, sprechen Sie Englisch oder langsames Deutsch?\nFrau Schulz: Guten Tag! Ich spreche gern langsam Deutsch. Willkommen am Flughafen München!\nArjun: Danke sehr! Ich heiße Arjun. Ich komme aus Indien.\nFrau Schulz: Schön, Herr Arjun! Darf ich bitte Ihren Reisepass sehen?\nArjun: Ja, natürlich! Hier ist mein Reisepass.\nFrau Schulz: Alles in Ordnung. Sind Sie Student oder arbeiten Sie hier?\nArjun: Ich bin Student. Ich studiere Informatik in München.\nFrau Schulz: Wunderbar! Hier ist Ihr Reisepass zurück.\nArjun: Vielen Dank! Wo ist bitte der Ausgang zur S-Bahn?\nFrau Schulz: Gehen Sie immer geradeaus und dann links. Das grüne Schild S.\nArjun: Super! Vielen Dank und einen schönen Tag noch!\n\nSzene 2: Eine SIM-Karte kaufen\nArjun: Hallo! Wie heißt du? Ich brauche eine SIM-Karte!\nFrau Schulz: Guten Tag. Wir sagen hier bitte Sie. Ich bin Frau Schulz.\nArjun: Oh! Entschuldigung, Frau Schulz! Ich bin neu in Deutschland.\nFrau Schulz: Kein Problem. Sie brauchen also eine Prepaid SIM-Karte mit Internet?\nArjun: Ja, genau! Ich habe kein Internet und kein Google Maps.\nFrau Schulz: Diese SIM-Karte kostet zehn Euro. Sie hat zehn Gigabyte Daten.\nArjun: Das ist gut! Funktioniert die Karte sofort?\nFrau Schulz: In Deutschland müssen wir zuerst Ihren Reisepass prüfen. Das ist Gesetz.\nArjun: Aha! Hier ist mein Reisepass. Kann ich hier mit Karte zahlen?\nFrau Schulz: Ja, zehn Euro gehen mit Karte. Hier ist Ihre Quittung!\nArjun: Vielen Dank, Frau Schulz! Auf Wiedersehen!\n\nSzene 3: Nur Barzahlung in der Bäckerei\nHerr Özdemir: Guten Tag! Willkommen in meiner Bäckerei. Was möchten Sie?\nArjun: Guten Tag! Ich bin so hungrig. Ich möchte bitte eine Brezel und einen Kaffee.\nHerr Özdemir: Sehr gern! Eine frische Brezel und ein Kaffee. Das macht drei Euro fünfzig.\nArjun: Super! Ich zahle mit Karte, bitte.\nHerr Özdemir: Oh, tut mir leid! Kartenzahlung ist erst ab zehn Euro. Darunter nur Barzahlung.\nArjun: Oh nein! Ich habe leider kein Bargeld. Nur meine Kreditkarte!\nHerr Özdemir: Keine Panik, mein Freund! Bist du neu in München?\nArjun: Ja, ich bin seit drei Stunden in Deutschland! Entschuldigung, wo ist der nächste Geldautomat?\nHerr Özdemir: Der Geldautomat ist direkt links neben der Tür. Ich warte auf dich!\nArjun: Zwei Minuten später: Hier sind fünf Euro in bar! Vielen Dank!\nHerr Özdemir: Perfekt! Ein Euro fünfzig zurück. Willkommen in Deutschland, und lass es dir schmecken!",
+  "transcript": [
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Tag! Entschuldigung, sprechen Sie Englisch oder langsames Deutsch?",
+      "en": "Good day! Excuse me, do you speak English or slow German?"
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Guten Tag! Ich spreche gern langsam Deutsch. Willkommen am Flughafen München!",
+      "en": "Good day! I am happy to speak slow German. Welcome to Munich Airport!"
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Danke sehr! Ich heiße Arjun. Ich komme aus Indien.",
+      "en": "Thank you very much! My name is Arjun. I come from India."
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Schön, Herr Arjun! Darf ich bitte Ihren Reisepass sehen?",
+      "en": "Nice, Mr. Arjun! May I please see your passport?"
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja, natürlich! Hier ist mein Reisepass.",
+      "en": "Yes, of course! Here is my passport."
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Alles in Ordnung. Sind Sie Student oder arbeiten Sie hier?",
+      "en": "Everything is in order. Are you a student or do you work here?"
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ich bin Student. Ich studiere Informatik in München.",
+      "en": "I am a student. I study computer science in Munich."
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Wunderbar! Hier ist Ihr Reisepass zurück.",
+      "en": "Wonderful! Here is your passport back."
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Vielen Dank! Wo ist bitte der Ausgang zur S-Bahn?",
+      "en": "Many thanks! Where is the exit to the S-Bahn, please?"
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Gehen Sie immer geradeaus und dann links. Das grüne Schild S.",
+      "en": "Go straight ahead and then left. The green sign S."
+    },
+    {
+      "scene": "Szene 1: Am Flughafen München",
+      "location": "airport",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Super! Vielen Dank und einen schönen Tag noch!",
+      "en": "Great! Many thanks and have a nice day!"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Hallo! Wie heißt du? Ich brauche eine SIM-Karte!",
+      "en": "Hello! What is your name (informal)? I need a SIM card!"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Guten Tag. Wir sagen hier bitte Sie. Ich bin Frau Schulz.",
+      "en": "Good day. Here we say formal 'Sie', please. I am Frau Schulz."
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh! Entschuldigung, Frau Schulz! Ich bin neu in Deutschland.",
+      "en": "Oh! Sorry, Frau Schulz! I am new in Germany."
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Kein Problem. Sie brauchen also eine Prepaid SIM-Karte mit Internet?",
+      "en": "No problem. So you need a prepaid SIM card with internet?"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja, genau! Ich habe kein Internet und kein Google Maps.",
+      "en": "Yes, exactly! I have no internet and no Google Maps."
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Diese SIM-Karte kostet zehn Euro. Sie hat zehn Gigabyte Daten.",
+      "en": "This SIM card costs ten euros. It has ten gigabytes of data."
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Das ist gut! Funktioniert die Karte sofort?",
+      "en": "That is good! Does the card work immediately?"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "In Deutschland müssen wir zuerst Ihren Reisepass prüfen. Das ist Gesetz.",
+      "en": "In Germany we must check your passport first. That is the law."
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Aha! Hier ist mein Reisepass. Kann ich hier mit Karte zahlen?",
+      "en": "Aha! Here is my passport. Can I pay by card here?"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Ja, zehn Euro gehen mit Karte. Hier ist Ihre Quittung!",
+      "en": "Yes, ten euros works by card. Here is your receipt!"
+    },
+    {
+      "scene": "Szene 2: Eine SIM-Karte kaufen",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Vielen Dank, Frau Schulz! Auf Wiedersehen!",
+      "en": "Many thanks, Frau Schulz! Goodbye!"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Guten Tag! Willkommen in meiner Bäckerei. Was möchten Sie?",
+      "en": "Good day! Welcome to my bakery. What would you like?"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Tag! Ich bin so hungrig. Ich möchte bitte eine Brezel und einen Kaffee.",
+      "en": "Good day! I am so hungry. I would like a pretzel and a coffee, please."
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Sehr gern! Eine frische Brezel und ein Kaffee. Das macht drei Euro fünfzig.",
+      "en": "Very gladly! One fresh pretzel and one coffee. That comes to three euros fifty."
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Super! Ich zahle mit Karte, bitte.",
+      "en": "Great! I am paying by card, please."
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Oh, tut mir leid! Kartenzahlung ist erst ab zehn Euro. Darunter nur Barzahlung.",
+      "en": "Oh, I am sorry! Card payment is only from ten euros. Below that, cash only."
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh nein! Ich habe leider kein Bargeld. Nur meine Kreditkarte!",
+      "en": "Oh no! Unfortunately I have no cash. Only my credit card!"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Keine Panik, mein Freund! Bist du neu in München?",
+      "en": "Don't panic, my friend! Are you new in Munich?"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja, ich bin seit drei Stunden in Deutschland! Entschuldigung, wo ist der nächste Geldautomat?",
+      "en": "Yes, I have been in Germany for three hours! Excuse me, where is the nearest ATM?"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Der Geldautomat ist direkt links neben der Tür. Ich warte auf dich!",
+      "en": "The ATM is right to the left next to the door. I will wait for you!"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Zwei Minuten später: Hier sind fünf Euro in bar! Vielen Dank!",
+      "en": "Two minutes later: Here are five euros in cash! Many thanks!"
+    },
+    {
+      "scene": "Szene 3: Nur Barzahlung in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Perfekt! Ein Euro fünfzig zurück. Willkommen in Deutschland, und lass es dir schmecken!",
+      "en": "Perfect! One euro fifty back. Welcome to Germany, and enjoy your meal!"
+    }
+  ],
+  "dilemma": {
+    "prompt_en": "You ordered a €3.50 pretzel and coffee, the bakery line behind you is growing, and the baker says 'Nur Barzahlung!' What do you do?",
+    "options": [
+      "Walk out silently without saying a word",
+      "Say 'Entschuldigung, ich habe leider kein Bargeld. Wo ist der nächste Geldautomat?'",
+      "Argue loudly in English that cards should work everywhere"
+    ],
+    "best_index": 1,
+    "reveal_lines": [
+      {
+        "who": "T",
+        "lang": "en",
+        "de": "Answer B wins every single time! Stay calm, smile, and ask for the nearest Geldautomat — almost every German baker will happily hold your order for two minutes.",
+        "en": "",
+        "expr": "happy"
+      },
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "And from Day 2 onward, always keep at least thirty euros in cash in your wallet. Life gets ten times easier!",
+        "en": "",
+        "expr": "proud"
+      }
+    ]
+  },
+  "breakdown": [
+    {
+      "phrase_de": "Entschuldigung, kann man hier mit Karte zahlen?",
+      "phrase_en": "Excuse me, can you pay by card here?",
+      "note": "Ask this BEFORE ordering in small bakeries, cafés, or street food stalls! Notice 'man' means 'one / you in general'.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Entschuldigung, kann man hier mit Karte zahlen?",
+          "en": "Excuse me, can you pay by card here?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Ich habe leider kein Bargeld.",
+      "phrase_en": "Unfortunately I have no cash.",
+      "note": "Adding 'leider' (unfortunately) makes your German sound immediately polite and natural.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Ich habe leider kein Bargeld.",
+          "en": "Unfortunately I have no cash.",
+          "expr": "confused"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Wo ist der nächste Geldautomat?",
+      "phrase_en": "Where is the nearest ATM?",
+      "note": "Memorize 'Geldautomat' (literally: money machine). Most German train stations and supermarkets have one right outside.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Entschuldigung, wo ist der nächste Geldautomat?",
+          "en": "Excuse me, where is the nearest ATM?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Guten Tag, ich heiße Arjun.",
+      "phrase_en": "Good day, my name is Arjun.",
+      "note": "The cleanest, friendliest A1 introduction for offices, airports, and shops.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Guten Tag, ich heiße Arjun. Ich bin neu in Deutschland.",
+          "en": "Good day, my name is Arjun. I am new in Germany.",
+          "expr": "proud"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Sprechen Sie bitte etwas langsamer?",
+      "phrase_en": "Could you please speak a bit slower?",
+      "note": "Your Day-1 superpower! Most Germans love when you try German and will gladly slow down.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Entschuldigung, sprechen Sie bitte etwas langsamer?",
+          "en": "Excuse me, could you please speak a bit slower?",
+          "expr": "happy"
+        }
+      ]
+    }
+  ],
+  "grammarTakeaway": {
+    "title": "ich / du / Sie + sein & heißen",
+    "summary": "With strangers, clerks, and officials in Germany, always use formal 'Sie' (Sie sind, Sie heißen). Use 'du' (du bist, du heißt) only with friends, children, and fellow students.",
+    "examples": [
+      [
+        "Ich heiße Arjun. Ich bin Student.",
+        "My name is Arjun. I am a student."
+      ],
+      [
+        "Wie heißen Sie? (formal)",
+        "What is your name? (strangers / staff)"
+      ],
+      [
+        "Wie heißt du? (informal)",
+        "What is your name? (friends / peers)"
+      ]
+    ],
+    "lines": [
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "One easy rule: if you are not sure, start with Sie! Nobody in Germany ever gets offended by politeness.",
+        "en": "",
+        "expr": "happy"
+      }
+    ]
+  },
+  "germanyFacts": [
+    {
+      "title": "Always Carry €30–€50 in Cash",
+      "detail": "Bakeries, kiosks, ice cream shops, and small restaurants often require cash under €10 — or accept only German Girocard."
+    },
+    {
+      "title": "German SIM Cards Require Passport Verification",
+      "detail": "By German law, you cannot simply insert a prepaid SIM and go online. You must verify your passport in the shop or via Video-Ident."
+    },
+    {
+      "title": "Keep €1 and €2 Coins Handy",
+      "detail": "Supermarket shopping carts, station lockers, and public restrooms often require a €1 or €2 coin — not a card!"
+    },
+    {
+      "title": "Always Start With 'Sie' and 'Guten Tag'",
+      "detail": "Greeting shop staff with 'Guten Tag' and using 'Sie' immediately signals respect and makes people much warmer toward you."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does 'Nur Barzahlung' on a bakery sign mean?",
+      "options": [
+        "Card only",
+        "Cash only",
+        "Free coffee"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Which document do you need by law to activate a German prepaid SIM card?",
+      "options": [
+        "A train ticket",
+        "Your passport (Reisepass)",
+        "A bakery receipt"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "How do you politely ask a stranger behind a counter for their name?",
+      "options": [
+        "Wie heißt du?",
+        "Wie heißen Sie?",
+        "Wo ist der Ausgang?"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "listenerQuestion": "Did cash-only Germany or the SIM card ID check surprise you on Day 1? Tell us your Day-1 story in the comments!",
+  "aiTutorPrompt": "Roleplay as a friendly Munich baker telling an A1 German learner that card payment starts at €10, and guide them politely to ask for the nearest ATM in German."
+}

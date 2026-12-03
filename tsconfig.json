@@ -32,5 +32,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "youtube-course"]
+  "exclude": ["node_modules", "youtube-course", ".local-piper"]
 }

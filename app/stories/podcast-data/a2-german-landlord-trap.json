@@ -1,0 +1,649 @@
+{
+  "id": "A2-P01",
+  "slug": "a2-german-landlord-trap",
+  "kind": "podcast",
+  "level": "A2",
+  "publishDate": "2026-12-09",
+  "title": "The German Landlord Trap: Kaltmiete, Warmmiete, Kaution & Flat Scams",
+  "youtubeTitle": "The German Landlord Trap: Kaltmiete, Warmmiete, Kaution & Flat Scams | A2 Podcast",
+  "thumbHook": "LANDLORD TRAP",
+  "pillar": "Immigrant Process & Struggles",
+  "grammarFocus": "a2-1-1 Dative system",
+  "hosts": [
+    "Frau Weber",
+    "Arjun"
+  ],
+  "guests": [
+    "Frau Schulz",
+    "Herr Özdemir"
+  ],
+  "durationSec": 879,
+  "storySpeed": 0.86,
+  "dualSubtitles": true,
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Cold Open"
+    },
+    {
+      "t": "0:43",
+      "title": "Spot the Mistake Challenge"
+    },
+    {
+      "t": "0:58",
+      "title": "Act 1: Café Talk & Key Words"
+    },
+    {
+      "t": "1:49",
+      "title": "Key Vocabulary (der / die / das)"
+    },
+    {
+      "t": "2:53",
+      "title": "Act 2: Real-Life Story (86% Speed · Dual Subs)"
+    },
+    {
+      "t": "3:00",
+      "title": "Szene 1: Die Traumwohnung im Internet"
+    },
+    {
+      "t": "4:22",
+      "title": "Szene 2: Die echte Wohnungsbesichtigung"
+    },
+    {
+      "t": "6:01",
+      "title": "Szene 3: Vertrag, Kaution & Schlüsselübergabe"
+    },
+    {
+      "t": "6:40",
+      "title": "Act 3: What Would YOU Do? & Breakdown"
+    },
+    {
+      "t": "6:59",
+      "title": "What Would YOU Do? (Interactive Dilemma)"
+    },
+    {
+      "t": "7:42",
+      "title": "Authentic Spoken Phrases & Grammar"
+    },
+    {
+      "t": "9:30",
+      "title": "Real Germany Survival Rules"
+    },
+    {
+      "t": "10:24",
+      "title": "Act 4: Kiki's Listening Sprint Quiz"
+    },
+    {
+      "t": "11:35",
+      "title": "Natural-Speed Replay (German-Only Subtitles)"
+    },
+    {
+      "t": "14:15",
+      "title": "Practice on leselaut.com & Comment Question"
+    }
+  ],
+  "spotTheMistake": {
+    "prompt": "Watch closely in Scene 2 during Arjun's real flat viewing with Frau Schulz — Arjun makes one expensive mistake about the Kaution and forgets one crucial thing during the handover! Comment the timestamp when you spot it.",
+    "reveal": "In Scene 2, Arjun thought Kaution is 3 times the Warmmiete — wrong! By German law (§551 BGB), Kaution can NEVER exceed 3 times the KALTMIETE (cold rent), and you have the legal right to pay it in 3 monthly installments!"
+  },
+  "evidenceCards": [
+    {
+      "id": "ev1",
+      "type": "card",
+      "badge": "REAL GERMANY RENT MATH",
+      "title": "KALT vs. WARM",
+      "subtitle": "Never confuse Cold Rent with Total Monthly Cost!",
+      "rows": [
+        [
+          "Kaltmiete (Cold)",
+          "€950 — bare apartment only"
+        ],
+        [
+          "+ Nebenkosten",
+          "+€250 — heating, water, trash"
+        ],
+        [
+          "= Warmmiete",
+          "€1,200 (Strom + Wi-Fi + GEZ extra!)"
+        ]
+      ],
+      "accent": "#1e63b8"
+    },
+    {
+      "id": "ev2",
+      "type": "sign",
+      "badge": "SCAM WARNING",
+      "title": "3 FLAT SCAM RED FLAGS",
+      "subtitle": "If an ad has ANY of these, close the tab immediately!",
+      "rows": [
+        [
+          "Red Flag 1",
+          "Price is 40% below market (too good!)"
+        ],
+        [
+          "Red Flag 2",
+          "Landlord 'works abroad' (London/Spain)"
+        ],
+        [
+          "Red Flag 3",
+          "Pay deposit via wire/Airbnb BEFORE viewing"
+        ]
+      ],
+      "accent": "#c62828"
+    },
+    {
+      "id": "ev3",
+      "type": "card",
+      "badge": "GERMAN TENANT LAW §551 BGB",
+      "title": "KAUTION & PROTOKOLL",
+      "subtitle": "Know your legal rights before signing the Mietvertrag!",
+      "rows": [
+        [
+          "Max Kaution",
+          "3× Kaltmiete (NEVER 3× Warmmiete!)"
+        ],
+        [
+          "Payment Right",
+          "Legal right to pay in 3 monthly parts"
+        ],
+        [
+          "Übergabeprotokoll",
+          "Write EVERY scratch + take photos!"
+        ]
+      ],
+      "accent": "#1f8f4e"
+    }
+  ],
+  "vocab": [
+    {
+      "de": "die Kaltmiete",
+      "article": "die",
+      "en": "cold rent (base rent without utilities)",
+      "example_de": "Die Kaltmiete beträgt neunhundert Euro.",
+      "example_en": "The cold rent is nine hundred euros."
+    },
+    {
+      "de": "die Warmmiete",
+      "article": "die",
+      "en": "warm rent (base rent + utilities)",
+      "example_de": "Wie hoch ist die Warmmiete pro Monat?",
+      "example_en": "How high is the warm rent per month?"
+    },
+    {
+      "de": "die Nebenkosten",
+      "article": "plural",
+      "en": "additional utility costs (water, heating, trash)",
+      "example_de": "Sind die Heizkosten in den Nebenkosten enthalten?",
+      "example_en": "Are heating costs included in the utility costs?"
+    },
+    {
+      "de": "die Kaution",
+      "article": "die",
+      "en": "security deposit (max 3× cold rent)",
+      "example_de": "Ich überweise die Kaution erst nach der Schlüsselübergabe.",
+      "example_en": "I will only transfer the deposit after the key handover."
+    },
+    {
+      "de": "der Mietvertrag",
+      "article": "der",
+      "en": "rental contract / lease",
+      "example_de": "Bitte lesen Sie den Mietvertrag ganz genau.",
+      "example_en": "Please read the rental contract very carefully."
+    },
+    {
+      "de": "die Besichtigung",
+      "article": "die",
+      "en": "apartment viewing",
+      "example_de": "Ich habe morgen einen Termin zur Besichtigung.",
+      "example_en": "I have an appointment for a viewing tomorrow."
+    },
+    {
+      "de": "der Vermieter",
+      "article": "der",
+      "en": "landlord (die Vermieterin = landlady)",
+      "example_de": "Ich spreche heute mit dem Vermieter.",
+      "example_en": "I am speaking with the landlord today."
+    },
+    {
+      "de": "das Übergabeprotokoll",
+      "article": "das",
+      "en": "handover inspection report",
+      "example_de": "Wir schreiben alle Schäden ins Übergabeprotokoll.",
+      "example_en": "We write all damages into the handover report."
+    },
+    {
+      "de": "die Schlüsselübergabe",
+      "article": "die",
+      "en": "key handover",
+      "example_de": "Wann ist die Schlüsselübergabe für die Wohnung?",
+      "example_en": "When is the key handover for the apartment?"
+    },
+    {
+      "de": "der Betrug",
+      "article": "der",
+      "en": "scam / fraud",
+      "example_de": "Das Angebot ist leider ein Betrug!",
+      "example_en": "Unfortunately the offer is a scam!"
+    },
+    {
+      "de": "überweisen",
+      "article": "verb",
+      "en": "to wire / transfer money",
+      "example_de": "Überweisen Sie niemals Geld vor der Besichtigung!",
+      "example_en": "Never transfer money before the viewing!"
+    },
+    {
+      "de": "unterschreiben",
+      "article": "verb",
+      "en": "to sign",
+      "example_de": "Wir unterschreiben den Mietvertrag am Montag.",
+      "example_en": "We are signing the rental contract on Monday."
+    }
+  ],
+  "wordGlosses": {
+    "die Kaltmiete": "cold rent (base rent without utilities)",
+    "die Warmmiete": "warm rent (base rent + utilities)",
+    "die Nebenkosten": "additional utility costs (water, heating, trash)",
+    "die Kaution": "security deposit (max 3× cold rent)",
+    "der Mietvertrag": "rental contract / lease",
+    "die Besichtigung": "apartment viewing",
+    "der Vermieter": "landlord (die Vermieterin = landlady)",
+    "das Übergabeprotokoll": "handover inspection report",
+    "die Schlüsselübergabe": "key handover",
+    "der Betrug": "scam / fraud",
+    "überweisen": "to wire / transfer money",
+    "unterschreiben": "to sign"
+  },
+  "storyText": "Szene 1: Die Traumwohnung im Internet\nArjun: Herr Özdemir, schauen Sie mal! Ich habe eine Traumwohnung im Zentrum gefunden!\nHerr Özdemir: Zeig mal her! Zwei Zimmer, Balkon, komplett möbliert — für sechshundertfünfzig Euro warm?!\nArjun: Ja! Und der Vermieter hat mir schon nach zehn Minuten geantwortet!\nHerr Özdemir: Moment mal, Arjun! Was schreibt er in der E-Mail?\nArjun: Er arbeitet gerade in London. Deshalb können wir keine Besichtigung machen.\nHerr Özdemir: Oh nein... und er will, dass du die Kaution zuerst überweist?\nArjun: Ja! Zwölfhundert Euro über eine Booking-Seite. Dann schickt er mir den Schlüssel per Kurier.\nHerr Özdemir: Stopp! Das ist zu hundert Prozent ein Betrug! Lösche die E-Mail sofort!\nArjun: Wirklich?! Oh Mann, vielen Dank! Ohne Ihre Hilfe hätte ich mein ganzes Geld verloren!\nHerr Özdemir: Gern geschehen! Meine Bekannte Frau Schulz hat übrigens eine echte Wohnung frei. Ruf sie an!\n\nSzene 2: Die echte Wohnungsbesichtigung\nFrau Schulz: Guten Tag, Herr Arjun! Kommen Sie herein. Das ist die Einzimmerwohnung mit kleinem Balkon.\nArjun: Guten Tag, Frau Schulz! Die Wohnung gefällt mir sehr gut! Sie ist sehr hell.\nFrau Schulz: Freut mich. Kommen wir zu den Kosten: Die Kaltmiete ist achthundertfünfzig Euro.\nArjun: Und wie hoch sind die Nebenkosten, Frau Schulz?\nFrau Schulz: Die Nebenkosten sind zweihundert Euro für Heizung, Wasser und Müll. Die Warmmiete ist also tausendfünfzig Euro.\nArjun: Sind Strom und Internet in der Warmmiete enthalten?\nFrau Schulz: Nein, Strom und WLAN melden Sie selbst an. Das ist in Deutschland ganz normal.\nArjun: Verstanden! Und die Kaution ist dreimal die Warmmiete — also dreitausendeinhundertfünfzig Euro, richtig?\nFrau Schulz: Nein, nein! Das wäre illegal! Die Kaution ist maximal drei Kaltmieten — zweitausendfünfhundertfünfzig Euro.\nArjun: Oh, wirklich?! Das spart mir sechshundert Euro! Und kann ich die Kaution in drei Raten zahlen?\nFrau Schulz: Ja, natürlich, das ist Ihr gesetzliches Recht. Und wir machen bei der Schlüsselübergabe ein genaues Übergabeprotokoll!\n\nSzene 3: Vertrag, Kaution & Schlüsselübergabe\nFrau Schulz: Hier ist der Mietvertrag, Herr Arjun. Beide Seiten haben unterschrieben.\nArjun: Vielen Dank, Frau Schulz! Und ich habe die erste Rate der Kaution auf das Kautionskonto überwiesen.\nFrau Schulz: Sehr gut! Und wir haben den kleinen Kratzer am Fenster im Übergabeprotokoll notiert.\nArjun: Genau! Und ich habe auch Fotos von allen Zimmern und vom Stromzähler gemacht.\nFrau Schulz: Vorbildlich! Hier ist Ihr Schlüssel und Ihre Wohnungsgeberbestätigung für die Anmeldung.\nArjun: Endlich meine eigene Wohnung in München! Vielen Dank für alles, Frau Schulz!",
+  "transcript": [
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Herr Özdemir, schauen Sie mal! Ich habe eine Traumwohnung im Zentrum gefunden!",
+      "en": "Herr Özdemir, take a look! I found a dream apartment in the center!"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Zeig mal her! Zwei Zimmer, Balkon, komplett möbliert — für sechshundertfünfzig Euro warm?!",
+      "en": "Show me! Two rooms, balcony, fully furnished — for six hundred fifty euros warm?!"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja! Und der Vermieter hat mir schon nach zehn Minuten geantwortet!",
+      "en": "Yes! And the landlord already replied to me after ten minutes!"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Moment mal, Arjun! Was schreibt er in der E-Mail?",
+      "en": "Wait a second, Arjun! What does he write in the email?"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Er arbeitet gerade in London. Deshalb können wir keine Besichtigung machen.",
+      "en": "He is currently working in London. That is why we cannot do a viewing."
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Oh nein... und er will, dass du die Kaution zuerst überweist?",
+      "en": "Oh no... and he wants you to transfer the deposit first?"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ja! Zwölfhundert Euro über eine Booking-Seite. Dann schickt er mir den Schlüssel per Kurier.",
+      "en": "Yes! Twelve hundred euros via a booking site. Then he sends me the key by courier."
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Stopp! Das ist zu hundert Prozent ein Betrug! Lösche die E-Mail sofort!",
+      "en": "Stop! That is one hundred percent a scam! Delete the email immediately!"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Wirklich?! Oh Mann, vielen Dank! Ohne Ihre Hilfe hätte ich mein ganzes Geld verloren!",
+      "en": "Really?! Oh man, thank you so much! Without your help I would have lost all my money!"
+    },
+    {
+      "scene": "Szene 1: Die Traumwohnung im Internet",
+      "location": "cafe",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Gern geschehen! Meine Bekannte Frau Schulz hat übrigens eine echte Wohnung frei. Ruf sie an!",
+      "en": "You're welcome! By the way, my acquaintance Frau Schulz has a real apartment available. Call her!"
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Guten Tag, Herr Arjun! Kommen Sie herein. Das ist die Einzimmerwohnung mit kleinem Balkon.",
+      "en": "Good day, Mr. Arjun! Come on in. This is the one-room apartment with a small balcony."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Tag, Frau Schulz! Die Wohnung gefällt mir sehr gut! Sie ist sehr hell.",
+      "en": "Good day, Frau Schulz! I like the apartment very much! It is very bright."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Freut mich. Kommen wir zu den Kosten: Die Kaltmiete ist achthundertfünfzig Euro.",
+      "en": "Glad to hear it. Let's get to the costs: The cold rent is eight hundred fifty euros."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Und wie hoch sind die Nebenkosten, Frau Schulz?",
+      "en": "And how high are the utility costs, Frau Schulz?"
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Die Nebenkosten sind zweihundert Euro für Heizung, Wasser und Müll. Die Warmmiete ist also tausendfünfzig Euro.",
+      "en": "The utility costs are two hundred euros for heating, water, and trash. So the warm rent is one thousand fifty euros."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Sind Strom und Internet in der Warmmiete enthalten?",
+      "en": "Are electricity and internet included in the warm rent?"
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Nein, Strom und WLAN melden Sie selbst an. Das ist in Deutschland ganz normal.",
+      "en": "No, you register electricity and Wi-Fi yourself. That is completely normal in Germany."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Verstanden! Und die Kaution ist dreimal die Warmmiete — also dreitausendeinhundertfünfzig Euro, richtig?",
+      "en": "Understood! And the deposit is three times the warm rent — so three thousand one hundred fifty euros, right?"
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Nein, nein! Das wäre illegal! Die Kaution ist maximal drei Kaltmieten — zweitausendfünfhundertfünfzig Euro.",
+      "en": "No, no! That would be illegal! The deposit is at most three cold rents — two thousand five hundred fifty euros."
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh, wirklich?! Das spart mir sechshundert Euro! Und kann ich die Kaution in drei Raten zahlen?",
+      "en": "Oh, really?! That saves me six hundred euros! And can I pay the deposit in three installments?"
+    },
+    {
+      "scene": "Szene 2: Die echte Wohnungsbesichtigung",
+      "location": "flat",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Ja, natürlich, das ist Ihr gesetzliches Recht. Und wir machen bei der Schlüsselübergabe ein genaues Übergabeprotokoll!",
+      "en": "Yes, of course, that is your legal right. And at the key handover we will make an exact inspection report!"
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Hier ist der Mietvertrag, Herr Arjun. Beide Seiten haben unterschrieben.",
+      "en": "Here is the rental contract, Mr. Arjun. Both sides have signed."
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Vielen Dank, Frau Schulz! Und ich habe die erste Rate der Kaution auf das Kautionskonto überwiesen.",
+      "en": "Thank you very much, Frau Schulz! And I transferred the first installment of the deposit to the deposit account."
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Sehr gut! Und wir haben den kleinen Kratzer am Fenster im Übergabeprotokoll notiert.",
+      "en": "Very good! And we noted the small scratch by the window in the handover report."
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Genau! Und ich habe auch Fotos von allen Zimmern und vom Stromzähler gemacht.",
+      "en": "Exactly! And I also took photos of all rooms and of the electricity meter."
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Vorbildlich! Hier ist Ihr Schlüssel und Ihre Wohnungsgeberbestätigung für die Anmeldung.",
+      "en": "Exemplary! Here is your key and your landlord confirmation for the city registration."
+    },
+    {
+      "scene": "Szene 3: Vertrag, Kaution & Schlüsselübergabe",
+      "location": "bank",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Endlich meine eigene Wohnung in München! Vielen Dank für alles, Frau Schulz!",
+      "en": "Finally my own apartment in Munich! Many thanks for everything, Frau Schulz!"
+    }
+  ],
+  "dilemma": {
+    "prompt_en": "A landlord emails: 'I am working in London. Transfer €1,200 Kaution via an online link and I will courier the keys to you.' What do you do?",
+    "options": [
+      "Transfer half now so nobody else takes the flat",
+      "Refuse immediately — NEVER pay a cent before viewing in person & signing",
+      "Send your passport photo first so the landlord trusts you"
+    ],
+    "best_index": 1,
+    "reveal_lines": [
+      {
+        "who": "T",
+        "lang": "en",
+        "de": "Option B — 100%! Never transfer money AND never send an unwatermarked passport photo before an in-person viewing. Scammers reuse stolen passport photos to scam the next victim!",
+        "en": "",
+        "expr": "strict"
+      },
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "If a deal in Munich or Berlin looks 40% cheaper than every other listing, trust your gut and walk away.",
+        "en": "",
+        "expr": "happy"
+      }
+    ]
+  },
+  "breakdown": [
+    {
+      "phrase_de": "Wie hoch ist die Warmmiete inklusive Nebenkosten?",
+      "phrase_en": "How high is the warm rent including utilities?",
+      "note": "Always ask this in your very first viewing or message so there are zero budget surprises.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Entschuldigung, wie hoch ist die Warmmiete inklusive Nebenkosten?",
+          "en": "Excuse me, how high is the warm rent including utilities?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Sind Strom und Internet in der Warmmiete enthalten?",
+      "phrase_en": "Are electricity and internet included in the warm rent?",
+      "note": "Notice the Dative: 'in der Warmmiete' (die -> der after 'in' for location).",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Sind Strom und Internet in der Warmmiete enthalten?",
+          "en": "Are electricity and internet included in the warm rent?",
+          "expr": "confused"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Kann ich die Kaution in drei Raten zahlen?",
+      "phrase_en": "Can I pay the deposit in three installments?",
+      "note": "Under German Civil Code §551 BGB, every tenant has the legal right to split Kaution into 3 monthly payments!",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Kann ich die Kaution bitte in drei Raten zahlen?",
+          "en": "Can I please pay the deposit in three installments?",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Können wir das im Übergabeprotokoll notieren?",
+      "phrase_en": "Can we note that in the handover report?",
+      "note": "Say this for EVERY scratch, stain, or loose handle on Day 1 so you get 100% of your Kaution back when moving out!",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Können wir den Kratzer bitte im Übergabeprotokoll notieren?",
+          "en": "Can we please note the scratch in the handover report?",
+          "expr": "proud"
+        }
+      ]
+    },
+    {
+      "phrase_de": "Die Wohnung gefällt mir sehr gut!",
+      "phrase_en": "I like the apartment very much!",
+      "note": "'gefallen' always triggers the Dative pronoun: mir, dir, Ihnen! Literally: 'The apartment pleases to me'.",
+      "lines": [
+        {
+          "who": "A",
+          "lang": "de",
+          "de": "Die Wohnung gefällt mir sehr gut!",
+          "en": "I like the apartment very much!",
+          "expr": "happy"
+        }
+      ]
+    }
+  ],
+  "grammarTakeaway": {
+    "title": "The German Dative System (dem / der / dem / den + -n)",
+    "summary": "After Dative prepositions (mit, bei, von, zu, aus, nach) and Dative verbs (gefallen, helfen, gehören), masculine 'der' and neuter 'das' become 'dem', feminine 'die' becomes 'der', and plural 'die' becomes 'den' + -n.",
+    "examples": [
+      [
+        "Ich spreche mit dem Vermieter. (der -> dem)",
+        "I am speaking with the landlord."
+      ],
+      [
+        "Strom ist nicht in der Warmmiete. (die -> der)",
+        "Electricity is not in the warm rent."
+      ],
+      [
+        "Die Wohnung gefällt mir! (ich -> mir)",
+        "I like the apartment!"
+      ]
+    ],
+    "lines": [
+      {
+        "who": "A",
+        "lang": "en",
+        "de": "Every time you say 'mit dem Vermieter' or 'in der Wohnung', you are using Dative like a natural A2 speaker!",
+        "en": "",
+        "expr": "proud"
+      }
+    ]
+  },
+  "germanyFacts": [
+    {
+      "title": "Kaution Is Capped at 3× Kaltmiete by Law",
+      "detail": "Under §551 BGB, a landlord can never demand more than 3 months of cold rent — and must keep your deposit in a separate account."
+    },
+    {
+      "title": "Never Pay Before an In-Person Viewing & Contract",
+      "detail": "Real German landlords NEVER ship keys from London or ask for Airbnb/Western Union links before you walk inside the flat."
+    },
+    {
+      "title": "Always Demand the Wohnungsgeberbestätigung",
+      "detail": "Without this signed landlord confirmation form, you legally cannot complete your city Anmeldung at the Bürgeramt."
+    },
+    {
+      "title": "Photograph Everything + Meter Readings on Day 1",
+      "detail": "Take timestamped photos of every room and the electricity/water/heating meters (Zählerstände) to protect your Kaution."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the legal maximum Kaution (deposit) in Germany?",
+      "options": [
+        "3× Warmmiete",
+        "3× Kaltmiete",
+        "6× Kaltmiete"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Which costs are usually NOT included in German Warmmiete?",
+      "options": [
+        "Water and trash",
+        "Electricity (Strom) and Internet",
+        "Building heating"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Fill the Dative blank: 'Ich spreche mit ___ Vermieter (der).'",
+      "options": [
+        "den",
+        "dem",
+        "der"
+      ],
+      "answerIndex": 1
+    }
+  ],
+  "listenerQuestion": "Have you ever seen a crazy fake flat ad in Germany — or paid a huge Kaution? Share your experience in the comments to warn others!",
+  "aiTutorPrompt": "Roleplay as a strict but fair German landlady (Frau Schulz) showing an A2 learner a Munich apartment, asking them to clarify Kaltmiete, Warmmiete, Kaution, and the Übergabeprotokoll using Dative."
+}

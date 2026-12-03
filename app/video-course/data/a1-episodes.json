@@ -3990,7 +3990,88 @@
      "en": "bottle deposit"
     }
    ],
-   "chapters": [],
+   "chapters": [
+    {
+     "t": "0:00",
+     "title": "Der Einkaufszettel"
+    },
+    {
+     "t": "0:21",
+     "title": "Heute lernen wir"
+    },
+    {
+     "t": "0:56",
+     "title": "Vokabeln: Einkaufen & Geld"
+    },
+    {
+     "t": "2:05",
+     "title": "Obst, Gemüse & Basics"
+    },
+    {
+     "t": "2:50",
+     "title": "Fleisch, Getränke & Mengen"
+    },
+    {
+     "t": "3:38",
+     "title": "Preise & Mengen"
+    },
+    {
+     "t": "4:20",
+     "title": "Aussprache: der ich-Laut"
+    },
+    {
+     "t": "4:56",
+     "title": "Grammatik: Akkusativ"
+    },
+    {
+     "t": "6:05",
+     "title": "Akkusativ: Beispielsätze"
+    },
+    {
+     "t": "6:48",
+     "title": "Korrigiere den Satz"
+    },
+    {
+     "t": "7:37",
+     "title": "Bau den Satz!"
+    },
+    {
+     "t": "8:38",
+     "title": "Szene: Im Supermarkt"
+    },
+    {
+     "t": "11:21",
+     "title": "Kultur-Tipp: das Pfand"
+    },
+    {
+     "t": "11:39",
+     "title": "Du bist dran"
+    },
+    {
+     "t": "12:33",
+     "title": "Prüfungsvorbereitung: Hören"
+    },
+    {
+     "t": "13:29",
+     "title": "Wiederholung: Lektion 6"
+    },
+    {
+     "t": "13:51",
+     "title": "Hast du gut zugehört?"
+    },
+    {
+     "t": "14:28",
+     "title": "Mix-Quiz"
+    },
+    {
+     "t": "15:05",
+     "title": "Zusammenfassung"
+    },
+    {
+     "t": "16:12",
+     "title": "Tschüss!"
+    }
+   ],
    "exercises": {
     "articles": [
      {
@@ -4492,7 +4573,88 @@
      "en": "Enjoy your meal!"
     }
    ],
-   "chapters": [],
+   "chapters": [
+    {
+     "t": "0:00",
+     "title": "Eine Brezel, Mateo!"
+    },
+    {
+     "t": "0:16",
+     "title": "Heute lernen wir"
+    },
+    {
+     "t": "0:54",
+     "title": "Vokabeln: In der Bäckerei"
+    },
+    {
+     "t": "2:00",
+     "title": "Obst, Gemüse & Mahlzeiten"
+    },
+    {
+     "t": "2:51",
+     "title": "Geschmack, Hunger & Durst"
+    },
+    {
+     "t": "3:29",
+     "title": "Kleine Wörter für den Alltag"
+    },
+    {
+     "t": "4:13",
+     "title": "Aussprache: ich vs ach"
+    },
+    {
+     "t": "4:53",
+     "title": "Grammatik: möchten vs mögen"
+    },
+    {
+     "t": "6:02",
+     "title": "Grammatik: nicht, kein & Doch!"
+    },
+    {
+     "t": "6:54",
+     "title": "Korrigiere den Satz"
+    },
+    {
+     "t": "7:44",
+     "title": "Bau den Satz!"
+    },
+    {
+     "t": "8:43",
+     "title": "Szene 1: In der Bäckerei"
+    },
+    {
+     "t": "10:44",
+     "title": "Szene 2: Auf dem Wochenmarkt"
+    },
+    {
+     "t": "11:27",
+     "title": "Du bist dran"
+    },
+    {
+     "t": "11:59",
+     "title": "Prüfungsvorbereitung: Sprechen"
+    },
+    {
+     "t": "12:39",
+     "title": "Wiederholung: Lektion 7"
+    },
+    {
+     "t": "13:03",
+     "title": "Hast du gut zugehört?"
+    },
+    {
+     "t": "13:42",
+     "title": "Mix-Quiz"
+    },
+    {
+     "t": "14:19",
+     "title": "Zusammenfassung"
+    },
+    {
+     "t": "15:27",
+     "title": "Tschüss!"
+    }
+   ],
    "exercises": {
     "articles": [
      {

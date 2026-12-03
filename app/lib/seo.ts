@@ -73,7 +73,7 @@ export const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#o
   alternateName: 'LeseLaut German', url: SITE_ORIGIN,
   logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-192.png'), width: 192, height: 192 },
   email: 'leselaut.team@gmail.com',
-  sameAs: ['https://github.com/utkarshbaliyan/LearnGerman'], founder: { '@id': creator['@id'] } };
+  sameAs: ['https://github.com/utkarshbaliyan/LearnGerman', 'https://www.youtube.com/@LeseLaut'], founder: { '@id': creator['@id'] } };
 export const website = { '@context': 'https://schema.org', '@graph': [organization, creator,
   { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#website`, url: SITE_ORIGIN, name: SITE_NAME,
     alternateName: 'LeseLaut German', description: SITE_DESCRIPTION, inLanguage: ['en', 'de'], publisher: { '@id': organization['@id'] } },

@@ -2020,5 +2020,653 @@
   "english": "opposite",
   "category": "Adjektive & Adverbien",
   "episode": 6
+ },
+ {
+  "german": "die Lebensmittel",
+  "english": "groceries, food",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "einkaufen",
+  "english": "to go shopping",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "kaufen",
+  "english": "to buy",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "brauchen",
+  "english": "to need",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "kosten",
+  "english": "to cost",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "der Preis",
+  "english": "price",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "das Geld",
+  "english": "money",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "bar",
+  "english": "in cash",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "die Kasse",
+  "english": "till, checkout",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "zahlen",
+  "english": "to pay",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "die Milch",
+  "english": "milk",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Ei",
+  "english": "egg",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Apfel",
+  "english": "apple",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Banane",
+  "english": "banana",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Tomate",
+  "english": "tomato",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Kartoffel",
+  "english": "potato",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Fleisch",
+  "english": "meat",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Fisch",
+  "english": "fish",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Reis",
+  "english": "rice",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Wasser",
+  "english": "water",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Saft",
+  "english": "juice",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Flasche",
+  "english": "bottle",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Öl",
+  "english": "oil",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Salz",
+  "english": "salt",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Schinken",
+  "english": "ham",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Hähnchen",
+  "english": "chicken",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "wie viel",
+  "english": "how much",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 7
+ },
+ {
+  "german": "billig",
+  "english": "cheap",
+  "category": "Adjektive & Adverbien",
+  "episode": 7
+ },
+ {
+  "german": "teuer",
+  "english": "expensive",
+  "category": "Adjektive & Adverbien",
+  "episode": 7
+ },
+ {
+  "german": "viel",
+  "english": "a lot, much",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 7
+ },
+ {
+  "german": "wenig",
+  "english": "little, few",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 7
+ },
+ {
+  "german": "mehr",
+  "english": "more",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 7
+ },
+ {
+  "german": "geben",
+  "english": "to give",
+  "category": "Verben",
+  "episode": 7
+ },
+ {
+  "german": "der Käse",
+  "english": "cheese",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Nudeln",
+  "english": "pasta",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "die Packung",
+  "english": "packet",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Kilo · der Liter",
+  "english": "kilo · litre",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Euro · der Cent",
+  "english": "euro · cent",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Ich brauche einen Liter Milch.",
+  "english": "I need a litre of milk.",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Was kostet ein Kilo Tomaten?",
+  "english": "How much is a kilo of tomatoes?",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Haben Sie Reis?",
+  "english": "Do you have rice?",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Ich nehme zwei Flaschen Wasser.",
+  "english": "I'll take two bottles of water.",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Das macht 12,40 Euro.",
+  "english": "That's 12.40 euros.",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "Bar oder mit Karte?",
+  "english": "Cash or card?",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Einkaufswagen",
+  "english": "shopping trolley",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "der Korb",
+  "english": "basket",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "die Kasse",
+  "english": "checkout",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "die Quittung",
+  "english": "receipt",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "der Einkaufszettel",
+  "english": "shopping list",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "die Dose",
+  "english": "tin, can",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Joghurt",
+  "english": "yoghurt",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Knoblauch",
+  "english": "garlic",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Zucker",
+  "english": "sugar",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "das Mehl",
+  "english": "flour",
+  "category": "Essen & Trinken",
+  "episode": 7
+ },
+ {
+  "german": "der Beutel",
+  "english": "bag, pouch",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "das Pfand",
+  "english": "bottle deposit",
+  "category": "Einkaufen & Kleidung",
+  "episode": 7
+ },
+ {
+  "german": "die Bäckerei",
+  "english": "bakery",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Brot",
+  "english": "bread",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Brötchen",
+  "english": "bread roll",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Butter",
+  "english": "butter",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "der Kuchen",
+  "english": "cake",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Obst",
+  "english": "fruit",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Gemüse",
+  "english": "vegetables",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Birne",
+  "english": "pear",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Frühstück",
+  "english": "breakfast",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "frühstücken",
+  "english": "to have breakfast",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "essen",
+  "english": "to eat",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "das Essen",
+  "english": "food; meal",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "trinken",
+  "english": "to drink",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "der Kaffee",
+  "english": "coffee",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "der Tee",
+  "english": "tea",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "möchten",
+  "english": "to want, would like",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "mögen",
+  "english": "to like",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "schmecken",
+  "english": "to taste (good)",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "riechen",
+  "english": "to smell",
+  "category": "Verben",
+  "episode": 8
+ },
+ {
+  "german": "bitter",
+  "english": "bitter",
+  "category": "Adjektive & Adverbien",
+  "episode": 8
+ },
+ {
+  "german": "der Hunger",
+  "english": "hunger",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "der Durst",
+  "english": "thirst",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "nur",
+  "english": "only",
+  "category": "Adjektive & Adverbien",
+  "episode": 8
+ },
+ {
+  "german": "noch",
+  "english": "still; more (noch etwas)",
+  "category": "Adjektive & Adverbien",
+  "episode": 8
+ },
+ {
+  "german": "nichts",
+  "english": "nothing",
+  "category": "Grundlagen & Kommunikation",
+  "episode": 8
+ },
+ {
+  "german": "ohne",
+  "english": "without",
+  "category": "Grundlagen & Kommunikation",
+  "episode": 8
+ },
+ {
+  "german": "für",
+  "english": "for",
+  "category": "Grundlagen & Kommunikation",
+  "episode": 8
+ },
+ {
+  "german": "die Brezel",
+  "english": "pretzel",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Erdbeere",
+  "english": "strawberry",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Zwiebel",
+  "english": "onion",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Stück",
+  "english": "piece",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 8
+ },
+ {
+  "german": "das Gramm",
+  "english": "gram",
+  "category": "Zeit, Zahlen & Mengen",
+  "episode": 8
+ },
+ {
+  "german": "das Mittagessen · das Abendessen",
+  "english": "lunch · dinner",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "süß · salzig · lecker · frisch",
+  "english": "sweet · salty · tasty · fresh",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Ich hätte gern zwei Brötchen.",
+  "english": "I'd like two rolls.",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Was möchten Sie?",
+  "english": "What would you like?",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Sonst noch etwas?",
+  "english": "Anything else?",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Nein, danke. Das ist alles.",
+  "english": "No thanks, that's all.",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Ich mag keine Zwiebeln.",
+  "english": "I don't like onions.",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "Trinkst du keinen Kaffee? – Doch!",
+  "english": "Don't you drink coffee? – Yes, I do!",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "der Bäcker",
+  "english": "baker",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Vollkornbrot",
+  "english": "wholemeal bread",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Croissant",
+  "english": "croissant",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "das Gebäck",
+  "english": "pastries",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "der Wochenmarkt",
+  "english": "weekly market",
+  "category": "Einkaufen & Kleidung",
+  "episode": 8
+ },
+ {
+  "german": "die Semmel",
+  "english": "bread roll (South Germany)",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Kirsche",
+  "english": "cherry",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Gurke",
+  "english": "cucumber",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Paprika",
+  "english": "pepper",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "zum Mitnehmen",
+  "english": "to take away",
+  "category": "Essen & Trinken",
+  "episode": 8
+ },
+ {
+  "german": "die Tüte",
+  "english": "bag",
+  "category": "Einkaufen & Kleidung",
+  "episode": 8
+ },
+ {
+  "german": "Guten Appetit!",
+  "english": "Enjoy your meal!",
+  "category": "Essen & Trinken",
+  "episode": 8
  }
 ]

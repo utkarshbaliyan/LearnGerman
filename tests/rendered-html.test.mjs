@@ -84,7 +84,8 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   assert.match(html, /<main class="discovery-page">/);
   for (const level of ["a1", "a2", "b1", "b2"]) assert.ok(html.includes(`href="/stories/${level}"`));
   assert.doesNotMatch(html, /href="\/active-learning"/);
-  assert.doesNotMatch(html, /<span>Course<\/span>/);
+  assert.match(html, /<span>Course<\/span>/);
+  assert.match(html, /<span>Podcasts<\/span>/);
 });
 
 test('all story levels offer one toggle for all sentence translations', async () => {

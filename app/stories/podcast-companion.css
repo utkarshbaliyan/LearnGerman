@@ -1,0 +1,603 @@
+/* LeseLaut Café Podcast Companion pages (/stories/<slug>)
+   Uses shared light/dark tokens from platform-colours.css */
+
+.pod-companion {
+  max-width: 880px;
+}
+
+.pod-hero {
+  margin-bottom: 1.75rem;
+}
+
+.pod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.pod-level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pod-level-a1 {
+  background: var(--tone-sage);
+  color: var(--tone-sage-ink);
+}
+
+.pod-level-a2 {
+  background: var(--tone-sky);
+  color: var(--tone-sky-ink);
+}
+
+.pod-level-b1 {
+  background: var(--tone-butter);
+  color: var(--tone-butter-ink);
+}
+
+.pod-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--muted);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.pod-subtitle {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.pod-section {
+  margin: 2.25rem 0;
+}
+
+.pod-section > h2,
+.pod-section-head h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.pod-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pod-section-head h2 {
+  margin: 0;
+}
+
+.pod-card {
+  margin: 1.75rem 0;
+  padding: 1.4rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pod-card h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+}
+
+.pod-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--section-ink);
+  margin-bottom: 0.6rem;
+}
+
+.pod-card-head h2 {
+  margin: 0;
+}
+
+.pod-callout {
+  background: var(--tone-butter);
+  border-color: var(--line);
+}
+
+.pod-reveal-wrap {
+  margin-top: 0.9rem;
+}
+
+.pod-reveal-box {
+  margin-top: 0.85rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 10px;
+  background: var(--white);
+  border-left: 4px solid var(--section-ink);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.pod-reveal-box p + p {
+  margin-top: 0.5rem;
+}
+
+.pod-btn-primary,
+.pod-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.pod-btn-primary {
+  background: var(--section-ink);
+  color: var(--section-on);
+}
+
+.pod-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pod-btn-secondary {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.pod-btn-secondary:hover {
+  border-color: var(--section-ink);
+  color: var(--section-ink);
+}
+
+.pod-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.pod-evidence-card {
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--section-ink);
+}
+
+.pod-evidence-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--section-ink);
+  margin-bottom: 0.35rem;
+}
+
+.pod-evidence-card h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+}
+
+.pod-evidence-sub {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.75rem;
+}
+
+.pod-evidence-rows {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+}
+
+.pod-evidence-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.pod-evidence-rows dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pod-evidence-rows dd {
+  margin: 0;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.pod-legend {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.pod-art {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pod-art-der {
+  background: var(--tone-sky);
+  color: var(--tone-sky-ink);
+}
+
+.pod-art-die {
+  background: var(--tone-peach);
+  color: var(--tone-peach-ink);
+}
+
+.pod-art-das {
+  background: var(--tone-sage);
+  color: var(--tone-sage-ink);
+}
+
+.pod-art-pl {
+  background: var(--tone-lilac);
+  color: var(--tone-lilac-ink);
+}
+
+.pod-art-verb {
+  background: var(--tone-butter);
+  color: var(--tone-butter-ink);
+}
+
+.pod-vocab-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+}
+
+.pod-vocab-card {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.pod-vocab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pod-vocab-top strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.pod-vocab-en {
+  margin: 0.3rem 0 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.pod-vocab-ex {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.pod-vocab-ex-en {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.pod-scenes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pod-scene-block {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.pod-scene-block h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  color: var(--section-ink);
+}
+
+.pod-dialogue {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pod-line {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pod-line:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.pod-speaker {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--section-ink);
+}
+
+.pod-line-de {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.pod-line-en {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.pod-dilemma-prompt {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+.pod-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pod-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.pod-option-btn:hover {
+  border-color: var(--section-ink);
+}
+
+.pod-opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pod-opt-correct {
+  background: var(--tone-sage);
+  border-color: var(--tone-sage-ink);
+}
+
+.pod-opt-wrong {
+  background: var(--tone-peach);
+  border-color: var(--tone-peach-ink);
+}
+
+.pod-phrase-list,
+.pod-facts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pod-phrase-card,
+.pod-fact-card {
+  padding: 1.05rem 1.2rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.pod-phrase-de {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pod-phrase-en {
+  margin: 0.25rem 0 0;
+  color: var(--section-ink);
+  font-weight: 600;
+}
+
+.pod-phrase-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.pod-grammar-examples {
+  margin: 0.85rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pod-grammar-examples li span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.pod-fact-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.pod-fact-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.pod-quiz-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.pod-quiz-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--section-ink);
+}
+
+.pod-next-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pod-more-eps {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.pod-more-eps h3 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.pod-more-eps ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pod-more-eps a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pod-more-eps a:hover {
+  color: var(--section-ink);
+}
+
+/* Stories index Podcast Companions shelf */
+.podcast-shelf {
+  margin: 2rem 0 2.5rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.podcast-shelf-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.55rem;
+}
+
+.podcast-shelf-header p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-soft);
+}
+
+.podcast-shelf-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.podcast-shelf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.podcast-shelf-card:hover {
+  border-color: var(--section-ink);
+}
+
+.podcast-shelf-card strong {
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.podcast-shelf-card span {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .pod-line {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
