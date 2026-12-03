@@ -29,7 +29,7 @@ html[data-theme="dark"] .site-menu-panel .theme-toggle .theme-label-dark { displ
 .privacy-analytics-settings { max-width: 1280px; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-left)); }
 @media (max-width: 720px) {
   .topbar > .site-menu { grid-column: 2; grid-row: 1; }
-  .topbar .topnav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .topbar .topnav > a { padding: 0 2px; font-size: clamp(10px, 2.5vw, 13px); }
+  .topbar .topnav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .topbar .topnav > a { padding: 0 2px; font-size: clamp(11px, 2.3vw, 13px); }
   .topbar .topnav > a svg { display: none; }
 }

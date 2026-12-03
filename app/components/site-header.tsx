@@ -5,7 +5,7 @@ import { SiteMenu } from "@/app/components/site-menu";
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 
 type SiteHeaderProps = {
-  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "account";
+  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "account" | "info";
 };
 
 export function SiteHeader({ active }: SiteHeaderProps) {
@@ -16,7 +16,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         <span><strong>LeseLaut</strong><small>German through stories</small></span>
       </Link>
       <nav className="topnav" aria-label="Main navigation">
-        <Link href="/" prefetch={false} aria-current={active === 'today' || active === 'review' ? 'page' : undefined}><span>Home</span></Link>
         {VIDEO_COURSE_PUBLIC && <Link href="/video-course" prefetch={false} aria-current={active === "course" ? "page" : undefined}><PlayCircle aria-hidden="true" /><span>Course</span></Link>}
         <Link href="/podcasts" prefetch={false} aria-current={active === "podcasts" ? "page" : undefined}><Headphones aria-hidden="true" /><span>Podcasts</span></Link>
         <Link href="/stories" prefetch={false} aria-current={active === "stories" ? "page" : undefined}><BookOpen aria-hidden="true" /><span>Stories</span></Link>
