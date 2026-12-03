@@ -322,8 +322,8 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   assert.match(storiesHtml, /href="\/stories\/practice"/);
   const homeHtml = await (await renderRoute('/')).text();
   assert.match(homeHtml, /Your German, at a glance/);
-  assert.match(homeHtml, /\/illustrations\/reading-room\.webp/);
-  assert.match(homeHtml, /src="\/illustrations\/reading-room\.webp"[^>]*loading="eager"/);
+  assert.match(homeHtml, /\/illustrations\/home-stories\.webp/);
+  assert.match(homeHtml, /src="\/illustrations\/home-stories\.webp"[^>]*loading="eager"/);
   assert.doesNotMatch(homeHtml, /\/illustrations\/reading-room\.png/);
   const { default: worker } = await workerModule;
   const wwwHome = await worker.fetch(new Request('https://www.leselaut.com/', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
