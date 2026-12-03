@@ -11,5 +11,5 @@ export const metadata = pageMetadata('Learn German with Stories, Audio & Practic
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const { view } = await searchParams;
   const grammarLessons = ALL_GRAMMAR_LESSONS.filter(l => l.released).map(l => ({ id: l.id, title: l.title, requiredSets: [...new Set(LIVE_GRAMMAR_LESSONS[l.id].exercises.map(e => e.group ?? 'Core practice'))] }));
-  return <div className="site-shell"><link rel="preload" as="image" href="/illustrations/reading-room.webp" fetchPriority="high" /><StructuredData data={website} /><SiteHeader active="today" /><LearningHub preview={storyPreview(READING_STORIES[0], READING_STORIES.length)} initialView={view === 'review' ? 'review' : 'today'} stories={READING_STORIES.map(homeStorySummary)} grammarLessons={grammarLessons} /></div>;
+  return <div className="site-shell"><link rel="preload" as="image" href="/illustrations/home-stories.webp" fetchPriority="high" /><StructuredData data={website} /><SiteHeader active="today" /><LearningHub preview={storyPreview(READING_STORIES[0], READING_STORIES.length)} initialView={view === 'review' ? 'review' : 'today'} stories={READING_STORIES.map(homeStorySummary)} grammarLessons={grammarLessons} /></div>;
 }
