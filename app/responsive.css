@@ -21,12 +21,12 @@ audio { min-inline-size: 0; }
 
 @media (max-width: 767px) {
   :root { --site-header-offset: calc(115px + env(safe-area-inset-top)); }
-  .topbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 44px; min-height: 0; gap: 6px 16px; padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px auto; min-height: 0; gap: 6px 16px; padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); }
   .topbar .brand { min-width: 0; align-self: center; }
   .topbar .brand strong { font-size: 29px; }
   .topbar > .site-menu { grid-column: 2; grid-row: 1; }
-  .topbar .topnav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 2px; height: 44px; position: static; margin: 0; overflow: visible; }
-  .topbar .topnav > a { min-width: 0; min-height: 44px; justify-content: center; padding: 0; font-size: 13px; white-space: nowrap; }
+  .topbar .topnav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; gap: 2px; min-height: 44px; height: auto; position: static; margin: 0; overflow: visible; }
+  .topbar .topnav > a { min-width: 0; min-height: 44px; justify-content: center; padding: 0 2px; font-size: clamp(11px, 2.3vw, 13px); white-space: nowrap; }
   .topbar .topnav > a svg { display: none; }
   .home-practice-card p, .home-section-copy p, .learning-page .daily-goal-copy p { font-size: 14px; }
   .home-practice-count { font-size: 12px; }
@@ -46,10 +46,9 @@ audio { min-inline-size: 0; }
   .site-footer nav { gap: 8px 24px; }
 }
 
-/* The logo remains the Home link; four full-size tabs fit even a 320px phone. */
-@media (max-width: 420px) {
-  .topbar .topnav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .topbar .topnav > a[href="/"] { display: none; }
+/* Clean 3x2 tab grid on narrow phones so all 6 destinations stay inside the header. */
+@media (max-width: 480px) {
+  .topbar .topnav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Preserve pinch zoom. A 16px field avoids automatic focus zoom on iOS. */

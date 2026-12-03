@@ -106,3 +106,14 @@
 .home-facts{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:1rem 0 .25rem;padding:0;color:var(--muted-foreground);font-size:.95rem}
 .home-facts strong{color:var(--foreground);font-weight:700}
 .home-facts li{white-space:nowrap}
+
+/* Shared showcase & method cards (About, Support, Roadmap) */
+.ll-inline-icon{display:inline-block;vertical-align:-.18em;margin-right:.3rem}
+.ll-section-block{margin:2.5rem 0}
+.ll-section-block h2{font-size:1.65rem;margin:0 0 1.25rem}
+.ll-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.ll-step-card{padding:1.4rem;border:1px solid var(--border);border-radius:18px;background:var(--card);display:flex;flex-direction:column;gap:.5rem}
+.ll-step-card h3{margin:0;font-size:1.15rem}
+.ll-step-card p{margin:0;line-height:1.65;color:var(--muted-foreground)}
+.ll-step-num{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:var(--section-soft);color:var(--section-ink);font-weight:750;font-size:.92rem}
+@media (max-width:760px){.ll-steps-grid{grid-template-columns:1fr}}

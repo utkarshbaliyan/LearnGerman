@@ -62,7 +62,7 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   const response = await renderRoute("/");
   assert.equal(response.status, 200);
   const todayHtml = await response.text();
-  assert.match(todayHtml, /Home/);
+  assert.match(todayHtml, /aria-label="LeseLaut home"/);
   assert.match(todayHtml, /Try it: tap any German word/);
   assert.match(todayHtml, /class="story-preview-word"/);
   assert.match(todayHtml, /href="\/stories\/reading-a1-01-v1"[^>]*>Read the full story/);
