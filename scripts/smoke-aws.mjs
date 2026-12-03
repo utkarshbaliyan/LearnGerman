@@ -80,14 +80,14 @@ try{
     assert.ok(body.length>100,path);
     if(path.endsWith('.json')) assert.doesNotMatch(body,/\bTODO\b/i,'ai-catalog.json has no TODO placeholders');
   }
-  for(const path of ['/video-course','/video-course/a1/episode-1','/video-course/a1/episode-7']){
+  for(const path of ['/video-course','/podcasts','/video-course/a1/episode-1','/video-course/a1/episode-9']){
     const response=await fetch(base+path);assert.equal(response.status,200,path);
     assert.equal(response.headers.get('x-frame-options'),'DENY',`framing protection: ${path}`);
     assert.ok((response.headers.get('content-security-policy')??'').includes('https://www.youtube-nocookie.com'),`YouTube embed CSP: ${path}`);
     const html=await response.text();
     const canonicals=[...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(canonicals,[`https://leselaut.com${path}`],`canonical ${path}`);
-    if(path==='/video-course/a1/episode-7') assert.match(html,/<meta name="robots" content="[^"]*noindex/,'coming-soon episode stays out of the index');
+    if(path==='/video-course/a1/episode-9') assert.match(html,/<meta name="robots" content="[^"]*noindex/,'coming-soon episode stays out of the index');
   }
   const pdf=await fetch(base+'/video-course/pdf/a1-episode-1.pdf',{method:'HEAD'});
   assert.equal(pdf.status,200,'Episode 1 worksheet PDF');
