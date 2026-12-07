@@ -90,7 +90,7 @@ export default function AboutPage() {
           <div className="discovery-levels">
             <article className="discovery-level">
               <h3><Link href="/video-course"><PlayCircle size={18} aria-hidden="true" className="ll-inline-icon" /> A1 Animated Video Course</Link></h3>
-              <p>Start from zero in Frau Weber&apos;s class across {episodeCount} story-driven episodes ({readyEpisodeCount} ready now with full interactive practice, native audio flashcards, and printable PDF worksheets).</p>
+              <p>Start from zero with Episode 0 (Alphabet &amp; Numbers) and {episodeCount} story-driven animated episodes in Frau Weber&apos;s class ({readyEpisodeCount} ready now with full interactive practice, native audio flashcards, and printable PDF worksheets).</p>
               <Link className="discovery-more" href="/video-course">Watch A1 Video Course →</Link>
             </article>
             <article className="discovery-level">

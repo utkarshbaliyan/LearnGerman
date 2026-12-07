@@ -3,7 +3,7 @@
   "slug": "a1-first-24-hours-germany",
   "kind": "podcast",
   "level": "A1",
-  "publishDate": "2026-12-07",
+  "publishDate": "2026-12-10",
   "title": "First 24 Hours in Germany: Airport, SIM Card & Cash Shock",
   "youtubeTitle": "First 24 Hours in Germany: Airport, SIM Card & Cash Shock | A1 Podcast",
   "thumbHook": "CASH ONLY?!",
@@ -17,7 +17,7 @@
     "Herr Özdemir",
     "Frau Schulz"
   ],
-  "durationSec": 833,
+  "durationSec": 831,
   "storySpeed": 0.78,
   "dualSubtitles": true,
   "chapters": [
@@ -30,55 +30,55 @@
       "title": "Spot the Mistake Challenge"
     },
     {
-      "t": "0:47",
+      "t": "0:48",
       "title": "Act 1: Café Talk & Key Words"
     },
     {
-      "t": "1:35",
+      "t": "1:38",
       "title": "Key Vocabulary (der / die / das)"
     },
     {
-      "t": "2:30",
+      "t": "2:33",
       "title": "Act 2: Real-Life Story (78% Speed · Dual Subs)"
     },
     {
-      "t": "2:37",
+      "t": "2:40",
       "title": "Szene 1: Am Flughafen München"
     },
     {
-      "t": "3:50",
+      "t": "3:53",
       "title": "Szene 2: Eine SIM-Karte kaufen"
     },
     {
-      "t": "5:04",
+      "t": "5:06",
       "title": "Szene 3: Nur Barzahlung in der Bäckerei"
     },
     {
-      "t": "6:15",
+      "t": "6:17",
       "title": "Act 3: What Would YOU Do? & Breakdown"
     },
     {
-      "t": "6:32",
+      "t": "6:34",
       "title": "What Would YOU Do? (Interactive Dilemma)"
     },
     {
-      "t": "7:12",
+      "t": "7:14",
       "title": "Authentic Spoken Phrases & Grammar"
     },
     {
-      "t": "8:49",
+      "t": "8:50",
       "title": "Real Germany Survival Rules"
     },
     {
-      "t": "9:45",
+      "t": "9:44",
       "title": "Act 4: Kiki's Listening Sprint Quiz"
     },
     {
-      "t": "10:57",
+      "t": "10:55",
       "title": "Natural-Speed Replay (German-Only Subtitles)"
     },
     {
-      "t": "13:29",
+      "t": "13:27",
       "title": "Practice on leselaut.com & Comment Question"
     }
   ],
@@ -693,5 +693,6 @@
     }
   ],
   "listenerQuestion": "Did cash-only Germany or the SIM card ID check surprise you on Day 1? Tell us your Day-1 story in the comments!",
-  "aiTutorPrompt": "Roleplay as a friendly Munich baker telling an A1 German learner that card payment starts at €10, and guide them politely to ask for the nearest ATM in German."
+  "aiTutorPrompt": "Roleplay as a friendly Munich baker telling an A1 German learner that card payment starts at €10, and guide them politely to ask for the nearest ATM in German.",
+  "youtubeId": "uWqdo0aLC38"
 }
