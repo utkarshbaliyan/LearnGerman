@@ -85,6 +85,7 @@ export function PodcastCompanionView({
         <VideoEmbed
           youtubeId={companion.youtubeId ?? ''}
           title={companion.youtubeTitle}
+          chapters={companion.chapters}
           posterUrl={PODCAST_POSTERS[companion.slug] ?? null}
         />
       </section>
