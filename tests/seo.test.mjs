@@ -39,6 +39,10 @@ test('sitemap covers the published catalog once and excludes private, filtered a
     const { default: robots } = await vite.ssrLoadModule('/app/robots.ts');
     assert.equal(robots().sitemap, 'https://leselaut.com/sitemap.xml');
     assert.equal(robots().rules.allow, '/');
+    for (const blocked of ['/api/', '/media/stories/', '/media/books/', '/audio/', '/grammar?lesson=']) {
+      assert.ok(robots().rules.disallow.includes(blocked), `robots must disallow ${blocked}`);
+    }
+    assert.ok(!robots().rules.disallow.includes('/media/illustrations/'), 'story illustrations must stay crawlable');
     assert.ok(!robots().rules.disallow.includes('/auth/'), 'crawlers must see the noindex tag');
   } finally { await vite.close(); }
 });
