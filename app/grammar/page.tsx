@@ -319,9 +319,9 @@ export default function GrammarPage() {
       <section className="grammar-hero">
         <div>
           <div className="module-kicker"><Badge className="eyebrow"><Sparkles /> A1–C1 · Grammar lessons</Badge><TopicArt kind="learn" className="topic-art--sticker" /></div>
-          <h1>Grammar that makes sense.<br /><em>German you can use.</em></h1>
+          <h1>German grammar lessons.<br /><em>A1 to C1 practice that makes sense.</em></h1>
           <p>144 lessons from A1 to C1. Follow a short story, understand the rules, explore the forms—then make them your own in practice.</p>
-          <div className="grammar-hero-actions"><Button onClick={() => document.getElementById("lesson")?.scrollIntoView({ behavior: "smooth" })}>Start practising <ArrowRight /></Button><button type="button" className="grammar-browse-link" onClick={() => { if (lessonBrowser.current) lessonBrowser.current.open = true; document.getElementById("roadmap")?.scrollIntoView({ behavior: "smooth" }); }}>Browse lessons</button><Link href="/grammar/reference">Grammar reference →</Link><Link href="/grammar/cheat-sheets">Case cheat sheets →</Link></div>
+          <div className="grammar-hero-actions"><Button onClick={() => document.getElementById("lesson")?.scrollIntoView({ behavior: "smooth" })}>Start practising <ArrowRight /></Button><button type="button" className="grammar-browse-link" onClick={() => { if (lessonBrowser.current) lessonBrowser.current.open = true; document.getElementById("roadmap")?.scrollIntoView({ behavior: "smooth" }); }}>Browse lessons</button><Link href="/grammar/lessons">All A1–C1 lessons →</Link><Link href="/grammar/reference">Grammar reference →</Link><Link href="/grammar/cheat-sheets">Case cheat sheets →</Link></div>
         </div>
         <aside className="grammar-progress-card">
           <span>Your grammar progress</span>
