@@ -29,7 +29,7 @@ const PODCAST_FAQS = [
   },
   {
     question: 'Are the LeseLaut German podcasts free?',
-    answer: 'Yes. You can watch every episode free on YouTube and practise with the interactive companion transcript, vocabulary cards, and quiz right here on leselaut.com.',
+    answer: 'Yes. New LeseLaut Café episodes drop every Thursday on YouTube for free, and you can practise with the interactive companion transcript, vocabulary cards, evidence cards, and quiz right here on leselaut.com.',
   },
 ];
 
