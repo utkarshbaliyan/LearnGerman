@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
-import { pageMetadata, PRIVATE_PAGE_METADATA, breadcrumbs, absoluteUrl } from '@/app/lib/seo';
+import { pageMetadata, PRIVATE_PAGE_METADATA, breadcrumbs, absoluteUrl, faqPage } from '@/app/lib/seo';
 import { ALL_VOCABULARY, VOCABULARY_CATEGORIES, type VocabularyCategory } from '@/app/vocabulary/data';
 
 // Server-rendered word lists so Google can find the vocabulary (the main /vocabulary page is an app).
@@ -31,14 +31,32 @@ export async function generateMetadata({ params }: { params: Promise<{ level: st
   if (!isLevel(slug)) return { title: 'Page not found', ...PRIVATE_PAGE_METADATA };
   const level = LEVELS[slug], count = wordsFor(level).length;
   return pageMetadata(`${level} German Vocabulary List (${count.toLocaleString('en')} Words)`,
-    `Free ${level} German vocabulary list with ${count.toLocaleString('en')} words and English meanings, nouns with der/die/das, sorted by topic. Practise them with flashcards.`,
+    `Free ${level} German vocabulary list with ${count.toLocaleString('en')} words, English meanings, der/die/das articles and audio flashcards, sorted by topic.`,
     `/vocabulary/${slug}`);
+}
+
+function vocabLevelFaqs(level: string, count: number) {
+  return [
+    {
+      question: `How many words are in this ${level} German vocabulary list?`,
+      answer: `This ${level} German word list includes ${count.toLocaleString('en')} everyday words organized by topic with English translations. Level placement is an editorial study guide rather than an official exam list.`,
+    },
+    {
+      question: 'Are German nouns listed with der, die, das?',
+      answer: 'Yes. Every noun is shown together with its definite article (der, die, or das) so you memorize the grammatical gender at the same time as the word.',
+    },
+    {
+      question: `How should I study ${level} German vocabulary so it sticks?`,
+      answer: `Practise 10 to 15 words a day with spaced-repetition flashcards, then reinforce them in context by reading short ${level} German stories with audio.`,
+    },
+  ];
 }
 
 export default async function VocabularyLevelList({ params }: { params: Promise<{ level: string }> }) {
   const slug = (await params).level;
   if (!isLevel(slug)) notFound();
   const level = LEVELS[slug], words = wordsFor(level);
+  const faqs = vocabLevelFaqs(level, words.length);
   const topics = VOCABULARY_CATEGORIES.map(category => ({ category, name: TOPIC_NAMES[category],
     words: words.filter(word => word.category === category).sort((a, b) => a.german.replace(/^(der|die|das) /, '').localeCompare(b.german.replace(/^(der|die|das) /, ''), 'de')) }))
     .filter(topic => topic.words.length > 0);
@@ -47,6 +65,7 @@ export default async function VocabularyLevelList({ params }: { params: Promise<
     <SiteHeader active="vocabulary" />
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German vocabulary', path: '/vocabulary' }, { name: `${level} word list`, path: `/vocabulary/${slug}` }])} />
     <StructuredData data={{ '@context': 'https://schema.org', '@type': 'LearningResource', name: `${level} German vocabulary list`, url: absoluteUrl(`/vocabulary/${slug}`), inLanguage: ['en', 'de'], educationalLevel: level, learningResourceType: 'Vocabulary list', isAccessibleForFree: true, provider: { '@id': 'https://leselaut.com/#organization' } }} />
+    <StructuredData data={faqPage(faqs)} />
     <section className="vocabulary-sources-content">
       <Link href="/vocabulary">← Vocabulary library</Link>
       <h1>{`${level} German vocabulary list`}</h1>
@@ -58,8 +77,16 @@ export default async function VocabularyLevelList({ params }: { params: Promise<
         <table><thead><tr><th scope="col">German</th><th scope="col">English</th></tr></thead>
           <tbody>{topic.words.map(word => <tr key={word.id}><td lang="de">{word.german}</td><td>{word.english}</td></tr>)}</tbody></table>
       </section>)}
-      <h2>Other levels</h2>
-      <ul>{others.map(([key, name]) => <li key={key}><Link href={`/vocabulary/${key}`}>{name} German vocabulary list</Link></li>)}</ul>
+      <section aria-labelledby="vocab-faq-heading">
+        <h2 id="vocab-faq-heading">{level} German vocabulary: common questions</h2>
+        {faqs.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+      </section>
+      <h2>Keep learning at {level}</h2>
+      <ul>
+        <li><Link href={`/stories/${slug}`}>Practise with {level} German short stories and audio</Link></li>
+        <li><Link href="/grammar/cheat-sheets">Review German case tables (der, die, das)</Link></li>
+        {others.map(([key, name]) => <li key={key}><Link href={`/vocabulary/${key}`}>{name} German vocabulary list</Link></li>)}
+      </ul>
       <p>Level placement is an editorial guide, not an official exam list. See <Link href="/vocabulary/sources">sources and level guidance</Link>.</p>
     </section>
   </main>;
