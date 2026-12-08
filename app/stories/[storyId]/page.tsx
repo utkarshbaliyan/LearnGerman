@@ -102,6 +102,6 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     </ReadingNarrationProvider>
     <ReadingCheck key={story.id} story={story} nextStory={nextHint} />
     {companion && <section className="reception-teaser"><h2>Use this in everyday life</h2><Link href={`/stories/practice/${companion.id}`}>Try a practical reading and listening task →</Link></section>}
-    <nav className="reading-reader-next" aria-label="Continue learning"><Link href={storyLevelPath(story.level)}>{story.level} stories <ArrowRight size={17} /></Link>{next && <Link className="reading-primary" href={`/stories/${next.id}`}>{next.level !== story.level ? `Try the first ${next.level} story` : next.section !== story.section ? 'Start the next section' : 'Next story'} <ArrowRight size={17} /></Link>}</nav>
+    <nav className="reading-reader-next" aria-label="Continue learning"><Link href={storyLevelPath(story.level)}>More {story.level} German stories <ArrowRight size={17} /></Link>{story.level !== 'B2' ? <Link href={`/vocabulary/${story.level.toLowerCase()}`}>{story.level} German vocabulary list</Link> : <Link href="/grammar/cheat-sheets">German cases cheat sheet</Link>}{next && <Link className="reading-primary" href={`/stories/${next.id}`}>{next.level !== story.level ? `Try the first ${next.level} story` : next.section !== story.section ? 'Start the next section' : 'Next story'} <ArrowRight size={17} /></Link>}</nav>
   </main></div>;
 }

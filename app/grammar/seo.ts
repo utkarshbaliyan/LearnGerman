@@ -81,6 +81,44 @@ export const GRAMMAR_SEO: Record<string, GrammarSeo> = {
   'b1-4-6': { slug: 'comma-rules-formal-style', title: 'German Comma Rules and Formal Writing', description: 'The main German comma rules for subordinate, relative and infinitive clauses, plus how to adjust formal register in writing.' },
 };
 
+export type GrammarFaq = { question: string; answer: string };
+
+/** High-intent learner Q&As rendered visibly and as FAQPage JSON-LD on top grammar guides. */
+export const GRAMMAR_FAQS: Record<string, GrammarFaq[]> = {
+  'a1-2-1': [
+    { question: 'Is there an easy rule for der, die, das in German?', answer: 'Noun endings are the most reliable shortcut: -ung, -heit, -keit, -schaft, and -tät are always feminine (die); -chen and -lein are always neuter (das); days, months, and seasons are masculine (der).' },
+    { question: 'What is the best way to memorize German noun gender?', answer: 'Always learn the article together with the noun (e.g. der Tisch, not just Tisch) and review them in full sentences or short stories rather than isolated lists.' },
+  ],
+  'a1-2-5': [
+    { question: 'What changes in the German accusative case?', answer: 'Only masculine articles change in the accusative: der becomes den, ein becomes einen, and kein/mein become keinen/meinen. Feminine (die), neuter (das), and plural (die) stay the same.' },
+    { question: 'When do you use the accusative case in German?', answer: 'Use the accusative for the direct object of most verbs (Ich trinke den Kaffee), after es gibt, and after accusative prepositions (durch, für, gegen, ohne, um).' },
+  ],
+  'a2-1-1': [
+    { question: 'How do articles change in the German dative case?', answer: 'In the dative, der → dem, die → der, das → dem, and plural die → den (plus -n on most plural nouns).' },
+    { question: 'Which common German verbs always take the dative?', answer: 'High-frequency dative verbs include helfen (to help), danken (to thank), gefallen (to please/like), gehören (to belong to), passen (to fit), and schmecken (to taste good).' },
+  ],
+  'a2-1-2': [
+    { question: 'How do I know if a two-way preposition takes accusative or dative?', answer: 'Ask wohin? (where to?) vs. wo? (where?). Movement toward a new place takes accusative (Ich gehe in die Küche); a fixed location takes dative (Ich bin in der Küche).' },
+    { question: 'What are all 9 German two-way prepositions (Wechselpräpositionen)?', answer: 'The nine two-way prepositions are an, auf, hinter, in, neben, über, unter, vor, and zwischen.' },
+  ],
+  'a2-1-4': [
+    { question: 'What are all the German dative prepositions?', answer: 'The core dative prepositions are aus, außer, bei, mit, nach, seit, von, and zu. Every noun or pronoun that follows them takes the dative case.' },
+    { question: 'What do zum, zur, beim, and vom mean?', answer: 'They are standard contractions of a dative preposition plus definite article: zum = zu dem, zur = zu der, beim = bei dem, and vom = von dem.' },
+  ],
+  'a2-3-1': [
+    { question: 'When do I use haben vs. sein in German Perfekt?', answer: 'Use sein with verbs of movement from A to B (gehen, fahren, fliegen), change of state (aufwachen, sterben, werden), and sein/bleiben/passieren. Most other verbs use haben.' },
+    { question: 'Where does the past participle go in a German Perfekt sentence?', answer: 'In a main clause, the conjugated form of haben or sein goes in position 2 and the past participle (e.g. gemacht, gegangen) goes at the very end.' },
+  ],
+  'a2-4-5': [
+    { question: 'What is the difference between deshalb and trotzdem in German?', answer: 'deshalb means "therefore / that is why" (cause → result), while trotzdem means "nevertheless / even so" (unexpected contrast).' },
+    { question: 'Where does the verb go after deshalb or trotzdem?', answer: 'deshalb, trotzdem, and sonst are connecting adverbs (not subordinating conjunctions). When they start a sentence, they occupy position 1, so the conjugated verb comes immediately next in position 2.' },
+  ],
+  'b1-3-2': [
+    { question: 'What is the difference between wenn and falls in German?', answer: 'Both can mean "if", but wenn is the everyday default for general or likely conditions (and can also mean "whenever"), while falls emphasizes uncertainty ("in case / should it happen").' },
+    { question: 'Where does the verb go in a wenn or falls clause?', answer: 'Both wenn and falls introduce subordinate clauses, so the conjugated verb moves to the end of the clause (e.g. Falls es regnet, bleiben wir zu Hause).' },
+  ],
+};
+
 const BY_SLUG = new Map(Object.entries(GRAMMAR_SEO).map(([id, seo]) => [seo.slug, id]));
 
 /** Public URL path for a grammar lesson. */

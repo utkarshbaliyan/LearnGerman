@@ -188,7 +188,7 @@ test("grammar exposes complete, accessible case recall tables without loading ex
   const response = await renderRoute("/grammar/cheat-sheets");
   assert.equal(response.status, 200);
   const html = (await response.text()).replace(/<!--.*?-->/g, "");
-  assert.match(html, /German case cheat sheets/);
+  assert.match(html, /German cases cheat sheet/);
   for (const id of ["articles", "indefinite", "negative", "personal", "reflexive", "possessive-articles", "possessive-pronouns", "demonstratives", "relative", "adjectives-weak", "adjectives-mixed", "adjectives-strong", "nouns", "weak-nouns", "prepositions", "two-way", "verbs"]) {
     assert.ok(html.includes(`id="${id}"`), `Missing ${id} sheet`);
     assert.ok(html.includes(`href="#${id}"`), `Missing ${id} navigation`);

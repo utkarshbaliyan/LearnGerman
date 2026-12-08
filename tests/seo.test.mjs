@@ -13,11 +13,22 @@ test('sitemap covers the published catalog once and excludes private, filtered a
     assert.equal(urls.size, entries.length);
     assert.ok(urls.size > 700);  // stories and grammar; single book pages are excluded
     const { ALL_GRAMMAR_LESSONS } = await vite.ssrLoadModule('/app/grammar/course.ts');
-    const { GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } = await vite.ssrLoadModule('/app/grammar/seo.ts');
+    const { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } = await vite.ssrLoadModule('/app/grammar/seo.ts');
     for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => item.released)) assert.ok(urls.has(`https://leselaut.com${grammarLessonPath(lesson.id)}`), lesson.id);
     for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => GRAMMAR_SEO[item.id])) assert.ok(!urls.has(`https://leselaut.com/grammar/lessons/${lesson.id}`), `old URL ${lesson.id} must not be listed`);
     const slugs = Object.values(GRAMMAR_SEO).map(seo => seo.slug), ids = new Set(ALL_GRAMMAR_LESSONS.map(item => item.id));
     assert.equal(new Set(slugs).size, slugs.length, 'grammar slugs are unique');
+    for (const [id, faqs] of Object.entries(GRAMMAR_FAQS)) {
+      assert.ok(ids.has(id), `GRAMMAR_FAQS references unknown lesson ${id}`);
+      assert.ok(Array.isArray(faqs) && faqs.length >= 2, `GRAMMAR_FAQS[${id}] must have at least 2 Q&As`);
+      for (const qa of faqs) assert.ok(qa.question.length > 10 && qa.answer.length > 20, `valid Q&A in ${id}`);
+    }
+    const { STORY_LEVELS } = await vite.ssrLoadModule('/app/lib/story-levels.ts');
+    for (const [lvl, info] of Object.entries(STORY_LEVELS)) {
+      assert.ok(info.title.length <= 52, `story level title too long (${lvl}): ${info.title}`);
+      assert.ok(info.description.length <= 160, `story level description too long (${lvl})`);
+      assert.ok(Array.isArray(info.faqs) && info.faqs.length >= 3, `story level ${lvl} must have FAQs`);
+    }
     for (const [id, seo] of Object.entries(GRAMMAR_SEO)) {
       assert.ok(ids.has(id), `unknown lesson ${id}`); assert.ok(!ids.has(seo.slug), `slug ${seo.slug} collides with an ID`);
       assert.match(seo.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, seo.slug);
