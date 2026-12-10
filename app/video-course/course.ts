@@ -23,7 +23,7 @@ export const episodeThumbnail = (n: number) => hasFullPractice(n) ? `/video-cour
 export const PUBLISHED_EPISODES = A1_EPISODES.filter(e => hasFullPractice(e.n));
 export const isEpisodeIndexable = (n: number, isPublic: boolean) => isPublic && hasFullPractice(n);
 export const videoCourseSitemapPaths = (isPublic: boolean) =>
-  isPublic ? ['/video-course', ...PUBLISHED_EPISODES.map(e => episodePath(e.n))] : [];
+  isPublic ? ['/video-course', '/video-course/first-week', '/video-course/a1/episode-0', ...PUBLISHED_EPISODES.map(e => episodePath(e.n))] : [];
 export const flashcardWords = (e: Episode) => e.vocab.filter(v => ['core', 'topic', 'sentence'].includes(v.section));
 export const bonusWords = (e: Episode) => e.vocab.filter(v => v.section === 'website');
 
