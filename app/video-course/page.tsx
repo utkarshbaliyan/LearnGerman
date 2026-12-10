@@ -95,12 +95,12 @@ export default function VideoCoursePage() {
                       </span>
                       <span className="vc-ep-num">0A</span>
                       <span className="vc-ep-body">
-                        <strong>Your First Week of Learning German</strong>
-                        <span>For absolute beginners · 7-day plan, {TOTAL_STARTER_WORDS} A1 words PDF &amp; free resources</span>
+                        <strong>Absolute Beginner Starter Course</strong>
+                        <span>Alphabet, numbers, {firstWeekStarter.survivalPhrases.length} phrases, {TOTAL_STARTER_WORDS} A1 words, exercises &amp; free PDF</span>
                       </span>
                       <span className="vc-ep-meta">
-                        <span className="vc-tag">Free PDF</span>
-                        <span>7-day guide</span>
+                        <span className="vc-tag">Interactive</span>
+                        <span>Free PDF</span>
                       </span>
                     </Link>
                   </li>

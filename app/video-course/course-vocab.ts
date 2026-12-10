@@ -29,3 +29,23 @@ export function courseWords(e: Episode, sections: string[]): CourseWord[] {
       word: { id: `vc-phrase-${e.n}-${clean(v.de).replace(/[^\p{L}\p{N}]+/gu, '-')}`, german: v.de, english: v.en, category: 'Grundlagen & Kommunikation', level: 'A1', wordClass: 'phrase-other', progressByHeadword: true } };
   });
 }
+
+export type StarterWordItem = { de: string; en: string; art?: string; groupId: string };
+
+/** Server-side only: matches the 224 Absolute Beginner Starter words to the site's vocabulary catalogue so marks sync with /vocabulary. */
+export function starterCourseWords(items: StarterWordItem[]): CourseWord[] {
+  return items.map(v => {
+    const single = !/[\s!?…/·–]/.test(v.de.replace(/^(der|die|das|\(sich\)|sich) /, ''));
+    const hit = byGerman.get(clean(v.de)) ?? (single ? byHeadword.get(vocabularyHeadwordKey(v.de.replace(/^\(sich\) /, 'sich '))) : undefined);
+    const base = { de: v.de, en: v.en, plural: '', section: v.groupId };
+    if (hit && isNoun(hit.german) === isNoun(v.de) && article(hit.german) === article(v.de)) {
+      return { ...base, personal: false, identity: { id: hit.id, german: hit.german, english: hit.english, progressAliases: hit.progressAliases }, word: hit };
+    }
+    return {
+      ...base,
+      personal: true,
+      identity: { german: v.de, english: v.en, progressByHeadword: true },
+      word: { id: `vc-starter-${v.groupId}-${clean(v.de).replace(/[^\p{L}\p{N}]+/gu, '-')}`, german: v.de, english: v.en, category: 'Grundlagen & Kommunikation', level: 'A1', wordClass: 'phrase-other', progressByHeadword: true },
+    };
+  });
+}

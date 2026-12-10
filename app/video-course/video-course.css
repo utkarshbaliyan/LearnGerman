@@ -487,6 +487,62 @@ a.vc-episode-card:hover{border-color:currentColor}
 .vc-resource-card p{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-soft);flex:1}
 .vc-resource-cta{margin-top:.35rem;display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:700;color:var(--res-ink)}
 
+/* ---------- Interactive Absolute Beginner Starter Course ---------- */
+.vc-starter-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.25rem;margin-bottom:1.1rem}
+.vc-starter-top .vc-head p{margin-bottom:0;max-width:62ch}
+.vc-starter-top-actions{flex:none}
+.vc-starter-app{display:grid;gap:1.1rem}
+.vc-starter-tracker{display:grid;gap:.5rem;padding:.9rem 1.15rem;border:1px solid var(--section-line);border-radius:16px;background:var(--section-soft)}
+.vc-starter-tracker-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;font-size:.88rem;color:var(--ink-soft)}
+.vc-starter-tracker-top strong{color:var(--section-ink);font-weight:800}
+.vc-starter-vocab-stat{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.vc-starter-vocab-stat a{font-weight:700;color:var(--section-ink);text-decoration:none}
+.vc-starter-vocab-stat a:hover{text-decoration:underline}
+.vc-steps button.is-done .vc-step-n{background:var(--tone-sage);color:var(--tone-sage-ink)}
+.vc-starter-panel{display:grid;gap:1.25rem}
+.vc-starter-panel-head h2{margin:0 0 .25rem;font-size:clamp(1.2rem,2.4vw,1.5rem)}
+.vc-starter-panel-head p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+.vc-starter-panel-head a{color:var(--section-ink);font-weight:700}
+
+.vc-alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:.55rem}
+.vc-num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:.55rem}
+.vc-reverse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.55rem;margin-top:.35rem}
+.vc-sound-tile{font:inherit;text-align:left;display:grid;gap:.15rem;padding:.65rem .78rem;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+.vc-sound-tile:hover{border-color:var(--section-ink);transform:translateY(-1px)}
+.vc-tile-main{font-size:1.05rem;font-weight:800;color:var(--section-ink);line-height:1.2}
+.vc-tile-cue{font-size:.76rem;color:var(--ink-soft);font-weight:600}
+.vc-tile-ex{display:inline-flex;align-items:center;gap:.3rem;font-size:.86rem;font-weight:700;color:var(--ink)}
+.vc-tile-ex svg{color:var(--section-ink);flex:none}
+.vc-inline-play{font:inherit;display:inline-flex;align-items:center;gap:.3rem;margin-top:.2rem;padding:.15rem .45rem;border:1px solid var(--line);border-radius:99px;background:var(--muted);color:var(--section-ink);font-size:.8rem;font-weight:600;cursor:pointer}
+.vc-inline-play:hover{border-color:var(--section-ink)}
+.vc-pill-bank{display:flex;flex-wrap:wrap;gap:.4rem}
+.vc-mini-pill{font:inherit;display:inline-flex;align-items:baseline;gap:.32rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font-size:.84rem;cursor:pointer}
+.vc-mini-pill:hover{border-color:var(--section-ink);background:var(--section-soft)}
+.vc-mini-pill strong{color:var(--section-ink)}
+
+.vc-phrase-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.vc-phrase-item{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.vc-phrase-item>div:first-child{display:grid;gap:.12rem}
+.vc-phrase-item strong{font-size:.96rem;color:var(--ink)}
+.vc-phrase-item>div:first-child span{font-size:.85rem;color:var(--ink-soft)}
+.vc-phrase-right{display:inline-flex;align-items:center;gap:.5rem;flex:none}
+
+.vc-vocab-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--white)}
+.vc-vocab-toolbar h3{margin:0 0 .15rem;font-size:1.05rem}
+.vc-vocab-toolbar p{margin:0;font-size:.86rem}
+.vc-vocab-toolbar .vc-seg button{display:inline-flex;align-items:center;gap:.35rem}
+
+.vc-sentence-box{padding:1rem 1.15rem;border:1px solid var(--section-line);border-radius:16px;background:var(--section-soft);display:grid;gap:.55rem}
+.vc-sentence-box h4{margin:0;font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--section-ink)}
+.vc-sentence-box ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.vc-sentence-box li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .85rem;border-radius:12px;background:var(--white);border:1px solid var(--line)}
+.vc-sentence-box li>div{display:grid;gap:.1rem}
+.vc-sentence-box li strong{font-size:.92rem;color:var(--ink)}
+.vc-sentence-box li span{font-size:.83rem;color:var(--ink-soft)}
+
+.vc-starter-done-banner{display:flex;align-items:center;gap:.7rem;padding:1rem 1.15rem;border-radius:16px;background:var(--tone-sage);color:var(--tone-sage-ink);border:1px solid var(--progress-learned);font-size:.94rem}
+.vc-starter-done-banner a{color:inherit;font-weight:800}
+
 /* ---------- Episode 0 Start Here + Alphabet & Numbers Cheat Sheet ---------- */
 .vc-start-here{margin:0 0 2rem;scroll-margin-top:1.2rem}
 .vc-cheat-sheet{margin-top:1.4rem;padding:1.35rem 1.4rem;border:1px solid var(--section-line);border-radius:20px;background:var(--section-soft)}
