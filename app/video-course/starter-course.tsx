@@ -139,19 +139,22 @@ export function StarterCourse({ words }: { words: CourseWord[] }) {
           </div>
 
           <div className="vc-alpha-grid">
-            {starter.alphabet.map(a => (
-              <button
-                key={a.letter}
-                type="button"
-                className="vc-sound-tile"
-                onClick={() => playLine({ who: 'T', text: a.example })}
-                aria-label={`Listen to ${a.letter} as in ${a.example}`}
-              >
-                <span className="vc-tile-main" lang="de">{a.letter}</span>
-                <span className="vc-tile-cue">{a.name}</span>
-                <span className="vc-tile-ex" lang="de">{a.example} <Volume2 size={12} aria-hidden="true" /></span>
-              </button>
-            ))}
+            {starter.alphabet.map(a => {
+              const spoken = a.example.replace(/\s*\(.*?\)\s*/g, '').trim();
+              return (
+                <button
+                  key={a.letter}
+                  type="button"
+                  className="vc-sound-tile"
+                  onClick={() => playLine({ who: 'T', text: spoken })}
+                  aria-label={`Listen to ${a.letter} as in ${spoken}`}
+                >
+                  <span className="vc-tile-main" lang="de">{a.letter}</span>
+                  <span className="vc-tile-cue">{a.name}</span>
+                  <span className="vc-tile-ex" lang="de">{a.example} <Volume2 size={12} aria-hidden="true" /></span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="vc-cheat-grid">
@@ -311,7 +314,7 @@ export function StarterCourse({ words }: { words: CourseWord[] }) {
                     type="button"
                     className="vc-word-play"
                     aria-label={`Listen: ${p.de}`}
-                    onClick={() => playLine({ who: 'T', text: p.de.split('/')[0].trim() })}
+                    onClick={() => playLine({ who: 'T', text: p.de })}
                   >
                     <Volume2 size={16} aria-hidden="true" />
                   </button>
@@ -388,7 +391,7 @@ export function StarterCourse({ words }: { words: CourseWord[] }) {
                         type="button"
                         className="vc-word-play"
                         aria-label={`Listen: ${w.de}`}
-                        onClick={() => playLine({ who: 'T', text: w.de.split('/')[0].trim() })}
+                        onClick={() => playLine({ who: 'T', text: w.de })}
                       >
                         <Volume2 size={16} aria-hidden="true" />
                       </button>
