@@ -1,24 +1,32 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs } from '@/app/lib/seo';
-import { FirstWeekStarter } from '@/app/video-course/first-week-starter';
 import { VideoCourseGate } from '@/app/video-course/owner-gate';
+import { StarterCourse } from '@/app/video-course/starter-course';
+import { starterCourseWords } from '@/app/video-course/course-vocab';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 import { episodePath } from '@/app/video-course/course';
 import starter from '@/app/video-course/data/first-week-starter.json';
 
+const TOTAL_WORDS = starter.vocabGroups.reduce((sum, g) => sum + g.words.length, 0);
+
 export const metadata = {
   ...pageMetadata(
-    'Your First Week of Learning German — Absolute Beginner Starter Pack',
-    'New to German? Download the free 224-word A1 Starter Pack PDF (alphabet, tricky sounds, numbers 0–1,000, survival phrases) and follow a calm 7-day beginner roadmap.',
+    'Absolute Beginner German Starter Course (A1) — Interactive + Free PDF',
+    `Learn the German alphabet, numbers 0–1,000, ${starter.survivalPhrases.length} survival phrases, and ${TOTAL_WORDS} core A1 words with audio, interactive exercises, vocabulary sync, and a free printable PDF.`,
     '/video-course/first-week',
   ),
   ...(VIDEO_COURSE_PUBLIC ? {} : { robots: { index: false, follow: false } }),
 };
 
 export default function FirstWeekPage() {
+  const flatWords = starter.vocabGroups.flatMap(g =>
+    g.words.map(w => ({ de: w.de, en: w.en, art: 'art' in w ? w.art : undefined, groupId: g.id })),
+  );
+  const syncedWords = starterCourseWords(flatWords);
+
   return (
     <div className="site-shell">
       <SiteHeader active="course" />
@@ -27,7 +35,7 @@ export default function FirstWeekPage() {
           data={breadcrumbs([
             { name: 'Home', path: '/' },
             { name: 'Video course', path: '/video-course' },
-            { name: 'Your First Week', path: '/video-course/first-week' },
+            { name: 'Absolute Beginner Starter Course', path: '/video-course/first-week' },
           ])}
         />
         <VideoCourseGate>
@@ -37,25 +45,29 @@ export default function FirstWeekPage() {
             </Link>
           </nav>
 
-          <div className="vc-head">
-            <span className="reading-eyebrow">For Absolute Beginners · Day 1 to Day {starter.days.length}</span>
-            <h1 id="vc-first-week-heading">{starter.title}</h1>
-            <p>
-              Starting German from zero? Grab the free printable starter PDF, follow this calm 15-minute-a-day plan,
-              and pair it with our free audio and interactive tools on leselaut.com.
-            </p>
-          </div>
+          <header className="vc-starter-top">
+            <div className="vc-head">
+              <span className="reading-eyebrow">Prerequisite · Absolute Beginners · Free Interactive Course</span>
+              <h1>Absolute Beginner Starter Course</h1>
+              <p>Alphabet, numbers, {starter.survivalPhrases.length} survival phrases, and {TOTAL_WORDS} core A1 words — with audio, exercises, and progress synced to your vocabulary library.</p>
+            </div>
+            <div className="vc-starter-top-actions">
+              <a className="vc-btn-ghost vc-download-ghost" href={starter.pdfPath} download={starter.pdfFileName}>
+                <Download size={15} aria-hidden="true" /> Free PDF
+              </a>
+            </div>
+          </header>
 
-          <FirstWeekStarter showHeader={false} />
+          <StarterCourse words={syncedWords} />
 
           <nav className="vc-pager" aria-label="Course navigation">
             <Link href="/video-course">← Full A1 Course</Link>
             <Link href="/video-course/a1/episode-0">
-              Next: Episode 0 (Alphabet &amp; Numbers) <ArrowRight size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom' }} />
+              Next: Episode 0 (Video) <ArrowRight size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom' }} />
             </Link>
           </nav>
-          <p className="vc-note" style={{ marginTop: '0.6rem', fontSize: '0.88rem' }}>
-            Already know the alphabet and numbers? Jump straight to <Link href={episodePath(1)}>Episode 1 (Im Café)</Link>.
+          <p className="vc-note" style={{ marginTop: '0.5rem', fontSize: '0.88rem' }}>
+            Ready for lessons? Jump straight to <Link href={episodePath(1)}>Episode 1 (Im Café)</Link>.
           </p>
         </VideoCourseGate>
       </main>

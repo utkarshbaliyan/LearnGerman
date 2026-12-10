@@ -57,7 +57,7 @@ const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>${esc(data.title)} — LeseLaut</title>
+<title>Absolute Beginner German Starter Pack (A1) — LeseLaut</title>
 <style>
   @font-face {
     font-family: 'DM Sans';
@@ -76,7 +76,7 @@ const html = `<!doctype html>
     size: A4;
     margin: 15mm 15mm 16mm 15mm;
     @bottom-left {
-      content: "LeseLaut · Your First Week of Learning German (A1 Starter Pack)";
+      content: "LeseLaut · Absolute Beginner German Starter Pack (CEFR A1)";
       font-family: 'DM Sans', sans-serif;
       font-size: 8pt;
       color: #596860;
@@ -435,20 +435,20 @@ const html = `<!doctype html>
 </head>
 <body>
 
-  <!-- PAGE 1: COVER + 7-DAY ROADMAP -->
+  <!-- PAGE 1: COVER + ALPHABET & TRICKY SOUNDS -->
   <div class="cover-banner">
     <span class="cover-eyebrow">LeseLaut · Free Absolute Beginner Starter Pack · CEFR A1</span>
-    <h1>${esc(data.title)}</h1>
+    <h1>Absolute Beginner German Starter Pack</h1>
     <p class="cover-lead">
-      Starting German from absolute zero? Follow this calm 7-day plan, master the alphabet and numbers 0–100,
-      and learn ${totalWords} high-frequency A1 words with real sentences — all paired with free audio and video on leselaut.com.
+      Everything you need to start German from zero: the alphabet and tricky sounds, numbers 0–1,000,
+      ${data.survivalPhrases.length} survival phrases, and ${totalWords} core A1 words with real sentences — paired with interactive audio &amp; exercises on leselaut.com.
     </p>
     <div class="cover-pills">
-      <span class="cover-pill">7-Day Beginner Plan</span>
-      <span class="cover-pill">Alphabet + Tricky Sounds</span>
+      <span class="cover-pill">Alphabet + 7 Tricky Sounds</span>
       <span class="cover-pill">Numbers 0–1,000</span>
       <span class="cover-pill">${data.survivalPhrases.length} Survival Phrases</span>
       <span class="cover-pill">${totalWords} Core A1 Words</span>
+      <span class="cover-pill">Self-Paced · No Schedule</span>
     </div>
   </div>
 
@@ -462,30 +462,8 @@ const html = `<!doctype html>
   </div>
 
   <div class="sec-head">
-    <h2>Your First 7 Days in German</h2>
-    <span>15–20 minutes a day · No overwhelm</span>
-  </div>
-
-  <div class="days-grid">
-    ${data.days.map(d => `
-      <div class="day-card">
-        <div class="day-badge">Day ${d.day}<small>${esc(d.minutes)}</small></div>
-        <div>
-          <h3>${esc(d.title)}</h3>
-          <p>${esc(d.goal)}</p>
-          <ul class="day-checks">
-            ${d.checklist.map(c => `<li>${esc(c)}</li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    `).join('')}
-  </div>
-
-  <!-- PAGE 2: ALPHABET & TRICKY SOUNDS -->
-  <div class="page-break"></div>
-  <div class="sec-head">
     <h2>1. The German Alphabet (Das Alphabet)</h2>
-    <span>Hear it aloud in Episode 0 on leselaut.com/video-course</span>
+    <span>Interactive audio on leselaut.com/video-course/first-week</span>
   </div>
 
   <div class="alpha-grid">
