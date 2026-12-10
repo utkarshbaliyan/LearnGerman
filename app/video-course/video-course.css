@@ -21,6 +21,7 @@
 .vc-module-toggle>summary small{font-size:.84rem;font-weight:500;color:var(--ink-soft)}
 .vc-module-toggle[open]>ol{padding-bottom:.8rem}
 .vc-ep-avatar{width:44px;height:44px;object-fit:cover;object-position:top center;border-radius:50%;background:var(--inverse-surface);flex:none}
+.vc-ep-icon{display:inline-grid;place-items:center;background:var(--section-soft);color:var(--section-ink);border:1px solid var(--section-line)}
 @media (max-width:640px){.vc-card-keys{display:none}}
 .vc-video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;border:0;padding:0}
 .vc-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -440,6 +441,52 @@ a.vc-episode-card:hover{border-color:currentColor}
 .vc-video-soon-overlay span{display:block;font-size:.9rem;opacity:.9;max-width:46ch}
 .pod-video-section{margin:1.25rem 0 1.6rem}
 
+/* ---------- Your First Week of Learning German (Absolute Beginners) ---------- */
+.vc-first-week{margin:0 0 2.2rem;scroll-margin-top:1.2rem;display:grid;gap:1.35rem}
+.vc-first-week .vc-section-head{margin:0}
+.vc-starter-pdf-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 1.5rem;align-items:center;padding:1.45rem 1.55rem;border:1px solid var(--section-line);border-radius:22px;background:var(--section-soft)}
+.vc-starter-pdf-copy{display:grid;gap:.45rem}
+.vc-starter-badge{display:inline-flex;align-items:center;gap:.35rem;width:fit-content;padding:.24rem .68rem;border-radius:99px;background:var(--white);border:1px solid var(--section-line);color:var(--section-ink);font-size:.76rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.vc-starter-pdf-copy h3{margin:0;font-size:clamp(1.12rem,2.1vw,1.35rem);line-height:1.22;color:var(--ink)}
+.vc-starter-pdf-copy p{margin:0;color:var(--ink-soft);line-height:1.58;font-size:.94rem}
+.vc-starter-checks{list-style:none;padding:0;margin:.25rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.84rem;font-weight:600;color:var(--ink)}
+.vc-starter-checks li{display:inline-flex;align-items:center;gap:.32rem}
+.vc-starter-checks svg{color:var(--section-ink);flex:none}
+.vc-starter-pdf-actions{display:grid;gap:.55rem;justify-items:stretch;min-width:220px}
+.vc-starter-pdf-actions a{justify-content:center;text-align:center}
+
+.vc-week-block,.vc-resources-block{display:grid;gap:.85rem}
+.vc-week-subhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem .8rem}
+.vc-week-subhead h3{margin:0;display:inline-flex;align-items:center;gap:.45rem;font-size:1.12rem;color:var(--ink)}
+.vc-week-subhead h3 svg{color:var(--section-ink);flex:none}
+.vc-week-subhead span{font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+
+.vc-week-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:.85rem}
+.vc-day-card{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.05rem;border:1px solid var(--line);border-radius:18px;background:var(--white);transition:border-color .16s ease,transform .16s ease}
+.vc-day-card:hover{border-color:var(--section-line);transform:translateY(-1px)}
+.vc-day-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.vc-day-pill{padding:.18rem .6rem;border-radius:99px;background:var(--section-soft);color:var(--section-ink);font-size:.76rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.vc-day-time{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.vc-day-card h4{margin:.15rem 0 0;font-size:.98rem;line-height:1.28;color:var(--ink)}
+.vc-day-card p{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-soft);flex:1}
+.vc-day-link{margin-top:.35rem;display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:700;color:var(--section-ink);text-decoration:none}
+.vc-day-link:hover{text-decoration:underline}
+
+.vc-resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.85rem}
+.vc-resource-card{--res-bg:var(--tone-sage);--res-ink:var(--tone-sage-ink);display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.vc-resource-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--res-ink) 45%,var(--line));box-shadow:0 10px 24px rgba(15,23,42,.06)}
+.vc-tone-sage{--res-bg:var(--tone-sage);--res-ink:var(--tone-sage-ink)}
+.vc-tone-sky{--res-bg:var(--tone-sky);--res-ink:var(--tone-sky-ink)}
+.vc-tone-peach{--res-bg:var(--tone-peach);--res-ink:var(--tone-peach-ink)}
+.vc-tone-butter{--res-bg:var(--tone-butter);--res-ink:var(--tone-butter-ink)}
+.vc-tone-lilac{--res-bg:var(--tone-lilac);--res-ink:var(--tone-lilac-ink)}
+.vc-resource-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.vc-resource-icon{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:10px;background:var(--res-bg);color:var(--res-ink)}
+.vc-resource-tag{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--res-ink)}
+.vc-resource-card h4{margin:.15rem 0 0;font-size:.98rem;line-height:1.28;color:var(--ink)}
+.vc-resource-card p{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-soft);flex:1}
+.vc-resource-cta{margin-top:.35rem;display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:700;color:var(--res-ink)}
+
 /* ---------- Episode 0 Start Here + Alphabet & Numbers Cheat Sheet ---------- */
 .vc-start-here{margin:0 0 2rem;scroll-margin-top:1.2rem}
 .vc-cheat-sheet{margin-top:1.4rem;padding:1.35rem 1.4rem;border:1px solid var(--section-line);border-radius:20px;background:var(--section-soft)}
@@ -461,4 +508,4 @@ a.vc-episode-card:hover{border-color:currentColor}
 .vc-cheat-list dd span{color:var(--ink)}
 .vc-cheat-list dd em{display:block;font-style:normal;font-size:.83rem;color:var(--section-ink);font-weight:600;margin-top:.1rem}
 
-@media (max-width:860px){.vc-showcase-hero{grid-template-columns:1fr;padding:1.15rem}.vc-cheat-grid{grid-template-columns:1fr}.vc-cheat-list>div{grid-template-columns:1fr}}
+@media (max-width:860px){.vc-showcase-hero{grid-template-columns:1fr;padding:1.15rem}.vc-starter-pdf-card{grid-template-columns:1fr;padding:1.15rem}.vc-starter-pdf-actions{min-width:0}.vc-cheat-grid{grid-template-columns:1fr}.vc-cheat-list>div{grid-template-columns:1fr}}

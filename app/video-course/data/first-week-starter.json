@@ -1,0 +1,591 @@
+{
+  "title": "Your First Week of Learning German",
+  "subtitle": "Absolute Beginner Starter Pack (CEFR A1)",
+  "pdfPath": "/video-course/pdf/a1-first-week-starter-pack.pdf",
+  "pdfFileName": "LeseLaut-German-A1-First-Week-Starter-Pack.pdf",
+  "days": [
+    {
+      "day": 1,
+      "title": "Alphabet & the 5 tricky sounds",
+      "minutes": "15 min",
+      "goal": "Learn how German letters actually sound so you can read any word aloud with confidence.",
+      "actionLabel": "Watch Episode 0",
+      "actionHref": "/video-course/a1/episode-0",
+      "checklist": [
+        "Watch Episode 0 (11 min) with dual subtitles",
+        "Practice Ä, Ö, Ü, ß and ei vs. ie aloud"
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Numbers 0–100 & first greetings",
+      "minutes": "15 min",
+      "goal": "Count from 0 to 100, master the German reverse rule (21 = einundzwanzig), and greet people politely.",
+      "actionLabel": "Open Cheat Sheet",
+      "actionHref": "/video-course/a1/episode-0#cheat-sheet",
+      "checklist": [
+        "Say numbers 0–20 and tens 20–100 out loud",
+        "Practice 5 greetings (Hallo, Guten Morgen, Tschüss)"
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Introduce yourself (du vs. Sie)",
+      "minutes": "20 min",
+      "goal": "Say your name, where you are from, and know when to use formal Sie vs. informal du.",
+      "actionLabel": "Start Episode 1",
+      "actionHref": "/video-course/a1/episode-1",
+      "checklist": [
+        "Complete Episode 1 (Im Café) + speaking drill",
+        "Say 3 sentences about yourself aloud"
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Lock in your first core words",
+      "minutes": "15 min",
+      "goal": "Start training your memory with spaced repetition and native German audio.",
+      "actionLabel": "A1 Vocabulary",
+      "actionHref": "/vocabulary/a1",
+      "checklist": [
+        "Review 15–20 A1 words with der / die / das",
+        "Always learn nouns together with their article"
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Order food & ask W-questions",
+      "minutes": "20 min",
+      "goal": "Use Wer, Was, Wo, Wie, Wann and Ich möchte… in real everyday situations.",
+      "actionLabel": "A1 Grammar Guide",
+      "actionHref": "/grammar",
+      "checklist": [
+        "Practice the 24 survival phrases in the starter PDF",
+        "Try one beginner A1 grammar lesson"
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Read & listen to your first A1 story",
+      "minutes": "15 min",
+      "goal": "Experience real German in context with click-to-translate support and slow audio.",
+      "actionLabel": "A1 Stories",
+      "actionHref": "/stories/a1",
+      "checklist": [
+        "Listen once for the general idea",
+        "Read again and tap any unfamiliar word"
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Real-life listening & week 1 recap",
+      "minutes": "15 min",
+      "goal": "Train your ear with a short LeseLaut Café podcast episode and review what stuck.",
+      "actionLabel": "LeseLaut Podcasts",
+      "actionHref": "/podcasts",
+      "checklist": [
+        "Listen to one A1 LeseLaut Café episode",
+        "Skim the Starter PDF and tick off words you know"
+      ]
+    }
+  ],
+  "onSiteResources": [
+    {
+      "tag": "Video · 11 min",
+      "title": "Episode 0: Alphabet, Sounds & Numbers",
+      "description": "Hear every tricky German sound and number pronounced clearly before starting Episode 1.",
+      "href": "/video-course/a1/episode-0",
+      "cta": "Watch Episode 0",
+      "tone": "sage"
+    },
+    {
+      "tag": "Stories · Audio",
+      "title": "A1 Beginner German Stories",
+      "description": "Short illustrated stories with native narration, instant word translations, and quick quizzes.",
+      "href": "/stories/a1",
+      "cta": "Browse A1 stories",
+      "tone": "sky"
+    },
+    {
+      "tag": "Podcasts · Dual Subs",
+      "title": "LeseLaut Café Podcasts (A1)",
+      "description": "Real-life Germany survival conversations with transcripts and beginner-friendly pace.",
+      "href": "/podcasts",
+      "cta": "Listen free",
+      "tone": "peach"
+    },
+    {
+      "tag": "Flashcards · FSRS",
+      "title": "A1 Core Vocabulary Deck",
+      "description": "Spaced-repetition flashcards with native audio and color-coded der / die / das articles.",
+      "href": "/vocabulary/a1",
+      "cta": "Practice A1 words",
+      "tone": "butter"
+    },
+    {
+      "tag": "Grammar · Reference",
+      "title": "Beginner Grammar & Cheat Sheets",
+      "description": "Clear visual explanations of German sentence order, verbs, and printable case tables.",
+      "href": "/grammar/cheat-sheets",
+      "cta": "Open cheat sheets",
+      "tone": "lilac"
+    },
+    {
+      "tag": "Reading · A1–B1",
+      "title": "Graded German Books",
+      "description": "Ready for longer reading? Follow a continuing A1 story chapter by chapter at your own pace.",
+      "href": "/books",
+      "cta": "Explore books",
+      "tone": "sage"
+    }
+  ],
+  "alphabet": [
+    { "letter": "A a", "name": "ah", "example": "Apfel" },
+    { "letter": "B b", "name": "bay", "example": "Brot" },
+    { "letter": "C c", "name": "tsay", "example": "Café" },
+    { "letter": "D d", "name": "day", "example": "Danke" },
+    { "letter": "E e", "name": "ay", "example": "Eis" },
+    { "letter": "F f", "name": "eff", "example": "Freund" },
+    { "letter": "G g", "name": "gay", "example": "Gut" },
+    { "letter": "H h", "name": "hah", "example": "Hallo" },
+    { "letter": "I i", "name": "ee", "example": "Ich" },
+    { "letter": "J j", "name": "yot", "example": "Ja (yah)" },
+    { "letter": "K k", "name": "kah", "example": "Kaffee" },
+    { "letter": "L l", "name": "ell", "example": "Lampe" },
+    { "letter": "M m", "name": "emm", "example": "Morgen" },
+    { "letter": "N n", "name": "enn", "example": "Name" },
+    { "letter": "O o", "name": "oh", "example": "Obst" },
+    { "letter": "P p", "name": "pay", "example": "Park" },
+    { "letter": "Q q", "name": "koo", "example": "Quelle" },
+    { "letter": "R r", "name": "err", "example": "Reise" },
+    { "letter": "S s", "name": "ess", "example": "Sonne" },
+    { "letter": "T t", "name": "tay", "example": "Tag" },
+    { "letter": "U u", "name": "oo", "example": "Uhr" },
+    { "letter": "V v", "name": "fow", "example": "Vater (F)" },
+    { "letter": "W w", "name": "vay", "example": "Wasser (V)" },
+    { "letter": "X x", "name": "iks", "example": "Taxi" },
+    { "letter": "Y y", "name": "üpsilon", "example": "Yoga" },
+    { "letter": "Z z", "name": "tsett", "example": "Zeit (ts)" }
+  ],
+  "specialLetters": [
+    { "letter": "Ä ä", "cue": "like 'e' in bed (or long 'eh')", "example": "Bäckerei, Käse, spät" },
+    { "letter": "Ö ö", "cue": "say 'ay' while rounding your lips like 'o'", "example": "zwölf, schön, öffnen" },
+    { "letter": "Ü ü", "cue": "say 'ee' while rounding your lips like 'oo'", "example": "fünf, München, Tür" },
+    { "letter": "ß", "cue": "sharp 'ss' after a long vowel (Eszett)", "example": "heißen, Straße, groß" }
+  ],
+  "trickySounds": [
+    { "pair": "ei vs. ie", "rule": "Pronounce the SECOND vowel: ei = 'eye', ie = 'ee'", "example": "Wein (vine) · Wien (veen)" },
+    { "pair": "W vs. V", "rule": "W sounds like English V; V usually sounds like F", "example": "Wasser (Vasser) · vier (feer)" },
+    { "pair": "Z", "rule": "Always sharp 'ts' (like 'cats'), never English Z", "example": "zwei (tsvei) · zehn (tsayn)" },
+    { "pair": "sch", "rule": "Always soft 'sh' as in 'shoe'", "example": "Schule, sprechen, tschüss" },
+    { "pair": "sp / st", "rule": "At the start of a word, sounds like 'shp' / 'sht'", "example": "sprechen (shprechen) · Straße (Shtrasse)" },
+    { "pair": "ch", "rule": "Soft hiss after i/e/ä/ö/ü; back-of-throat after a/o/u", "example": "ich, Milch · acht, Buch, Nacht" },
+    { "pair": "eu / äu", "rule": "Sounds like 'oy' in 'boy'", "example": "Euro (Oyro) · Häuser (Hoyzer)" }
+  ],
+  "numbers": {
+    "zeroToTwelve": [
+      { "n": "0", "de": "null", "say": "nool" },
+      { "n": "1", "de": "eins", "say": "eyens" },
+      { "n": "2", "de": "zwei", "say": "tsvei" },
+      { "n": "3", "de": "drei", "say": "dry" },
+      { "n": "4", "de": "vier", "say": "feer" },
+      { "n": "5", "de": "fünf", "say": "fuenf" },
+      { "n": "6", "de": "sechs", "say": "zeks" },
+      { "n": "7", "de": "sieben", "say": "zee-ben" },
+      { "n": "8", "de": "acht", "say": "ahkht" },
+      { "n": "9", "de": "neun", "say": "noyn" },
+      { "n": "10", "de": "zehn", "say": "tsayn" },
+      { "n": "11", "de": "elf", "say": "elf" },
+      { "n": "12", "de": "zwölf", "say": "tsvoelf" }
+    ],
+    "teens": [
+      { "n": "13", "de": "dreizehn" },
+      { "n": "14", "de": "vierzehn" },
+      { "n": "15", "de": "fünfzehn" },
+      { "n": "16", "de": "sechzehn" },
+      { "n": "17", "de": "siebzehn" },
+      { "n": "18", "de": "achtzehn" },
+      { "n": "19", "de": "neunzehn" }
+    ],
+    "tens": [
+      { "n": "20", "de": "zwanzig" },
+      { "n": "30", "de": "dreißig" },
+      { "n": "40", "de": "vierzig" },
+      { "n": "50", "de": "fünfzig" },
+      { "n": "60", "de": "sechzig" },
+      { "n": "70", "de": "siebzig" },
+      { "n": "80", "de": "achtzig" },
+      { "n": "90", "de": "neunzig" },
+      { "n": "100", "de": "hundert" },
+      { "n": "1000", "de": "tausend" }
+    ],
+    "reverseExamples": [
+      { "n": "21", "de": "einundzwanzig", "literal": "one-and-twenty" },
+      { "n": "34", "de": "vierunddreißig", "literal": "four-and-thirty" },
+      { "n": "57", "de": "siebenundfünfzig", "literal": "seven-and-fifty" },
+      { "n": "99", "de": "neunundneunzig", "literal": "nine-and-ninety" }
+    ]
+  },
+  "survivalPhrases": [
+    { "de": "Hallo! / Guten Tag!", "en": "Hello! / Good day!", "use": "Greeting" },
+    { "de": "Guten Morgen! / Guten Abend!", "en": "Good morning! / Good evening!", "use": "Greeting" },
+    { "de": "Tschüss! / Auf Wiedersehen!", "en": "Bye! (informal) / Goodbye! (formal)", "use": "Goodbye" },
+    { "de": "Ich heiße …", "en": "My name is …", "use": "Intro" },
+    { "de": "Wie heißt du? / Wie heißen Sie?", "en": "What is your name? (informal / formal)", "use": "Intro" },
+    { "de": "Ich komme aus …", "en": "I come from …", "use": "Intro" },
+    { "de": "Ich wohne in …", "en": "I live in …", "use": "Intro" },
+    { "de": "Ich lerne Deutsch.", "en": "I am learning German.", "use": "Intro" },
+    { "de": "Wie geht es dir? / Wie geht es Ihnen?", "en": "How are you? (informal / formal)", "use": "Small talk" },
+    { "de": "Mir geht es gut, danke! Und dir?", "en": "I'm doing well, thanks! And you?", "use": "Small talk" },
+    { "de": "Bitte. / Danke schön!", "en": "Please (or You're welcome). / Thank you very much!", "use": "Polite" },
+    { "de": "Entschuldigung!", "en": "Excuse me! / Sorry!", "use": "Polite" },
+    { "de": "Kein Problem.", "en": "No problem.", "use": "Polite" },
+    { "de": "Ich verstehe nicht.", "en": "I don't understand.", "use": "Help" },
+    { "de": "Können Sie das bitte wiederholen?", "en": "Could you please repeat that?", "use": "Help" },
+    { "de": "Bitte sprechen Sie langsamer.", "en": "Please speak more slowly.", "use": "Help" },
+    { "de": "Wie sagt man … auf Deutsch?", "en": "How do you say … in German?", "use": "Help" },
+    { "de": "Ich möchte einen Kaffee, bitte.", "en": "I would like a coffee, please.", "use": "Café" },
+    { "de": "Die Rechnung, bitte.", "en": "The bill, please.", "use": "Café" },
+    { "de": "Wie viel kostet das?", "en": "How much does this cost?", "use": "Shopping" },
+    { "de": "Wo ist der Bahnhof?", "en": "Where is the train station?", "use": "Directions" },
+    { "de": "Wo ist die Toilette?", "en": "Where is the restroom?", "use": "Directions" },
+    { "de": "Ich habe eine Frage.", "en": "I have a question.", "use": "Everyday" },
+    { "de": "Bis bald! / Bis morgen!", "en": "See you soon! / See you tomorrow!", "use": "Goodbye" }
+  ],
+  "vocabGroups": [
+    {
+      "id": "greetings",
+      "title": "1. Greetings & Polite Essentials",
+      "tip": "Use du with friends, family, and peers; use Sie with strangers, teachers, and in shops.",
+      "words": [
+        { "de": "hallo", "en": "hello" },
+        { "de": "guten Morgen", "en": "good morning" },
+        { "de": "guten Tag", "en": "good day / hello" },
+        { "de": "guten Abend", "en": "good evening" },
+        { "de": "gute Nacht", "en": "good night" },
+        { "de": "tschüss", "en": "bye (informal)" },
+        { "de": "auf Wiedersehen", "en": "goodbye (formal)" },
+        { "de": "bis bald", "en": "see you soon" },
+        { "de": "ja", "en": "yes" },
+        { "de": "nein", "en": "no" },
+        { "de": "vielleicht", "en": "maybe" },
+        { "de": "bitte", "en": "please / you're welcome" },
+        { "de": "danke", "en": "thank you" },
+        { "de": "vielen Dank", "en": "many thanks" },
+        { "de": "Entschuldigung", "en": "excuse me / sorry" },
+        { "de": "es tut mir leid", "en": "I'm sorry" },
+        { "de": "willkommen", "en": "welcome" },
+        { "de": "genau", "en": "exactly / right" },
+        { "de": "natürlich", "en": "of course" },
+        { "de": "alles klar", "en": "all clear / okay" }
+      ],
+      "sentences": [
+        { "de": "Guten Morgen! Alles klar?", "en": "Good morning! Everything okay?" },
+        { "de": "Vielen Dank! — Bitte, kein Problem.", "en": "Many thanks! — You're welcome, no problem." }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "title": "2. Pronouns & Question Words (W-Fragen)",
+      "tip": "Notice that sie (she), sie (they), and Sie (formal you) look alike — always check the verb ending and capital S.",
+      "words": [
+        { "de": "ich", "en": "I" },
+        { "de": "du", "en": "you (informal singular)" },
+        { "de": "er", "en": "he" },
+        { "de": "sie", "en": "she / they" },
+        { "de": "es", "en": "it" },
+        { "de": "wir", "en": "we" },
+        { "de": "ihr", "en": "you all (informal plural)" },
+        { "de": "Sie", "en": "you (formal)" },
+        { "de": "mein / meine", "en": "my" },
+        { "de": "dein / deine", "en": "your (informal)" },
+        { "de": "wer?", "en": "who?" },
+        { "de": "was?", "en": "what?" },
+        { "de": "wo?", "en": "where?" },
+        { "de": "woher?", "en": "where from?" },
+        { "de": "wohin?", "en": "where to?" },
+        { "de": "wann?", "en": "when?" },
+        { "de": "wie?", "en": "how?" },
+        { "de": "wie viel?", "en": "how much?" },
+        { "de": "wie viele?", "en": "how many?" },
+        { "de": "warum?", "en": "why?" },
+        { "de": "welche / welcher?", "en": "which?" },
+        { "de": "etwas / nichts", "en": "something / nothing" }
+      ],
+      "sentences": [
+        { "de": "Woher kommst du? — Ich komme aus Indien.", "en": "Where are you from? — I come from India." },
+        { "de": "Wann beginnt der Kurs?", "en": "When does the course start?" }
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "3. Top 30 Everyday A1 Verbs",
+      "tip": "In a normal German statement, the conjugated verb is ALWAYS in position 2: Ich lerne heute Deutsch.",
+      "words": [
+        { "de": "sein", "en": "to be (ich bin, du bist, er ist)" },
+        { "de": "haben", "en": "to have (ich habe, du hast, er hat)" },
+        { "de": "heißen", "en": "to be called / named" },
+        { "de": "kommen", "en": "to come" },
+        { "de": "gehen", "en": "to go / walk" },
+        { "de": "wohnen", "en": "to live (reside)" },
+        { "de": "machen", "en": "to do / make" },
+        { "de": "sprechen", "en": "to speak" },
+        { "de": "lernen", "en": "to learn" },
+        { "de": "verstehen", "en": "to understand" },
+        { "de": "wissen", "en": "to know (a fact)" },
+        { "de": "kennen", "en": "to know (a person/place)" },
+        { "de": "möchten", "en": "would like" },
+        { "de": "wollen", "en": "to want" },
+        { "de": "können", "en": "can / to be able to" },
+        { "de": "müssen", "en": "must / to have to" },
+        { "de": "essen", "en": "to eat" },
+        { "de": "trinken", "en": "to drink" },
+        { "de": "kaufen", "en": "to buy" },
+        { "de": "bezahlen", "en": "to pay" },
+        { "de": "arbeiten", "en": "to work" },
+        { "de": "lesen", "en": "to read" },
+        { "de": "schreiben", "en": "to write" },
+        { "de": "hören", "en": "to hear / listen" },
+        { "de": "sehen", "en": "to see" },
+        { "de": "fragen", "en": "to ask" },
+        { "de": "antworten", "en": "to answer" },
+        { "de": "helfen", "en": "to help" },
+        { "de": "brauchen", "en": "to need" },
+        { "de": "fahren", "en": "to drive / ride" }
+      ],
+      "sentences": [
+        { "de": "Ich spreche ein bisschen Deutsch und ich lerne jeden Tag.", "en": "I speak a little German and I learn every day." },
+        { "de": "Kannst du mir bitte helfen?", "en": "Can you please help me?" }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "4. People & Family",
+      "tip": "All German nouns are capitalized! Learn the color-coded article with every noun: der (m), die (f), das (n).",
+      "words": [
+        { "de": "der Mann", "en": "man / husband", "art": "der" },
+        { "de": "die Frau", "en": "woman / wife", "art": "die" },
+        { "de": "das Kind", "en": "child", "art": "das" },
+        { "de": "die Familie", "en": "family", "art": "die" },
+        { "de": "die Mutter", "en": "mother", "art": "die" },
+        { "de": "der Vater", "en": "father", "art": "der" },
+        { "de": "die Eltern", "en": "parents (plural)", "art": "die" },
+        { "de": "der Bruder", "en": "brother", "art": "der" },
+        { "de": "die Schwester", "en": "sister", "art": "die" },
+        { "de": "der Sohn", "en": "son", "art": "der" },
+        { "de": "die Tochter", "en": "daughter", "art": "die" },
+        { "de": "der Freund", "en": "male friend / boyfriend", "art": "der" },
+        { "de": "die Freundin", "en": "female friend / girlfriend", "art": "die" },
+        { "de": "der Lehrer", "en": "teacher (m)", "art": "der" },
+        { "de": "die Lehrerin", "en": "teacher (f)", "art": "die" },
+        { "de": "der Student", "en": "university student (m)", "art": "der" },
+        { "de": "die Studentin", "en": "university student (f)", "art": "die" },
+        { "de": "der Kollege", "en": "colleague (m)", "art": "der" },
+        { "de": "der Nachbar", "en": "neighbor (m)", "art": "der" },
+        { "de": "der Mensch", "en": "person / human", "art": "der" }
+      ],
+      "sentences": [
+        { "de": "Meine Familie wohnt in Berlin.", "en": "My family lives in Berlin." },
+        { "de": "Das ist mein Freund. Er ist Lehrer.", "en": "This is my friend. He is a teacher." }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "5. Food, Drink & Café",
+      "tip": "In cafés, say 'Ich möchte einen Kaffee' (masculine changes der → einen) or 'Ich möchte ein Wasser'.",
+      "words": [
+        { "de": "das Wasser", "en": "water", "art": "das" },
+        { "de": "der Kaffee", "en": "coffee", "art": "der" },
+        { "de": "der Tee", "en": "tea", "art": "der" },
+        { "de": "die Milch", "en": "milk", "art": "die" },
+        { "de": "der Saft", "en": "juice", "art": "der" },
+        { "de": "das Brot", "en": "bread", "art": "das" },
+        { "de": "das Brötchen", "en": "bread roll", "art": "das" },
+        { "de": "die Butter", "en": "butter", "art": "die" },
+        { "de": "der Käse", "en": "cheese", "art": "der" },
+        { "de": "das Ei", "en": "egg", "art": "das" },
+        { "de": "der Apfel", "en": "apple", "art": "der" },
+        { "de": "die Banane", "en": "banana", "art": "die" },
+        { "de": "das Obst", "en": "fruit", "art": "das" },
+        { "de": "das Gemüse", "en": "vegetables", "art": "das" },
+        { "de": "der Reis", "en": "rice", "art": "der" },
+        { "de": "die Nudeln", "en": "pasta / noodles (pl.)", "art": "die" },
+        { "de": "die Suppe", "en": "soup", "art": "die" },
+        { "de": "der Salat", "en": "salad", "art": "der" },
+        { "de": "der Kuchen", "en": "cake", "art": "der" },
+        { "de": "der Zucker", "en": "sugar", "art": "der" },
+        { "de": "das Salz", "en": "salt", "art": "das" },
+        { "de": "das Frühstück", "en": "breakfast", "art": "das" },
+        { "de": "das Essen", "en": "food / meal", "art": "das" },
+        { "de": "die Rechnung", "en": "bill / check", "art": "die" }
+      ],
+      "sentences": [
+        { "de": "Ich möchte einen Kaffee mit Milch, bitte.", "en": "I would like a coffee with milk, please." },
+        { "de": "Zum Frühstück esse ich Brot mit Käse.", "en": "For breakfast I eat bread with cheese." }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "6. Time, Days of the Week & Seasons",
+      "tip": "All days of the week, months, and seasons are masculine (der)! Say 'am Montag' = on Monday.",
+      "words": [
+        { "de": "die Zeit", "en": "time", "art": "die" },
+        { "de": "die Stunde", "en": "hour", "art": "die" },
+        { "de": "die Minute", "en": "minute", "art": "die" },
+        { "de": "der Tag", "en": "day", "art": "der" },
+        { "de": "die Woche", "en": "week", "art": "die" },
+        { "de": "der Monat", "en": "month", "art": "der" },
+        { "de": "das Jahr", "en": "year", "art": "das" },
+        { "de": "der Morgen", "en": "morning", "art": "der" },
+        { "de": "der Abend", "en": "evening", "art": "der" },
+        { "de": "die Nacht", "en": "night", "art": "die" },
+        { "de": "das Wochenende", "en": "weekend", "art": "das" },
+        { "de": "der Montag", "en": "Monday", "art": "der" },
+        { "de": "der Dienstag", "en": "Tuesday", "art": "der" },
+        { "de": "der Mittwoch", "en": "Wednesday", "art": "der" },
+        { "de": "der Donnerstag", "en": "Thursday", "art": "der" },
+        { "de": "der Freitag", "en": "Friday", "art": "der" },
+        { "de": "der Samstag", "en": "Saturday", "art": "der" },
+        { "de": "der Sonntag", "en": "Sunday", "art": "der" },
+        { "de": "heute", "en": "today" },
+        { "de": "morgen", "en": "tomorrow" },
+        { "de": "gestern", "en": "yesterday" },
+        { "de": "jetzt", "en": "now" },
+        { "de": "immer", "en": "always" },
+        { "de": "oft", "en": "often" }
+      ],
+      "sentences": [
+        { "de": "Heute ist Montag. Ich habe wenig Zeit.", "en": "Today is Monday. I have little time." },
+        { "de": "Am Wochenende lerne ich eine Stunde Deutsch.", "en": "On the weekend I study German for an hour." }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "7. Home & Everyday Objects",
+      "tip": "Label 5 objects in your room with sticky notes (der Tisch, die Tür, das Fenster) — it works wonders in Week 1.",
+      "words": [
+        { "de": "das Haus", "en": "house", "art": "das" },
+        { "de": "die Wohnung", "en": "apartment", "art": "die" },
+        { "de": "das Zimmer", "en": "room", "art": "das" },
+        { "de": "die Küche", "en": "kitchen", "art": "die" },
+        { "de": "das Bad", "en": "bathroom", "art": "das" },
+        { "de": "die Tür", "en": "door", "art": "die" },
+        { "de": "das Fenster", "en": "window", "art": "das" },
+        { "de": "der Tisch", "en": "table", "art": "der" },
+        { "de": "der Stuhl", "en": "chair", "art": "der" },
+        { "de": "das Bett", "en": "bed", "art": "das" },
+        { "de": "die Lampe", "en": "lamp", "art": "die" },
+        { "de": "der Schlüssel", "en": "key", "art": "der" },
+        { "de": "das Handy", "en": "mobile phone", "art": "das" },
+        { "de": "der Computer", "en": "computer", "art": "der" },
+        { "de": "das Buch", "en": "book", "art": "das" },
+        { "de": "der Stift", "en": "pen", "art": "der" },
+        { "de": "das Papier", "en": "paper", "art": "das" },
+        { "de": "die Tasche", "en": "bag", "art": "die" },
+        { "de": "das Geld", "en": "money", "art": "das" },
+        { "de": "die Uhr", "en": "clock / watch / o'clock", "art": "die" },
+        { "de": "das Bild", "en": "picture / photo", "art": "das" },
+        { "de": "die Brille", "en": "glasses", "art": "die" }
+      ],
+      "sentences": [
+        { "de": "Wo ist mein Schlüssel? Er liegt auf dem Tisch.", "en": "Where is my key? It is on the table." },
+        { "de": "Die Wohnung ist klein, aber sehr schön.", "en": "The apartment is small, but very nice." }
+      ]
+    },
+    {
+      "id": "city",
+      "title": "8. City, Travel & Places",
+      "tip": "Use 'Ich fahre mit dem Bus / mit dem Zug' (I'm going by bus / by train).",
+      "words": [
+        { "de": "die Stadt", "en": "city", "art": "die" },
+        { "de": "das Land", "en": "country / countryside", "art": "das" },
+        { "de": "die Straße", "en": "street", "art": "die" },
+        { "de": "der Bahnhof", "en": "train station", "art": "der" },
+        { "de": "der Flughafen", "en": "airport", "art": "der" },
+        { "de": "die Haltestelle", "en": "bus / tram stop", "art": "die" },
+        { "de": "der Bus", "en": "bus", "art": "der" },
+        { "de": "der Zug", "en": "train", "art": "der" },
+        { "de": "das Auto", "en": "car", "art": "das" },
+        { "de": "das Fahrrad", "en": "bicycle", "art": "das" },
+        { "de": "die Fahrkarte", "en": "ticket", "art": "die" },
+        { "de": "der Supermarkt", "en": "supermarket", "art": "der" },
+        { "de": "die Bäckerei", "en": "bakery", "art": "die" },
+        { "de": "das Café", "en": "café", "art": "das" },
+        { "de": "das Restaurant", "en": "restaurant", "art": "das" },
+        { "de": "das Hotel", "en": "hotel", "art": "das" },
+        { "de": "die Schule", "en": "school", "art": "die" },
+        { "de": "die Arbeit", "en": "work / job", "art": "die" },
+        { "de": "der Arzt", "en": "doctor (m)", "art": "der" },
+        { "de": "die Apotheke", "en": "pharmacy", "art": "die" },
+        { "de": "links / rechts", "en": "left / right" },
+        { "de": "geradeaus", "en": "straight ahead" }
+      ],
+      "sentences": [
+        { "de": "Entschuldigung, wo ist der Bahnhof? — Immer geradeaus und dann links.", "en": "Excuse me, where is the train station? — Straight ahead and then left." },
+        { "de": "Ich kaufe Brot in der Bäckerei.", "en": "I buy bread at the bakery." }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "title": "9. Everyday Adjectives & Opposites",
+      "tip": "Learn adjectives in opposite pairs (groß ↔ klein, neu ↔ alt) to double your memory speed.",
+      "words": [
+        { "de": "gut", "en": "good" },
+        { "de": "schlecht", "en": "bad" },
+        { "de": "groß", "en": "big / tall" },
+        { "de": "klein", "en": "small / short" },
+        { "de": "neu", "en": "new" },
+        { "de": "alt", "en": "old" },
+        { "de": "jung", "en": "young" },
+        { "de": "schön", "en": "beautiful / nice" },
+        { "de": "teuer", "en": "expensive" },
+        { "de": "billig / günstig", "en": "cheap / affordable" },
+        { "de": "schnell", "en": "fast" },
+        { "de": "langsam", "en": "slow" },
+        { "de": "einfach / leicht", "en": "easy / simple" },
+        { "de": "schwer", "en": "difficult / heavy" },
+        { "de": "warm", "en": "warm" },
+        { "de": "kalt", "en": "cold" },
+        { "de": "heiß", "en": "hot" },
+        { "de": "müde", "en": "tired" },
+        { "de": "glücklich", "en": "happy" },
+        { "de": "richtig", "en": "correct / right" },
+        { "de": "falsch", "en": "wrong" },
+        { "de": "wichtig", "en": "important" },
+        { "de": "frei", "en": "free / available" },
+        { "de": "fertig", "en": "finished / ready" }
+      ],
+      "sentences": [
+        { "de": "Der Kaffee ist heiß, aber das Wasser ist kalt.", "en": "The coffee is hot, but the water is cold." },
+        { "de": "Deutsch ist am Anfang nicht schwer, wenn man langsam übt.", "en": "German is not hard at the beginning when you practice slowly." }
+      ]
+    },
+    {
+      "id": "glue",
+      "title": "10. Essential Connector & Glue Words",
+      "tip": "These tiny words appear in almost every German sentence — learn them early to understand conversations much faster.",
+      "words": [
+        { "de": "und", "en": "and" },
+        { "de": "oder", "en": "or" },
+        { "de": "aber", "en": "but" },
+        { "de": "auch", "en": "also / too" },
+        { "de": "sehr", "en": "very" },
+        { "de": "nicht", "en": "not" },
+        { "de": "kein / keine", "en": "no / not a (before nouns)" },
+        { "de": "hier", "en": "here" },
+        { "de": "dort / da", "en": "there" },
+        { "de": "mit", "en": "with" },
+        { "de": "ohne", "en": "without" },
+        { "de": "für", "en": "for" },
+        { "de": "in / aus", "en": "in / from" },
+        { "de": "viel / wenig", "en": "a lot / a little" },
+        { "de": "ein bisschen", "en": "a little bit" },
+        { "de": "schon / noch", "en": "already / still" }
+      ],
+      "sentences": [
+        { "de": "Ich trinke Tee ohne Zucker, aber mit Milch.", "en": "I drink tea without sugar, but with milk." },
+        { "de": "Ich habe heute keine Zeit, aber morgen habe ich Zeit.", "en": "I don't have time today, but tomorrow I have time." }
+      ]
+    }
+  ]
+}
