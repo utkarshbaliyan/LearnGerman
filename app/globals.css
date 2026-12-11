@@ -286,8 +286,8 @@ footer > div a { color: var(--ink); font-size: 10px; font-weight: 800; }
 .story-word.no-gloss { cursor: default; text-decoration: none; }
 .story-word.is-active { background: var(--orange); color: var(--primary-foreground); text-decoration: none; box-shadow: 2px 0 0 var(--orange), -2px 0 0 var(--orange); }
 .story-word-gloss[data-slot="tooltip-content"] { z-index: 80; width: max-content; max-width: min(260px, calc(100vw - 24px)); padding: 9px 12px; display: grid; gap: 2px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: #11151b; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.32); white-space: normal; text-align: left; }
-.story-word-gloss span { color: rgba(255,255,255,.68); font: 700 9px/1.25 var(--font-ui); text-transform: capitalize; letter-spacing: .06em; }
-.story-word-gloss strong { color: #fff; font: 700 13px/1.35 var(--font-ui); overflow-wrap: anywhere; }
+.story-word-gloss span { color: inherit; font: 700 9px/1.25 var(--font-ui); text-transform: capitalize; letter-spacing: .06em; }
+.story-word-gloss strong { color: inherit; font: 700 13px/1.35 var(--font-ui); overflow-wrap: anywhere; }
 .story-word-gloss [data-radix-popper-arrow] { background: #11151b; fill: #11151b; }
 .reader-notes { display: grid; grid-template-columns: .8fr 1.2fr .9fr; gap: 10px; }
 .reader-notes > div { min-height: 120px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #f3efe7; }

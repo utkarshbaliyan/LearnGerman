@@ -296,7 +296,7 @@ html[data-theme] .reading-spoken-word { background: var(--tone-butter); color: v
 html[data-theme] :is(.story-word:hover, .story-word:focus-visible, .chapter-story-copy .story-word:hover, .chapter-story-copy .story-word:focus-visible) { background: var(--tone-butter); color: var(--tone-butter-ink); outline-color: var(--tone-butter-ink); }
 html[data-theme] .story-word.is-active { background: var(--tone-sky); color: var(--tone-sky-ink); outline-color: var(--tone-sky-ink); box-shadow: 2px 0 0 var(--tone-sky), -2px 0 0 var(--tone-sky); }
 .story-word-gloss[data-slot="tooltip-content"] { background: var(--ink); color: var(--paper); border-color: var(--line); }
-.story-word-gloss strong { color: inherit; }
+.story-word-gloss :is(span, strong, .gloss-save-btn) { color: inherit; }
 .story-word-gloss [data-radix-popper-arrow] { background: var(--ink); fill: var(--ink); }
 .reception-tabs button[aria-pressed="true"] { background: var(--section-ink); color: var(--section-on); border-color: var(--section-ink); }
 .reception-option input { accent-color: var(--section-ink); }
