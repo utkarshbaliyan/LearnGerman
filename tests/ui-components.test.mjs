@@ -175,6 +175,8 @@ test("keeps shared button and inverse-surface colors readable in both themes", a
   }
   assert.match(globals, /button:not\(\[data-slot="button"\]\)/);
   assert.match(globals, /\[data-slot="button"\]:disabled\s*\{[^}]*background:\s*var\(--muted\)[^}]*color:\s*var\(--muted-foreground\)[^}]*opacity:\s*1/s);
+  assert.doesNotMatch(globals, /\.story-word-gloss\s+(?:span|strong)\s*\{[^}]*color:\s*(?:#fff|rgba\(255)/i);
+  assert.match(palette, /\.story-word-gloss\s+:is\(span,\s*strong,\s*\.gloss-save-btn\)\s*\{\s*color:\s*inherit;\s*\}/);
   assert.doesNotMatch(button, /disabled:opacity-50/);
 });
 
