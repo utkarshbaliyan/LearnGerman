@@ -36,10 +36,21 @@ export {
 
 const MINUTES = 60, RECENT = 80, VISITOR_WINDOW_MS = 60 * 60_000, MAX_VISITORS = 50_000, MAX_PATHS_PER_MINUTE = 300;
 
-// Classify only a browser-reported user activation. Never persist referrer URLs.
+// Safari can omit Sec-Fetch-User on address-bar loads. Limit the fallback
+// to direct Safari HTML document requests with the remaining fetch metadata.
+function browserNavigation(headers) {
+  if (headers?.['sec-fetch-mode'] !== 'navigate' || headers['sec-fetch-dest'] !== 'document') return false;
+  if (headers['sec-fetch-user'] !== undefined) return headers['sec-fetch-user'] === '?1';
+  const agent = String(headers['user-agent'] ?? '');
+  return headers['sec-fetch-site'] === 'none' && !headers.referer
+    && /(?:^|,)\s*text\/html(?:[,;]|$)/i.test(headers.accept ?? '')
+    && /AppleWebKit\/.*Version\/[\d.]+.*Safari\//i.test(agent)
+    && !/Chrome|Chromium|CriOS|Edg|FxiOS|OPiOS|DuckDuckGo/i.test(agent);
+}
+
+// Only fixed categories are retained, never the referring URL.
 export function navigationSource(headers, contentType) {
-  if (headers?.['sec-fetch-user'] !== '?1' || headers['sec-fetch-mode'] !== 'navigate'
-    || headers['sec-fetch-dest'] !== 'document' || !/^text\/html(?:;|$)/i.test(String(contentType))) return null;
+  if (!browserNavigation(headers) || !/^text\/html(?:;|$)/i.test(String(contentType))) return null;
   if (!headers.referer) return 'Direct or unknown';
   try {
     const host = new URL(headers.referer).hostname;
@@ -259,7 +270,7 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
         const started = process.hrtime.bigint();
         // Node may skip the header cache for writeHead(status, headers).
         let explicitType;
-        if (request.headers['sec-fetch-user'] === '?1') {
+        if (browserNavigation(request.headers)) {
           const writeHead = response.writeHead;
           response.writeHead = function (...args) {
             const fields = args.at(-1);
