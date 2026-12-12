@@ -59,11 +59,11 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     const others = PODCAST_COMPANIONS.filter((ep) => ep.slug !== podcast.slug);
     return (
       <div className="site-shell">
-        <SiteHeader active="stories" />
+        <SiteHeader active="podcasts" />
         <StructuredData
           data={breadcrumbs([
             { name: 'Home', path: '/' },
-            { name: 'German stories & podcasts', path: '/stories' },
+            { name: 'Podcasts', path: '/podcasts' },
             { name: podcast.title, path: `/stories/${podcast.slug}` },
           ])}
         />

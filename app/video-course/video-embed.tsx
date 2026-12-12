@@ -12,11 +12,13 @@ export function VideoEmbed({
   title,
   chapters = [],
   posterUrl,
+  fallbackNote = 'Available practice activities below are ready now.',
 }: {
   youtubeId: string;
   title: string;
   chapters?: { t: string; title: string }[];
   posterUrl?: string | null;
+  fallbackNote?: string;
 }) {
   const [start, setStart] = useState<number | null>(null);
   const [fallbackPoster, setFallbackPoster] = useState(false);
@@ -41,15 +43,15 @@ export function VideoEmbed({
         <div className="vc-video-soon-overlay">
           <PlayCircle aria-hidden="true" />
           <div>
-            <strong>Video premiering soon on YouTube</strong>
-            <span>All interactive exercises, audio flashcards &amp; PDF worksheet below are ready now.</span>
+            <strong>Video coming soon on YouTube</strong>
+            <span>{fallbackNote}</span>
           </div>
         </div>
       </div>
     ) : (
       <div className="vc-video-soon-bar" role="note">
         <PlayCircle aria-hidden="true" />
-        <span><strong>Video coming soon</strong> — all interactive practice below is ready now.</span>
+        <span><strong>Video coming soon</strong> — {fallbackNote}</span>
       </div>
     );
   } else if (start !== null) {
