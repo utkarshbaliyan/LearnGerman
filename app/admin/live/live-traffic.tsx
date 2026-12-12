@@ -12,6 +12,7 @@ type RecentRequest = {
 };
 type Snapshot = {
   available: true; generatedAt: number; since: number; windowMinutes?: number;
+  browserLast5?: number;
   activeVisitors: { last1: number; last5: number; last30: number; last60?: number };
   last5: { requests: number; pages: number; api: number; bots: number; probes?: number; errors5xx: number; errors4xx: number; slow: number };
   lastHour: { requests: number; pages: number; bots?: number; probes?: number; errors4xx?: number; errors5xx: number; avgMs: number };
@@ -21,7 +22,7 @@ type Snapshot = {
   topPages: TopPage[];
   recent: RecentRequest[];
 };
-type Day = { day: string; visitors: number; pageviews: number; requests: number; errors4xx?: number; errors5xx: number; bots: number };
+type Day = { metrics?: { browsers: number; syncing: number; sources: Record<string, number> } | null; day: string; visitors: number; pageviews: number; requests: number; errors4xx?: number; errors5xx: number; bots: number };
 type DailySummary = { days: number; today?: string | null; from?: string | null; to?: string | null; series: Day[] };
 type History = {
   days: number; from: string; to: string; series: Day[];
@@ -102,28 +103,33 @@ function DailyTotalsPanel({
             <div className="live-traffic-daily-summary">
               {todayRow && (
                 <span>
-                  Today so far: <strong>{count(todayRow.visitors)}</strong> users ({count(todayRow.pageviews)} views)
+                  Today so far: <strong>{todayRow.metrics?.browsers ?? '—'}</strong> estimated browsers · {todayRow.metrics?.syncing ?? '—'} accounts syncing
                 </span>
               )}
               {yesterdayRow && (
                 <span>
-                  Yesterday (end of day): <strong>{count(yesterdayRow.visitors)}</strong> users ({count(yesterdayRow.pageviews)} views)
+                  Yesterday (end of day): <strong>{yesterdayRow.metrics?.browsers ?? '—'}</strong> estimated browsers · {yesterdayRow.metrics?.syncing ?? '—'} accounts syncing
                 </span>
               )}
               {peakCompleted && peakCompleted.visitors > 0 && (
                 <span>
-                  Best completed day: <strong>{count(peakCompleted.visitors)}</strong> ({dayLabel(peakCompleted.day)})
+                  Peak server estimate: <strong>{count(peakCompleted.visitors)}</strong> ({dayLabel(peakCompleted.day)})
                 </span>
               )}
             </div>
           )}
 
+          <p className="live-traffic-note">
+            Browser estimates require a user-initiated page load reported by the browser. Missing headers and in-app navigation can hide visits. Automated browsers can still qualify. Server estimates also include API activity. Both use the network address and browser signature, so shared devices and network changes can affect counts.
+          </p>
           <div className="live-traffic-table-wrap">
             <table className="live-traffic-daily-table">
               <thead>
                 <tr>
                   <th>Day</th>
-                  <th>Real users</th>
+                  <th>Browsers (est.)</th>
+                  <th>Accounts syncing</th>
+                  <th>Server estimate</th>
                   <th>Page views</th>
                   <th>Bots</th>
                   <th>5xx</th>
@@ -133,7 +139,7 @@ function DailyTotalsPanel({
                 {visible.map(row => {
                   const isToday = Boolean(today && row.day === today);
                   const isPeak = Boolean(!isToday && peakCompleted && row.day === peakCompleted.day && row.visitors > 0);
-                  const isEmpty = row.visitors === 0 && row.pageviews === 0;
+                  const isEmpty = !row.metrics?.syncing && row.visitors === 0 && row.pageviews === 0;
                   return (
                     <tr
                       key={row.day}
@@ -146,6 +152,8 @@ function DailyTotalsPanel({
                         {isToday && <small className="live-traffic-pill live-traffic-pill--live">Today · live</small>}
                         {isPeak && <small className="live-traffic-pill">Peak</small>}
                       </td>
+                      <td>{row.metrics?.browsers ?? '—'}</td>
+                      <td>{row.metrics?.syncing ?? '—'}</td>
                       <td>
                         <div className="live-traffic-day-users">
                           <strong>{count(row.visitors)}</strong>
@@ -164,7 +172,7 @@ function DailyTotalsPanel({
             </table>
           </div>
           <p className="live-traffic-note">
-            Each day closes at midnight India time (IST). Real users are counted once per day.
+            Each day closes at midnight India time (IST). A dash means no measurement. Accounts count once after a successful progress save, including background sync. Counts overlap and should not be added.
           </p>
         </>
       ) : (
@@ -397,18 +405,22 @@ export function LiveTraffic() {
       </header>
       {filter}
 
-      <section className="live-traffic-stats" aria-label="Current real user activity">
+      <section className="live-traffic-stats" aria-label="Current filtered server activity">
         <div data-emphasis="true">
+          <strong>{data.browserLast5 ?? '—'}</strong>
+          <span>estimated browsers (last 5 min)</span>
+        </div>
+        <div>
           <strong>{count(data.activeVisitors.last5)}</strong>
-          <span>real users (last 5 min · {count(data.activeVisitors.last1)} in 1 min)</span>
+          <span>server estimates (last 5 min · {count(data.activeVisitors.last1)} in 1 min)</span>
         </div>
         <div>
           <strong>{count(data.activeVisitors.last30)}</strong>
-          <span>real users (last 30 min{typeof data.activeVisitors.last60 === 'number' ? ` · ${count(data.activeVisitors.last60)} in 1 hr` : ''})</span>
+          <span>server estimates (last 30 min{typeof data.activeVisitors.last60 === 'number' ? ` · ${count(data.activeVisitors.last60)} in 1 hr` : ''})</span>
         </div>
         <div>
           <strong>{count(data.lastHour.pages)}</strong>
-          <span>real page views (1 hr · {count(data.last5.pages)} in 5 min)</span>
+          <span>filtered page views (1 hr · {count(data.last5.pages)} in 5 min)</span>
         </div>
         <div>
           <strong>{count(botsHour)}</strong>
@@ -424,13 +436,14 @@ export function LiveTraffic() {
         </div>
       </section>
 
+      {data.daily && <BrowserSummary days={data.daily.series.slice(-1)} />}
       <section className="live-traffic-panel" aria-labelledby="live-traffic-chart">
-        <h2 id="live-traffic-chart">Real users and page views per minute (last 60 minutes)</h2>
-        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Real page views and users per minute over the last hour, peak ${peakActivity}`}>
+        <h2 id="live-traffic-chart">Server estimates and page views per minute (last 60 minutes)</h2>
+        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Filtered page views and server estimates per minute over the last hour, peak ${peakActivity}`}>
           {data.series.map(minute => (
             <span
               key={minute.minute}
-              title={`${time(minute.minute)}: ${minute.visitors} real users, ${minute.pages} page views (${minute.requests} total req${minute.bots ? `, ${minute.bots} bots` : ''}${minute.errors ? `, ${minute.errors} errors` : ''})`}
+              title={`${time(minute.minute)}: ${minute.visitors} server estimates, ${minute.pages} page views (${minute.requests} total req${minute.bots ? `, ${minute.bots} bots` : ''}${minute.errors ? `, ${minute.errors} errors` : ''})`}
             >
               <i className="live-traffic-bar-views" style={{ height: `${minute.pages ? Math.max(4, (minute.pages / peakActivity) * 100) : 0}%` }} />
               <i className="live-traffic-bar-visitors" style={{ height: `${minute.visitors ? Math.max(4, (minute.visitors / peakActivity) * 100) : 0}%` }} data-error={minute.errors > 0 || undefined} />
@@ -444,15 +457,15 @@ export function LiveTraffic() {
           </div>
         )}
         <p className="live-traffic-note">
-          <span className="live-traffic-key live-traffic-key-visitors" /> real users
-          <span className="live-traffic-key live-traffic-key-views" /> real page views
+          <span className="live-traffic-key live-traffic-key-visitors" /> server estimates
+          <span className="live-traffic-key live-traffic-key-views" /> filtered page views
           {' · '}slow (&gt;1 s, 5 min): {data.last5.slow} · 4xx (5 min): {data.last5.errors4xx}
         </p>
       </section>
 
       {data.daily?.series?.length ? (
         <DailyTotalsPanel
-          title={`End-of-day users per day (last ${data.daily.days} days)`}
+          title={`Daily traffic (last ${data.daily.days} days)`}
           series={data.daily.series}
           today={data.daily.today ?? data.daily.to ?? undefined}
           initialLimit={14}
@@ -466,7 +479,7 @@ export function LiveTraffic() {
           sections={sections}
           selected={selectedSection}
           onSelect={setSelectedSection}
-          emptyMessage="No real learner page views in the last hour yet."
+          emptyMessage="No filtered page views in the last hour yet."
         />
         <TopPagesPanel
           title={`Most-requested pages (${windowLabel})`}
@@ -474,7 +487,7 @@ export function LiveTraffic() {
           sections={sections}
           selectedSection={selectedSection}
           onSelectSection={setSelectedSection}
-          emptyMessage="No real learner page views in the last hour yet."
+          emptyMessage="No filtered page views in the last hour yet."
         />
       </div>
 
@@ -483,7 +496,7 @@ export function LiveTraffic() {
           <h2 id="live-traffic-recent">Latest requests</h2>
           <div className="live-traffic-segmented" role="group" aria-label="Request filter">
             <button type="button" aria-pressed={!showAllTraffic} onClick={() => setShowAllTraffic(false)}>
-              Real users
+              Filtered requests
             </button>
             <button type="button" aria-pressed={showAllTraffic} onClick={() => setShowAllTraffic(true)}>
               All traffic ({data.recent.length})
@@ -514,13 +527,13 @@ export function LiveTraffic() {
           </div>
         ) : (
           <p className="live-traffic-note">
-            {showAllTraffic ? 'No requests yet.' : 'No real user requests yet. Switch to "All traffic" to see bots, probes and 4xx hits.'}
+            {showAllTraffic ? 'No requests yet.' : 'No filtered server requests yet. Switch to "All traffic" to see bots, probes and 4xx hits.'}
           </p>
         )}
       </section>
 
       <p className="live-traffic-note">
-        Bots, exploit probes (such as <code>/wp-admin/*</code> and <code>*.php</code>), 4xx/5xx responses, prefetches, and owner <code>/admin</code> checks are excluded from real user and top-page counts. Visitors are estimated from a rotating anonymous hash; no IP addresses, accounts or query strings are stored. Static files served from CloudFront cache are not counted.
+        Bots, exploit probes (such as <code>/wp-admin/*</code> and <code>*.php</code>), 4xx/5xx responses, prefetches, and owner <code>/admin</code> checks are excluded from filtered server and top-page counts. Visitors are estimated from a rotating anonymous hash; no raw IP addresses, account IDs or query strings are stored. Static files served from CloudFront cache are not counted.
       </p>
     </article>
   );
@@ -552,10 +565,11 @@ function HistoryView({
       </header>
       {filter}
 
+      <BrowserSummary days={data.series} />
       <section className="live-traffic-stats" aria-label="Totals for this period">
         <div data-emphasis="true">
           <strong>{totals.averageDailyVisitors}</strong>
-          <span>avg real users per day ({totals.activeDays}/{data.days} active days)</span>
+          <span>avg server estimates per day ({totals.activeDays}/{data.days} active days)</span>
         </div>
         <div>
           <strong>{count(totals.peakDay ? totals.peakDay.visitors : 0)}</strong>
@@ -563,11 +577,11 @@ function HistoryView({
         </div>
         <div>
           <strong>{count(realPageViews)}</strong>
-          <span>real page views (clean paths)</span>
+          <span>filtered page views (clean paths)</span>
         </div>
         <div>
           <strong>{count(totals.visitorDays)}</strong>
-          <span>daily visits (each user once per day)</span>
+          <span>sum of daily server estimates</span>
         </div>
         <div>
           <strong>{count(totals.bots)}</strong>
@@ -598,10 +612,10 @@ function HistoryView({
       </div>
 
       <section className="live-traffic-panel" aria-labelledby="traffic-history-chart">
-        <h2 id="traffic-history-chart">Users and page views per day</h2>
-        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Daily users over the last ${data.days} days`}>
+        <h2 id="traffic-history-chart">Server estimates and page views per day</h2>
+        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Daily server estimates over the last ${data.days} days`}>
           {data.series.map(day => (
-            <span key={day.day} title={`${dayLabel(day.day, true)}: ${day.visitors} users, ${day.pageviews} page views, ${day.bots} bots${day.errors5xx ? `, ${day.errors5xx} server errors` : ''}`}>
+            <span key={day.day} title={`${dayLabel(day.day, true)}: ${day.visitors} server estimates, ${day.pageviews} page views, ${day.bots} bots${day.errors5xx ? `, ${day.errors5xx} server errors` : ''}`}>
               <i className="live-traffic-bar-views" style={{ height: `${day.pageviews ? Math.max(3, (day.pageviews / peak) * 100) : 0}%` }} />
               <i className="live-traffic-bar-visitors" style={{ height: `${day.visitors ? Math.max(3, (day.visitors / peak) * 100) : 0}%` }} data-error={day.errors5xx > 0 || undefined} />
             </span>
@@ -609,22 +623,42 @@ function HistoryView({
         </div>
         <div className="live-traffic-axis" aria-hidden="true"><span>{dayLabel(data.from)}</span><span>{dayLabel(data.to)}</span></div>
         <p className="live-traffic-note">
-          <span className="live-traffic-key live-traffic-key-visitors" /> users
+          <span className="live-traffic-key live-traffic-key-visitors" /> server estimates
           <span className="live-traffic-key live-traffic-key-views" /> page views · hover a bar for the day’s numbers
         </p>
       </section>
 
       <DailyTotalsPanel
         key={`${data.days}-${data.to}`}
-        title={`End-of-day users per day (last ${data.days} days)`}
+        title={`Daily traffic (last ${data.days} days)`}
         series={data.series}
         today={data.to}
         initialLimit={14}
       />
 
       <p className="live-traffic-note">
-        Bots, exploit probes, 4xx/5xx responses, prefetches and owner <code>/admin</code> hits are excluded from real counts. Earlier days before this filter update have their <code>.rsc</code> suffixes merged and probe paths removed, though their historical daily totals may still include earlier auto-prefetches. Each user is counted once per day with no cross-day tracking.
+        Bots, exploit probes, 4xx/5xx responses, prefetches and owner <code>/admin</code> hits are excluded from filtered counts. Earlier days before this filter update have their <code>.rsc</code> suffixes merged and probe paths removed, though their historical daily totals may still include earlier auto-prefetches. Each server signature is counted once per day with no cross-day tracking.
       </p>
     </article>
+  );
+}
+
+function BrowserSummary({ days }: { days: Day[] }) {
+  const measured = days.flatMap(day => day.metrics ? [day.metrics] : []);
+  const sources = new Map<string, number>();
+  for (const row of measured) {
+    for (const [source, n] of Object.entries(row.sources)) sources.set(source, (sources.get(source) ?? 0) + n);
+  }
+  return (
+    <section className="live-traffic-panel">
+      <h2>{days.length === 1 ? 'Today in India' : 'Browser visits by source'}</h2>
+      {measured.length ? <>
+        <p><strong>{count(measured.reduce((sum, row) => sum + row.browsers, 0))}</strong> estimated browsers · <strong>{count(measured.reduce((sum, row) => sum + row.syncing, 0))}</strong> accounts syncing progress{days.length > 1 && ' (sum of daily counts)'}</p>
+        <div className="live-traffic-daily-summary">
+          {[...sources].sort((a, b) => b[1] - a[1]).map(([source, n]) => <span key={source}>{source} <strong>{count(n)}</strong></span>)}
+        </div>
+        <p className="live-traffic-note">First qualifying page load per browser estimate each day. Missing referrals appear under direct or unknown. {measured.length} of {days.length} days measured.</p>
+      </> : <p>Browser and progress counts unavailable for this period.</p>}
+    </section>
   );
 }
