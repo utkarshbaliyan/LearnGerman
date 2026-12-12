@@ -23,6 +23,23 @@ test('A1 video course has 24 complete episodes and 3 mock exams', () => {
 
 test('YouTube IDs are empty or valid 11-character IDs', () => {
   for (const [n, id] of Object.entries(ids)) assert.ok(id === '' || /^[\w-]{11}$/.test(id), `episode ${n}: ${id}`);
+  assert.notEqual(ids['2'], 'yu-gEPdeES8', 'removed Episode 2 YouTube ID must not be embedded');
+});
+
+test('Episode chapters are strictly increasing, non-negative, and within v2 episode runtimes', () => {
+  const toSec = (t) => t.split(':').reduce((acc, part) => acc * 60 + Number(part), 0);
+  for (const e of data.episodes) {
+    let prev = -1;
+    for (const c of e.chapters ?? []) {
+      assert.match(c.t, /^\d+:\d\d$/, `episode ${e.n} chapter format: ${c.t}`);
+      const sec = toSec(c.t);
+      assert.ok(sec > prev, `episode ${e.n} chapter ${c.t} must be strictly increasing`);
+      if (e.n >= 2 && e.n <= 8) {
+        assert.ok(sec < 12 * 60, `episode ${e.n} chapter ${c.t} exceeds v2 episode runtime`);
+      }
+      prev = sec;
+    }
+  }
 });
 
 test('CSP allows only the privacy-enhanced YouTube embed and its thumbnails', () => {
@@ -111,5 +128,60 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const publicHome = renderToStaticMarkup(React.createElement(HomeSections, { ...baseProps, showVideoCourse: true }));
     assert.match(publicHome, /data-area="video-course"/);
     assert.match(publicHome, /href="\/video-course"/);
+
+    const e1State = course.episodeReleaseState(1, true);
+    assert.equal(e1State.hasVideo, true);
+    assert.equal(e1State.practice, 'full');
+    const e2State = course.episodeReleaseState(2, true);
+    assert.equal(e2State.hasVideo, false);
+    assert.equal(e2State.practice, 'full');
+    const e9State = course.episodeReleaseState(9, true);
+    assert.equal(e9State.practice, 'partial');
+    assert.equal(e9State.indexable, false);
+
+    const progress = await vite.ssrLoadModule('/app/video-course/progress.ts');
+    // Corrupted JSON and prototype pollution safety
+    assert.deepEqual(progress.sanitizeStore(null), {});
+    assert.deepEqual(progress.sanitizeStore([]), {});
+    const polluted = JSON.parse('{"__proto__":{"polluted":true},"1":{"blocks":{"test":{"score":5,"total":5},"__proto__":{"score":1,"total":1}},"updatedAt":1000}}');
+    const clean = progress.sanitizeStore(polluted);
+    assert.equal(({}).polluted, undefined);
+    assert.equal(clean['1'].firstPassedAt, 1000, 'legacy passed episode backfills firstPassedAt');
+
+    // Idempotent v2 -> v3 migration preserving v2
+    const mem = new Map([[progress.LEGACY_V2_KEY, JSON.stringify({ '1': { blocks: { test: { score: 8, total: 10 } }, updatedAt: 5000 } })]]);
+    const fakeStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => { mem.set(k, v); } };
+    const migrated = progress.loadFromStorage(fakeStorage);
+    assert.equal(migrated['1'].firstPassedAt, 5000);
+    assert.ok(mem.has(progress.KEY), 'v3 key written during migration');
+    assert.ok(mem.has(progress.LEGACY_V2_KEY), 'v2 key preserved for rollback safety');
+
+    // Spaced review rotation across 2 due episodes
+    const day = 24 * 60 * 60 * 1000;
+    const now = 10 * day;
+    const twoDue = {
+      '1': { blocks: { test: { score: 10, total: 10 } }, firstPassedAt: 1 * day },
+      '2': { blocks: { test: { score: 10, total: 10 } }, firstPassedAt: 2 * day },
+    };
+    const eps = [{ n: 1 }, { n: 2 }];
+    assert.equal(progress.selectReviewDue(eps, twoDue, now, 2 * day)?.n, 1);
+    twoDue['1'].lastReviewedAt = now;
+    assert.equal(progress.selectReviewDue(eps, twoDue, now, 2 * day)?.n, 2, 'reviewing episode 1 rotates due nudge to episode 2');
   } finally { await vite.close(); }
+});
+
+test('E1 writing checklist rejects unfinished intro and accepts polite contraction without warning', () => {
+  const e01 = JSON.parse(readFileSync('app/video-course/data/a1-e01.json', 'utf8'));
+  const skills = e01.blocks.find(b => b.id === 'skills');
+  const writeItem = skills.sections.find(s => s.id === 'schreiben-2').items[0];
+  const nameRe = new RegExp(writeItem.checks[1].pattern, 'iu');
+  const politeRe = new RegExp(writeItem.checks[2].pattern, 'iu');
+  const informalWarnRe = new RegExp(writeItem.warnings[2].pattern, 'iu');
+
+  assert.equal(nameRe.test('Ich bin.'), false, 'unfinished "Ich bin." must not pass name check');
+  assert.equal(nameRe.test('Ich bin Arjun.'), true, 'full "Ich bin Arjun." must pass name check');
+  assert.equal(politeRe.test("Wie geht's Ihnen?"), true, "contraction Wie geht's Ihnen? must pass");
+  assert.equal(politeRe.test('Wie geht’s Ihnen?'), true, 'curly apostrophe Wie geht’s Ihnen? must pass');
+  assert.equal(informalWarnRe.test("Wie geht's Ihnen?"), false, "Wie geht's Ihnen? must not trigger informal warning");
+  assert.equal(informalWarnRe.test("Wie geht's?"), true, "bare Wie geht's? should still warn about formality");
 });

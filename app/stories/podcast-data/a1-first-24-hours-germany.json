@@ -667,20 +667,20 @@
     {
       "question": "What does 'Nur Barzahlung' on a bakery sign mean?",
       "options": [
-        "Card only",
         "Cash only",
+        "Card only",
         "Free coffee"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
     },
     {
       "question": "Which document do you need by law to activate a German prepaid SIM card?",
       "options": [
         "A train ticket",
-        "Your passport (Reisepass)",
-        "A bakery receipt"
+        "A bakery receipt",
+        "Your passport (Reisepass)"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
     },
     {
       "question": "How do you politely ask a stranger behind a counter for their name?",
@@ -694,5 +694,5 @@
   ],
   "listenerQuestion": "Did cash-only Germany or the SIM card ID check surprise you on Day 1? Tell us your Day-1 story in the comments!",
   "aiTutorPrompt": "Roleplay as a friendly Munich baker telling an A1 German learner that card payment starts at €10, and guide them politely to ask for the nearest ATM in German.",
-  "youtubeId": "uWqdo0aLC38"
+  "youtubeId": "34jBaJ9-YaQ"
 }

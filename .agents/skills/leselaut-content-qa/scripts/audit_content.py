@@ -19,6 +19,8 @@ Hard Gate (--promote <ready_dir>):
 """
 
 import argparse
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -28,6 +30,14 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
@@ -480,7 +490,11 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         p0.append(f"Pixel format '{pix_fmt}' (must be yuv420p for mobile compatibility)")
         fixes.append("Pass -pix_fmt yuv420p to ffmpeg")
         s_video -= 5
-    if fps < 23.9:
+    if fps <= 0.0:
+        p0.append("Unreadable FPS (0.0); ffprobe r_frame_rate invalid")
+        fixes.append("Inspect video stream metadata with ffprobe and re-render")
+        s_video -= 10
+    elif fps < 23.9:
         p0.append(f"Low FPS {fps} (must be >= 24)")
         s_video -= 5
     if bitrate_kbps < 400:
@@ -820,6 +834,9 @@ def main() -> None:
 
     frames_dir = Path(args.frames_dir) if args.frames_dir else None
     files = collect_files(target)
+    if not files:
+        print(f"ERROR: No auditable media/caption files found under: {target}", file=sys.stderr)
+        sys.exit(2)
 
     dry_voice: Optional[Dict[str, Any]] = None
     if args.dry_voice:
@@ -834,16 +851,35 @@ def main() -> None:
         dres, derr = run_fluency(dv_path)
         dry_voice = {"path": str(dv_path), "metrics": fluency_metrics(dres) if dres else None, "error": derr}
 
+    audited_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
     results = []
     for f in files:
         ext = f.suffix.lower()
-        if ext in VIDEO_EXTS:
-            results.append(audit_video(f, args.forced_type, frames_dir, args.safe_zone_overlay, args.skip_audio,
-                                       args.min_score, dry_voice))
-        elif ext in IMAGE_EXTS:
-            results.append(audit_image(f, args.forced_type, frames_dir, args.safe_zone_overlay))
-        elif ext in TEXT_EXTS:
-            results.append(audit_caption(f))
+        try:
+            if ext in VIDEO_EXTS:
+                res = audit_video(f, args.forced_type, frames_dir, args.safe_zone_overlay, args.skip_audio,
+                                  args.min_score, dry_voice)
+            elif ext in IMAGE_EXTS:
+                res = audit_image(f, args.forced_type, frames_dir, args.safe_zone_overlay)
+            elif ext in TEXT_EXTS:
+                res = audit_caption(f)
+            else:
+                continue
+        except Exception as exc:
+            res = {
+                "file": str(f),
+                "name": f.name,
+                "type": args.forced_type or "unknown",
+                "status": "HOLD",
+                "score": 0,
+                "p0": [f"Audit exception: {exc}"],
+                "p1": [],
+                "fixes": ["Investigate analyzer error and re-run audit_content.py"],
+            }
+        res["sha256"] = sha256_file(f)
+        res["audited_at"] = audited_at
+        res["gate_version"] = "2.1"
+        results.append(res)
 
     print(f"\n=== LeseLaut 100-Point Pre-Publish Gate: {target.name} ({len(results)} assets | Threshold >= {args.min_score}) ===\n")
     print(f"{'STATUS':<7} {'SCORE':<7} {'TYPE':<14} {'RES/INFO':<11} {'DUR/SZ':<9} {'AUDIO / F0':<32} {'FILE'}")
@@ -881,28 +917,47 @@ def main() -> None:
     ships = [r for r in results if r["status"] == "SHIP"]
     print(f"\nSummary: {len(ships)} SHIP | {len(polishes)} POLISH | {len(holds)} HOLD\n")
 
+    if args.json_out:
+        out_path = Path(args.json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+        print(f"JSON report written to: {args.json_out}")
+
     if args.promote:
         dest = Path(args.promote).resolve()
-        dest.mkdir(parents=True, exist_ok=True)
-        promoted, blocked = [], []
-        for r in results:
-            if r["status"] == "SHIP":
-                shutil.copy2(r["file"], dest / Path(r["file"]).name)
-                promoted.append(r["name"])
-            else:
-                blocked.append(f"{r['name']} ({r['status']} {r['score']}/100)")
-        (dest / "QA_GATE_REPORT.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+        blocked = [f"{r['name']} ({r['status']} {r['score']}/100)" for r in results if r["status"] != "SHIP"]
         print(f"=== HARD PROMOTION GATE -> {dest} ===")
-        print(f"  PROMOTED ({len(promoted)}): {', '.join(promoted) if promoted else 'None'}")
         if blocked:
+            print("  PROMOTED (0): None (atomic gate — zero files copied when any asset fails)")
             print(f"  BLOCKED  ({len(blocked)}): {', '.join(blocked)}")
             print("  Gate failed: fix blocked assets before posting!")
             sys.exit(2)
+        dest.mkdir(parents=True, exist_ok=True)
+        staged: List[Tuple[Path, Path]] = []
+        try:
+            promoted = []
+            for r in results:
+                src = Path(r["file"])
+                fd, tmp_name = tempfile.mkstemp(prefix=f".{src.name}.stage-", dir=str(dest))
+                os.close(fd)
+                tmp_path = Path(tmp_name)
+                shutil.copy2(src, tmp_path)
+                staged.append((tmp_path, dest / src.name))
+                promoted.append(r["name"])
+            fd, report_tmp = tempfile.mkstemp(prefix=".QA_GATE_REPORT.json.stage-", dir=str(dest))
+            os.close(fd)
+            report_tmp_path = Path(report_tmp)
+            report_tmp_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+            staged.append((report_tmp_path, dest / "QA_GATE_REPORT.json"))
+            for tmp_path, final_path in staged:
+                os.replace(tmp_path, final_path)
+            print(f"  PROMOTED ({len(promoted)}): {', '.join(promoted)}")
+        except Exception:
+            for tmp_path, _ in staged:
+                tmp_path.unlink(missing_ok=True)
+            raise
 
-    if args.json_out:
-        Path(args.json_out).write_text(json.dumps(results, indent=2), encoding="utf-8")
-        print(f"JSON report written to: {args.json_out}")
-    elif holds:
+    if holds or polishes:
         sys.exit(2)
 
 

@@ -26,5 +26,15 @@ test('all 3 launch podcast companion JSONs exist and pass schema checks', () => 
     for (const q of data.quiz) {
       assert.ok(q.answerIndex >= 0 && q.answerIndex < q.options.length, `Invalid quiz answerIndex in ${slug}`);
     }
+    assert.notEqual(data.youtubeId, 'uWqdo0aLC38', `${slug} must not embed removed YouTube ID`);
   }
+});
+
+test('podcast quiz answer positions are balanced across options 0, 1, and 2', () => {
+  const counts = [0, 0, 0];
+  for (const slug of EXPECTED_SLUGS) {
+    const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${slug}.json`), 'utf8'));
+    for (const q of data.quiz) counts[q.answerIndex]++;
+  }
+  assert.deepEqual(counts, [3, 3, 3], `Expected balanced quiz answers, got ${JSON.stringify(counts)}`);
 });

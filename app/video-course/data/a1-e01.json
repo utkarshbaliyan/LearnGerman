@@ -1244,7 +1244,7 @@
         {
           "id": "schreiben-2",
           "title": "Schreiben 2 · Write a short text",
-          "instructions": "The checklist ticks itself while you write.",
+          "instructions": "Guidance checklist — ticks automatically as you write.",
           "items": [
             {
               "type": "write",
@@ -1256,11 +1256,11 @@
                 },
                 {
                   "label": "Your name (Ich heiße … / Ich bin … / Mein Name ist …)",
-                  "pattern": "ich hei(ß|ss)e|ich bin|mein name ist"
+                  "pattern": "(?:ich hei(?:ß|ss)e|ich bin|mein name ist)\\s+\\p{L}{2,}"
                 },
                 {
-                  "label": "A polite question (Wie geht es Ihnen?)",
-                  "pattern": "wie geht es ihnen"
+                  "label": "A polite question (Wie geht es Ihnen? / Wie geht’s Ihnen?)",
+                  "pattern": "wie geht(?:'s|’s|s| es) ihnen"
                 },
                 {
                   "label": "A goodbye (Auf Wiedersehen!)",
@@ -1277,7 +1277,7 @@
                   "message": "ich bin – not ich ist."
                 },
                 {
-                  "pattern": "\\bdir\\b|wie geht'?s\\b",
+                  "pattern": "\\bdir\\b|wie geht(?:'s|’s)\\b(?!\\s+ihnen\\b)",
                   "message": "Herr Özdemir is a stranger: use Ihnen, not dir. Wie geht es Ihnen?"
                 },
                 {

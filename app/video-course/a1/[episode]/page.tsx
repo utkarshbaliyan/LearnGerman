@@ -89,7 +89,6 @@ export default async function EpisodePage({ params }: Props) {
     description: `${e.goal} Includes dual German–English subtitles, vocabulary flashcards, and interactive practice.`,
     thumbnailUrl: [thumb ? absoluteUrl(thumb) : `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`],
     embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${ytId}`,
     inLanguage: 'de',
     isAccessibleForFree: true,
     publisher: { '@id': organization['@id'] },
@@ -108,7 +107,13 @@ export default async function EpisodePage({ params }: Props) {
         {pdf && <a className="vc-btn-ghost vc-download-ghost" href={pdf} download><Download aria-hidden="true" /> Worksheet PDF</a>}
       </div></header>
 
-    <VideoEmbed youtubeId={ytId} title={`LeseLaut A1 Episode ${e.n}: ${e.title}`} chapters={e.chapters} posterUrl={thumb} />
+    <VideoEmbed
+      youtubeId={ytId}
+      title={`LeseLaut A1 Episode ${e.n}: ${e.title}`}
+      chapters={e.chapters}
+      posterUrl={thumb}
+      fallbackNote={pdf ? 'Interactive exercises, audio flashcards & PDF worksheet below are ready now.' : 'Interactive practice activities below are ready now.'}
+    />
 
     <EpisodeBlocks episode={e.n} blocks={blocks} extras={extras}
       next={next ? { href: episodePath(next.n), title: `Episode ${next.n}: ${next.title}` } : undefined}

@@ -15,13 +15,29 @@ export const A1_EPISODES = data.episodes as Episode[];
 export const A1_MOCKS = data.mocks as { id: string; afterEpisode: number }[];
 const CONTENT: Record<number, EpisodeContent> = { 1: e01 as EpisodeContent, 2: e02 as EpisodeContent, 3: e03 as EpisodeContent, 4: e04 as EpisodeContent, 5: e05 as EpisodeContent, 6: e06 as EpisodeContent, 7: e07 as EpisodeContent, 8: e08 as EpisodeContent };
 
+export type EpisodeReleaseState = {
+  hasVideo: boolean;
+  practice: 'full' | 'partial';
+  hasWorksheet: boolean;
+  indexable: boolean;
+};
+
 export const episodePath = (n: number) => `/video-course/a1/episode-${n}`;
 export const youtubeIdFor = (n: number) => (youtubeIds as Record<string, string>)[String(n)] ?? '';
+export const hasPlayableVideo = (n: number) => Boolean(youtubeIdFor(n));
 export const getEpisode = (slug: string) => A1_EPISODES.find(e => e.slug === slug);
 export const hasFullPractice = (n: number) => !!CONTENT[n];
-export const episodeThumbnail = (n: number) => hasFullPractice(n) ? `/video-course/thumbs/e${String(n).padStart(2, '0')}.webp` : null;
+export const episodeReleaseState = (n: number, isPublic = true): EpisodeReleaseState => ({
+  hasVideo: hasPlayableVideo(n),
+  practice: hasFullPractice(n) ? 'full' : 'partial',
+  hasWorksheet: hasFullPractice(n),
+  indexable: isPublic && hasFullPractice(n),
+});
+export const episodeThumbnail = (n: number) =>
+  (hasFullPractice(n) || hasPlayableVideo(n)) ? `/video-course/thumbs/e${String(n).padStart(2, '0')}.webp` : null;
 export const PUBLISHED_EPISODES = A1_EPISODES.filter(e => hasFullPractice(e.n));
-export const isEpisodeIndexable = (n: number, isPublic: boolean) => isPublic && hasFullPractice(n);
+export const VIDEO_READY_EPISODES = A1_EPISODES.filter(e => hasPlayableVideo(e.n));
+export const isEpisodeIndexable = (n: number, isPublic: boolean) => episodeReleaseState(n, isPublic).indexable;
 export const videoCourseSitemapPaths = (isPublic: boolean) =>
   isPublic ? ['/video-course', '/video-course/first-week', '/video-course/a1/episode-0', ...PUBLISHED_EPISODES.map(e => episodePath(e.n))] : [];
 export const flashcardWords = (e: Episode) => e.vocab.filter(v => ['core', 'topic', 'sentence'].includes(v.section));
