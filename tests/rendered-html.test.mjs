@@ -81,6 +81,9 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   const stories = await renderRoute("/stories");
   assert.equal(stories.status, 200);
   const html = await stories.text();
+  for (const path of ['/stories/reading-a1-19-v1', '/stories/reading-a2-72-v1', '/stories/reading-b1-18-v2', '/grammar/lessons/weil-dass-da-verb-at-end']) {
+    assert.ok(html.includes(`href="${path}"`), path);
+  }
   assert.match(html, /<main class="discovery-page">/);
   for (const level of ["a1", "a2", "b1", "b2"]) assert.ok(html.includes(`href="/stories/${level}"`));
   assert.doesNotMatch(html, /href="\/active-learning"/);
@@ -232,6 +235,10 @@ test("renders the graded reading path and independent story pages", async () => 
     assert.match(html, /Comprehension quiz/); assert.match(html, /Show English translations/);
     assert.doesNotMatch(html, /Need the gist in English/);
     assert.match(html, /Check my answers/);
+    const related = html.match(/aria-labelledby="related-stories"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+    const links = [...related.matchAll(/href="\/stories\/(reading-[^"]+)"/g)].map(match => match[1]);
+    assert.ok(links.length > 0 && links.length <= 2);
+    assert.equal(new Set([...links, id]).size, links.length + 1);
     assert.doesNotMatch(html, /Notice the grammar|Practice this grammar|useful words &amp; phrases/);
     assert.doesNotMatch(html, /src=["'][^"']*story-\d+\.webm/);
     assertStoryAudio(html);
@@ -280,6 +287,9 @@ test('grammar presents A1–C1 counts, topic search and a complete linked refere
   const html=(await grammar.text()).replaceAll('<!-- -->','');
   assert.match(html,/German Grammar Practice — A1 to C1/);
   assert.match(html,/144 lessons from A1 to C1/);
+  for (const slug of ['accusative-prepositions', 'genitive-case', 'konjunktiv-2-present']) {
+    assert.ok(html.includes(`href="/grammar/lessons/${slug}"`), slug);
+  }
   assert.match(html,/Lesson explanation/);
   assert.match(html,/A first afternoon in Bonn/);
   assert.match(html,/Tap a sentence to explore its meaning and grammar/);
