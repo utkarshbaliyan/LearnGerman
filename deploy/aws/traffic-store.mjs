@@ -131,16 +131,21 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     CREATE TABLE IF NOT EXISTS traffic_daily (day TEXT PRIMARY KEY, visitors INTEGER NOT NULL DEFAULT 0, pageviews INTEGER NOT NULL DEFAULT 0, requests INTEGER NOT NULL DEFAULT 0, api INTEGER NOT NULL DEFAULT 0, bots INTEGER NOT NULL DEFAULT 0, errors4xx INTEGER NOT NULL DEFAULT 0, errors5xx INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE IF NOT EXISTS traffic_daily_pages (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, path));
     CREATE TABLE IF NOT EXISTS traffic_day_visitors (day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (day, visitor));
+    CREATE TABLE IF NOT EXISTS traffic_signals (day TEXT, kind TEXT, digest TEXT, source TEXT, PRIMARY KEY(day, kind, digest));
+    CREATE TABLE IF NOT EXISTS traffic_metrics (day TEXT PRIMARY KEY, metrics TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS traffic_salts (day TEXT PRIMARY KEY, salt BLOB NOT NULL);`);
   const q = {
     salt: db.prepare('SELECT salt FROM traffic_salts WHERE day = ?'),
     putSalt: db.prepare('INSERT OR IGNORE INTO traffic_salts(day, salt) VALUES (?, ?)'),
     addDaily: db.prepare(`INSERT INTO traffic_daily(day, pageviews, requests, api, bots, errors4xx, errors5xx) VALUES (?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(day) DO UPDATE SET pageviews = pageviews + excluded.pageviews, requests = requests + excluded.requests, api = api + excluded.api, bots = bots + excluded.bots, errors4xx = errors4xx + excluded.errors4xx, errors5xx = errors5xx + excluded.errors5xx`),
+    signal: db.prepare('INSERT OR IGNORE INTO traffic_signals VALUES (?, ?, ?, ?)'),
+    groups: db.prepare('SELECT kind, source, COUNT(*) AS n FROM traffic_signals WHERE day = ? GROUP BY kind, source'),
+    metrics: db.prepare('INSERT OR REPLACE INTO traffic_metrics VALUES (?, ?)'),
     addVisitor: db.prepare('INSERT OR IGNORE INTO traffic_day_visitors(day, visitor) VALUES (?, ?)'),
     countVisitors: db.prepare('UPDATE traffic_daily SET visitors = (SELECT COUNT(*) FROM traffic_day_visitors WHERE day = ?1) WHERE day = ?1'),
     addPage: db.prepare('INSERT INTO traffic_daily_pages(day, path, views) VALUES (?, ?, ?) ON CONFLICT(day, path) DO UPDATE SET views = views + excluded.views'),
-    days: db.prepare('SELECT day, visitors, pageviews, requests, api, bots, errors4xx, errors5xx FROM traffic_daily WHERE day >= ? AND day <= ? ORDER BY day'),
+    days: db.prepare('SELECT day, metrics, visitors, pageviews, requests, api, bots, errors4xx, errors5xx FROM traffic_daily LEFT JOIN traffic_metrics USING(day) WHERE day >= ? AND day <= ? ORDER BY day'),
     pages: db.prepare('SELECT path, SUM(views) AS views FROM traffic_daily_pages WHERE day >= ? AND day <= ? GROUP BY path'),
   };
   const salts = new Map();
@@ -158,12 +163,12 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
   }
   function entry(day) {
     let value = pending.get(day);
-    if (!value) pending.set(day, value = { pageviews: 0, requests: 0, api: 0, bots: 0, errors4xx: 0, errors5xx: 0, visitors: new Set(), pages: new Map() });
+    if (!value) pending.set(day, value = { pageviews: 0, requests: 0, api: 0, bots: 0, errors4xx: 0, errors5xx: 0, signals: new Map(), visitors: new Set(), pages: new Map() });
     return value;
   }
 
   // Called for every counted request (same filtering as the live view).
-  function add({ time = now(), kind, method = 'GET', status = 200, bot = false, probe = false, address = '', userAgent = '', path = '' }) {
+  function add({ time = now(), kind, method = 'GET', status = 200, bot = false, probe = false, address = '', userAgent = '', path = '', source = null }) {
     const cleanPath = normalisePath(path);
     const isProbe = Boolean(probe) || isProbePath(cleanPath);
     const isBot = Boolean(bot) || isProbe;
@@ -180,8 +185,16 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
       }
     }
     if (isRealVisitorEvent({ kind, method, status, bot: isBot, probe: isProbe, path: cleanPath })) {
-      value.visitors.add(createHash('sha256').update(saltFor(day)).update(String(address)).update('\0').update(String(userAgent).slice(0, 300)).digest('base64url').slice(0, 22));
+      const digest = createHash('sha256').update(saltFor(day)).update(String(address)).update('\0').update(String(userAgent).slice(0, 300)).digest('base64url').slice(0, 22);
+      value.visitors.add(digest);
+      if (realPage && source && !value.signals.has(digest)) value.signals.set(digest, ['browser', source]);
     }
+  }
+
+  function progress(account) {
+    const day = trafficDay(now());
+    const digest = createHash('sha256').update(saltFor(day)).update('progress\0').update(account).digest('base64url');
+    entry(day).signals.set(digest, ['progress', '']);
   }
 
   function flush() {
@@ -193,12 +206,24 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
         q.addDaily.run(day, value.pageviews, value.requests, value.api, value.bots, value.errors4xx, value.errors5xx);
         for (const visitor of value.visitors) q.addVisitor.run(day, visitor);
         q.countVisitors.run(day);
+        for (const [digest, [kind, source]] of value.signals) q.signal.run(day, kind, digest, source);
+        const metrics = { browsers: 0, syncing: 0, sources: {} };
+        for (const { kind, source, n } of q.groups.all(day)) {
+          if (kind === 'progress') metrics.syncing = n;
+          else {
+            metrics.browsers += n;
+            metrics.sources[source] = n;
+          }
+        }
+        q.metrics.run(day, JSON.stringify(metrics));
         for (const [path, views] of value.pages) q.addPage.run(day, path, views);
       }
       const today = trafficDay(now());
       if (lastPrune !== today) {
         lastPrune = today;
         const yesterday = shiftDay(today, -1);
+        db.prepare('DELETE FROM traffic_signals WHERE day < ?').run(yesterday);
+        db.prepare('DELETE FROM traffic_metrics WHERE day < ?').run(shiftDay(today, -KEEP_DAYS));
         db.prepare('DELETE FROM traffic_day_visitors WHERE day < ?').run(yesterday);
         db.prepare('DELETE FROM traffic_salts WHERE day < ?').run(yesterday);
         db.prepare('DELETE FROM traffic_daily_pages WHERE day < ?').run(shiftDay(today, -KEEP_PAGE_DAYS));
@@ -221,6 +246,7 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
       const row = rows.get(day);
       series.push({
         day,
+        metrics: row?.metrics ? JSON.parse(row.metrics) : null,
         visitors: Number(row?.visitors ?? 0),
         pageviews: Number(row?.pageviews ?? 0),
         requests: Number(row?.requests ?? 0),
@@ -261,5 +287,5 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     };
   }
 
-  return { add, flush, daily, history, close: () => { try { flush(); } finally { db.close(); } } };
+  return { progress, add, flush, daily, history, close: () => { try { flush(); } finally { db.close(); } } };
 }

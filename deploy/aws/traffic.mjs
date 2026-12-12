@@ -1,5 +1,5 @@
 // In-memory, privacy-preserving live traffic counter for the single AWS host.
-// Nothing is written to disk. Visitors are counted with a salted hash of
+// Daily history uses the separate SQLite store. Visitors are counted with a salted hash of
 // (address + user agent) that rotates every few hours and is never exposed;
 // query strings, IP addresses, account IDs and headers are never stored.
 import { createHash, randomBytes } from 'node:crypto';
@@ -36,9 +36,24 @@ export {
 
 const MINUTES = 60, RECENT = 80, VISITOR_WINDOW_MS = 60 * 60_000, MAX_VISITORS = 50_000, MAX_PATHS_PER_MINUTE = 300;
 
+// Classify only a browser-reported user activation. Never persist referrer URLs.
+export function navigationSource(headers, contentType) {
+  if (headers?.['sec-fetch-user'] !== '?1' || headers['sec-fetch-mode'] !== 'navigate'
+    || headers['sec-fetch-dest'] !== 'document' || !/^text\/html(?:;|$)/i.test(String(contentType))) return null;
+  if (!headers.referer) return 'Direct or unknown';
+  try {
+    const host = new URL(headers.referer).hostname;
+    if (/(^|\.)leselaut\.com$/.test(host)) return 'Internal';
+    if (/(^|\.)google\.(com|de|co\.in|co\.uk)$/.test(host)) return 'Google';
+    if (/(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(host)) return 'Other search';
+    if (/(^|\.)(youtube\.com|youtu\.be|instagram\.com|facebook\.com|reddit\.com|linkedin\.com|t\.co)$/.test(host)) return 'Social';
+    return 'Other referral';
+  } catch { return 'Direct or unknown'; }
+}
+
 export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, store = null } = {}) {
   let salt = randomBytes(16), saltSince = now();
-  const minutes = new Map(), visitors = new Map(), recent = [];
+  const browsers = new Map(), minutes = new Map(), visitors = new Map(), recent = [];
   const startedAt = now();
 
   const minuteKey = time => Math.floor(time / 60_000) * 60_000;
@@ -53,11 +68,11 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     return entry;
   }
   function visitorKey(address, agent, time) {
-    if (time - saltSince > saltHours * 3_600_000) { salt = randomBytes(16); saltSince = time; visitors.clear(); }
+    if (time - saltSince > saltHours * 3_600_000) { salt = randomBytes(16); saltSince = time; visitors.clear(); browsers.clear(); }
     return createHash('sha256').update(salt).update(String(address)).update('\0').update(String(agent).slice(0, 300)).digest('base64url').slice(0, 16);
   }
 
-  function record({ method = 'GET', url = '/', status = 200, durationMs = 0, address = '', userAgent = '', prefetch = false, rsc = undefined }) {
+  function record({ method = 'GET', url = '/', status = 200, durationMs = 0, address = '', userAgent = '', prefetch = false, rsc = undefined, headers, contentType }) {
     const rawRsc = rsc ?? isRscUrl(url);
     const path = normalisePath(url), kind = classify(path, { prefetch });
     if (kind === 'ignored') return;
@@ -65,8 +80,16 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     const time = now(), entry = bucket(time);
     const probe = isProbePath(path);
     const bot = isBotAgent(userAgent) || probe;
+    const source = !rawRsc && isRealPageView({ kind, method: upperMethod, status, bot, probe, path })
+      ? navigationSource(headers, contentType) : null;
+    if (source) {
+      const key = visitorKey(address, userAgent, time);
+      browsers.delete(key);
+      browsers.set(key, time);
+      if (browsers.size > MAX_VISITORS) browsers.delete(browsers.keys().next().value);
+    }
     if (store && kind !== 'prefetch') {
-      try { store.add({ time, kind, method: upperMethod, status, bot, probe, address, userAgent, path }); } catch { /* history is best effort */ }
+      try { store.add({ source, time, kind, method: upperMethod, status, bot, probe, address, userAgent, path }); } catch { /* history is best effort */ }
     }
     entry.requests++; entry.totalMs += durationMs;
     if (durationMs > 1000) entry.slow++;
@@ -114,6 +137,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
 
   function snapshot() {
     const time = now(), current = minuteKey(time);
+    for (const [key, seen] of browsers) if (seen < time - 300_000) browsers.delete(key);
     const series = [];
     for (let i = MINUTES - 1; i >= 0; i--) {
       const key = current - i * 60_000, entry = minutes.get(key);
@@ -159,6 +183,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
       generatedAt: time,
       since: startedAt,
       windowMinutes: MINUTES,
+      browserLast5: [...browsers.values()].filter(seen => seen >= time - 300_000).length,
       activeVisitors: { last1: active(60_000), last5: active(5 * 60_000), last30: active(30 * 60_000), last60: active(60 * 60_000) },
       last5: {
         requests: sum(last5, 'requests'),
@@ -189,7 +214,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
 
   function history(days) { return store ? store.history(days) : null; }
 
-  return { record, snapshot, history };
+  return { record, snapshot, history, progress: account => store?.progress(account) };
 }
 
 // Wraps Node's HTTP request handler without changing responses.
@@ -232,12 +257,30 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
       const handler = args[index];
       args[index] = function trafficHandler(request, response) {
         const started = process.hrtime.bigint();
+        // Node may skip the header cache for writeHead(status, headers).
+        let explicitType;
+        if (request.headers['sec-fetch-user'] === '?1') {
+          const writeHead = response.writeHead;
+          response.writeHead = function (...args) {
+            const fields = args.at(-1);
+            if (Array.isArray(fields)) {
+              for (let i = 0; i < fields.length; i += 2) {
+                if (String(fields[i]).toLowerCase() === 'content-type') explicitType = fields[i + 1];
+              }
+            } else if (fields && typeof fields === 'object') {
+              explicitType = fields[Object.keys(fields).find(key => key.toLowerCase() === 'content-type')];
+            }
+            return writeHead.apply(this, args);
+          };
+        }
         response.once('finish', () => {
           try {
             const address = clientAddress(request.headers, request.socket?.remoteAddress);
             const prefetch = isPrefetchRequest(request.headers);
             const rsc = isRscUrl(request.url) || String(request.headers?.rsc ?? '') === '1';
             recorder.record({
+              headers: request.headers,
+              contentType: explicitType ?? response.getHeader('content-type'),
               method: request.method,
               url: request.url,
               status: response.statusCode,
