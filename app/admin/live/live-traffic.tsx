@@ -120,7 +120,7 @@ function DailyTotalsPanel({
           )}
 
           <p className="live-traffic-note">
-            Browser estimates require a user-initiated page load reported by the browser. Missing headers and in-app navigation can hide visits. Automated browsers can still qualify. Server estimates also include API activity. Both use the network address and browser signature, so shared devices and network changes can affect counts.
+            Browser estimates include user-initiated page loads and direct Safari visits inferred from browser headers. Missing headers and in-app navigation can hide visits. Automated browsers can still qualify. Server estimates also include API activity. Both use the network address and browser signature, so shared devices and network changes can affect counts.
           </p>
           <div className="live-traffic-table-wrap">
             <table className="live-traffic-daily-table">
