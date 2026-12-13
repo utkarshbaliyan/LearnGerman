@@ -239,7 +239,7 @@ export default function GrammarPage() {
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("lesson");
-    if (!requested || !LIVE_GRAMMAR_LESSONS[requested]) return;
+    if (!requested || !Object.hasOwn(LIVE_GRAMMAR_LESSONS, requested) || !ALL_GRAMMAR_LESSONS.some(lesson => lesson.id === requested && lesson.released)) return;
     const frame = requestAnimationFrame(() => {
       setSelectedLessonId(requested);
       setLevel(requested.split("-")[0].toUpperCase() as GrammarLevel);
@@ -320,7 +320,7 @@ export default function GrammarPage() {
         <div>
           <div className="module-kicker"><Badge className="eyebrow"><Sparkles /> A1–C1 · Grammar lessons</Badge><TopicArt kind="learn" className="topic-art--sticker" /></div>
           <h1>German grammar lessons.<br /><em>A1 to C1 practice that makes sense.</em></h1>
-          <p>144 lessons from A1 to C1. Follow a short story, understand the rules, explore the forms—then make them your own in practice.</p>
+          <p>{liveLessons.length} lessons from A1 to C1. Read a short scene, see how the grammar works and try the exercises.</p>
           <div className="grammar-hero-actions"><Button onClick={() => document.getElementById("lesson")?.scrollIntoView({ behavior: "smooth" })}>Start practising <ArrowRight /></Button><button type="button" className="grammar-browse-link" onClick={() => { if (lessonBrowser.current) lessonBrowser.current.open = true; document.getElementById("roadmap")?.scrollIntoView({ behavior: "smooth" }); }}>Browse lessons</button><Link href="/grammar/lessons">All A1–C1 lessons →</Link><Link href="/grammar/reference">Grammar reference →</Link><Link href="/grammar/cheat-sheets">Case cheat sheets →</Link></div>
         </div>
         <aside className="grammar-progress-card">
@@ -340,7 +340,7 @@ export default function GrammarPage() {
           <label className="grammar-topic-search"><span>Find a topic across A1–C1</span><Input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try passive, Konjunktiv, commas…" /></label>
           {query.trim() && <div className="grammar-search-results" aria-live="polite"><p>{searchResults.length} matching lessons</p>{searchResults.map(lesson => <button type="button" key={lesson.id} onClick={() => selectLesson(lesson.id)}><b>{getGrammarModuleForLesson(lesson.id)!.level} · {lesson.title}</b><span>{lesson.outcome}</span></button>)}</div>}
           <div className="grammar-level-switcher" aria-label="Choose a grammar level">
-            {GRAMMAR_LEVELS.map((item) => <button key={item} type="button" className={level === item ? "is-active" : ""} onClick={() => selectLevel(item)}><b>{item}</b><span>{GRAMMAR_MODULES.filter(module => module.level === item).reduce((sum, module) => sum + module.lessons.length, 0)} lessons</span></button>)}
+            {GRAMMAR_LEVELS.map((item) => <button key={item} type="button" className={level === item ? "is-active" : ""} onClick={() => selectLevel(item)}><b>{item}</b><span>{GRAMMAR_MODULES.filter(module => module.level === item).reduce((sum, module) => sum + module.lessons.filter(lesson => lesson.released).length, 0)} lessons</span></button>)}
           </div>
 
           <div className="grammar-module-list">
@@ -388,6 +388,16 @@ export default function GrammarPage() {
         ) : (
           <aside className="grammar-release-note"><LockKeyhole /><h2>{level} lessons are in the roadmap.</h2><p>This level is released module by module after its explanations, examples, and exercise sets pass review.</p><Button variant="outline" onClick={() => selectLevel("A1")}><ArrowLeft /> Open the current module</Button></aside>
         )}
+      </section>
+
+      <section className="discovery-guide" aria-labelledby="grammar-in-context">
+        <h2 id="grammar-in-context">German grammar in everyday sentences</h2>
+        <ul>
+          <li><Link href={grammarLessonPath("a2-1-3")}>Accusative prepositions</Link> · <span lang="de">Einen Kaffee ohne Milch, bitte.</span> The word <span lang="de">ohne</span> takes the accusative. Listen for it when <Link href="/stories/reading-a2-72-v1">Mara orders coffee</Link>.</li>
+          <li><Link href={grammarLessonPath("b1-1-2")}>German genitive case</Link> · <span lang="de">Die Stimme der Sängerin</span> means “the singer’s voice”. The ending on the article tells you whose voice it is.</li>
+          <li><Link href={grammarLessonPath("b1-2-6")}>Konjunktiv II for polite requests</Link> · Compare <span lang="de">Gib mir die Karte.</span> with <span lang="de">Könntest du mir die Karte geben?</span> How does the second version change the tone?</li>
+        </ul>
+        <p>Find these patterns in context with <Link href="/stories">German short stories with audio</Link>.</p>
       </section>
 
       <footer><Link href="/" prefetch className="brand footer-brand"><span className="brand-mark">ä</span><span><strong>LeseLaut</strong><small>German through stories</small></span></Link><p>A1–C1 grammar through practice and feedback.</p><div><Link href="/stories" prefetch>Stories</Link><Link href="/vocabulary" prefetch>Vocabulary</Link><a href="#top">Back to top</a></div></footer>

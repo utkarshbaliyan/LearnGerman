@@ -11,6 +11,7 @@
 .discovery-level li span{display:block;font-size:.82rem;opacity:.7;margin-top:.2rem}
 .discovery-more{font-weight:700}
 .discovery-guide{max-width:850px;margin:2.5rem 0}
+.grammar-page > .discovery-guide{width:min(850px, calc(100% - 40px));margin-inline:auto}
 .discovery-guide h2{font-size:1.65rem;margin-bottom:1rem}
 .discovery-guide h3{margin-top:1.5rem}
 .discovery-guide li{line-height:1.75;margin:.75rem 0}

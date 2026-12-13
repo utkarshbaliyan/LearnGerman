@@ -373,3 +373,18 @@ test('Vinext-style writeHead HTML is counted through the HTTP wrapper', async ()
     delete globalThis.__leselautTraffic;
   }
 });
+
+test('Safari fallback counts direct document loads only and requires matching browser metadata', () => {
+  const agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
+  const headers = { 'user-agent': agent, 'sec-fetch-site': 'none', 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate', accept: 'text/html,application/xhtml+xml' };
+  const recorder = createTrafficRecorder();
+  const visit = { url: '/stories', contentType: 'text/html', userAgent: agent, headers };
+  for (const change of [{ accept: '*/*' }, { 'sec-fetch-mode': 'cors' }, { 'sec-fetch-dest': 'iframe' }, { 'sec-fetch-user': '?0' }, { 'sec-fetch-site': 'cross-site' }, { referer: 'https://example.org' }, { 'user-agent': agent + ' CriOS/120' }, { 'user-agent': 'Mozilla/5.0' }]) {
+    recorder.record({ ...visit, headers: { ...headers, ...change } });
+  }
+  for (const change of [{ prefetch: true }, { rsc: true }, { status: 301 }, { method: 'HEAD' }, { url: '/api/progress' }, { url: '/admin/live' }]) recorder.record({ ...visit, ...change });
+  assert.equal(recorder.snapshot().browserLast5, 0);
+  recorder.record(visit);
+  recorder.record(visit);
+  assert.equal(recorder.snapshot().browserLast5, 1);
+});
