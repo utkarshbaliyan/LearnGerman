@@ -82,7 +82,13 @@ async function putProgress(request: Request) {
           .where(and(eq(userProgress.userId, auth.user.id), eq(userProgress.scope, scope), eq(userProgress.data, existing.data))).returning({ scope: userProgress.scope })
         : await auth.db.insert(userProgress).values({ userId: auth.user.id, scope, data })
           .onConflictDoNothing().returning({ scope: userProgress.scope });
-      if (saved.length) return json({ saved: true, scope, data: JSON.parse(data), userId: auth.user.id });
+      if (saved.length) {
+        try {
+          const traffic = (globalThis as { __leselautTraffic?: { progress?(account: string): void } }).__leselautTraffic;
+          traffic?.progress?.(auth.user.id);
+        } catch { /* Statistics must never interrupt progress sync. */ }
+        return json({ saved: true, scope, data: JSON.parse(data), userId: auth.user.id });
+      }
     }
     return json({ error: "Progress changed concurrently. Please retry." }, 409);
   }

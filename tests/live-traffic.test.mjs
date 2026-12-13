@@ -316,3 +316,60 @@ test('disableLinkAutoPrefetch plugin disables Vinext viewport prefetching cleanl
   assert.ok(result && typeof result.code === 'string');
   assert.match(result.code, /function canLinkPrefetch\(\) \{\s*return false;\s*\}/);
 });
+
+test('browser estimates require activated HTML navigations and preserve first daily source separately from account sync', async () => {
+  const { createTrafficStore } = await import('../deploy/aws/traffic-store.mjs');
+  let clock = Date.parse('2026-12-12T17:00:00Z');
+  const now = () => clock;
+  const store = createTrafficStore(':memory:', { now });
+  const recorder = createTrafficRecorder({ store, now });
+  const headers = { 'sec-fetch-user': '?1', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document', referer: 'https://www.google.de/search?q=private' };
+  const visit = { url: '/stories', address: 'a', userAgent: 'Mozilla/5.0', headers, contentType: 'text/html; charset=utf-8' };
+  try {
+    for (const change of [{ headers: {} }, { headers: { ...headers, 'sec-fetch-dest': 'iframe' } }, { contentType: 'application/json' }, { url: '/api/progress' }, { url: '/admin/live' }, { url: '/stories.rsc' }, { status: 404 }, { userAgent: 'Googlebot' }, { prefetch: true }]) {
+      recorder.record({ ...visit, ...change });
+    }
+    assert.equal(recorder.snapshot().browserLast5, 0);
+    assert.equal(recorder.history(2).series.at(-1).metrics.browsers, 0);
+    recorder.record(visit);
+    recorder.progress('private-account');
+    store.flush();
+    recorder.record({ ...visit, headers: { ...headers, referer: '' } });
+    recorder.record({ ...visit, address: 'b', headers: { ...headers, referer: 'https://google.com.example.org/private' } });
+    recorder.progress('private-account');
+    const rows = recorder.history(2).series;
+    assert.equal(rows[0].metrics, null);
+    assert.deepEqual(rows[1].metrics, { browsers: 2, syncing: 1, sources: { Google: 1, 'Other referral': 1 } });
+    assert.equal(recorder.snapshot().browserLast5, 2);
+    assert.doesNotMatch(JSON.stringify(recorder.snapshot()), /private/);
+    clock += 2 * 3600000;
+    assert.equal(recorder.snapshot().browserLast5, 0);
+    recorder.record(visit);
+    assert.deepEqual(recorder.history(2).series[1].metrics, { browsers: 1, syncing: 0, sources: { Google: 1 } });
+  } finally { store.close(); }
+});
+
+test('Vinext-style writeHead HTML is counted through the HTTP wrapper', async () => {
+  const recorder = createTrafficRecorder();
+  const isolatedHttp = { createServer: http.createServer };
+  installTrafficRecorder(isolatedHttp, recorder);
+  const server = isolatedHttp.createServer((_request, response) => {
+    response.writeHead(200, 'OK', { 'Content-Type': 'text/html; charset=utf-8' });
+    response.end('ok');
+  });
+  try {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    await new Promise((resolve, reject) => {
+      http.get({ hostname: '127.0.0.1', port: server.address().port, headers: {
+        'user-agent': browser, 'sec-fetch-user': '?1', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document',
+      } }, response => {
+        response.resume();
+        response.once('end', resolve);
+      }).on('error', reject);
+    });
+    assert.equal(recorder.snapshot().browserLast5, 1);
+  } finally {
+    server.close();
+    delete globalThis.__leselautTraffic;
+  }
+});
