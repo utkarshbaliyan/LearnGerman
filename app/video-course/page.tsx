@@ -3,7 +3,7 @@ import { BookOpen } from 'lucide-react';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs, absoluteUrl, organization } from '@/app/lib/seo';
-import { A1_EPISODES, A1_MOCKS, PUBLISHED_EPISODES, episodePath, hasFullPractice, youtubeIdFor } from '@/app/video-course/course';
+import { A1_EPISODES, A1_MOCKS, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice, youtubeIdFor } from '@/app/video-course/course';
 import { EpisodeProgressBadge } from '@/app/video-course/episode-progress';
 import { CourseDashboard } from '@/app/video-course/course-dashboard';
 import { VideoCourseGate } from '@/app/video-course/owner-gate';
@@ -77,8 +77,8 @@ export default function VideoCoursePage() {
 
           <section id="vc-curriculum" className="vc-curriculum-section" aria-labelledby="vc-curriculum-heading">
             <div className="vc-head">
-              <h1 id="vc-curriculum-heading">Full A1 course ({A1_EPISODES.length} episodes + {A1_MOCKS.length} exams)</h1>
-              <p>Follow the story-driven lessons in order from your very first greeting to handling hotels, travel, and everyday life in Germany. New episodes drop every Tuesday &amp; Saturday on YouTube.</p>
+              <h1 id="vc-curriculum-heading">A1 German course ({PUBLISHED_EPISODES.length} ready · {A1_EPISODES.length} planned + {A1_MOCKS.length} exams)</h1>
+              <p>Follow the story-driven lessons in order from your very first greeting to handling hotels, travel, and everyday life in Germany. Currently {VIDEO_READY_EPISODES.length + (e00YoutubeId ? 1 : 0)} YouTube videos live and {PUBLISHED_EPISODES.length} full-practice lessons + PDFs ready.</p>
             </div>
 
             <div className="vc-modules">
@@ -136,7 +136,7 @@ export default function VideoCoursePage() {
                             <span>{e.english} · {e.location}</span>
                           </span>
                           <span className="vc-ep-meta">
-                            {hasFullPractice(e.n) && <span className="vc-tag">Full practice</span>}
+                            {hasFullPractice(e.n) ? <span className="vc-tag">Full practice</span> : <span className="vc-tag">Preview</span>}
                             {youtubeIdFor(e.n) ? <span>▶ Video</span> : null}
                             <EpisodeProgressBadge episode={e.n} />
                           </span>

@@ -87,6 +87,7 @@ export function PodcastCompanionView({
           title={companion.youtubeTitle}
           chapters={companion.chapters}
           posterUrl={PODCAST_POSTERS[companion.slug] ?? null}
+          fallbackNote="Transcript, vocabulary, real Germany rules & quiz below are ready now."
         />
       </section>
 

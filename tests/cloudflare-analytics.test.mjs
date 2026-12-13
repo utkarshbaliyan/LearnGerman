@@ -149,3 +149,10 @@ test('Cloudflare requires fresh provider consent, preserves old declines, and lo
     }
   } finally { await vite.close(); }
 });
+
+test('Root layout and CSP do not load ungated Google Tag Manager or Google Analytics', () => {
+  const layoutSource = readFileSync('app/layout.tsx', 'utf8');
+  const csp = headers['Content-Security-Policy'];
+  assert.doesNotMatch(layoutSource, /googletagmanager\.com|GTM-/i, 'root layout must not inject ungated GTM');
+  assert.doesNotMatch(csp, /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/i, 'CSP must not allow ungated Google analytics endpoints');
+});

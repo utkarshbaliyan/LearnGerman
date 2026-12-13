@@ -11,7 +11,7 @@ import { grammarOverview, type HomeGrammarLesson, type VocabularyOverview } from
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { TranslationMemory } from '@/app/lib/translation-memory';
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { A1_EPISODES, PUBLISHED_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/course';
+import { A1_EPISODES, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/course';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
 
 const number = (n: number) => n.toLocaleString('en');
@@ -29,7 +29,7 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
   const [owner, setOwner] = useState<string | null | undefined>(undefined);
   const [words, setWords] = useState<VocabularyOverview | null>(null), [wordError, setWordError] = useState(''), [retry, setRetry] = useState(0);
   const [activeBook, setActiveBook] = useState<{ book: BookCatalogEntry; page: number } | null>(null);
-  const [videoCourse, setVideoCourse] = useState<{ passed: number; nextEpisode: number; started: boolean } | null>(null);
+  const [videoCourse, setVideoCourse] = useState<{ passed: number; nextEpisode: number | null; started: boolean } | null>(null);
   useEffect(() => {
     function refresh() {
       try {
@@ -43,10 +43,13 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
       } catch { setGrammar(null); setGrammarError(true); }
       try {
         const all = readAllEpisodes(), meta = readCourseMeta();
-        const passed = A1_EPISODES.filter(e => { const t = all[e.n]?.blocks?.test; return t && t.total > 0 && t.score / t.total >= 0.8; });
+        const passed = PUBLISHED_EPISODES.filter(e => { const t = all[e.n]?.blocks?.test; return t && t.total > 0 && t.score / t.total >= 0.8; });
         const passedSet = new Set(passed.map(e => e.n));
         const lastEp = meta.last?.episode;
-        const nextEpisode = lastEp && !passedSet.has(lastEp) ? lastEp : (A1_EPISODES.find(e => hasFullPractice(e.n) && !passedSet.has(e.n))?.n ?? 1);
+        const lastTest = lastEp ? all[lastEp]?.blocks?.test : undefined;
+        const lastPassed = Boolean(lastTest && lastTest.total > 0 && lastTest.score / lastTest.total >= 0.8);
+        const nextUnpassed = PUBLISHED_EPISODES.find(e => !passedSet.has(e.n))?.n ?? null;
+        const nextEpisode = lastEp && !lastPassed ? lastEp : nextUnpassed;
         setVideoCourse({ passed: passed.length, nextEpisode, started: passed.length > 0 || meta.activeDays.length > 0 || Object.keys(all).length > 0 });
       } catch { setVideoCourse(null); }
     }
@@ -97,7 +100,7 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
       {showVideoCourse && <article className="home-section-card" data-area="video-course" aria-labelledby="home-video-course-title">
         <div className="home-section-art"><img src="/illustrations/home-video-course.webp" alt="Editorial illustration for the A1 German animated video course" width="480" height="640" loading="lazy" decoding="async" /></div>
         <div className="home-section-copy"><span className="home-section-label"><PlayCircle aria-hidden="true" /> Animated lessons · A1</span><h3 id="home-video-course-title">A1 Video Course</h3><p>Watch short cartoon lessons in Frau Weber&apos;s class, then lock in words and grammar with exercises and worksheet PDFs.</p></div>
-        <div className="home-section-progress"><div className="home-section-stat"><strong>{videoCourse ? number(videoCourse.passed) : '0'}</strong><span>of {number(A1_EPISODES.length)} episodes passed</span></div><Meter value={videoCourse?.passed ?? 0} total={A1_EPISODES.length} label={`A1 Video Course: ${videoCourse?.passed ?? 0} of ${A1_EPISODES.length} episodes passed`} /><div className="home-section-footer"><span>{PUBLISHED_EPISODES.length} full lessons + PDFs ready.</span><Link href={videoCourse?.started ? episodePath(videoCourse.nextEpisode) : '/video-course'}>{videoCourse?.started ? `Continue Episode ${videoCourse.nextEpisode}` : 'Open A1 course'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
+        <div className="home-section-progress"><div className="home-section-stat"><strong>{videoCourse ? number(videoCourse.passed) : '0'}</strong><span>of {number(PUBLISHED_EPISODES.length)} released lessons passed</span></div><Meter value={videoCourse?.passed ?? 0} total={PUBLISHED_EPISODES.length} label={`A1 Video Course: ${videoCourse?.passed ?? 0} of ${PUBLISHED_EPISODES.length} released lessons passed`} /><div className="home-section-footer"><span>{PUBLISHED_EPISODES.length} full lessons + PDFs · {VIDEO_READY_EPISODES.length} {VIDEO_READY_EPISODES.length === 1 ? 'video' : 'videos'} live.</span><Link href={videoCourse?.started && videoCourse.nextEpisode ? episodePath(videoCourse.nextEpisode) : '/video-course'}>{videoCourse?.started ? (videoCourse.nextEpisode ? `Continue Episode ${videoCourse.nextEpisode}` : 'All caught up · Review') : 'Open A1 course'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
       </article>}
       <article className="home-section-card" data-area="vocabulary" aria-labelledby="home-vocabulary-title">
         <div className="home-section-art"><img src="/illustrations/home-vocabulary-v2.webp" alt="Editorial illustration of color-coded flashcards and pocket notebook for German vocabulary" width="480" height="640" loading="lazy" decoding="async" /></div>

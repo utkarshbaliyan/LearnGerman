@@ -65,7 +65,6 @@ export default function EpisodeZeroPage() {
     duration: 'PT11M',
     thumbnailUrl: [absoluteUrl('/video-course/thumbs/e00.webp')],
     embedUrl: `https://www.youtube-nocookie.com/embed/${e00YoutubeId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${e00YoutubeId}`,
     inLanguage: 'de',
     isAccessibleForFree: true,
     publisher: { '@id': organization['@id'] },

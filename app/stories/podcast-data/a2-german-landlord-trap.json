@@ -620,19 +620,19 @@
       "question": "What is the legal maximum Kaution (deposit) in Germany?",
       "options": [
         "3× Warmmiete",
-        "3× Kaltmiete",
-        "6× Kaltmiete"
+        "6× Kaltmiete",
+        "3× Kaltmiete"
       ],
-      "answerIndex": 1
+      "answerIndex": 2
     },
     {
       "question": "Which costs are usually NOT included in German Warmmiete?",
       "options": [
-        "Water and trash",
         "Electricity (Strom) and Internet",
+        "Water and trash",
         "Building heating"
       ],
-      "answerIndex": 1
+      "answerIndex": 0
     },
     {
       "question": "Fill the Dative blank: 'Ich spreche mit ___ Vermieter (der).'",
