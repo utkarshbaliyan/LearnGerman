@@ -19,7 +19,10 @@ Hard Gate (--promote <ready_dir>):
 """
 
 import argparse
+import datetime
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -29,9 +32,23 @@ import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 TEXT_EXTS = {".txt", ".md"}
+CURRENT_GATE_VERSION = "2.2"
+MIN_SHIP_SCORE = 85
+VERTICAL_MAX_S = 54.0
+VERTICAL_TYPES = {"yt-short", "ig-reel-tier1", "ig-reel-tier2", "fb-reel"}
+SKIP_AUDIO_BLOCKER = "Audio analysis skipped (--skip-audio): diagnostic run ineligible for SHIP/promotion"
+VERIFICATION_CHECKS = ("audio_verified", "fluency_verified", "pitch_verified", "loudness_verified", "visual_verified")
 
 BANNED_IG_PHRASES = [
     r"watch on youtube",
@@ -111,7 +128,7 @@ def run_fluency(media: Path) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     if not isinstance(res, dict):
         return None, "fluency.py returned non-object JSON"
     bad = [k for k in FLUENCY_REQUIRED_KEYS
-           if isinstance(res.get(k), bool) or not isinstance(res.get(k), (int, float)) or res[k] != res[k]]
+           if not finite_number(res.get(k))]
     if bad:
         return None, f"fluency.py JSON missing/invalid keys: {', '.join(bad)} (outdated analyzer?)"
     if not isinstance(res.get("defect_timestamps"), list):
@@ -189,6 +206,8 @@ def detect_asset_type(path: Path, width: Optional[int], height: Optional[int], d
     if ext in VIDEO_EXTS:
         is_vertical = bool(width and height and height > width)
         if is_vertical:
+            if "_fb" in name or "fb_reel" in name or "fb-reel" in name:
+                return "fb-reel"
             if "_ig" in name or "trial" in name:
                 if any(k in name for k in ["literal", "pov", "brezel", "roast", "trial"]):
                     return "ig-reel-tier1"
@@ -213,7 +232,7 @@ def analyze_audio(path: Path, audio_duration: float = 0.0) -> Dict[str, Any]:
         "-f", "null", "-"
     ])
     m = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", err)
-    if m:
+    if rc == 0 and m:
         try:
             ln = json.loads(m.group(0))
             metrics["lufs"] = float(ln["input_i"]) if ln.get("input_i") not in (None, "-inf") else None
@@ -222,7 +241,7 @@ def analyze_audio(path: Path, audio_duration: float = 0.0) -> Dict[str, Any]:
         except (ValueError, KeyError, json.JSONDecodeError):
             pass
 
-    _, _, err2 = run_cmd([
+    silence_rc, _, err2 = run_cmd([
         "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
         "-af", "silencedetect=noise=-35dB:d=0.4",
         "-f", "null", "-"
@@ -241,7 +260,7 @@ def analyze_audio(path: Path, audio_duration: float = 0.0) -> Dict[str, Any]:
 
     # Voice pitch (median F0, first PITCH_SCAN_S seconds) + full-track speech integrity scan.
     # Fail closed: any missing/failed analyzer is recorded in analyzer_errors and becomes a P0.
-    errors: List[str] = []
+    errors = ["silencedetect failed"] if silence_rc else []
     f0, pitch_status, pitch_err = run_pitch(path)
     if pitch_err:
         errors.append(f"pitch.py: {pitch_err}")
@@ -352,47 +371,48 @@ def extract_audio_spotchecks(path: Path, duration: float, frames_dir: Path,
 def analyze_visual_dynamics(path: Path, asset_type: str, duration: float) -> Dict[str, Any]:
     """Measure (1) vertical letterbox bars, (2) 0.2s->2.5s hook visual motion (SSIM), (3) scene-change rhythm."""
     vis: Dict[str, Any] = {}
-    is_vertical = asset_type in {"yt-short", "ig-reel-tier1", "ig-reel-tier2"}
+    is_vertical = asset_type in VERTICAL_TYPES
 
     # 1. Hook visual motion: SSIM between 0.2s and 2.5s frames (SSIM > 0.985 => frozen static title card!)
     if duration >= 2.6:
         with tempfile.TemporaryDirectory() as td:
             f0 = os.path.join(td, "f0.png")
             f1 = os.path.join(td, "f1.png")
-            run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", "0.20", "-i", str(path), "-frames:v", "1", f0])
-            run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", "2.50", "-i", str(path), "-frames:v", "1", f1])
-            if os.path.exists(f0) and os.path.exists(f1):
-                _, _, err_s = run_cmd(["ffmpeg", "-hide_banner", "-i", f0, "-i", f1, "-lavfi", "ssim", "-f", "null", "-"])
+            rc0, _, _ = run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", "0.20", "-i", str(path), "-frames:v", "1", f0])
+            rc1, _, _ = run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", "2.50", "-i", str(path), "-frames:v", "1", f1])
+            if rc0 == rc1 == 0 and os.path.exists(f0) and os.path.exists(f1):
+                rc, _, err_s = run_cmd(["ffmpeg", "-hide_banner", "-i", f0, "-i", f1, "-lavfi", "ssim", "-f", "null", "-"])
                 ms = re.search(r"All:([0-9.]+)", err_s)
-                if ms:
+                if rc == 0 and ms:
                     vis["hook_ssim"] = round(float(ms.group(1)), 4)
 
     # 2. Vertical letterbox bar detector (checks bottom 16% strip at 50% duration for uniform dead bar!)
     if is_vertical:
         ts_mid = max(0.5, duration * 0.5)
-        out_c, err_c = run_cmd([
+        rc, out_c, err_c = run_cmd([
             "ffmpeg", "-hide_banner", "-ss", f"{ts_mid:.2f}", "-t", "0.5", "-i", str(path),
             "-vf", "crop=iw:ih*0.16:0:ih*0.84,signalstats,metadata=print:file=-",
             "-frames:v", "1", "-f", "null", "-"
-        ])[1:]
+        ])
         meta_c = out_c + "\n" + err_c
         # Near-zero YMAX-YMIN spread (<4) in the bottom 16% = true solid letterbox bar!
         ymin = re.search(r"lavfi\.signalstats\.YMIN=(\d+)", meta_c)
         ymax = re.search(r"lavfi\.signalstats\.YMAX=(\d+)", meta_c)
-        if ymin and ymax:
+        if rc == 0 and ymin and ymax:
             spread = int(ymax.group(1)) - int(ymin.group(1))
             vis["bottom_bar_spread"] = spread
             vis["letterboxed"] = spread < 4
 
     # 3. Scene-change / camera pacing rate (sample first 120s for speed)
     sample_dur = min(duration, 120.0)
-    _, _, err_sc = run_cmd([
+    rc, _, err_sc = run_cmd([
         "ffmpeg", "-hide_banner", "-t", f"{sample_dur:.1f}", "-i", str(path),
         "-vf", "fps=2,scdet=t=8", "-f", "null", "-"
     ])
     cuts = re.findall(r"lavfi\.scd\.score:\s*([0-9.]+)", err_sc)
-    vis["cuts_sampled"] = len(cuts)
-    vis["cuts_per_min"] = round(len(cuts) / max(0.1, sample_dur / 60.0), 1)
+    if rc == 0:
+        vis["cuts_sampled"] = len(cuts)
+        vis["cuts_per_min"] = round(len(cuts) / max(0.1, sample_dur / 60.0), 1)
     return vis
 
 
@@ -404,8 +424,8 @@ def extract_frames(path: Path, asset_type: str, duration: float, frames_dir: Pat
         if safe_zone_overlay and asset_type == "thumbnail":
             out = frames_dir / f"{stem}_safezone.png"
             vf = "scale=1280:720,drawbox=x=1040:y=610:w=240:h=110:color=red@0.45:t=fill"
-            run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vf", vf, str(out)])
-            if out.exists():
+            rc, _, _ = run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vf", vf, str(out)])
+            if rc == 0 and out.is_file():
                 saved.append(str(out))
         return saved
 
@@ -415,11 +435,12 @@ def extract_frames(path: Path, asset_type: str, duration: float, frames_dir: Pat
         ("02_mid_50pct", max(0.0, duration * 0.5)),
         ("03_end_92pct", max(0.0, duration * 0.92)),
     ]
-    is_vertical = asset_type in {"yt-short", "ig-reel-tier1", "ig-reel-tier2"}
+    is_vertical = asset_type in VERTICAL_TYPES
     for label, ts in timestamps:
         raw_out = frames_dir / f"{stem}_{label}.png"
-        run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.2f}", "-i", str(path), "-frames:v", "1", str(raw_out)])
-        if raw_out.exists():
+        rc, _, _ = run_cmd(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.2f}", "-i", str(path),
+                            "-frames:v", "1", str(raw_out)])
+        if rc == 0 and raw_out.is_file():
             saved.append(str(raw_out))
             if safe_zone_overlay and is_vertical:
                 sz_out = frames_dir / f"{stem}_{label}_safezone.png"
@@ -429,15 +450,122 @@ def extract_frames(path: Path, asset_type: str, duration: float, frames_dir: Pat
                     "drawbox=x=0:y=1480:w=1080:h=440:color=red@0.35:t=fill,"
                     "drawbox=x=930:y=0:w=150:h=1920:color=red@0.35:t=fill"
                 )
-                run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(raw_out), "-vf", vf, str(sz_out)])
-                if sz_out.exists():
+                rc, _, _ = run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(raw_out), "-vf", vf, str(sz_out)])
+                if rc == 0 and sz_out.is_file():
                     saved.append(str(sz_out))
     return saved
 
 
+def finite_number(value: Any) -> bool:
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def bound_sidecar(path: Path, kind: str) -> Any:
+    stem = path.stem.lower()
+    episode = re.search(r"(?:^|_)([abc][12][_-][ep]\d+|[em]\d+)(?=_|$)", stem)
+    identities = {stem, stem.removeprefix("leselaut_")}
+    episode_ids = set()
+    if episode:
+        ep_id = episode[1]
+        episode_ids.update((ep_id, ep_id.replace("_", "-"), ep_id.replace("-", "_")))
+        if re.fullmatch(r"[abc][12][_-]e\d+", ep_id):
+            episode_ids.add(ep_id[3:])
+        identities.update(episode_ids)
+    matches = [p for p in path.parent.glob(f"*_{kind}.json")
+               if p.stem.lower().removesuffix(f"_{kind}").removeprefix("leselaut_") in identities]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one matching *_{kind}.json for {path.name}, found {len(matches)}")
+    data = json.loads(matches[0].read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        if "asset_name" in data and data["asset_name"] != path.name:
+            raise ValueError(f"{matches[0].name} asset_name does not match {path.name}")
+        if "episode_id" in data and (
+            not isinstance(data["episode_id"], str)
+            or data["episode_id"].lower() not in episode_ids | identities
+        ):
+            raise ValueError(f"{matches[0].name} episode_id does not match {path.name}")
+    return data
+
+
+def verify_chapters(path: Path, duration: float) -> None:
+    data = bound_sidecar(path, "chapters")
+    chapters = data.get("chapters") if isinstance(data, dict) else data
+    if not isinstance(chapters, list) or not chapters:
+        raise ValueError("Expected a non-empty chapter list")
+    previous = -1
+    for chapter in chapters:
+        if isinstance(chapter, dict):
+            title = chapter.get("title")
+            times = [chapter[key] for key in ("seconds", "start", "time_s") if key in chapter]
+            if len(times) != 1:
+                raise ValueError("Each chapter must have one timestamp")
+            timestamp = times[0]
+        elif isinstance(chapter, list) and len(chapter) == 2:
+            timestamp, title = chapter
+        else:
+            raise ValueError("Invalid chapter entry")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Chapter title is empty or missing")
+        if not finite_number(timestamp) or not (0 <= timestamp <= duration and timestamp > previous):
+            raise ValueError("Chapter timestamps must be finite, in range, and strictly increasing")
+        previous = timestamp
+
+
+def verify_language_share(path: Path, allow_experimental: bool) -> None:
+    report = bound_sidecar(path, "language_share")
+    if not isinstance(report, dict):
+        raise ValueError("Expected a language-share object")
+    if report.get("asset_name") != path.name:
+        raise ValueError(f"Language-share report missing or mismatched asset_name for {path.name}")
+    ep_match = re.search(r"([abc][12][_-]p\d+)", path.stem, re.IGNORECASE)
+    if ep_match:
+        ep_val = report.get("episode_id")
+        if not isinstance(ep_val, str) or ep_val.lower().replace("_", "-") != ep_match.group(1).lower().replace("_", "-"):
+            raise ValueError(f"Language-share report missing or mismatched episode_id for {path.name}")
+    whole = report.get("german_share_pct")
+    first_pass = report.get("first_pass", {})
+    if not isinstance(first_pass, dict):
+        raise ValueError("Invalid first-pass language measurements")
+    first = report.get("first_pass_german_pct", first_pass.get("german_share_pct"))
+    if "german_share_pct" in first_pass and "first_pass_german_pct" in report:
+        if first_pass["german_share_pct"] != report["first_pass_german_pct"]:
+            raise ValueError("Contradictory first_pass_german_pct measurements")
+    shares = [whole, first]
+    if "german_share_pct" in first_pass:
+        shares.append(first_pass["german_share_pct"])
+    if any(not finite_number(share) or not 0 <= share <= 100 for share in shares):
+        raise ValueError("Expected measured German percentages for the whole episode and first pass")
+
+    mode = report.get("mode")
+    if mode == "90_10":
+        if not allow_experimental:
+            raise ValueError("90_10 requires --allow-experimental-90-10")
+        target = report.get("target_german_pct", 90)
+        if (not finite_number(target) or not 90 <= target <= whole
+                or report.get("passes_90_10_gate") is not True):
+            raise ValueError("Experimental 90_10 language gate failed")
+        return
+    if mode != "german_only":
+        raise ValueError("Expected german_only mode")
+
+    other_speech = [report.get(key, 0) for key in
+                    ("english_speech_s", "other_speech_s", "first_pass_english_speech_s", "first_pass_other_speech_s")]
+    other_speech.extend(first_pass.get(key, 0) for key in ("english_speech_s", "other_speech_s"))
+    flagged = report.get("flagged_lines", [])
+    if (any(share != 100 for share in shares)
+            or any(not finite_number(seconds) or seconds != 0 for seconds in other_speech)
+            or not isinstance(flagged, list)
+            or any(line in ("english_spoken_line", "possible_english_in_de") or
+                   (isinstance(line, dict) and (line.get("reason") in ("english_spoken_line", "possible_english_in_de")
+                                                or line.get("lang") == "en")) for line in flagged)
+            or report.get("passes_pod01_gate") is not True):
+        raise ValueError("German-only language gate failed")
+
+
 def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Path],
                 safe_zone_overlay: bool, skip_audio: bool, min_score: int,
-                dry_voice: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                dry_voice: Optional[Dict[str, Any]] = None,
+                allow_experimental_90_10: bool = False) -> Dict[str, Any]:
     probe = ffprobe_json(path)
     p0: List[str] = []
     p1: List[str] = []
@@ -450,6 +578,8 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
     astream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), None)
     fmt = probe.get("format", {})
     duration = float(fmt.get("duration", 0.0) or 0.0)
+    if not math.isfinite(duration) or duration <= 0:
+        raise ValueError("Invalid video duration")
     bitrate_kbps = round(float(fmt.get("bit_rate", 0.0) or 0.0) / 1000.0, 0)
 
     if not vstream:
@@ -467,7 +597,7 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         fps = 0.0
 
     asset_type = forced_type or detect_asset_type(path, width, height, duration)
-    is_vertical = asset_type in {"yt-short", "ig-reel-tier1", "ig-reel-tier2"}
+    is_vertical = asset_type in VERTICAL_TYPES
 
     # --- Pillar 1: Video Quality & Framing (15 pts) ---
     s_video = 15
@@ -480,7 +610,11 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         p0.append(f"Pixel format '{pix_fmt}' (must be yuv420p for mobile compatibility)")
         fixes.append("Pass -pix_fmt yuv420p to ffmpeg")
         s_video -= 5
-    if fps < 23.9:
+    if not math.isfinite(fps) or fps <= 0.0:
+        p0.append("Unreadable FPS (0.0); ffprobe r_frame_rate invalid")
+        fixes.append("Inspect video stream metadata with ffprobe and re-render")
+        s_video -= 10
+    elif fps < 23.9:
         p0.append(f"Low FPS {fps} (must be >= 24)")
         s_video -= 5
     if bitrate_kbps < 400:
@@ -488,6 +622,10 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         s_video -= 2
 
     vis = analyze_visual_dynamics(path, asset_type, duration)
+    visual_verified = ("cuts_per_min" in vis and (duration < 2.6 or "hook_ssim" in vis)
+                       and (not is_vertical or "letterboxed" in vis))
+    if not visual_verified:
+        p0.append("Could not verify visual dynamics")
     if vis.get("letterboxed"):
         p0.append(f"Dead vertical letterbox bar detected (bottom 16% spread={vis.get('bottom_bar_spread')})")
         fixes.append("Re-render using full-bleed 9:16 shorts.py (scale=1.78, zero navy bars)")
@@ -566,9 +704,9 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
             p1.extend(v_p1)
             fixes.extend(v_fix)
             s_voice -= v_ded
-    elif astream and skip_audio:
-        p1.append("Audio analysis skipped (--skip-audio): speech integrity NOT verified")
-    if dry_voice is not None:
+    if skip_audio:
+        p0.append(SKIP_AUDIO_BLOCKER)
+    if dry_voice is not None and not skip_audio:
         if dry_voice.get("error"):
             p0.append(f"[dry voice stem] {ANALYZER_FAIL_MSG} ({dry_voice['error']})")
             fixes.append("Fix the --dry-voice path/format or restore fluency.py, then re-run the gate")
@@ -583,6 +721,11 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
 
     # --- Pillar 5: Music, Stereo Mix & Audio Engineering (15 pts) ---
     s_audio = 15
+    loudness_verified = not skip_audio and all(
+        finite_number(audio_metrics.get(key)) for key in ("lufs", "true_peak_db")
+    )
+    if not skip_audio and not loudness_verified:
+        p0.append("Loudness analysis failed to measure finite LUFS and true peak")
     if astream:
         sr = audio_metrics.get("sample_rate", 0)
         ch = audio_metrics.get("channels", 0)
@@ -641,25 +784,23 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
             fixes.append("Trim static vocab walls; move extra drills to leselaut.com")
             s_len -= 4
     elif asset_type == "podcast":
-        if duration < 600 or duration > 1200:
-            p1.append(f"Podcast duration {duration/60:.1f}m outside 10–20m sweet spot")
+        if duration < 510 or duration > 1200:
+            p1.append(f"Podcast duration {duration/60:.1f}m outside 8.5–20m sweet spot")
             s_len -= 3
-    elif asset_type == "yt-short":
-        if duration > 55:
-            p0.append(f"YouTube Short bloated ({duration:.1f}s > 55s)")
-            fixes.append("Cut to punchy 12–28s hook-first clip")
+    elif asset_type in VERTICAL_TYPES:
+        if duration > VERTICAL_MAX_S:
+            p0.append(f"Vertical video exceeds {VERTICAL_MAX_S:g}s hard cap ({duration:.2f}s)")
+            fixes.append("Tighten beats to stay within 22–54s (Plan v3 / shorts_v3 contract)")
             s_len -= 7
-        elif duration > 35:
-            p1.append(f"YouTube Short slightly long ({duration:.1f}s — sweet spot is 10–30s)")
+        elif duration < 12:
+            p1.append(f"Vertical duration {duration:.1f}s outside 15–54s Plan v3 sweet spot")
             s_len -= 3
-    elif asset_type in {"ig-reel-tier1", "ig-reel-tier2"}:
-        if duration > 35:
-            p1.append(f"IG Reel long ({duration:.1f}s — sweet spot is 10–25s)")
-            s_len -= 4
     s_len = max(0, s_len)
 
     # --- Pillar 7: Packaging & Metadata (10 pts) ---
     s_pack = 10
+    chapters_verified = False if asset_type in {"course", "podcast"} else None
+    language_share_verified = False if asset_type == "podcast" else None
     if not is_vertical and asset_type in {"course", "podcast"}:
         # Check if a companion thumbnail exists in the same directory
         thumbs = [p for p in path.parent.iterdir() if p.is_file() and "thumb" in p.name.lower() and p.suffix.lower() in IMAGE_EXTS]
@@ -667,6 +808,20 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
             p1.append("No companion thumbnail found in bundle folder")
             fixes.append("Generate high-CTR v2 thumbnail via thumbs.py")
             s_pack -= 3
+        try:
+            verify_chapters(path, duration)
+            chapters_verified = True
+        except (OSError, ValueError) as exc:
+            p0.append(f"Chapters: {exc}")
+            fixes.append("Regenerate chapters from final approved render timeline")
+            s_pack -= 5
+        if asset_type == "podcast":
+            try:
+                verify_language_share(path, allow_experimental_90_10)
+                language_share_verified = True
+            except (OSError, ValueError) as exc:
+                p0.append(f"POD-01: {exc}")
+                s_pack -= 5
     if "tag" in path.name.lower() and "60" in path.name.lower():
         p0.append("Stale Tag/60 naming detected")
         s_pack -= 5
@@ -676,13 +831,6 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
     s_viral = 5 if (not p0 and s_hook >= 13 and s_video >= 13 and s_voice >= 13) else (3 if not p0 else 0)
 
     total_score = s_video + s_hook + s_pacing + s_voice + s_audio + s_len + s_pack + s_viral
-    if p0 or total_score < 70:
-        status = "HOLD"
-    elif total_score < min_score:
-        status = "POLISH"
-    else:
-        status = "SHIP"
-
     extracted = extract_frames(path, asset_type, duration, frames_dir, safe_zone_overlay) if frames_dir else []
     audio_clips: List[str] = []
     if frames_dir and astream:
@@ -694,6 +842,26 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         elif dry_ts and dry_voice:
             worst = (Path(dry_voice["path"]), float(dry_ts[0].get("seconds", 0.0)), str(dry_ts[0].get("type", "defect")))
         audio_clips = extract_audio_spotchecks(path, duration, frames_dir, worst)
+    if frames_dir and len(extracted) != (8 if is_vertical and safe_zone_overlay else 4):
+        p0.append("Could not export all review frames")
+    if frames_dir and astream and len(audio_clips) != 1 + (duration > 2 * SPOT_CHECK_S) + (worst is not None):
+        p0.append("Could not export all listening clips")
+
+    fluency_verified = (not skip_audio and "fluency_scanned_s" in audio_metrics
+                        and (dry_voice is None or not dry_voice.get("error")))
+    pitch_verified = (not skip_audio and audio_metrics.get("pitch_status") == "OK"
+                      and finite_number(audio_metrics.get("median_f0_hz")))
+    if not skip_audio and not pitch_verified:
+        p0.append("Could not verify voice pitch")
+    if not skip_audio and not fluency_verified:
+        p0.append("Could not verify full-track speech fluency")
+    if p0 or total_score < 70:
+        status = "HOLD"
+    elif total_score < min_score:
+        status = "POLISH"
+    else:
+        status = "SHIP"
+
     result = {
         "file": str(path),
         "name": path.name,
@@ -712,7 +880,18 @@ def audit_video(path: Path, forced_type: Optional[str], frames_dir: Optional[Pat
         },
         "resolution": f"{width}x{height}",
         "fps": fps,
-        "duration_s": round(duration, 1),
+        "duration_s": round(duration, 2),
+        "checks": {
+            "skip_audio": skip_audio,
+            "audio_verified": fluency_verified and pitch_verified and loudness_verified
+                              and not bool(audio_metrics.get("analyzer_errors")),
+            "fluency_verified": fluency_verified,
+            "pitch_verified": pitch_verified,
+            "loudness_verified": loudness_verified,
+            "visual_verified": visual_verified,
+            "chapters_verified": chapters_verified,
+            "language_share_verified": language_share_verified,
+        },
         "audio": audio_metrics,
         "visual": vis,
         "p0": p0,
@@ -798,20 +977,77 @@ def collect_files(target: Path) -> List[Path]:
     return files
 
 
+def promote_package(dest: Path, sources: Dict[str, Tuple[Path, str]],
+                    report_name: str, report: str) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".qa-stage-", dir=dest) as stage:
+        staging = Path(stage)
+        for name, (source, digest) in sources.items():
+            copied = staging / name
+            shutil.copy2(source, copied)
+            if sha256_file(copied) != digest:
+                raise ValueError(f"Staged digest mismatch for {name}")
+        (staging / report_name).write_text(report, encoding="utf-8")
+
+        names = [*sources, report_name]
+        backups = Path(tempfile.mkdtemp(prefix=".backup-", dir=staging))
+        for name in names:
+            final = dest / name
+            if final.is_symlink() or (final.exists() and not final.is_file()):
+                raise ValueError(f"Invalid existing promotion destination: {final}")
+            if final.exists():
+                os.link(final, backups / name)
+        replaced = []
+        try:
+            for name in names:
+                os.replace(staging / name, dest / name)
+                replaced.append(name)
+        except BaseException:
+            for name in reversed(replaced):
+                backup = backups / name
+                if backup.exists():
+                    os.replace(backup, dest / name)
+                else:
+                    (dest / name).unlink()
+            raise
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="LeseLaut 100-Point Pre-Publish QA & Hard Promotion Gate (v2.0)")
+    parser = argparse.ArgumentParser(description="LeseLaut 100-Point Pre-Publish QA & Hard Promotion Gate (v2.2)")
     parser.add_argument("--target", required=True, help="File or directory to audit")
     parser.add_argument("--type", dest="forced_type", default=None, help="Force asset type")
     parser.add_argument("--frames-dir", default=None, help="Directory to extract inspection frames")
     parser.add_argument("--safe-zone-overlay", action="store_true", help="Generate safe-zone overlay PNGs")
     parser.add_argument("--skip-audio", action="store_true", help="Skip LUFS/silence/F0 scan")
-    parser.add_argument("--min-score", type=int, default=85, help="Minimum score (0-100) to SHIP (default: 85)")
+    parser.add_argument("--min-score", type=int, default=MIN_SHIP_SCORE, help="Minimum score (85–100) to SHIP")
     parser.add_argument("--promote", default=None, help="Hard Gate: copy ONLY SHIP assets (>=min-score & 0 P0s) into this ready-to-post folder")
     parser.add_argument("--json-out", default=None, help="Write JSON report to this path")
     parser.add_argument("--dry-voice", default=None,
                         help="Also audit this pre-mix dry voice stem (wav/mp3/...) with the full-track fluency scan; "
                              "--target must then contain exactly one video")
+    parser.add_argument("--input-sha256", help="SHA-256 of the production input")
+    parser.add_argument("--report-name", default="QA_GATE_REPORT.json", help="Promoted report basename")
+    parser.add_argument("--companion-file", action="append", default=[], type=Path,
+                        help="Include a companion file in the promotion transaction (repeatable)")
+    parser.add_argument("--allow-experimental-90-10", action="store_true")
     args = parser.parse_args()
+    if not MIN_SHIP_SCORE <= args.min_score <= 100:
+        parser.error("--min-score must be between 85 and 100")
+    if args.skip_audio and args.promote:
+        parser.error("--skip-audio cannot be used with --promote")
+    if args.input_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", args.input_sha256):
+        parser.error("--input-sha256 must be a lowercase SHA-256 digest")
+    if args.companion_file and not args.promote:
+        parser.error("--companion-file requires --promote")
+
+    dest = Path(args.promote).resolve() if args.promote else None
+    report_name = args.report_name
+    if dest is not None:
+        if not report_name or report_name in {".", ".."} or Path(report_name).name != report_name:
+            parser.error("--report-name must be a filename")
+        for output in (args.json_out, args.frames_dir):
+            if output and Path(output).resolve().is_relative_to(dest):
+                parser.error("Diagnostic outputs must be outside the promotion directory")
 
     target = Path(args.target).resolve()
     if not target.exists():
@@ -820,9 +1056,23 @@ def main() -> None:
 
     frames_dir = Path(args.frames_dir) if args.frames_dir else None
     files = collect_files(target)
+    if not files:
+        print(f"ERROR: No auditable media/caption files found under: {target}", file=sys.stderr)
+        sys.exit(2)
+
+    companions = args.companion_file
+    if dest is not None:
+        names = [path.name for path in [*files, *companions]] + [report_name]
+        if len({name.casefold() for name in names}) != len(names):
+            parser.error("Duplicate destination basenames")
+        if any(not path.is_file() for path in companions):
+            parser.error("Every companion file must exist before promotion")
+    if args.json_out and any(Path(args.json_out).resolve() == path.resolve() for path in [*files, *companions]):
+        parser.error("--json-out must be separate from media and companion files")
+    companion_sources = {path.name: (path, sha256_file(path)) for path in companions}
 
     dry_voice: Optional[Dict[str, Any]] = None
-    if args.dry_voice:
+    if args.dry_voice and not args.skip_audio:
         dv_path = Path(args.dry_voice).resolve()
         videos = [f for f in files if f.suffix.lower() in VIDEO_EXTS]
         if len(videos) != 1:
@@ -834,16 +1084,57 @@ def main() -> None:
         dres, derr = run_fluency(dv_path)
         dry_voice = {"path": str(dv_path), "metrics": fluency_metrics(dres) if dres else None, "error": derr}
 
+    audited_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
     results = []
     for f in files:
         ext = f.suffix.lower()
-        if ext in VIDEO_EXTS:
-            results.append(audit_video(f, args.forced_type, frames_dir, args.safe_zone_overlay, args.skip_audio,
-                                       args.min_score, dry_voice))
-        elif ext in IMAGE_EXTS:
-            results.append(audit_image(f, args.forced_type, frames_dir, args.safe_zone_overlay))
-        elif ext in TEXT_EXTS:
-            results.append(audit_caption(f))
+        digest = sha256_file(f)
+        try:
+            if ext in VIDEO_EXTS:
+                res = audit_video(f, args.forced_type, frames_dir, args.safe_zone_overlay, args.skip_audio,
+                                  args.min_score, dry_voice, args.allow_experimental_90_10)
+            elif ext in IMAGE_EXTS:
+                res = audit_image(f, args.forced_type, frames_dir, args.safe_zone_overlay)
+            elif ext in TEXT_EXTS:
+                res = audit_caption(f)
+            else:
+                continue
+        except Exception as exc:
+            res = {
+                "file": str(f),
+                "name": f.name,
+                "type": args.forced_type or "unknown",
+                "status": "HOLD",
+                "score": 0,
+                "p0": [f"Audit exception: {exc}"],
+                "p1": [],
+                "fixes": ["Investigate analyzer error and re-run audit_content.py"],
+            }
+        if sha256_file(f) != digest:
+            res["p0"].append("Asset changed during audit")
+        video = ext in VIDEO_EXTS
+        if video and args.skip_audio and SKIP_AUDIO_BLOCKER not in res["p0"]:
+            res["p0"].append(SKIP_AUDIO_BLOCKER)
+        if res["p0"]:
+            res["status"] = "HOLD"
+        elif res["score"] < args.min_score and res["status"] == "SHIP":
+            res["status"] = "POLISH"
+        res.setdefault("checks", {
+            "skip_audio": video and args.skip_audio,
+            **dict.fromkeys(VERIFICATION_CHECKS, False),
+            "chapters_verified": False if res["type"] in {"course", "podcast"} else None,
+            "language_share_verified": False if res["type"] == "podcast" else None,
+        })
+        if not video and ext in IMAGE_EXTS:
+            res["checks"]["visual_verified"] = "resolution" in res and not res["p0"]
+        res["eligible_for_promotion"] = res["status"] == "SHIP" and not res["p0"]
+        res["sha256"] = digest
+        res["audited_at"] = audited_at
+        res["gate_version"] = CURRENT_GATE_VERSION
+        res["min_score_applied"] = args.min_score
+        if args.input_sha256 is not None:
+            res["input_sha256"] = args.input_sha256
+        results.append(res)
 
     print(f"\n=== LeseLaut 100-Point Pre-Publish Gate: {target.name} ({len(results)} assets | Threshold >= {args.min_score}) ===\n")
     print(f"{'STATUS':<7} {'SCORE':<7} {'TYPE':<14} {'RES/INFO':<11} {'DUR/SZ':<9} {'AUDIO / F0':<32} {'FILE'}")
@@ -881,28 +1172,29 @@ def main() -> None:
     ships = [r for r in results if r["status"] == "SHIP"]
     print(f"\nSummary: {len(ships)} SHIP | {len(polishes)} POLISH | {len(holds)} HOLD\n")
 
-    if args.promote:
-        dest = Path(args.promote).resolve()
-        dest.mkdir(parents=True, exist_ok=True)
-        promoted, blocked = [], []
-        for r in results:
-            if r["status"] == "SHIP":
-                shutil.copy2(r["file"], dest / Path(r["file"]).name)
-                promoted.append(r["name"])
-            else:
-                blocked.append(f"{r['name']} ({r['status']} {r['score']}/100)")
-        (dest / "QA_GATE_REPORT.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
-        print(f"=== HARD PROMOTION GATE -> {dest} ===")
-        print(f"  PROMOTED ({len(promoted)}): {', '.join(promoted) if promoted else 'None'}")
-        if blocked:
-            print(f"  BLOCKED  ({len(blocked)}): {', '.join(blocked)}")
-            print("  Gate failed: fix blocked assets before posting!")
-            sys.exit(2)
-
+    report = json.dumps(results, indent=2)
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps(results, indent=2), encoding="utf-8")
+        out_path = Path(args.json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(report, encoding="utf-8")
         print(f"JSON report written to: {args.json_out}")
-    elif holds:
+
+    if dest is not None:
+        blocked = [r["name"] for r in results
+                   if r["status"] != "SHIP" or r["eligible_for_promotion"] is not True or r["p0"]]
+        if blocked:
+            print(f"Promotion blocked: {', '.join(blocked)}")
+            sys.exit(2)
+        sources = {r["name"]: (Path(r["file"]), r["sha256"]) for r in results}
+        sources.update(companion_sources)
+        try:
+            promote_package(dest, sources, report_name, report)
+        except (OSError, ValueError) as exc:
+            print(f"Promotion failed: {exc}", file=sys.stderr)
+            sys.exit(2)
+        print(f"Promoted {len(sources)} files to {dest}")
+
+    if holds or polishes:
         sys.exit(2)
 
 

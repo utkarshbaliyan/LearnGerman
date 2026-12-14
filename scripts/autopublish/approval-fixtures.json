@@ -1,0 +1,632 @@
+{
+  "schema_version": "2.2",
+  "cases": [
+    {
+      "id": "valid_ship_v22",
+      "expected_valid": true,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Complete v2.2 SHIP record with score >= 85, zero P0s, verified audio, and matching name + SHA-256."
+    },
+    {
+      "id": "defect2_low_score_no_version",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "score": 40,
+        "p0": [],
+        "sha256": "__VALID_SHA__"
+      },
+      "reason": "Defect #2 exact reproduction: fabricated/low-score SHIP record (score 40) without gate_version or checks."
+    },
+    {
+      "id": "stale_gate_version_21",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.1",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Stale gate_version 2.1 must be rejected once v2.2 contract is enforced."
+    },
+    {
+      "id": "score_below_85",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 84,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Score below hard minimum floor of 85 must be rejected even if status claims SHIP."
+    },
+    {
+      "id": "score_nan_or_string",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": "95",
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "String/non-numeric score must be rejected strictly."
+    },
+    {
+      "id": "score_boolean_true",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": true,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Boolean score true (which is an int subclass in Python) must be rejected."
+    },
+    {
+      "id": "missing_p0_field",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Missing p0 array must not default to empty."
+    },
+    {
+      "id": "numeric_p0_zero",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": 0,
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Numeric p0=0 is invalid; p0 must strictly be an empty list."
+    },
+    {
+      "id": "nonempty_p0",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [
+          "Clipping"
+        ],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Any P0 blocker must fail approval even if status claims SHIP."
+    },
+    {
+      "id": "skipped_audio_diagnostic",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": false,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": true,
+          "audio_verified": false,
+          "fluency_verified": false,
+          "pitch_verified": false,
+          "loudness_verified": false,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Diagnostic --skip-audio runs (audio_verified=false, eligible_for_promotion=false) must never pass."
+    },
+    {
+      "id": "missing_checks",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__"
+      },
+      "reason": "Omitted checks object must be rejected."
+    },
+    {
+      "id": "wrong_filename_matching_sha",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "other.mp4",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Record name must match exact file basename; matching SHA alone is insufficient."
+    },
+    {
+      "id": "stale_sha_mismatch",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Stale or mismatched SHA-256 must fail."
+    },
+    {
+      "id": "duplicate_records",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": [
+        {
+          "name": "__VALID_NAME__",
+          "type": "yt-short",
+          "status": "SHIP",
+          "gate_version": "2.2",
+          "score": 92,
+          "p0": [],
+          "eligible_for_promotion": true,
+          "audited_at": "2026-12-14T12:00:00Z",
+          "sha256": "__VALID_SHA__",
+          "checks": {
+            "skip_audio": false,
+            "audio_verified": true,
+            "fluency_verified": true,
+            "pitch_verified": true,
+            "loudness_verified": true,
+            "visual_verified": true,
+            "chapters_verified": null,
+            "language_share_verified": null
+          }
+        },
+        {
+          "name": "__VALID_NAME__",
+          "type": "yt-short",
+          "status": "SHIP",
+          "gate_version": "2.2",
+          "score": 92,
+          "p0": [],
+          "eligible_for_promotion": true,
+          "audited_at": "2026-12-14T12:00:00Z",
+          "sha256": "__VALID_SHA__",
+          "checks": {
+            "skip_audio": false,
+            "audio_verified": true,
+            "fluency_verified": true,
+            "pitch_verified": true,
+            "loudness_verified": true,
+            "visual_verified": true,
+            "chapters_verified": null,
+            "language_share_verified": null
+          }
+        }
+      ],
+      "reason": "Duplicate approval records for the same file are ambiguous and must be rejected."
+    },
+    {
+      "id": "contradictory_records",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": [
+        {
+          "name": "__VALID_NAME__",
+          "type": "yt-short",
+          "status": "SHIP",
+          "gate_version": "2.2",
+          "score": 92,
+          "p0": [],
+          "eligible_for_promotion": true,
+          "audited_at": "2026-12-14T12:00:00Z",
+          "sha256": "__VALID_SHA__",
+          "checks": {
+            "skip_audio": false,
+            "audio_verified": true,
+            "fluency_verified": true,
+            "pitch_verified": true,
+            "loudness_verified": true,
+            "visual_verified": true,
+            "chapters_verified": null,
+            "language_share_verified": null
+          }
+        },
+        {
+          "name": "__VALID_NAME__",
+          "type": "yt-short",
+          "status": "HOLD",
+          "gate_version": "2.2",
+          "score": 45,
+          "p0": [
+            "Audio dropout"
+          ],
+          "eligible_for_promotion": false,
+          "audited_at": "2026-12-14T12:05:00Z",
+          "sha256": "__VALID_SHA__",
+          "checks": {
+            "skip_audio": false,
+            "audio_verified": true,
+            "fluency_verified": true,
+            "pitch_verified": true,
+            "loudness_verified": true,
+            "visual_verified": true,
+            "chapters_verified": null,
+            "language_share_verified": null
+          }
+        }
+      ],
+      "reason": "Contradictory SHIP + HOLD records for the same file must be rejected."
+    },
+    {
+      "id": "missing_audited_at",
+      "expected_valid": false,
+      "asset_type": "yt-short",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "yt-short",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": null,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Missing audited_at timestamp must be rejected."
+    },
+    {
+      "id": "podcast_missing_lang_check",
+      "expected_valid": false,
+      "asset_type": "podcast",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "podcast",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": true,
+          "language_share_verified": false
+        }
+      },
+      "reason": "Podcast approval requires checks.language_share_verified=true (POD-01)."
+    },
+    {
+      "id": "course_missing_chapters_check",
+      "expected_valid": false,
+      "asset_type": "course",
+      "record": {
+        "name": "__VALID_NAME__",
+        "type": "course",
+        "status": "SHIP",
+        "gate_version": "2.2",
+        "score": 92,
+        "p0": [],
+        "eligible_for_promotion": true,
+        "audited_at": "2026-12-14T12:00:00Z",
+        "sha256": "__VALID_SHA__",
+        "checks": {
+          "skip_audio": false,
+          "audio_verified": true,
+          "fluency_verified": true,
+          "pitch_verified": true,
+          "loudness_verified": true,
+          "visual_verified": true,
+          "chapters_verified": false,
+          "language_share_verified": null
+        }
+      },
+      "reason": "Course approval requires checks.chapters_verified=true."
+    }
+  ],
+  "human_approval_cases": [
+    {
+      "id": "valid_human_signoff",
+      "expected_valid": true,
+      "approval": {
+        "name": "__VALID_NAME__",
+        "sha256": "__VALID_SHA__",
+        "listening": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:10:00Z"
+        },
+        "visual": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:12:00Z"
+        },
+        "editorial": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:15:00Z"
+        }
+      },
+      "reason": "All three human sign-off channels (listening, visual, editorial) approved by named human reviewer with valid timestamps and SHA-256."
+    },
+    {
+      "id": "missing_editorial_approval",
+      "expected_valid": false,
+      "approval": {
+        "name": "__VALID_NAME__",
+        "sha256": "__VALID_SHA__",
+        "listening": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:10:00Z"
+        },
+        "visual": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:12:00Z"
+        }
+      },
+      "reason": "Missing editorial sign-off channel must be rejected."
+    },
+    {
+      "id": "synthetic_reviewer_rejected",
+      "expected_valid": false,
+      "approval": {
+        "name": "__VALID_NAME__",
+        "sha256": "__VALID_SHA__",
+        "listening": {
+          "approved": true,
+          "reviewer": "audit_content.py",
+          "reviewed_at": "2026-12-14T12:10:00Z"
+        },
+        "visual": {
+          "approved": true,
+          "reviewer": "gemini",
+          "reviewed_at": "2026-12-14T12:12:00Z"
+        },
+        "editorial": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:15:00Z"
+        }
+      },
+      "reason": "Synthetic or automated reviewers ('audit_content.py', 'gemini') must never satisfy human review approval."
+    },
+    {
+      "id": "human_approval_sha_mismatch",
+      "expected_valid": false,
+      "approval": {
+        "name": "__VALID_NAME__",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "listening": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:10:00Z"
+        },
+        "visual": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:12:00Z"
+        },
+        "editorial": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:15:00Z"
+        }
+      },
+      "reason": "Human sign-off bound to a stale or mismatched SHA-256 must be rejected."
+    },
+    {
+      "id": "missing_reviewed_at",
+      "expected_valid": false,
+      "approval": {
+        "name": "__VALID_NAME__",
+        "sha256": "__VALID_SHA__",
+        "listening": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:10:00Z"
+        },
+        "visual": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan",
+          "reviewed_at": "2026-12-14T12:12:00Z"
+        },
+        "editorial": {
+          "approved": true,
+          "reviewer": "Utkarsh Baliyan"
+        }
+      },
+      "reason": "Missing reviewed_at timestamp in any human approval channel must be rejected."
+    }
+  ]
+}
