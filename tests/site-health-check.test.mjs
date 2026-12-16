@@ -135,7 +135,8 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
   const signedIn = makeStub(true);
   const guest = async (input, init) => {
     const url = new URL(input);
-    if (url.searchParams.has('view') || /^\/(stories|books|grammar|course|vocabulary|video-course|podcasts)(?:\/|$)/.test(url.pathname)) {
+    if (url.searchParams.get('view') === 'review' ||
+        /^\/(?:books\/[^/]+\/[^/]+\/\d+|video-course\/(?:pdf|a1)\/[^/]+)$/.test(url.pathname)) {
       assert.equal(init.redirect, 'manual');
       return new Response(null, { status: 307, headers: {
         location: '/account?next=' + encodeURIComponent(url.pathname + url.search),

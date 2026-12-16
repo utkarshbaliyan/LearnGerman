@@ -1,3 +1,6 @@
+import { headers } from 'next/headers';
+import { hasLearningAccess } from '@/app/lib/learning-access';
+import { learningSignIn } from '@/app/lib/learning-path';
 import { currentReadingEditionId } from '@/app/lib/reading-progress';
 import { RECEPTION_CATALOG } from '@/app/lib/reception-catalog';
 import Link from 'next/link';
@@ -50,6 +53,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     permanentRedirect(`/podcasts/${podcast.slug}`);
   }
   const { story, glosses, sentenceTranslations } = content;
+  const member = await hasLearningAccess(await headers());
   const companion = RECEPTION_CATALOG.find(item => item.level === story.level && item.chapter === story.courseChapter);
   const next = READING_STORIES[READING_STORIES.findIndex(item => item.id === story.id) + 1];
   const levelStories = READING_STORIES.filter(item => item.level === story.level);
@@ -67,7 +71,13 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     <Link className="reading-back" href={storyLevelPath(story.level)}><ArrowLeft size={17} />{story.level} stories</Link>
     <header><span className="reading-eyebrow">{story.level} · {READING_SECTIONS[story.level][story.section - 1]} · {story.number}/{total}</span><h1 lang="de">{story.title}</h1><p>{story.goal} <span className="reading-length">~{readingMinutes(words)} min · {words} words</span></p></header>
     <ReadingNarrationProvider key={story.id}>
-    <ReadingAudio storyId={story.id} asset={content.audio} />
+    <div id="story-audio" data-member-content={member ? "" : undefined}>
+      {member ? <ReadingAudio storyId={story.id} asset={content.audio} /> : content.audio && (
+        <div className="discovery-actions" data-guest-audio="">
+          <a className="discovery-action-primary" href={learningSignIn(`/stories/${story.id}#story-audio`)}>Sign in to listen</a>
+        </div>
+      )}
+    </div>
     <ReadingText story={story} glosses={glosses} sentenceTranslations={sentenceTranslations} />
     </ReadingNarrationProvider>
     <ReadingCheck key={story.id} story={story} nextStory={nextHint} />

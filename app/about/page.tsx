@@ -56,7 +56,7 @@ export default function AboutPage() {
               <li><PlayCircle size={16} aria-hidden="true" /> {episodeCount}-episode A1 video course</li>
               <li><Headphones size={16} aria-hidden="true" /> Dual-subtitle podcasts</li>
               <li><BookOpen size={16} aria-hidden="true" /> {storyCount} leveled stories</li>
-              <li><CheckCircle2 size={16} aria-hidden="true" /> Free account required</li>
+              <li><CheckCircle2 size={16} aria-hidden="true" /> Free to browse</li>
             </ul>
             <div className="vc-hero-actions">
               <Link className="vc-btn vc-hero-start" href={episodePath(1)}>

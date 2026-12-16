@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/app/lib/supabase-client';
-import { learningDestination, learningPath } from '@/app/lib/learning-path';
+import { learningDestination, requiresLearningAccount } from '@/app/lib/learning-path';
 
 const returnKey = 'leselaut:learning-return';
 let pending = Promise.resolve();
@@ -37,17 +37,20 @@ export function LearningSession() {
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       const current = ++revision;
       const landing = !!document.querySelector('[data-guest-home]');
-      const memberPage = learningPath(location.pathname) || (location.pathname === '/' && !landing);
-      if (!session && event !== 'SIGNED_OUT' && !memberPage && !account) return;
-      if (event === 'INITIAL_SESSION' && session && memberPage) return;
+      const memberPage = requiresLearningAccount(location.pathname, new URLSearchParams(location.search));
+      const memberContent = !!document.querySelector('[data-member-content]');
+      const upgrade = landing || !!document.querySelector('[data-guest-audio]');
+      if (!session && event !== 'SIGNED_OUT' && !memberPage && !memberContent && !account) return;
+      if (event === 'INITIAL_SESSION' && session && (memberPage || memberContent)) return;
       void updateLearningSession(session?.access_token ?? null).then(async () => {
         if (current !== revision) return;
         setFailed(false);
         if (!session) {
           if (memberPage) location.replace('/account');
+          else if (memberContent) location.reload();
           return;
         }
-        if (account || landing) {
+        if (account || upgrade) {
           const check = await fetch('/api/auth/learning', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
           if (current !== revision) return;
           if (!check.ok) throw new Error('Check cookies');
@@ -59,7 +62,7 @@ export function LearningSession() {
             sessionStorage.removeItem(returnKey);
           } catch {}
           if (destination) location.replace(destination);
-        } else if (landing) location.reload();
+        } else if (upgrade) location.reload();
       }).catch(() => { if (current === revision) setFailed(true); });
     });
     const restore = (event: PageTransitionEvent) => { if (event.persisted) location.reload(); };

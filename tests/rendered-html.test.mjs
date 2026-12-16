@@ -34,9 +34,9 @@ async function renderRoute(pathname, cookie = member.cookie) {
   );
 }
 
-test('anonymous users can reach the landing page and must sign in for resources', async () => {
+test('guests can browse and read stories while protected actions require sign-in', async () => {
   await checkGuestAccess(path => renderRoute(path, ''));
-  assert.equal((await renderRoute('/stories', 'll-access=invalid')).status, 307);
+  assert.equal((await renderRoute('/books/a1/der-schluessel-im-blauen-korb/1', 'll-access=invalid')).status, 307);
 });
 
 function assertStoryAudio(html) {

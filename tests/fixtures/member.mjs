@@ -31,8 +31,25 @@ if (process.env.LESELAUT_TEST_JWKS) useLocalKeys(JSON.parse(process.env.LESELAUT
 export async function checkGuestAccess(get) {
   const home = await get('/');
   assert.equal(home.status, 200, 'public landing page');
-  assert.match(await home.text(), /href="\/account/);
-  for (const path of ['/podcasts', '/stories', '/books', '/grammar', '/vocabulary', '/video-course', '/?view=review', '/stories.rsc', '/podcasts.rsc', '/video-course/pdf/a1-episode-1.pdf', '/course', '/practice', '/review']) {
+  const html = await home.text();
+  for (const path of ['/stories', '/books', '/podcasts', '/video-course', '/vocabulary', '/grammar']) {
+    assert.ok(html.includes(`href="${path}"`), path);
+    const response = await get(path);
+    assert.equal(response.status, 200, `public catalog ${path}`);
+    await response.body?.cancel();
+  }
+  assert.match(html, /Explore German resources/);
+  const story = await get('/stories/reading-a1-01-v1');
+  assert.equal(story.status, 200);
+  assert.match(story.headers.get('cache-control') ?? '', /no-store/);
+  const storyHtml = await story.text();
+  assert.match(storyHtml, /Sign in to listen/);
+  assert.match(storyHtml, /reading-prose-a1/);
+  assert.doesNotMatch(storyHtml, /<audio|\/audio\/reading\//);
+  const book = await get('/books/a1/der-schluessel-im-blauen-korb');
+  assert.equal(book.status, 200);
+  assert.match(await book.text(), /class="book-chapters"/);
+  for (const path of ['/books/a1/der-schluessel-im-blauen-korb/1', '/books/a1/der-schluessel-im-blauen-korb/1.rsc', '/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-1', '/?view=review', '/video-course/pdf/a1-episode-1.pdf', '/practice', '/review']) {
     const response = await get(path);
     assert.equal(response.status, 307, path);
     assert.match(response.headers.get('cache-control') ?? '', /no-store/);

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { hasLearningAccess } from './app/lib/learning-access';
-import { learningPath } from './app/lib/learning-path';
+import { learningPath, learningSignIn, requiresLearningAccount } from './app/lib/learning-path';
 
 export async function middleware(request: Request) {
   const url = new URL(request.url);
@@ -14,10 +14,10 @@ export async function middleware(request: Request) {
   const home = path === '/';
   if (!home && !learningPath(path)) return NextResponse.next();
   const headers = { 'cache-control': 'private, no-store' };
-  if ((!home || url.searchParams.has('view')) && !await hasLearningAccess(request.headers)) {
+  if (requiresLearningAccount(path, url.searchParams) && !await hasLearningAccess(request.headers)) {
     url.searchParams.delete('_rsc');
     const next = path + url.search;
-    return new Response(null, { status: 307, headers: { ...headers, location: '/account?next=' + encodeURIComponent(next) } });
+    return new Response(null, { status: 307, headers: { ...headers, location: learningSignIn(next) } });
   }
   return NextResponse.next({ headers });
 }
