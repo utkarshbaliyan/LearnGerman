@@ -9,7 +9,7 @@ const BOOK_ROUTES = [
   { id: 'zwischen-hoersaal-und-arbeitswelt', level: 'B1', base: '/books/b1/zwischen-hoersaal-und-arbeitswelt', pages: [1, 100, 200] },
 ];
 
-const PUBLIC_PAGES = ['/', '/account', '/about', '/privacy', '/support'];
+const PUBLIC_PAGES = ['/', '/account', '/about', '/privacy', '/support', '/podcasts', '/stories', '/stories/a1', '/books', '/grammar', '/vocabulary', '/course', '/video-course'];
 const WORKSHEET = '/video-course/pdf/a1-episode-1.pdf';
 const MEMBER_PAGES = [
   '/podcasts',
@@ -196,8 +196,8 @@ export async function runSiteHealthCheck(base, {
     return 'JS and CSS assets healthy';
   });
 
-  await check('Learning pages and worksheets require an account', async () => {
-    const resources = [...MEMBER_PAGES, ...BOOK_ROUTES.map(book => book.base + '/1'), WORKSHEET];
+  await check('Book chapters, video lessons, review and worksheets require an account', async () => {
+    const resources = ['/?view=review', '/video-course/a1/episode-1', ...BOOK_ROUTES.map(book => book.base + '/1'), WORKSHEET];
     for (const path of resources) {
       const res = await get(path, { redirect: 'manual' });
       await res.body?.cancel();

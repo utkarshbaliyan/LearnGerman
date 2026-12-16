@@ -23,6 +23,7 @@ export default function A2BookContents() {
         <p className="book-front-kicker">{A2_BOOK.title} · {info.englishTitle}</p>
         <p className="book-description">{info.synopsis}</p>
         <p className="book-meta-line">200 pages · 10 chapters · ~1 min per page · Audio &amp; word meanings</p>
+        <p>Sign in with a free account to read or listen to the chapters.</p>
         <BookResumeLink bookId={A2_BOOK.id} path={A2_BOOK_PATH} />
         <nav className="book-chapters" aria-label="Book contents"><h2>Contents</h2><ol>{A2_BOOK_CHAPTERS.map(chapter => <li className="book-chapter-item" key={chapter.number}>
           <Link href={`${A2_BOOK_PATH}/${chapter.pages[0].number}`}><span>Chapter {chapter.number}</span><strong lang="de">{chapter.title}</strong><ArrowRight size={17} /></Link>

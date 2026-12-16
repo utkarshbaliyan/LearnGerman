@@ -23,6 +23,7 @@ export default function B1BookContents() {
         <p className="book-front-kicker">{B1_BOOK.title} · {info.englishTitle}</p>
         <p className="book-description">{info.synopsis}</p>
         <p className="book-meta-line">200 pages · 10 chapters · ~1 min per page · Audio &amp; word meanings</p>
+        <p>Sign in with a free account to read or listen to the chapters.</p>
         <BookResumeLink bookId={B1_BOOK.id} path={B1_BOOK_PATH} />
         <nav className="book-chapters" aria-label="Book contents"><h2>Contents</h2><ol>{B1_BOOK_CHAPTERS.map(chapter => <li className="book-chapter-item" key={chapter.number}>
           <Link href={`${B1_BOOK_PATH}/${chapter.pages[0].number}`}><span>Chapter {chapter.number}</span><strong lang="de">{chapter.title}</strong><ArrowRight size={17} /></Link>
