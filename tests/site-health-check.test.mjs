@@ -132,11 +132,32 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
     };
   }
 
-  const healthy = await runSiteHealthCheck('https://leselaut.com', { request: makeStub(true), expectedRelease: sha });
+  const signedIn = makeStub(true);
+  const guest = async (input, init) => {
+    const url = new URL(input);
+    if (url.searchParams.has('view') || /^\/(stories|books|grammar|course|vocabulary|video-course|podcasts)(?:\/|$)/.test(url.pathname)) {
+      assert.equal(init.redirect, 'manual');
+      return new Response(null, { status: 307, headers: {
+        location: '/account?next=' + encodeURIComponent(url.pathname + url.search),
+        'cache-control': 'private, no-store',
+      } });
+    }
+    return signedIn(url, init);
+  };
+
+  const publicOnly = await runSiteHealthCheck('https://leselaut.com', { request: guest });
+  assert.ok(publicOnly.ok);
+  const leakedWorksheet = await runSiteHealthCheck('https://leselaut.com', {
+    request: (url, init) => url.pathname?.endsWith('.pdf') ? signedIn(url, init) : guest(url, init),
+  });
+  assert.equal(leakedWorksheet.failed, 1);
+  assert.match(leakedWorksheet.results.find(result => !result.ok).error, /pdf requires sign-in/);
+
+  const healthy = await runSiteHealthCheck('https://leselaut.com', { request: guest, memberRequest: signedIn, expectedRelease: sha });
   assert.equal(healthy.ok, true, JSON.stringify(healthy.results.filter(r => !r.ok), null, 2));
   assert.equal(healthy.failed, 0);
 
-  const brokenBookAudio = await runSiteHealthCheck('https://leselaut.com', { request: makeStub(false), expectedRelease: sha });
+  const brokenBookAudio = await runSiteHealthCheck('https://leselaut.com', { request: guest, memberRequest: makeStub(false), expectedRelease: sha });
   assert.equal(brokenBookAudio.ok, false);
   const failedNames = brokenBookAudio.results.filter(r => !r.ok).map(r => r.name);
   assert.equal(failedNames.length, 3, 'all 3 books flagged when MP4 compatibleSrc is missing');

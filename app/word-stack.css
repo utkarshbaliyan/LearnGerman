@@ -37,8 +37,8 @@
 .sentence-seek-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-right: 6px; vertical-align: middle; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
 .sentence-seek-btn:hover, .sentence-seek-btn:focus-visible { color: var(--section-ink); border-color: var(--section-ink); }
 .reading-streak-note { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; font-weight: 650; color: var(--section-ink); }
-.reading-guest-nudge, .reading-next-inline { margin: 8px 0 0; font-size: 14px; }
-.reading-guest-nudge a, .reading-next-inline a { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.reading-next-inline { margin: 8px 0 0; font-size: 14px; }
+.reading-next-inline a { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .learning-session:has(.reading-with-stack) { max-width: none; }
 @media (max-width: 960px) { .reading-with-stack { grid-template-columns: minmax(0, 1fr) 245px; gap: 20px; } }
 @media (max-width: 760px) { .reading-with-stack { display: flex; flex-direction: column; } .reading-copy { width: 100%; } .reader-word-stack { position: static; order: -1; width: 100%; margin: 0; } .reader-stack-body ul { max-height: 240px; } .reader-stack-body > p { margin-bottom: 10px; } .reader-stack-empty { padding: 12px; margin: 10px 0; } }

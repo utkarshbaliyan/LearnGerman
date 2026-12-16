@@ -1,4 +1,5 @@
 'use client';
+import { authenticatedFetch } from '@/app/lib/authenticated-fetch';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BookMarked, BookOpen, GraduationCap, Languages, PenLine, PlayCircle } from 'lucide-react';
@@ -72,7 +73,7 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
       try {
         const input = JSON.parse(vocabularyKey) as VocabularyProgress;
         const legacy = input.legacyMigrated ? undefined : Object.fromEntries(VOCABULARY_LEGACY_STORAGE_KEYS.map(key => [key, localStorage.getItem(key)]));
-        const response = await fetch('/api/learning/overview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vocabulary: input, legacy }), signal: controller.signal });
+        const response = await authenticatedFetch('/api/learning/overview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vocabulary: input, legacy }), signal: controller.signal });
         const data = await response.json() as VocabularyOverview;
         if (!response.ok || ![data.total, data.learned, data.review, data.unlearned].every(n => Number.isSafeInteger(n) && n >= 0) || data.learned + data.review + data.unlearned !== data.total) throw new Error('Progress could not load.');
         if (!controller.signal.aborted && account === localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY)) setWords(data);

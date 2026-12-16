@@ -1,6 +1,4 @@
 import a1P01 from '@/app/stories/podcast-data/a1-first-24-hours-germany.json';
-import a2P01 from '@/app/stories/podcast-data/a2-german-landlord-trap.json';
-import b1P01 from '@/app/stories/podcast-data/b1-brutto-vs-netto-2027.json';
 
 export type PodcastLevel = 'A1' | 'A2' | 'B1';
 
@@ -95,20 +93,16 @@ export interface PodcastCompanion {
   aiTutorPrompt: string;
 }
 
-export const PODCAST_COMPANIONS: PodcastCompanion[] = [
-  a1P01 as PodcastCompanion,
-  a2P01 as PodcastCompanion,
-  b1P01 as PodcastCompanion,
-];
+// Add only confirmed public YouTube releases. Keep scheduled material out of the bundle.
+export type PublishedPodcast = PodcastCompanion & { youtubeId: string };
+export const PODCAST_COMPANIONS = ([a1P01] as PodcastCompanion[])
+  .filter((item): item is PublishedPodcast => !!item.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(item.youtubeId))
+  .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
 
-const BY_SLUG = new Map<string, PodcastCompanion>(
-  PODCAST_COMPANIONS.map((item) => [item.slug, item]),
-);
-
-export function getPodcastCompanion(slug: string): PodcastCompanion | undefined {
-  return BY_SLUG.get(slug);
+export function getPodcastCompanion(slug: string) {
+  return PODCAST_COMPANIONS.find(item => item.slug === slug);
 }
 
 export function podcastCompanionPaths(): string[] {
-  return PODCAST_COMPANIONS.map((item) => `/stories/${item.slug}`);
+  return PODCAST_COMPANIONS.map((item) => `/podcasts/${item.slug}`);
 }

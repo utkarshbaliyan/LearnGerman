@@ -1,12 +1,12 @@
 # LeseLaut — Full Learning Catalog & Platform Overview
 
-> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards with spaced repetition (FSRS) — no account required to start.
+> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards with spaced repetition (FSRS) — a free account is required.
 
 ## Platform Summary
 
 - **Canonical URL:** https://leselaut.com
 - **Languages:** English interface teaching German (`en`, `de`)
-- **Pricing:** Free during beta, no sign-up required for reading, audio, vocabulary, video course, or grammar practice; optional account sync via Supabase Auth
+- **Pricing:** Free account required for learning resources.
 - **Creator:** Utkarsh Baliyan (https://github.com/utkarshbaliyan)
 - **Source Repository:** https://github.com/utkarshbaliyan/LearnGerman
 - **Contact:** leselaut.team@gmail.com

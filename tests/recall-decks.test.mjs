@@ -1,9 +1,10 @@
+import { learningAuthFixture, memberHeaders } from './learning-auth-fixture.mjs';
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { createServer } from 'vite';
 import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-const vite = await createServer({ configFile: false, plugins: [{ name: 'enabled-workspace-forms', enforce: 'pre', transform(code, id) { if (id.endsWith('/app/lib/feature-availability.ts')) return code.replace('ACTIVE_LEARNING_ENABLED = false', 'ACTIVE_LEARNING_ENABLED = true'); } }], resolve: { alias: { '@': process.cwd() } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
+const vite = await createServer({ configFile: false, plugins: [learningAuthFixture, { name: 'enabled-workspace-forms', enforce: 'pre', transform(code, id) { if (id.endsWith('/app/lib/feature-availability.ts')) return code.replace('ACTIVE_LEARNING_ENABLED = false', 'ACTIVE_LEARNING_ENABLED = true'); } }], resolve: { alias: { '@': process.cwd() } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
 after(() => vite.close());
 const p = await vite.ssrLoadModule('/app/lib/recall-decks.ts');
 const learning = await vite.ssrLoadModule('/app/lib/learning-state.ts');
@@ -77,9 +78,9 @@ test('a deck recall updates the same vocabulary card and evidence while leaving 
   assert.equal(p.recordDeckAnswer(original, original.run.id, attempt).run.answers[word.key].id, current.recalls[attempt.id].id);
 });
 
-test('deck vocabulary search supports all levels, deduplicates card identities and bounds public results and inputs', async () => {
+test('deck vocabulary search supports all levels, deduplicates card identities and bounds results and inputs', async () => {
   const api = await vite.ssrLoadModule('/app/api/learning/words/route.ts');
-  const get = params => api.GET(new Request(`http://local/api/learning/words?${params}`));
+  const get = params => api.GET(new Request(`http://local/api/learning/words?${params}`, { headers: memberHeaders }));
   for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
     const response = await get(`level=${level}`); assert.equal(response.status, 200);
     const { words: result } = await response.json();
@@ -183,7 +184,7 @@ test('review lookup resolves only requested canonical words across levels and re
   const { ALL_VOCABULARY } = await vite.ssrLoadModule('/app/vocabulary/data.ts');
   const chosen = ['A1', 'A2', 'B1', 'B2', 'C1'].map(level => ALL_VOCABULARY.find(w => w.level === level));
   const keys = [...new Set(chosen.map(vocabulary.vocabularyCardKey))];
-  const post = data => api.POST(new Request('http://local/api/learning/words', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }));
+  const post = data => api.POST(new Request('http://local/api/learning/words', { method: 'POST', headers: { ...memberHeaders, 'content-type': 'application/json' }, body: JSON.stringify(data) }));
   const response = await post({ keys }); assert.equal(response.status, 200);
   const found = (await response.json()).words;
   assert.deepEqual(new Set(found.map(vocabulary.vocabularyCardKey)), new Set(keys));

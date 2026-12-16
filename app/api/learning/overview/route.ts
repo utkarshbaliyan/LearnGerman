@@ -1,3 +1,4 @@
+import { getAuthenticatedUser } from '@/app/lib/supabase-auth';
 import { ALL_VOCABULARY } from '@/app/vocabulary/data';
 import { vocabularyOverview } from '@/app/lib/home-progress';
 import { readVocabularyProgress, VOCABULARY_PROGRESS_STORAGE_KEY, VOCABULARY_LEGACY_STORAGE_KEYS } from '@/app/lib/progress-sync';
@@ -5,8 +6,9 @@ import { boundedBody } from '@/app/lib/request-body';
 
 const headers = { 'cache-control': 'private, no-store' };
 
-// Stateless calculation: no account reads, writes, progress migration or quotas.
+// Stateless calculation: no progress writes, migration or quotas.
 export async function POST(request: Request) {
+  if (!await getAuthenticatedUser(request)) return Response.json({ error: 'Sign in to continue.' }, { status: 401, headers });
   try {
     const bytes = await boundedBody(request, 1_950_000);
     if (!bytes) return Response.json({ error: 'Your progress summary is too large.' }, { status: 413, headers });

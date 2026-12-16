@@ -10,6 +10,7 @@ import { googleProviderEnabled, signInWithGoogle } from '@/app/lib/google-auth';
 import { AccountDeletion } from './account-deletion';
 import { submitEmailAuth, type CaptchaConfig } from '@/app/lib/auth-captcha';
 import { AuthCaptcha } from '@/app/components/auth-captcha';
+import { updateLearningSession } from '@/app/components/learning-session';
 import { browserSession } from '@/app/lib/browser-session';
 
 type Account = { email: string; displayName: string; username: string };
@@ -48,6 +49,7 @@ export function AccountClient() {
 
   useEffect(() => {
     const parameters = new URLSearchParams(window.location.search);
+    if (parameters.get('mode') === 'signin') setMode('signin');
     const authError = parameters.get("auth_error");
     const deletion = parameters.get('deletion');
     const callbackMessage = authError ?? (deletion === 'complete' ? 'Your account has been deleted.' : deletion === 'pending' ? 'Your learning data is removed and access is blocked. Authentication account deletion is queued for retry. Contact leselaut.team@gmail.com if you need help.' : parameters.get("auth") === "confirmed" ? "Signed in. Your account and progress are ready." : "");
@@ -103,6 +105,7 @@ export function AccountClient() {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
+      await updateLearningSession(null);
       setMessage("Signed out.");
     }
     catch { setMessage("Sign-out failed. Please try again."); }
@@ -131,7 +134,7 @@ export function AccountClient() {
     {message === "Sign-out failed. Please try again." && <p role="alert">{message}</p>}
   </section>;
   return <section className="account-shell">
-    <div className="account-intro"><span><ShieldCheck /> LeseLaut account</span><h1>{mode === "recover" ? "Recover your account." : "Keep your German progress with you."}</h1><p>{mode === "recover" ? "Enter your account email to request a password recovery link. Open it in this browser." : "Create a secure LeseLaut account with a username, email, and password. Your progress will follow you across devices."}</p></div>
+    <div className="account-intro"><span><ShieldCheck /> LeseLaut account</span><h1>{mode === "recover" ? "Recover your account." : "Access your German lessons."}</h1><p>{mode === "recover" ? "Enter your account email to request a password recovery link. Open it in this browser." : mode === "signin" ? "Sign in to continue learning." : "Create a free account for stories, podcasts, courses and practice."}</p></div>
     <div className="account-panel account-auth">
       {googleAvailable && <div className="account-social-auth"><button type="button" className="account-google" onClick={googleSignIn} disabled={busy}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.89-1.74 2.98-4.3 2.98-7.36Z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.6 0-4.81-1.76-5.6-4.12H3.06v2.59A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.92a6 6 0 0 1 0-3.84V7.49H3.06a10 10 0 0 0 0 9.02l3.34-2.59Z"/><path fill="#EA4335" d="M12 5.96c1.47 0 2.79.5 3.83 1.5l2.88-2.87A9.62 9.62 0 0 0 12 2a10 10 0 0 0-8.94 5.49l3.34 2.59A6 6 0 0 1 12 5.96Z"/></svg>{busy ? 'Connecting…' : 'Continue with Google'}</button><p>or use your email</p></div>}
       <div className="account-auth-tabs" role="tablist" aria-label="Account action"><button type="button" className={mode === "signup" ? "is-active" : ""} onClick={() => { setMode("signup"); setMessage(""); }}>Create account</button><button type="button" className={mode === "signin" ? "is-active" : ""} onClick={() => { setMode("signin"); setMessage(""); }}>Sign in</button></div>

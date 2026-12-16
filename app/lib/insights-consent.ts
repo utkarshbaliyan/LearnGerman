@@ -32,8 +32,14 @@ export function insightsSince(): number {
   } catch { return 0; }
 }
 
+// First-party learning events have separate consent from the public-page beacon.
+function learningMeasurementPage(path: string) {
+  return observedPage(path) || path === '/' || (path.length <= 200 &&
+    /^\/(?:course|stories|books|grammar|vocabulary|video-course)(?:\/[a-zA-Z0-9_-]+)*$/.test(path));
+}
+
 export function insightsAllowed(): boolean {
-  if (!insightsAvailable() || !insightsSince() || privacyRestricted(navigator) || !observedPage(window.location.pathname)) return false;
+  if (!insightsAvailable() || !insightsSince() || privacyRestricted(navigator) || !learningMeasurementPage(window.location.pathname)) return false;
   const guard = document.getElementById('leselaut-analytics-boundary')?.dataset;
   return guard?.analyticsReady === '1' && guard.analyticsNavigating !== '1';
 }

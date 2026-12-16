@@ -43,7 +43,8 @@ test('optional RUM stays off without consent, for privacy signals, and on privat
   assert.equal(p.privacyRestricted({ doNotTrack: '1' }), true);
   assert.equal(p.privacyRestricted({ globalPrivacyControl: true }), true);
   for (const path of ['/account', '/auth/confirm', '/auth/reset-password', '/api/progress', '/active-learning', '/stories?token=private', '/stories/#private', '/admin']) assert.equal(p.shouldMonitor(true, 'allow', false, path), false, path);
-  for (const path of ['/', '/stories', '/stories/reading-a1-09-v1', '/books/b1/a-book/1', '/grammar/cheat-sheets', '/vocabulary']) assert.equal(p.shouldMonitor(true, 'allow', false, path), true, path);
+  for (const path of ['/privacy', '/about', '/support']) assert.equal(p.shouldMonitor(true, 'allow', false, path), true, path);
+  for (const path of ['/', '/stories', '/stories/reading-a1-09-v1', '/books/b1/a-book/1', '/grammar/cheat-sheets', '/vocabulary']) assert.equal(p.shouldMonitor(true, 'allow', false, path), false, path);
 }));
 
 test('RUM excludes replay, auth traffic, resource URLs and sensitive referrers; opt-out preserves app storage', async () => modules(async (p, options) => {

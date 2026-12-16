@@ -54,7 +54,7 @@ test('Episode practice files are internally consistent and every exercise clip h
   const audio = JSON.parse(readFileSync('app/video-course/data/audio-map.json', 'utf8'));
   const files = readdirSync('app/video-course/data').filter(f => /^a1-e\d+\.json$/.test(f));
   assert.ok(files.length >= 2);
-  for (const file of files) assert.ok(existsSync(`public/video-course/pdf/a1-episode-${Number(file.match(/\d+/)[0])}.pdf`), `${file}: run scripts/build-video-course-pdf.py`);
+  for (const file of files) assert.ok(existsSync(`content/video-course/pdf/a1-episode-${Number(file.match(/\d+/)[0])}.pdf`), `${file}: run scripts/build-video-course-pdf.py`);
   for (const file of files) {
   const content = JSON.parse(readFileSync(`app/video-course/data/${file}`, 'utf8'));
   assert.deepEqual(content.blocks.map(b => b.id), ['words', 'grammar', 'skills', 'test']);
@@ -184,4 +184,36 @@ test('E1 writing checklist rejects unfinished intro and accepts polite contracti
   assert.equal(politeRe.test('Wie geht’s Ihnen?'), true, 'curly apostrophe Wie geht’s Ihnen? must pass');
   assert.equal(informalWarnRe.test("Wie geht's Ihnen?"), false, "Wie geht's Ihnen? must not trigger informal warning");
   assert.equal(informalWarnRe.test("Wie geht's?"), true, "bare Wie geht's? should still warn about formality");
+});
+
+test('worksheet URLs require access, return the original bytes and never use public files', async () => {
+  const vite = await createServer({
+    configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null },
+    plugins: [{
+      name: 'worksheet-access-fixture',
+      resolveId(id) { if (id === '@/app/lib/learning-access') return '\0worksheet-access'; },
+      load(id) { if (id === '\0worksheet-access') return 'export async function hasLearningAccess(headers) { return headers.has("x-fixture"); }'; },
+    }],
+  });
+  try {
+    const route = await vite.ssrLoadModule('/app/video-course/pdf/[filename]/route.ts');
+    const request = (filename, allowed, method = 'GET') => route[method](
+      new Request(`https://example.org/video-course/pdf/${filename}`, { method, headers: allowed ? { 'x-fixture': '1' } : {} }),
+      { params: Promise.resolve({ filename }) },
+    );
+    assert.equal((await request('missing.pdf', true)).status, 404);
+    for (const file of readdirSync('content/video-course/pdf').filter(name => name.endsWith('.pdf'))) {
+      assert.ok(!existsSync(`public/video-course/pdf/${file}`));
+      assert.equal((await request(file, false)).status, 401);
+      const response = await request(file, true);
+      assert.equal(response.headers.get('cache-control'), 'private, no-store');
+      assert.equal(response.headers.get('content-type'), 'application/pdf');
+      const expected = readFileSync(`content/video-course/pdf/${file}`);
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+      const head = await request(file, true, 'HEAD');
+      assert.equal(head.headers.get('content-length'), String(expected.length));
+      assert.equal(head.body, null);
+    }
+  } finally { await vite.close(); }
 });

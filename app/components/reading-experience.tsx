@@ -10,7 +10,6 @@ import { useStoryProgress } from '@/app/hooks/use-story-progress';
 import { useVocabularyProgress } from '@/app/hooks/use-vocabulary-progress';
 import { useLearningProgress } from '@/app/hooks/use-learning-progress';
 import { dailyLearningSummary } from '@/app/lib/daily-learning';
-import { CLOUD_PROGRESS_OWNER_STORAGE_KEY } from '@/app/lib/cloud-progress-keys';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -73,7 +72,6 @@ export function ReadingCheck({ story, onScore, nextStory }: { story: ReadingStor
   const correct = story.questions.filter((question, i) => answers[i] === question.answer).length;
   const allCorrect = correct === story.questions.length;
   const daily = checked && allCorrect ? dailyLearningSummary(storyProgress, vocabulary, learning.daily) : null;
-  const isGuest = typeof window !== 'undefined' && !localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY);
   function check() {
     if (allCorrect && !setStoryCompleted(story.id, true)) return;
     setChecked(true);
@@ -96,7 +94,7 @@ export function ReadingCheck({ story, onScore, nextStory }: { story: ReadingStor
     {storageError && <p role="alert">{storageError}</p>}
     <h2>Comprehension quiz</h2>
     {story.questions.map((question, i) => <fieldset key={question.prompt}><legend>{question.prompt}</legend>{question.options.map((option, j) => <label key={option}><input type="radio" name={`${story.id}-q${i}`} checked={answers[i] === j} disabled={checked} onChange={() => setAnswers(current => ({ ...current, [i]: j }))} />{option}</label>)}{checked && <p className={answers[i] === question.answer ? 'reading-correct' : 'reading-retry'}>{answers[i] === question.answer ? 'Yes. ' : 'Read that part once more. '}{question.explanation}</p>}</fieldset>)}
-    <div aria-live="polite">{checked && allCorrect ? <div className="reading-finished"><CheckCircle2 /><div><strong>Story complete.</strong><p>You followed a German story and checked its meaning.</p>{daily && <p className="reading-streak-note"><Flame size={15} aria-hidden="true" /> {daily.todayComplete ? `Daily goal complete · ${daily.streak}-day streak.` : 'Progress saved.'}</p>}{isGuest && <p className="reading-guest-nudge"><Link href="/account">Create a free account</Link> to save your streak and flashcards across devices.</p>}{nextStory && <p className="reading-next-inline"><Link href={`/stories/${nextStory.id}`}>Up next ({nextStory.level}, ~{readingMinutes(nextStory.wordCount)} min): <span lang="de">{nextStory.title}</span> <ArrowRight size={15} aria-hidden="true" /></Link></p>}</div></div> : checked ? <p>You found {correct} of {story.questions.length}. Your right answers are kept—fix the missed ones and check again.</p> : hydrated && completedIds.has(story.id) ? <p>You completed this story before. You can practise it again.</p> : null}</div>
+    <div aria-live="polite">{checked && allCorrect ? <div className="reading-finished"><CheckCircle2 /><div><strong>Story complete.</strong><p>You followed a German story and checked its meaning.</p>{daily && <p className="reading-streak-note"><Flame size={15} aria-hidden="true" /> {daily.todayComplete ? `Daily goal complete · ${daily.streak}-day streak.` : 'Progress saved.'}</p>}{nextStory && <p className="reading-next-inline"><Link href={`/stories/${nextStory.id}`}>Up next ({nextStory.level}, ~{readingMinutes(nextStory.wordCount)} min): <span lang="de">{nextStory.title}</span> <ArrowRight size={15} aria-hidden="true" /></Link></p>}</div></div> : checked ? <p>You found {correct} of {story.questions.length}. Your right answers are kept—fix the missed ones and check again.</p> : hydrated && completedIds.has(story.id) ? <p>You completed this story before. You can practise it again.</p> : null}</div>
     {checked ? <Button variant="outline" onClick={retryMissed}>{allCorrect ? 'Try the questions again' : 'Try missed questions again'}</Button> : <Button onClick={check} disabled={!hydrated || Object.keys(answers).length !== story.questions.length}>Check my answers</Button>}
   </section>;
 }

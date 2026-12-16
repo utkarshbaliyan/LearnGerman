@@ -15,7 +15,7 @@ function load(file, globals, imports) {
   return api;
 }
 
-test('learning measurement requires fresh permission, a guarded public route and no privacy signal', () => {
+test('learning measurement requires fresh permission, a guarded learning route and no privacy signal', () => {
   const stored = new Map();
   const localStorage = {
     getItem: key => stored.get(key) ?? null,
@@ -41,6 +41,7 @@ test('learning measurement requires fresh permission, a guarded public route and
   assert.equal(stored.has(id), false);
   assert.ok(api.insightsSince() > 0);
   assert.equal(api.insightsAllowed(), true);
+  assert.equal(privacy.observedPage(location.pathname), false, 'no Cloudflare beacon on a member story');
   for (const path of ['/auth/confirm', '/admin/live', '/account', '/api/insights']) {
     location.pathname = path;
     assert.equal(api.insightsAllowed(), false);

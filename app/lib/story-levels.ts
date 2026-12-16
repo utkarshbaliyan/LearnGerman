@@ -11,7 +11,7 @@ export const STORY_LEVELS: Record<ReadingLevel, { label: string; title: string; 
     faqs: [
       { question: 'Can complete beginners read A1 German stories?', answer: 'Yes. Every A1 story uses short everyday sentences, includes full audio narration, and lets you tap words or toggle sentence-by-sentence English translations whenever you get stuck.' },
       { question: 'How should I use A1 stories for German reading practice?', answer: 'Listen once for the general situation, read along with the German text while tapping unfamiliar words, then take the short comprehension quiz to check what you understood.' },
-      { question: 'Are these A1 stories free without an account?', answer: 'Yes. All A1 stories, audio, translations, and quizzes are 100% free with no sign-up required. You only need an account if you want to sync progress across devices.' },
+      { question: 'Are these A1 stories free?', answer: 'Yes. All A1 stories, audio, translations, and quizzes are free with a LeseLaut account.' },
     ],
   },
   A2: {
