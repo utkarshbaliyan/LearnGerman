@@ -146,6 +146,32 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     }
   }
 
+  // Limit writes per viewer and globally. Keys expire each minute and
+  // never enter the database or the dashboard.
+  const limits = new Map();
+  const secret = randomBytes(16);
+  let minute = -1, writes = 0;
+  function insight(signal, headers) {
+    if (!store?.insight) return 503;
+    if (isBotAgent(headers.get('user-agent'))) return 204;
+    const bucket = Math.floor(now() / 60_000);
+    if (bucket !== minute) {
+      minute = bucket;
+      writes = 0;
+      limits.clear();
+    }
+    if (writes >= 1200) return 429;
+    const chain = headers.get('x-forwarded-for') ?? '';
+    const address = chain.includes(',') ? clientAddress({ 'x-forwarded-for': chain }) : '';
+    const key = createHash('sha256').update(secret).update(address).digest('hex');
+    const count = limits.get(key) ?? 0;
+    if (count >= 120) return 429;
+    limits.set(key, count + 1);
+    writes++;
+    store.insight(signal);
+    return 204;
+  }
+
   function snapshot() {
     const time = now(), current = minuteKey(time);
     for (const [key, seen] of browsers) if (seen < time - 300_000) browsers.delete(key);
@@ -189,7 +215,10 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
         }
       } catch { /* daily summary is best effort */ }
     }
+    let insights;
+    try { insights = store?.insights?.(); } catch { /* keep live traffic available */ }
     return {
+      insights,
       available: true,
       generatedAt: time,
       since: startedAt,
@@ -225,7 +254,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
 
   function history(days) { return store ? store.history(days) : null; }
 
-  return { record, snapshot, history, progress: account => store?.progress(account) };
+  return { record, snapshot, history, insight, progress: account => store?.progress(account) };
 }
 
 // Wraps Node's HTTP request handler without changing responses.
