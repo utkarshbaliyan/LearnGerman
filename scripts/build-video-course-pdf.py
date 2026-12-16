@@ -1,5 +1,5 @@
 """Builds one PDF per episode with full practice: every exercise, an answer key and the word list.
-Reads app/video-course/data/a1-eNN.json + a1-episodes.json, writes public/video-course/pdf/a1-episode-N.pdf.
+Reads app/video-course/data/a1-eNN.json + a1-episodes.json, writes content/video-course/pdf/a1-episode-N.pdf.
 Usage: python3 scripts/build-video-course-pdf.py   (needs reportlab + DejaVu fonts)"""
 import json, glob, os, re
 from reportlab.lib.pagesizes import A4
@@ -91,10 +91,10 @@ def footer(canvas, doc):
     canvas.restoreState()
 
 episodes = {e['n']: e for e in json.load(open('app/video-course/data/a1-episodes.json'))['episodes']}
-os.makedirs('public/video-course/pdf', exist_ok=True)
+os.makedirs('content/video-course/pdf', exist_ok=True)
 for path in sorted(glob.glob('app/video-course/data/a1-e[0-9]*.json')):
     content = json.load(open(path)); n = content['episode']; e = episodes[n]
-    out = f'public/video-course/pdf/a1-episode-{n}.pdf'
+    out = f'content/video-course/pdf/a1-episode-{n}.pdf'
     doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
                             title=f'LeseLaut A1 Episode {n}: {e["title"]}', author='LeseLaut')
     doc.title_line = f'LeseLaut · A1 Episode {n}: {e["title"]}'

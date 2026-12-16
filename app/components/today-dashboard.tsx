@@ -1,4 +1,5 @@
 'use client';
+import { authenticatedFetch } from '@/app/lib/authenticated-fetch';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -65,7 +66,7 @@ export function TodayDashboard({ stories, grammarLessons, initialReview = false,
     const controller = new AbortController(), owner = localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY);
     const params = new URLSearchParams({ storyId: session.storyId, level: session.level }); session.reviewKeys.filter(k => k.startsWith('de:')).forEach(k => params.append('key', k));
     setLoading(true); setError(''); setMaterial(null);
-    fetch(`/api/learning/material?${params}`, { signal: controller.signal }).then(async r => { const data = await r.json() as Material & { error?: string }; if (!r.ok) throw new Error(data.error ?? 'Your story could not load.'); if (!controller.signal.aborted && owner === localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY)) setMaterial(data); }).catch(e => { if (!controller.signal.aborted) setError(e.message); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    authenticatedFetch(`/api/learning/material?${params}`, { signal: controller.signal }).then(async r => { const data = await r.json() as Material & { error?: string }; if (!r.ok) throw new Error(data.error ?? 'Your story could not load.'); if (!controller.signal.aborted && owner === localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY)) setMaterial(data); }).catch(e => { if (!controller.signal.aborted) setError(e.message); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [materialKey]);
   const learningContext = useMemo(() => session ? { sessionId: session.id, storyId: session.storyId } : undefined, [session?.id, session?.storyId]);
@@ -114,7 +115,7 @@ export function TodayDashboard({ stories, grammarLessons, initialReview = false,
     {!session && !storageError && !vocabularyError && !storyError && <HomeSections stories={stories} completedIds={completedIds} storiesReady={storiesReady} vocabulary={vocabulary} vocabularyReady={vocabReady} grammarLessons={grammarLessons} memory={memory} memoryLoading={memoryLoading} memoryError={memoryError} signedIn={signedIn} />}
     {ready && !session && !storageError && !vocabularyError && !storyError && <LearningEvidence progress={progress} memory={memory} vocabulary={vocabulary} />}
     {ready && <>
-    {memoryLoading && signedIn && <p role="status">Loading mistake review…</p>}{memoryError && <p role="alert">{memoryError} <button type="button" onClick={() => void refresh()}>Try again</button></p>}<p className="learning-save-note">{signedIn ? 'Your learning progress syncs with your account.' : 'Reading and word review work without an account. Sign in to sync across devices.'}</p>
+    {memoryLoading && signedIn && <p role="status">Loading mistake review…</p>}{memoryError && <p role="alert">{memoryError} <button type="button" onClick={() => void refresh()}>Try again</button></p>}<p className="learning-save-note">{signedIn ? 'Your learning progress syncs with your account.' : 'Sign in to sync your progress across devices.'}</p>
     </>}
   </div>;
 }

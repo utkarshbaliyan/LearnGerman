@@ -56,7 +56,7 @@ export default function AboutPage() {
               <li><PlayCircle size={16} aria-hidden="true" /> {episodeCount}-episode A1 video course</li>
               <li><Headphones size={16} aria-hidden="true" /> Dual-subtitle podcasts</li>
               <li><BookOpen size={16} aria-hidden="true" /> {storyCount} leveled stories</li>
-              <li><CheckCircle2 size={16} aria-hidden="true" /> Free, no account needed</li>
+              <li><CheckCircle2 size={16} aria-hidden="true" /> Free account required</li>
             </ul>
             <div className="vc-hero-actions">
               <Link className="vc-btn vc-hero-start" href={episodePath(1)}>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             </article>
             <article className="discovery-level">
               <h3><Link href="/podcasts"><Headphones size={18} aria-hidden="true" className="ll-inline-icon" /> LeseLaut Café Podcasts</Link></h3>
-              <p>Train your ear on real Germany survival situations across {podcastCount} dual-subtitle episodes (A1, A2, and B1) complete with interactive transcripts, evidence cards, and quizzes.</p>
+              <p>Listen to everyday German in {podcastCount} {podcastCount === 1 ? 'episode' : 'episodes'} with German and English transcripts, vocabulary and quizzes.</p>
               <Link className="discovery-more" href="/podcasts">Listen to Podcasts →</Link>
             </article>
             <article className="discovery-level">

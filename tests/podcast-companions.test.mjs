@@ -38,3 +38,36 @@ test('podcast quiz answer positions are balanced across options 0, 1, and 2', ()
   }
   assert.deepEqual(counts, [3, 3, 3], `Expected balanced quiz answers, got ${JSON.stringify(counts)}`);
 });
+
+test('only published podcasts appear in routes and the compact inline player', async () => {
+  const { createServer } = await import('vite');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false } });
+  try {
+    const { getPodcastCompanion, podcastCompanionPaths } = await vite.ssrLoadModule('/app/lib/podcast-companions.ts');
+    const { default: Podcasts } = await vite.ssrLoadModule('/app/podcasts/page.tsx');
+    const { default: Episode, generateMetadata } = await vite.ssrLoadModule('/app/podcasts/[slug]/page.tsx');
+    const { default: Story } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
+    const [slug, ...drafts] = EXPECTED_SLUGS;
+    await assert.rejects(Story({ params: Promise.resolve({ storyId: slug }) }),
+      error => error.digest?.includes(`/podcasts/${slug}`) && error.digest.includes('308'));
+    const props = { params: Promise.resolve({ slug }) };
+    assert.equal(getPodcastCompanion(slug).youtubeId, '34jBaJ9-YaQ');
+    assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${slug}`]);
+    assert.equal((await generateMetadata(props)).alternates.canonical, `https://leselaut.com/podcasts/${slug}`);
+    for (const draft of drafts) {
+      assert.equal(getPodcastCompanion(draft), undefined);
+      await assert.rejects(Episode({ params: Promise.resolve({ slug: draft }) }), /404/);
+    }
+    for (const view of [Podcasts(), await Episode(props)]) {
+      const html = renderToStaticMarkup(view);
+      assert.match(html, /aria-label="Play video: First 24 Hours/);
+      assert.doesNotMatch(html, /coming soon|\/stories\/a1-first|a2-german-landlord|b1-brutto|<iframe/i);
+      assert.match(html, /<details><summary>[^]*?Transcript <small>/);
+      assert.match(html, /<details><summary>[^]*?Vocabulary <small>/);
+      assert.doesNotMatch(html, /<details open/);
+    }
+  } finally {
+    await vite.close();
+  }
+});

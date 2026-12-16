@@ -1,7 +1,8 @@
+import { learningAuthFixture, memberHeaders } from './learning-auth-fixture.mjs';
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { createServer } from 'vite';
-const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
+const vite = await createServer({ configFile: false, plugins: [learningAuthFixture], resolve: { alias: { '@': process.cwd() } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
 after(() => vite.close());
 const home = await vite.ssrLoadModule('/app/lib/home-progress.ts');
 const progress = await vite.ssrLoadModule('/app/lib/progress-sync.ts');
@@ -34,7 +35,7 @@ test('stateless Home summaries accept legacy vocabulary marks, preserve explicit
   const api = await vite.ssrLoadModule('/app/api/learning/overview/route.ts');
   const { ALL_VOCABULARY } = await vite.ssrLoadModule('/app/vocabulary/data.ts');
   const word = ALL_VOCABULARY[0];
-  const post = body => api.POST(new Request('http://local/api/learning/overview', { method: 'POST', body: JSON.stringify(body) }));
+  const post = body => api.POST(new Request('http://local/api/learning/overview', { method: 'POST', headers: memberHeaders, body: JSON.stringify(body) }));
   const empty = await post({ vocabulary: {} });
   assert.equal(empty.status, 200); assert.match(empty.headers.get('cache-control'), /private, no-store/);
   assert.deepEqual(await empty.json(), { total: ALL_VOCABULARY.length, learned: 0, review: 0, unlearned: ALL_VOCABULARY.length });
@@ -45,8 +46,8 @@ test('stateless Home summaries accept legacy vocabulary marks, preserve explicit
   assert.equal(result.learned, 0); assert.ok(result.review > 0); assert.equal(result.total, result.learned + result.review + result.unlearned);
   assert.equal((await post({ vocabulary: [] })).status, 400);
   assert.equal((await post({})).status, 400);
-  assert.equal((await api.POST(new Request('http://local/api/learning/overview', { method: 'POST', body: '{' }))).status, 400);
-  assert.equal((await api.POST(new Request('http://local/api/learning/overview', { method: 'POST', body: 'x'.repeat(1_000_001) }))).status, 413);
+  assert.equal((await api.POST(new Request('http://local/api/learning/overview', { method: 'POST', headers: memberHeaders, body: '{' }))).status, 400);
+  assert.equal((await api.POST(new Request('http://local/api/learning/overview', { method: 'POST', headers: memberHeaders, body: 'x'.repeat(1_000_001) }))).status, 413);
 });
 
 test('Active Learning activity counts first checked sets and sentences once, including helped practice without inflating recall evidence', async () => {
@@ -62,4 +63,19 @@ test('Active Learning activity counts first checked sets and sentences once, inc
   assert.deepEqual(result.activity, { savedSets: 3, checkedSets: 2, checkedSentences: 3 });
   assert.deepEqual(result.independent, { correct: 0, total: 0 });
   assert.deepEqual(result.delayed, { correct: 0, total: 0 });
+});
+
+test('learning routes reject guests before parsing requests or returning material', async () => {
+  for (const [route, method] of [['overview', 'POST'], ['words', 'GET'], ['words', 'POST'], ['material', 'GET']]) {
+    const api = await vite.ssrLoadModule(`/app/api/learning/${route}/route.ts`);
+    const url = `http://local/api/learning/${route}?level=A1`;
+    const denied = await api[method](new Request(url, { method }));
+    assert.equal(denied.status, 401);
+    assert.match(denied.headers.get('cache-control'), /private, no-store/);
+    if (route === 'material') {
+      const allowed = await api.GET(new Request(url, { headers: memberHeaders }));
+      assert.equal(allowed.status, 200);
+      assert.ok((await allowed.json()).words.length > 0);
+    }
+  }
 });

@@ -6,13 +6,16 @@ import {join,resolve} from 'node:path';
 import {createServer} from 'node:net';
 import {applyMigrations} from '../deploy/aws/migrate.mjs';
 
+import {createMember,checkGuestAccess} from '../tests/fixtures/member.mjs';
+
+const member=await createMember();
 const directory=mkdtempSync(join(tmpdir(),'leselaut-node-smoke-'));
 const database=join(directory,'learners.sqlite');
 applyMigrations(database,'drizzle');
 const probe=createServer();await new Promise(r=>probe.listen(0,'127.0.0.1',r));
 const port=probe.address().port;await new Promise(r=>probe.close(r));
-const child=spawn(process.execPath,['server.js'],{cwd:resolve('dist/standalone'),env:{...process.env,
-  HOST:'127.0.0.1',PORT:String(port),LESELAUT_SQLITE_PATH:database,LESELAUT_MEDIA_BUCKET:'smoke-test-no-network',LESELAUT_LAYOUT_AUDIT:'1'},stdio:['ignore','pipe','pipe']});
+const child=spawn(process.execPath,['--import',resolve('tests/fixtures/member.mjs'),'server.js'],{cwd:resolve('dist/standalone'),env:{...process.env,
+  LESELAUT_TEST_JWKS:JSON.stringify(member.jwks),HOST:'127.0.0.1',PORT:String(port),LESELAUT_SQLITE_PATH:database,LESELAUT_MEDIA_BUCKET:'smoke-test-no-network',LESELAUT_LAYOUT_AUDIT:'1'},stdio:['ignore','pipe','pipe']});
 let logs='';child.stdout.on('data',c=>logs+=c);child.stderr.on('data',c=>logs+=c);
 const base=`http://127.0.0.1:${port}`;
 try{
@@ -25,8 +28,10 @@ try{
   assert.ok(ready,'Standalone AWS server must connect to its SQLite database.');
   const health=await(await fetch(`${base}/api/health`)).json();
   assert.equal(health.release,process.env.GITHUB_SHA??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'AWS build must embed the checked commit');
+  await checkGuestAccess(path=>fetch(base+path,{redirect:'manual'}));
+  const memberPage=(path,init={})=>fetch(base+path,{redirect:'manual',...init,headers:{cookie:member.cookie}});
   for(const path of ['/','/stories','/stories/reading-a1-01-v1','/grammar','/vocabulary','/books','/books/b1/zwischen-hoersaal-und-arbeitswelt/1','/account','/auth/reset-password','/privacy','/support']){
-    const response=await fetch(base+path);assert.equal(response.status,200,path);
+    const response=await memberPage(path);assert.equal(response.status,200,path);
     assert.equal(response.headers.get('x-frame-options'),'DENY',`framing protection: ${path}`);
     assert.equal(response.headers.get('x-content-type-options'),'nosniff',`content sniffing protection: ${path}`);
     assert.ok((response.headers.get('content-security-policy')??'').includes("frame-ancestors 'none'"),`CSP framing protection: ${path}`);
@@ -48,7 +53,7 @@ try{
   assert.equal(guard.status,200,'privacy guard asset');
   assert.match(guard.headers.get('content-type')??'',/javascript/,'privacy guard MIME type');
   for(const path of ['/', '/stories', '/stories/a1', '/stories/a2', '/stories/b1', '/stories/b2', '/course', '/grammar/reference', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/c1-1-1', '/books/a1/der-schluessel-im-blauen-korb']) {
-    const response=await fetch(base+path), html=await response.text();
+    const response=await memberPage(path), html=await response.text();
     assert.equal(response.status,200,path);
     const canonicals=[...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(canonicals,[`https://leselaut.com${path}`],`canonical ${path}`);
@@ -57,18 +62,18 @@ try{
     if(path==='/stories') for(const level of ['a1','a2','b1','b2']) assert.match(html,new RegExp(`href="/stories/${level}"`));
     if(path==='/') assert.match(html,/<h1[^>]*>Learn German, one story at a time\.<\/h1>/);
   }
-  const moved=await fetch(base+'/grammar/lessons/a1-4-1',{redirect:'manual'});
+  const moved=await memberPage('/grammar/lessons/a1-4-1');
   assert.ok([301,308].includes(moved.status),'old grammar lesson URL redirects permanently');
   assert.equal(new URL(moved.headers.get('location'),base).pathname,'/grammar/lessons/dative-case-basics');
-  const bookPage=await (await fetch(base+'/books/a1/der-schluessel-im-blauen-korb/1')).text();
+  const bookPage=await (await memberPage('/books/a1/der-schluessel-im-blauen-korb/1')).text();
   assert.match(bookPage,/<meta name="robots" content="noindex, follow"/,'single book pages stay out of the index');
   for(const path of ['/books/a1/der-schluessel-im-blauen-korb/1','/books/a2/nicht-nur-ein-profil/1','/books/b1/zwischen-hoersaal-und-arbeitswelt/1']) {
-    const html=await(await fetch(base+path)).text();
+    const html=await(await memberPage(path)).text();
     const mp4=html.indexOf('type="audio/mp4"'), webm=html.indexOf('type="audio/webm"');
     assert.ok(mp4>0 && webm>mp4, `book page renders compatible MP4 audio before WebM fallback: ${path}`);
   }
   for(const path of ['/account','/auth/confirm','/auth/reset-password','/active-learning','/practice/tutor']) {
-    const html=await(await fetch(base+path)).text();
+    const html=await(await memberPage(path)).text();
     assert.match(html,/<meta name="robots" content="[^"]*noindex/,`private ${path}`);
   }
   const sitemap=await fetch(base+'/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/xml/);
@@ -81,7 +86,7 @@ try{
     if(path.endsWith('.json')) assert.doesNotMatch(body,/\bTODO\b/i,'ai-catalog.json has no TODO placeholders');
   }
   for(const path of ['/video-course','/podcasts','/video-course/a1/episode-1','/video-course/a1/episode-9']){
-    const response=await fetch(base+path);assert.equal(response.status,200,path);
+    const response=await memberPage(path);assert.equal(response.status,200,path);
     assert.equal(response.headers.get('x-frame-options'),'DENY',`framing protection: ${path}`);
     assert.ok((response.headers.get('content-security-policy')??'').includes('https://www.youtube-nocookie.com'),`YouTube embed CSP: ${path}`);
     const html=await response.text();
@@ -89,13 +94,15 @@ try{
     assert.deepEqual(canonicals,[`https://leselaut.com${path}`],`canonical ${path}`);
     if(path==='/video-course/a1/episode-9') assert.match(html,/<meta name="robots" content="[^"]*noindex/,'coming-soon episode stays out of the index');
   }
-  const pdf=await fetch(base+'/video-course/pdf/a1-episode-1.pdf',{method:'HEAD'});
+  const worksheet=await memberPage('/video-course/pdf/a1-episode-1.pdf');
+  assert.equal(Buffer.from(await worksheet.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+  const pdf=await memberPage('/video-course/pdf/a1-episode-1.pdf',{method:'HEAD'});
   assert.equal(pdf.status,200,'Episode 1 worksheet PDF');
   assert.match(pdf.headers.get('content-type')??'',/application\/pdf/,'Worksheet PDF MIME type');
   for(const [path,location] of [['/course/a1/chapter-1','/stories/reading-a1-01-v1'],['/stories?level=B2','/stories/b2']]) {
-    const response=await fetch(base+path,{redirect:'manual'});assert.equal(response.status,308,path);assert.equal(response.headers.get('location'),'https://leselaut.com'+location);
+    const response=await memberPage(path);assert.equal(response.status,308,path);assert.equal(response.headers.get('location'),'https://leselaut.com'+location);
   }
-  assert.equal((await fetch(base+'/course/a1/no-such-chapter',{redirect:'manual'})).status,404);
+  assert.equal((await memberPage('/course/a1/no-such-chapter')).status,404);
   for(const path of ['/api/account','/api/progress','/api/account/export','/api/video-course/access']){
     const response=await fetch(base+path);assert.equal(response.status,401,path);
     assert.match(response.headers.get('cache-control'),/private, no-store/);

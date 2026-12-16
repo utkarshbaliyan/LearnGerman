@@ -1,4 +1,5 @@
 'use client';
+import { authenticatedFetch } from '@/app/lib/authenticated-fetch';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CLOUD_PROGRESS_OWNER_STORAGE_KEY, PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
 import type { VocabularyIdentity, VocabularyProgress } from '@/app/lib/progress-sync';
@@ -41,7 +42,7 @@ export function useReviewWords(vocabulary: VocabularyProgress, ready: boolean, e
       let catalog: VocabularyIdentity[] = [], error = '';
       try {
         const results = await Promise.all(batches.map(async batch => {
-          const response = await fetch('/api/learning/words', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ keys: batch }), signal: controller.signal });
+          const response = await authenticatedFetch('/api/learning/words', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ keys: batch }), signal: controller.signal });
           const data = await response.json() as { words?: VocabularyIdentity[] };
           if (!response.ok || !Array.isArray(data.words)) throw new Error('Review unavailable');
           return data.words;

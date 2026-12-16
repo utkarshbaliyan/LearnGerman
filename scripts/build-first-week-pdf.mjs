@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generates public/video-course/pdf/a1-first-week-starter-pack.pdf
+ * Generates content/video-course/pdf/a1-first-week-starter-pack.pdf
  * from app/video-course/data/first-week-starter.json using headless Chromium/Brave.
  *
  * Usage: node scripts/build-first-week-pdf.mjs
@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'app/video-course/data/first-week-starter.json');
-const OUT_PDF = path.join(ROOT, 'public/video-course/pdf/a1-first-week-starter-pack.pdf');
+const OUT_PDF = path.join(ROOT, 'content/video-course/pdf/a1-first-week-starter-pack.pdf');
 const TMP_HTML = path.join(ROOT, '.tmp-first-week-starter.html');
 
 const BROWSER_CANDIDATES = [

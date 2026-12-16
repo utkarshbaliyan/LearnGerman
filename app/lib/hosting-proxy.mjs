@@ -3,8 +3,11 @@
 export async function proxyToAws(request, origin, fetcher=fetch) {
   if(origin!=='https://d19k6l47v6hw3.cloudfront.net')return Response.json({error:'Hosting is temporarily unavailable.'},{status:503,headers:{'cache-control':'no-store'}});
   const source=new URL(request.url), target=new URL(source.pathname+source.search,origin);
+  if(target.origin!==origin)return new Response(null,{status:400});
   const headers=new Headers(request.headers);
   for(const key of [...headers.keys()])if(['host','cookie','forwarded','via','x-forwarded-for','x-forwarded-host'].includes(key)||/^(cf-|oai-|x-openai-)/i.test(key))headers.delete(key);
+  const access = request.headers.get('cookie')?.match(/(?:^|;\s*)ll-access=([\w.-]{1,4000})(?:;|$)/)?.[1];
+  if(access) headers.set('cookie', 'll-access='+access);
   if(headers.get('origin')===source.origin)headers.set('origin',origin);
   try{
     const response=await fetcher(new Request(target,{method:request.method,headers,

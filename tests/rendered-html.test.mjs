@@ -2,17 +2,25 @@ import { readFileSync } from 'node:fs';
 const editions = JSON.parse(readFileSync(new URL('../app/lib/reading-editions.json', import.meta.url)));
 const editionId = (level, number) => `reading-${level.toLowerCase()}-${String(number).padStart(2, '0')}-v${editions[level.toUpperCase()] ?? 1}`;
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { after } from "node:test";
+import Module from 'node:module';
+import { resolve } from './fixtures/worker-db.mjs';
+import { createMember, useLocalKeys, checkGuestAccess } from './fixtures/member.mjs';
+
+if (Module.registerHooks) Module.registerHooks({ resolve });
+else Module.register('./fixtures/worker-db.mjs', import.meta.url); // Node 22.13–22.14
+const member = await createMember();
+after(useLocalKeys(member.jwks));
 
 // A deployed isolate reuses its Worker module between requests. Importing a
 // fresh bundle for every route retained every content catalog until test exit.
 const workerModule = import(new URL("../dist/server/index.js", import.meta.url).href);
-async function renderRoute(pathname) {
+async function renderRoute(pathname, cookie = member.cookie) {
   const { default: worker } = await workerModule;
 
   return worker.fetch(
     new Request(`http://localhost${pathname}`, {
-      headers: { accept: "text/html" },
+      headers: { accept: "text/html", cookie },
     }),
     {
       ASSETS: {
@@ -25,6 +33,11 @@ async function renderRoute(pathname) {
     },
   );
 }
+
+test('anonymous users can reach the landing page and must sign in for resources', async () => {
+  await checkGuestAccess(path => renderRoute(path, ''));
+  assert.equal((await renderRoute('/stories', 'll-access=invalid')).status, 307);
+});
 
 function assertStoryAudio(html) {
   const audio=html.match(/<audio\b[^>]*>[\s\S]*?<\/audio>/)?.[0]??'';
@@ -339,7 +352,7 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   const wwwHome = await worker.fetch(new Request('https://www.leselaut.com/', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
   assert.ok([301, 308].includes(wwwHome.status), `www root should permanently redirect, got ${wwwHome.status}`);
   assert.equal(wwwHome.headers.get('location'), 'https://leselaut.com/');
-  const wwwSub = await worker.fetch(new Request('https://www.leselaut.com/stories/a1', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
+  const wwwSub = await worker.fetch(new Request('https://www.leselaut.com/stories/a1', { headers: { accept: 'text/html', cookie: member.cookie } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
   assert.ok([301, 308].includes(wwwSub.status), `www subpath should permanently redirect, got ${wwwSub.status}`);
   assert.equal(wwwSub.headers.get('location'), 'https://leselaut.com/stories/a1');
   for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {

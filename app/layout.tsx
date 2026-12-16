@@ -1,3 +1,4 @@
+import { LearningSession } from './components/learning-session';
 import type { Metadata, Viewport } from "next";
 import { CloudProgressSync } from "@/app/components/cloud-progress-sync";
 import { SiteFooter } from '@/app/components/site-footer';
@@ -97,7 +98,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {isStaging() && <aside role="status" style={{ padding: '12px 20px', background: '#fff2c7', color: '#322800', textAlign: 'center' }}>
           Test site — use a separate test account. Your main account is at <a href="https://leselaut.com" style={{ textDecoration: 'underline' }}>leselaut.com</a>.
         </aside>}
-        <CloudProgressSync />{children}<RumMonitoring /><SiteFooter />
+        <LearningSession /><CloudProgressSync />{children}<RumMonitoring /><SiteFooter />
         {process.env.NODE_ENV !== 'production' && process.env.LESELAUT_LAYOUT_AUDIT === '1' && <ResponsiveAudit />}
       </body>
     </html>
