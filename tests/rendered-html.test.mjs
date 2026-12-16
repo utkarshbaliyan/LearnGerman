@@ -78,6 +78,7 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   assert.match(todayHtml, /aria-label="LeseLaut home"/);
   assert.match(todayHtml, /Try it: tap any German word/);
   assert.match(todayHtml, /class="story-preview-word"/);
+  assert.match(todayHtml, /src="\/illustrations\/home-stories\.webp"/);
   assert.match(todayHtml, /href="\/stories\/reading-a1-01-v1"[^>]*>Read the full story/);
   assert.doesNotMatch(todayHtml, /href="\/active-learning"|data-area="active"/);
   assert.doesNotMatch(todayHtml, /role="tablist"|aria-label="Today and Review"/);

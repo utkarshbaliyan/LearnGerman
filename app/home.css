@@ -373,39 +373,90 @@
   transform: translateX(2px);
 }
 
-/* Compact secondary formats */
-.learning-hub .home-more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+/* Explore German resources */
+.learning-hub .home-format-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
-.learning-hub .home-more a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 14px;
+.learning-hub .home-format-card {
+  --format-tint: var(--tone-sage);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--white);
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
   text-decoration: none;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
-.learning-hub .home-more a:hover {
-  border-color: var(--action);
-  background: color-mix(in srgb, var(--action-soft) 65%, var(--white));
-  color: var(--action);
+.learning-hub .home-format-card[data-area="books"] { --format-tint: var(--tone-peach); }
+.learning-hub .home-format-card[data-area="video-course"] { --format-tint: var(--tone-butter); }
+.learning-hub .home-format-card[data-area="podcasts"] { --format-tint: var(--tone-sky); }
+.learning-hub .home-format-card[data-area="vocabulary"] { --format-tint: var(--tone-sky); }
+.learning-hub .home-format-card[data-area="grammar"] { --format-tint: var(--tone-lilac); }
+.learning-hub .home-format-card:hover {
+  border-color: color-mix(in srgb, var(--action) 55%, var(--line));
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -30px color-mix(in srgb, var(--action) 55%, transparent);
 }
-.learning-hub .home-more svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
+.learning-hub .home-format-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--format-tint);
+}
+.learning-hub .home-format-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  transition: transform 300ms ease;
+}
+.learning-hub .home-format-card:hover .home-format-art img {
+  transform: scale(1.03);
+}
+.learning-hub .home-format-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+.learning-hub .home-format-copy h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.learning-hub .home-format-copy p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.learning-hub .home-format-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
   color: var(--action);
+  font-size: 13px;
+  font-weight: 650;
+}
+.learning-hub .home-format-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms ease;
+}
+.learning-hub .home-format-card:hover .home-format-cta svg {
+  transform: translateX(2px);
 }
 
 /* Three-step method */
@@ -527,6 +578,9 @@ body:has(.learning-hub) .site-footer {
   .learning-hub .home-hero h1 {
     max-width: 18ch;
   }
+  .learning-hub .home-format-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .learning-hub .home-level-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -567,9 +621,16 @@ body:has(.learning-hub) .site-footer {
   .learning-hub .home-level-count {
     font-size: 11px;
   }
-  .learning-hub .home-more a {
-    min-height: 42px;
-    padding: 0 12px;
+  .learning-hub .home-format-grid {
+    gap: 12px;
+  }
+  .learning-hub .home-format-copy {
+    padding: 14px 16px 16px;
+  }
+  .learning-hub .home-format-copy h3 {
+    font-size: 1.05rem;
+  }
+  .learning-hub .home-format-copy p {
     font-size: 13px;
   }
   .learning-hub .home-hero-demo .story-preview {
@@ -583,6 +644,24 @@ body:has(.learning-hub) .site-footer {
   .learning-hub .home-signin-copy {
     flex: 0 0 auto;
     width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .learning-hub .home-format-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learning-hub .home-format-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .learning-hub .home-format-art {
+    flex: 0 0 116px;
+    aspect-ratio: auto;
+    min-height: 118px;
+  }
+  .learning-hub .home-format-copy {
+    padding: 13px 15px;
   }
 }
 
@@ -605,7 +684,9 @@ body:has(.learning-hub) .site-footer {
   .learning-hub .home-primary-cta,
   .learning-hub .home-level-card,
   .learning-hub .home-level-cta svg,
-  .learning-hub .home-more a,
+  .learning-hub .home-format-card,
+  .learning-hub .home-format-art img,
+  .learning-hub .home-format-cta svg,
   .learning-hub .home-signin-cta,
   .learning-hub .home-hero-demo .story-preview-word,
   .learning-hub .home-hero-demo .story-preview-actions .reading-primary {
@@ -613,11 +694,14 @@ body:has(.learning-hub) .site-footer {
   }
   .learning-hub .home-primary-cta:hover,
   .learning-hub .home-level-card:hover,
+  .learning-hub .home-format-card:hover,
+  .learning-hub .home-format-card:hover .home-format-art img,
   .learning-hub .home-signin-cta:hover,
   .learning-hub .home-hero-demo .story-preview-actions .reading-primary:hover {
     transform: none;
   }
-  .learning-hub .home-level-card:hover .home-level-cta svg {
+  .learning-hub .home-level-card:hover .home-level-cta svg,
+  .learning-hub .home-format-card:hover .home-format-cta svg {
     transform: none;
   }
 }

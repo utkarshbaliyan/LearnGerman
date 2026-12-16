@@ -6,13 +6,22 @@ import { A1_EPISODES } from '@/app/video-course/course';
 import { TodayDashboard } from './today-dashboard';
 import Link from 'next/link';
 import { StoryPreview, type StoryPreviewData } from './story-preview';
-import { ArrowRight, BookMarked, BookOpen, GraduationCap, Headphones, Languages, PlayCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const HOME_LEVELS = [
   { level: 'A1', label: 'Beginner', description: 'Everyday situations with short sentences and plenty of support.' },
   { level: 'A2', label: 'Elementary', description: 'Requests, plans and personal experiences with connected events.' },
   { level: 'B1', label: 'Intermediate', description: 'Opinions, decisions and longer stories with different viewpoints.' },
   { level: 'B2', label: 'Upper intermediate', description: 'Nuanced arguments, implied meaning and richer vocabulary.' },
+] as const;
+
+const HOME_FORMATS = [
+  { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', image: '/illustrations/home-stories.webp', width: 480, height: 640 },
+  { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', image: '/illustrations/home-books.webp', width: 480, height: 640 },
+  { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', image: '/illustrations/home-video-course.webp', width: 480, height: 640 },
+  { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', image: '/video-course/thumbs/a1-p01.webp', width: 1280, height: 720 },
+  { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', image: '/illustrations/home-vocabulary-v2.webp', width: 480, height: 640 },
+  { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', image: '/illustrations/home-grammar-v2.webp', width: 480, height: 640 },
 ] as const;
 
 export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean }) {
@@ -39,7 +48,8 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
       <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} />
     ) : (
       <>
-        <LevelPath stories={stories} showVideoCourse={showVideoCourse} />
+        <ExploreFormats showVideoCourse={showVideoCourse} />
+        <LevelPath stories={stories} />
         <HowItWorks />
         <SignInNote />
       </>
@@ -47,7 +57,31 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
   </main>;
 }
 
-function LevelPath({ stories, showVideoCourse }: { stories: HomeStorySummary[]; showVideoCourse: boolean }) {
+function ExploreFormats({ showVideoCourse }: { showVideoCourse: boolean }) {
+  return <section className="home-block home-formats" aria-labelledby="home-formats-title">
+    <header className="home-block-head">
+      <span className="reading-eyebrow">Every way to learn</span>
+      <h2 id="home-formats-title">Explore German resources</h2>
+      <p>Read, listen and practise at your level. All free to browse.</p>
+    </header>
+    <div className="home-format-grid">
+      {HOME_FORMATS.filter(format => showVideoCourse || format.href !== '/video-course').map(format =>
+        <Link key={format.href} className="home-format-card" data-area={format.href.slice(1)} href={format.href}>
+          <div className="home-format-art">
+            <img src={format.image} alt="" width={format.width} height={format.height} loading="lazy" decoding="async" />
+          </div>
+          <div className="home-format-copy">
+            <h3>{format.title}</h3>
+            <p>{format.description}</p>
+            <span className="home-format-cta">Open {format.title} <ArrowRight aria-hidden="true" /></span>
+          </div>
+        </Link>
+      )}
+    </div>
+  </section>;
+}
+
+function LevelPath({ stories }: { stories: HomeStorySummary[] }) {
   return <section className="home-block home-levels" aria-labelledby="home-levels-title">
     <header className="home-block-head">
       <span className="reading-eyebrow">Choose your starting point</span>
@@ -68,14 +102,6 @@ function LevelPath({ stories, showVideoCourse }: { stories: HomeStorySummary[]; 
         </Link>;
       })}
     </div>
-    <nav className="home-more" aria-label="More ways to learn">
-      <Link href="/stories"><BookOpen aria-hidden="true" />All stories</Link>
-      <Link href="/books"><BookMarked aria-hidden="true" />Books</Link>
-      {showVideoCourse && <Link href="/video-course"><PlayCircle aria-hidden="true" />Video course</Link>}
-      <Link href="/podcasts"><Headphones aria-hidden="true" />Podcasts</Link>
-      <Link href="/vocabulary"><Languages aria-hidden="true" />Vocabulary</Link>
-      <Link href="/grammar"><GraduationCap aria-hidden="true" />Grammar</Link>
-    </nav>
   </section>;
 }
 
