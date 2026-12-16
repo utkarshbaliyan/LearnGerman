@@ -1,4 +1,5 @@
 "use client";
+import { trackInsight } from "@/app/lib/insights";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -91,10 +92,13 @@ export function useVocabularyProgress(catalog: VocabularyIdentity[] = EMPTY_CATA
     await import("@/app/lib/flashcard-progress").then(({ rateVocabularyFlashcard }) => {
       if (owner !== localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY)) throw new Error('Account changed. Reload your progress.');
       if (!update(current => rateVocabularyFlashcard(current, word, rating, Date.now(), recall))) throw new Error('Your review could not be saved.');
+      trackInsight('practice');
     });
   }, [update]);
   const recordGuess = useCallback((word: VocabularyIdentity, correct: boolean) => {
-    return update(current => recordVocabularyGuess(current, word, correct));
+    const saved = update(current => recordVocabularyGuess(current, word, correct));
+    if (saved) trackInsight('practice');
+    return saved;
   }, [update]);
   const saveWord = useCallback((word: CollectWordInput) => update(current => collectVocabularyWord(current, word)), [update]);
   const saveWords = useCallback((words: CollectWordInput[]) => update(current => collectVocabularyWords(current, words)), [update]);

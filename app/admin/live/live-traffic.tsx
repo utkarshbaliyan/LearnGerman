@@ -10,7 +10,13 @@ type RecentRequest = {
   at: number; method: string; path: string; status: number; ms: number;
   bot: boolean; probe?: boolean; rsc?: boolean; real?: boolean; section?: string | null;
 };
+type Insights = {
+  today: number; week: number; month: number; fresh: number; guests: number; members: number;
+  seconds: number; stories: number; practice: number; signups: number; sources: Record<string, number>;
+  retention: { day: number; eligible: number; returned: number }[];
+};
 type Snapshot = {
+  insights?: Insights;
   available: true; generatedAt: number; since: number; windowMinutes?: number;
   browserLast5?: number;
   activeVisitors: { last1: number; last5: number; last30: number; last60?: number };
@@ -403,6 +409,7 @@ export function LiveTraffic() {
           {paused ? 'Resume updates' : 'Pause updates'}
         </button>
       </header>
+      {data.insights && <LearningInsights report={data.insights} />}
       {filter}
 
       <section className="live-traffic-stats" aria-label="Current filtered server activity">
@@ -661,4 +668,37 @@ function BrowserSummary({ days }: { days: Day[] }) {
       </> : <p>Browser and progress counts unavailable for this period.</p>}
     </section>
   );
+}
+
+
+export function LearningInsights({ report }: { report: Insights }) {
+  const sources = Object.entries(report.sources).sort((a, b) => b[1] - a[1]);
+  const acquired = sources.reduce((sum, [, value]) => sum + value, 0);
+  const rate = (value: number, total: number) => total
+    ? `${(100 * value / total).toFixed(1)}% (${count(value)} of ${count(total)})`
+    : '—';
+  return <section className="live-traffic-panel" aria-labelledby="learning-insights">
+    <h2 id="learning-insights">Opted-in browsers</h2>
+    <p className="live-traffic-note">Each browser counts once per period, including today (IST). One person may use several browsers or clear their data. Keep these counts separate from server estimates below.</p>
+    <div className="live-traffic-stats">
+      <div data-emphasis="true"><strong>{count(report.today)}</strong><span>today</span></div>
+      <div><strong>{count(report.week)}</strong><span>last 7 days</span></div>
+      <div><strong>{count(report.month)}</strong><span>last 30 days</span></div>
+    </div>
+    <p className="live-traffic-note">Today · {count(report.fresh)} new · {count(report.today - report.fresh)} returning · {count(report.guests)} guest only · {count(report.members)} signed in at least once</p>
+    <p className="live-traffic-note">{Math.floor(report.seconds / 60)}m {report.seconds % 60}s estimated active learning today · {count(report.stories)} {report.stories === 1 ? 'story completion' : 'story completions'} · {count(report.practice)} vocabulary attempts and flashcard ratings</p>
+    <div className="live-traffic-columns">
+      <div>
+        <h3>First visits · last 30 days</h3>
+        <p className="live-traffic-note">{sources.map(([name, value]) => name + ' ' + count(value)).join(' · ') || 'No first visits yet.'}</p>
+        <p>Estimated signup rate · {rate(report.signups, acquired)}</p>
+        <p className="live-traffic-note">Source is recorded at opt-in. We count new accounts observed on public pages after opt-in, once per browser.</p>
+      </div>
+      <div>
+        <h3>Return visits</h3>
+        {report.retention.map(row => <p key={row.day}>Day {row.day} · {rate(row.returned, row.eligible)}</p>)}
+        <p className="live-traffic-note">Returns on the exact day after the first visit, across the latest 30 start dates with a full return day. A dash means no eligible browsers yet.</p>
+      </div>
+    </div>
+  </section>;
 }

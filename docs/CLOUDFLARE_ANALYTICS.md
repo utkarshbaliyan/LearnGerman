@@ -29,8 +29,8 @@ The public, ingestion-only beacon ID is in
 No new package, AWS service, paid plan or paid browser monitoring is activated.
 
 Since November 2026 there is no automatic consent popup: the choice is offered
-only from Privacy → Analytics preferences, so analytics stay off for visitors who
-never open it. The existing preferences UI gates the official Cloudflare beacon on approved
+from Privacy → Analytics preferences and a home page invitation. Both providers
+stay off unless separately enabled. The existing preferences UI gates the official Cloudflare beacon on approved
 production hostnames and public paths only. Its new provider-specific consent
 key never reuses an AWS opt-in; an existing opt-out remains effective. The
 180-day choice does not change Supabase sessions, theme or learning storage.
@@ -55,7 +55,7 @@ information; this is not a claim that no IP address is processed.
 ## Verify, stop or roll back
 
 1. On a fresh browser, public pages offer analytics but do not load the beacon
-   before **Allow analytics**. Existing AWS declines remain declined. Privacy
+   before **Allow performance analytics**. Existing AWS declines remain declined. Privacy
    signals take precedence over consent.
 2. After allowing, check successful requests to
    `https://cloudflareinsights.com/cdn-cgi/rum`, public SPA page views and the
@@ -78,3 +78,35 @@ Official references: [setup](https://developers.cloudflare.com/web-analytics/get
 [SPA tracking](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/),
 [collection](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/),
 [limitations and retention](https://developers.cloudflare.com/web-analytics/faq/).
+
+## First-party learning analytics
+
+The owner’s live view at /admin/live reports consenting browsers separately
+from Cloudflare, network estimates and progress syncs. A fresh learning opt-in
+enables a random UUID for 90 days. Declining removes it. Do Not Track, Global
+Privacy Control, missing navigation protection and private routes block sends.
+Old performance opt-ins never enable learning analytics.
+
+The AWS recorder stores one row per hashed browser ID per IST day in
+traffic.sqlite and expires rows after 90 calendar days. No learner database
+migration or new service is required. The browser posts fixed categories to
+/api/insights without credentials. The endpoint ignores recognized bots and
+limits writes per viewer and globally. These are self-reported observations.
+Automation, shared devices, opt-in bias, cleared storage, failed requests and
+multiple browsers all affect counts. Never use them for account authorization.
+
+- Daily, weekly and monthly counts include today. A browser that signs in
+  during the day counts in the signed-in group only.
+- First source uses a supported utm_source or referrer at first measurement.
+  Earlier acquisition cannot be reconstructed. Signup conversion counts new
+  browsers that later show a confirmed account created since consent.
+- Return rates use the latest 30 eligible first-visit dates per interval.
+  The exact return date must have ended. No eligible cohort displays a dash.
+- Time estimates count focused 15-second intervals on supported learning
+  routes until a minute of inactivity. Completions count first story marks.
+  Practice counts saved vocabulary guesses and flashcard ratings.
+
+Verify with a disposable local database and a browser mapped to the local
+standalone build. Check the absence of requests before opt-in and after
+decline, complete a story, and confirm one browser across repeat page loads.
+Headless browser signatures are excluded from the stored counts.
