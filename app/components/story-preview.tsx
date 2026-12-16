@@ -10,8 +10,9 @@ export function StoryPreview({ preview }: { preview: StoryPreviewData }) {
   const meaning = selected ? preview.glosses[selected.key] : undefined;
   return <section className="story-preview" aria-labelledby="story-preview-title">
     <div className="story-preview-copy">
+      <span className="reading-eyebrow">Interactive demo</span>
       <h2 id="story-preview-title">Try it: tap any German word</h2>
-      <p>This is the start of “<span lang="de">{preview.title}</span>”, an {preview.level} story. Every story works like this, with audio, translations and a short quiz.</p>
+      <p>This is the start of “<span lang="de">{preview.title}</span>”, an {preview.level} story. Tap a word for its meaning; the full story also includes narration and a short comprehension quiz.</p>
     </div>
     <div className="story-preview-text" lang="de">
       {preview.paragraphs.map((tokens, p) => <p key={p}>{tokens.map((token, i) => token.key && preview.glosses[token.key]

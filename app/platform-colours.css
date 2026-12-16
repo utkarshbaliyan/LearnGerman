@@ -35,6 +35,11 @@
   --art-butter: var(--tone-butter);
   --primary-foreground: #ffffff;
   --destructive: var(--tone-peach-ink);
+  --action: #173f32;
+  --action-hover: #206149;
+  --action-foreground: #ffffff;
+  --action-soft: #eaf3ed;
+  --action-line: #bfd5c7;
   --section-soft: var(--tone-sage);
   --section-ink: var(--tone-sage-ink);
   --section-on: #ffffff;
@@ -64,6 +69,11 @@ html[data-theme="dark"] {
   --progress-review: #e6b75c;
   --progress-unlearned: #667d93;
   --inverse-surface: #102820;
+  --action: #9ddbb8;
+  --action-hover: #b7e8cd;
+  --action-foreground: #10211b;
+  --action-soft: #20372f;
+  --action-line: #3f5c4f;
   --section-on: #10211b;
 }
 body {

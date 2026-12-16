@@ -43,7 +43,7 @@ export function LevelFinder() {
   const picked = SAMPLES.find(item => item.level === selected);
   const matchingBook = picked ? bookForLevel(picked.level) : undefined;
 
-  return <details className="level-finder">
+  return <details className="level-finder" id="level-finder">
     <summary><Compass size={18} aria-hidden="true" /> Not sure which level fits you? Find your starting level in 30 seconds</summary>
     <div className="level-finder-body">
       <p>Pick the most challenging sentence you can understand without translating every word:</p>

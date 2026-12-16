@@ -21,6 +21,7 @@ import './video-course/video-course.css';
 import './stories/podcast-companion.css';
 import './responsive.css';
 import './typography.css';
+import './home.css';
 import { SITE_ORIGIN, SITE_DESCRIPTION } from './lib/seo';
 import { isStaging } from './lib/staging-safety.mjs';
 import analytics from '@/deploy/cloudflare/analytics-public.json';
@@ -98,7 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {isStaging() && <aside role="status" style={{ padding: '12px 20px', background: '#fff2c7', color: '#322800', textAlign: 'center' }}>
           Test site — use a separate test account. Your main account is at <a href="https://leselaut.com" style={{ textDecoration: 'underline' }}>leselaut.com</a>.
         </aside>}
-        <LearningSession /><CloudProgressSync />{children}<RumMonitoring /><SiteFooter />
+        <LearningSession /><CloudProgressSync />{children}<SiteFooter><RumMonitoring /></SiteFooter>
         {process.env.NODE_ENV !== 'production' && process.env.LESELAUT_LAYOUT_AUDIT === '1' && <ResponsiveAudit />}
       </body>
     </html>
