@@ -1,6 +1,6 @@
 // Daily traffic history for /admin/live, kept in its own SQLite file next to
-// (never inside) the learner database. Only daily counts and page-view counts
-// are kept long term. To count each visitor once per day, a salted hash of
+// (never inside) the learner database. Separate opt-in browser aggregates
+// retain a hashed random ID for up to 90 IST days. Server estimates use a salted hash of
 // (address + user agent) is stored for today and yesterday only; the salt and
 // hashes are deleted after that, so older days cannot be re-identified.
 import { DatabaseSync } from 'node:sqlite';
@@ -58,7 +58,7 @@ export function isPrefetchRequest(headers) {
 
 export function classify(path, { prefetch = false } = {}) {
   const clean = normalisePath(path);
-  if (clean === '/api/health' || clean === '/api/admin' || clean.startsWith('/api/admin/')) return 'ignored';
+  if (clean === '/api/insights' || clean === '/api/health' || clean === '/api/admin' || clean.startsWith('/api/admin/')) return 'ignored';
   if (prefetch) return 'prefetch';
   if (clean.startsWith('/api/')) return 'api';
   if (ASSET_PATH.test(clean)) return 'asset';
@@ -123,6 +123,82 @@ export function summarizePaths(entries, limit = 30) {
 export const trafficDay = time => new Date(time + OFFSET_MS).toISOString().slice(0, 10);
 const shiftDay = (day, delta) => new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000).toISOString().slice(0, 10);
 
+// Opt-in browser IDs are random UUIDs, unrelated to network estimates.
+// Keep just one row per browser per IST day. Remember first touch on that
+// row so expiring an old cohort never promotes its next visit to a new one.
+function browserInsights(db, now) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS browser_days (
+      day TEXT, digest TEXT, source TEXT, fresh INTEGER, member INTEGER,
+      stories INTEGER, practice INTEGER, signup INTEGER, seconds INTEGER, tick INTEGER,
+      PRIMARY KEY(day, digest)
+    );
+    CREATE INDEX IF NOT EXISTS browser_history ON browser_days(digest, day);
+  `);
+  const prune = db.prepare('DELETE FROM browser_days WHERE day < ?');
+  let pruned = '';
+  function expire(day) {
+    if (day === pruned) return;
+    prune.run(shiftDay(day, -89));
+    pruned = day;
+  }
+  const write = db.prepare(`
+    INSERT INTO browser_days VALUES (
+      ?, ?, ?, NOT EXISTS (SELECT 1 FROM browser_days WHERE digest = ?),
+      ?, ?, ?, ?, ?, ?
+    ) ON CONFLICT(day, digest) DO UPDATE SET
+      member = MAX(member, excluded.member),
+      stories = stories + excluded.stories,
+      practice = practice + excluded.practice,
+      signup = MAX(signup, excluded.signup),
+      seconds = seconds + CASE WHEN excluded.tick > tick THEN 15 ELSE 0 END,
+      tick = MAX(tick, excluded.tick)
+  `);
+  function insight({ id, source, event, member }) {
+    const time = now(), day = trafficDay(time);
+    expire(day);
+    const digest = createHash('sha256').update(id.toLowerCase()).digest('hex');
+    const active = event === 'active';
+    write.run(day, digest, source, digest, Number(member), Number(event === 'story'),
+      Number(event === 'practice'), Number(event === 'signup'), active ? 15 : 0,
+      active ? Math.floor(time / 15000) : -1);
+  }
+
+  const counts = db.prepare(`
+    SELECT COUNT(*) AS today, TOTAL(fresh) AS fresh, TOTAL(1-member) AS guests,
+      TOTAL(member) AS members, TOTAL(seconds) AS seconds, TOTAL(stories) AS stories,
+      TOTAL(practice) AS practice FROM browser_days WHERE day = ?
+  `);
+  const distinct = db.prepare('SELECT COUNT(DISTINCT digest) AS n FROM browser_days WHERE day BETWEEN ? AND ?');
+  const acquisition = db.prepare(`
+    SELECT a.source, COUNT(*) AS n, SUM(EXISTS (
+      SELECT 1 FROM browser_days b WHERE b.digest = a.digest AND b.day >= a.day AND b.signup = 1
+    )) AS signups FROM browser_days a WHERE a.fresh = 1 AND a.day BETWEEN ? AND ? GROUP BY a.source
+  `);
+  const cohort = db.prepare(`
+    SELECT COUNT(*) AS eligible, COUNT(b.digest) AS returned FROM browser_days a
+    LEFT JOIN browser_days b ON b.day = date(a.day, ?) AND b.digest = a.digest
+    WHERE a.fresh = 1 AND a.day BETWEEN ? AND ?
+  `);
+  function insights() {
+    const end = trafficDay(now()), start = shiftDay(end, -29);
+    expire(end);
+    const rows = acquisition.all(start, end);
+    return {
+      ...counts.get(end),
+      week: distinct.get(shiftDay(end, -6), end).n,
+      month: distinct.get(start, end).n,
+      sources: Object.fromEntries(rows.map(row => [row.source, row.n])),
+      signups: rows.reduce((sum, row) => sum + row.signups, 0),
+      // Only include cohorts whose entire return day has elapsed.
+      retention: [1, 7, 30].map(day => ({
+        day, ...cohort.get(`+${day} days`, shiftDay(end, -day - 30), shiftDay(end, -day - 1)),
+      })),
+    };
+  }
+  return { insight, insights, expire };
+}
+
 export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
   if (filename !== ':memory:') mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(filename);
@@ -148,6 +224,7 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     days: db.prepare('SELECT day, metrics, visitors, pageviews, requests, api, bots, errors4xx, errors5xx FROM traffic_daily LEFT JOIN traffic_metrics USING(day) WHERE day >= ? AND day <= ? ORDER BY day'),
     pages: db.prepare('SELECT path, SUM(views) AS views FROM traffic_daily_pages WHERE day >= ? AND day <= ? GROUP BY path'),
   };
+  const browsers = browserInsights(db, now);
   const salts = new Map();
   let pending = new Map(), lastPrune = '';
 
@@ -198,6 +275,7 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
   }
 
   function flush() {
+    browsers.expire(trafficDay(now()));
     if (!pending.size) return;
     const batch = pending; pending = new Map();
     db.exec('BEGIN IMMEDIATE');
@@ -287,5 +365,5 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
     };
   }
 
-  return { progress, add, flush, daily, history, close: () => { try { flush(); } finally { db.close(); } } };
+  return { insight: browsers.insight, insights: browsers.insights, progress, add, flush, daily, history, close: () => { try { flush(); } finally { db.close(); } } };
 }

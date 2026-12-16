@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { chooseInsights, insightsAllowed, insightsAvailable, insightsChoice } from '@/app/lib/insights-consent';
+import { startInsights } from '@/app/lib/insights';
 import type { AwsRum } from 'aws-rum-web';
 import { rumOptions, stripRumReferrer } from '@/app/lib/rum-options';
 import { RUM_CONSENT_KEY, clearRumStorage, observedPage, privacyRestricted, readRumConsent, saveAnalyticsConsent, shouldMonitor, type RumConsent } from '@/app/lib/rum-privacy';
@@ -16,6 +18,7 @@ export function RumMonitoring() {
   const [ready, setReady] = useState(false), [open, setOpen] = useState(false), [restricted, setRestricted] = useState(false);
   const [running, setRunning] = useState(false);
   const [cloudflare, setCloudflare] = useState(false);
+  const [learning, setLearning] = useState<RumConsent>(null);
   const [choiceError, setChoiceError] = useState(false);
   const client = useRef<AwsRum | null>(null);
   const enabled = cloudflare || Boolean(configuration?.enabled);
@@ -28,6 +31,7 @@ export function RumMonitoring() {
       try { next = useCloudflare ? readCloudflareConsent(localStorage) : readRumConsent(localStorage); } catch {}
       if (useCloudflare && next !== 'allow') stopCloudflare();
       setChoice(next);
+      setLearning(insightsChoice());
     };
     refreshChoice();
     setReady(true); setRestricted(privacyRestricted(navigator));
@@ -38,6 +42,9 @@ export function RumMonitoring() {
     window.addEventListener('storage', refreshChoice);
     return () => { controller.abort(); window.removeEventListener('storage', refreshChoice); };
   }, []);
+  useEffect(() => {
+    if (learning === 'allow' && insightsAllowed()) return startInsights();
+  }, [pathname, learning]);
   useEffect(() => {
     if (shouldMonitor(cloudflare, choice, restricted, pathname)) loadCloudflare();
   }, [cloudflare, choice, restricted, pathname]);
@@ -64,10 +71,18 @@ export function RumMonitoring() {
     document.addEventListener('visibilitychange', heartbeat);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', heartbeat); };
   }, [running, pathname, publicPage]);
+  function chooseLearning(next: Exclude<RumConsent, null>) {
+    const saved = chooseInsights(next);
+    setLearning(insightsChoice());
+    setChoiceError(!saved);
+    if (saved) setOpen(false);
+    return saved;
+  }
   function choose(next: Exclude<RumConsent, null>) {
     let saved = false;
     try { saved = saveAnalyticsConsent(localStorage, cloudflare ? CLOUDFLARE_CONSENT_KEY : RUM_CONSENT_KEY, next); } catch {}
     if (!saved) next = 'decline';
+    if (next === 'decline') saved = chooseLearning('decline') && saved;
     setChoiceError(!saved);
     if (next === 'decline' && configuration) {
       client.current?.disable(); client.current?.allowCookies(false); client.current?.clearCookies();
@@ -78,15 +93,24 @@ export function RumMonitoring() {
     if (cloudflare && next === 'allow' && saved && document.getElementById('leselaut-analytics-boundary')?.dataset.analyticsNavigating === '1') window.location.reload();
   }
   return <>
-    {choiceError && <p role="status" className="privacy-analytics-settings">Analytics are off in this tab. Your browser could not save that choice; check site storage settings before reloading.</p>}
-    {pathname === "/privacy" && <div className="privacy-analytics-settings"><button type="button" className="analytics-preferences" onClick={() => setOpen(true)}>Analytics preferences</button></div>}
-    {/* No automatic popup: analytics stay off unless chosen from Privacy → Analytics preferences. */}
-    {ready && open && <section className="analytics-consent" aria-label="Optional analytics preferences">
-      <div><strong>Help improve LeseLaut</strong><p>{cloudflare ? 'Optional Cloudflare analytics measure public-page visits, page views and page speed without identifying your account.' : 'Optional usage analytics help us find slow pages and browser problems.'} Your choice does not affect learning. <Link href="/privacy">Privacy details</Link></p>
-        {restricted && <p>Your browser privacy signal disables optional analytics.</p>}
-        {!enabled && <p>Optional analytics are currently unavailable.</p>}
+    {choiceError && <p role="status" className="privacy-analytics-settings">Your browser could not save that choice. Check your site storage settings.</p>}
+    {pathname === '/privacy' && <div className="privacy-analytics-settings"><button type="button" className="analytics-preferences" aria-expanded={open} onClick={() => setOpen(!open)}>Analytics preferences</button></div>}
+    {ready && !open && pathname === '/' && insightsAvailable() && !restricted && learning === null &&
+      <div className="privacy-analytics-settings"><button type="button" className="analytics-preferences" onClick={() => setOpen(true)}>Help improve lessons with optional analytics</button></div>}
+    {ready && open && (pathname === '/' || pathname === '/privacy') && <section className="analytics-consent" aria-label="Optional analytics preferences">
+      <strong>Help improve LeseLaut</strong>
+      <p>Choose what to share. Learning works either way. <Link href="/privacy" onClick={() => setOpen(false)}>Privacy details</Link></p>
+      {restricted && <p>Your browser privacy signal disables optional analytics.</p>}
+      {insightsAvailable() && <>
+        <p><b>Learning analytics · {!restricted && learning === 'allow' ? 'On' : 'Off'}</b> — For 90 days a random browser ID helps us measure return visits, referral source, sign-in and signup activity, active time, completed stories and word practice. We never send your answers or account ID with these events.</p>
+        <div className="analytics-consent-actions"><button type="button" disabled={restricted && learning !== 'allow'} onClick={() => chooseLearning(learning === 'allow' ? 'decline' : 'allow')}>{learning === 'allow' ? 'Turn off learning analytics' : 'Allow learning analytics'}</button></div>
+      </>}
+      {enabled && <p><b>{cloudflare ? 'Cloudflare Web Analytics' : 'Performance analytics'} · {!restricted && choice === 'allow' ? 'On' : 'Off'}</b> — Measure public-page visits, views and page speed without identifying your account.</p>}
+      <div className="analytics-consent-actions">
+        {enabled && choice !== 'allow' && <button type="button" disabled={restricted} onClick={() => choose('allow')}>Allow performance analytics</button>}
+        <button type="button" onClick={() => choose('decline')}>Decline analytics</button>
+        <button type="button" onClick={() => setOpen(false)}>Close</button>
       </div>
-      <div className="analytics-consent-actions"><button type="button" onClick={() => choose('decline')}>Decline analytics</button><button type="button" disabled={restricted || !enabled} onClick={() => choose('allow')}>Allow analytics</button>{open && choice !== null && <button type="button" onClick={() => setOpen(false)}>Close</button>}</div>
     </section>}
   </>;
 }
