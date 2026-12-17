@@ -69,10 +69,10 @@ export default function AboutPage() {
           </div>
           <Link href="/stories" className="vc-showcase-card" aria-label="Explore the LeseLaut reading room">
             <img
-              src="/illustrations/reading-room.webp"
+              src="/illustrations/gouache-reading-room.webp"
               alt="LeseLaut reading room illustration for German stories and listening practice"
-              width={1200}
-              height={800}
+              width={960}
+              height={640}
               loading="eager"
               fetchPriority="high"
               decoding="async"

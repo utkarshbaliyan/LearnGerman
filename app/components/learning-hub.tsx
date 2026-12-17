@@ -6,6 +6,7 @@ import { A1_EPISODES, PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { TodayDashboard } from './today-dashboard';
 import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';
+import { HomeSectionArt, type HomeSection } from './home-section-art';
 import { StoryPreview, type StoryPreviewData } from './story-preview';
 import { ArrowRight, BookOpen, CalendarDays, Flame } from 'lucide-react';
 
@@ -53,13 +54,13 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
 }
 
 function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCounts }: { showVideoCourse: boolean; storiesCount: number; grammarCount: number; catalogCounts: HomeCatalogCounts }) {
-  const formats = [
-    { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', meta: `${storiesCount} stories · A1–B2`, image: '/illustrations/home-stories.webp', width: 480, height: 640 },
-    { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', meta: `${catalogCounts.books} graded novels · A1–B1`, image: '/illustrations/home-books.webp', width: 480, height: 640 },
-    { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', meta: `${PUBLISHED_EPISODES.length} full A1 lessons`, image: '/illustrations/home-video-course.webp', width: 480, height: 640 },
-    { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', meta: `${catalogCounts.podcasts} episode${catalogCounts.podcasts === 1 ? '' : 's'} · transcript & quiz`, image: '/video-course/thumbs/a1-p01.webp', width: 1280, height: 720 },
-    { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', meta: `${catalogCounts.vocabulary.toLocaleString('en')} words · A1–C1`, image: '/illustrations/home-vocabulary-v2.webp', width: 480, height: 640 },
-    { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', meta: `${grammarCount} lessons · A1–C1`, image: '/illustrations/home-grammar-v2.webp', width: 480, height: 640 },
+  const formats: { section: HomeSection; title: string; description: string; meta: string }[] = [
+    { section: 'stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', meta: `${storiesCount} stories · A1–B2` },
+    { section: 'books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', meta: `${catalogCounts.books} graded novels · A1–B1` },
+    { section: 'video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', meta: `${PUBLISHED_EPISODES.length} full A1 lessons` },
+    { section: 'podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', meta: `${catalogCounts.podcasts} episode${catalogCounts.podcasts === 1 ? '' : 's'} · transcript & quiz` },
+    { section: 'vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', meta: `${catalogCounts.vocabulary.toLocaleString('en')} words · A1–C1` },
+    { section: 'grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', meta: `${grammarCount} lessons · A1–C1` },
   ];
   return <section className="home-block home-formats" aria-labelledby="home-formats-title">
     <header className="home-block-head">
@@ -68,11 +69,9 @@ function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCo
       <p>Read, listen and practise at your level. All free to browse.</p>
     </header>
     <div className="home-format-grid">
-      {formats.filter(format => showVideoCourse || format.href !== '/video-course').map(format =>
-        <Link key={format.href} className="home-format-card" data-area={format.href.slice(1)} href={format.href}>
-          <div className="home-format-art">
-            <img src={format.image} alt="" width={format.width} height={format.height} loading="lazy" decoding="async" />
-          </div>
+      {formats.filter(format => showVideoCourse || format.section !== 'video-course').map(format =>
+        <Link key={format.section} className="home-format-card" data-area={format.section} href={`/${format.section}`}>
+          <HomeSectionArt section={format.section} className="home-format-art" />
           <div className="home-format-copy">
             <h3>{format.title}</h3>
             <p>{format.description}</p>
