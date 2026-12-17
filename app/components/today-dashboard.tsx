@@ -20,6 +20,8 @@ import { LearningWordReview, type ReviewWord } from './learning-word-review';
 import { LearningEvidence } from './learning-evidence';
 import { HomeSections } from './home-sections';
 import { ReviewDeck } from './review-deck';
+import { HomeWordPractice } from './home-word-practice';
+import type { VocabularyWord } from '@/app/vocabulary/data';
 import { TranslationMistakeReview } from './personal-review';
 import type { HomeGrammarLesson } from '@/app/lib/home-progress';
 import { TopicArt, storyArt } from './topic-art';
@@ -34,7 +36,7 @@ function Setup({ preferences, onSave }: { preferences?: LearningPreferences; onS
   const [level, setLevel] = useState(preferences?.level ?? 'A1'), [goal, setGoal] = useState(preferences?.goal ?? 'everyday'), [minutes, setMinutes] = useState(preferences?.minutes ?? 15);
   return <form className="learning-setup" onSubmit={e => { e.preventDefault(); onSave({ level, goal, minutes, updatedAt: Date.now() }); }}><h2>{preferences ? 'Your session preferences' : 'Make German part of your day'}</h2><p>Choose a starting level. You can change it as you find what feels useful.</p><div className="learning-setup-fields"><label>Your level<select value={level} onChange={e => setLevel(e.target.value as typeof level)}>{TRANSLATION_LEVELS.map(l => <option key={l}>{l}</option>)}</select></label><label>Your goal<select value={goal} onChange={e => setGoal(e.target.value as typeof goal)}><option value="everyday">Everyday life</option><option value="work">Work & professional life</option><option value="study">Study & learning</option></select></label><label>Available time<select value={minutes} onChange={e => setMinutes(Number(e.target.value) as typeof minutes)}>{[10, 15, 20].map(m => <option key={m} value={m}>{m} minutes</option>)}</select></label></div><Button type="submit">{preferences ? 'Save preferences' : 'Save and get started'}</Button></form>;
 }
-export function TodayDashboard({ stories, grammarLessons, initialReview = false, preview }: { preview?: StoryPreviewData; stories: HomeStorySummary[]; grammarLessons: HomeGrammarLesson[]; initialReview?: boolean }) {
+export function TodayDashboard({ stories, grammarLessons, initialReview = false, preview, practiceWords }: { preview?: StoryPreviewData; stories: HomeStorySummary[]; grammarLessons: HomeGrammarLesson[]; initialReview?: boolean; practiceWords: VocabularyWord[] }) {
   const { progress, hydrated, update, storageError } = useLearningProgress(), { progress: vocabulary, hydrated: vocabReady, storageError: vocabularyError } = useVocabularyProgress(), { progress: storyProgress, completedIds, hydrated: storiesReady, storageError: storyError } = useStoryProgress();
   const reviewWords = useReviewWords(vocabulary, hydrated && vocabReady && !storageError && !vocabularyError);
   useEffect(() => {
@@ -90,7 +92,8 @@ export function TodayDashboard({ stories, grammarLessons, initialReview = false,
   const firstVisit = ready && !signedIn && !memoryLoading && !prefs && sessions.length === 0 && completedIds.size === 0 && Object.keys(vocabulary.words ?? {}).length === 0 && reviewWords.dueWords.length === 0;
   return <div className="learning-today-panel" id="today">
     {!session && !initialReview && (!ready || firstVisit) && preview && <StoryPreview preview={preview} />}
-    {!session && (initialReview || (ready && !firstVisit)) && <ReviewDeck sharedWords={reviewWords} compact initialOpen={initialReview} mistakeDue={memory?.due} reviewExtra={<TranslationMistakeReview state={{ memory, loading: memoryLoading, error: memoryError, signedIn, refresh }} />} />}
+    {!session && initialReview && <ReviewDeck sharedWords={reviewWords} compact initialOpen mistakeDue={memory?.due} reviewExtra={<TranslationMistakeReview state={{ memory, loading: memoryLoading, error: memoryError, signedIn, refresh }} />} />}
+    {!session && !initialReview && <HomeWordPractice words={practiceWords} member />}
     {!hydrated || !vocabReady || !storiesReady ? <p role="status">Loading your learning plan…</p> : <>
     {(storageError || vocabularyError || storyError) && <p role="alert">{storageError || vocabularyError || storyError}</p>}
     {!session && reviewWords.error && <p role="alert">{reviewWords.error} <button type="button" onClick={reviewWords.retry}>Retry loading words</button></p>}

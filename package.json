@@ -13,6 +13,7 @@
     "test": "npm run build && npm run test:checks",
     "test:checks": "node scripts/run-bounded.mjs 10m 10s node --test --test-concurrency=1 tests/*.test.mjs",
     "art:build": "node scripts/build-editorial-art.mjs",
+    "audit:vocab-quiz": "node scripts/audit-vocabulary-quiz.mjs",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "build:aws": "bash scripts/build-aws.sh",

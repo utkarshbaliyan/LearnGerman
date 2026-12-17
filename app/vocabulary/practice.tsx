@@ -6,8 +6,14 @@ import { Button } from "@/components/ui/button";
 import { isVocabularyReview, vocabularyCardKey, vocabularyReviewDueAt, type VocabularyProgress } from "@/app/lib/progress-sync";
 import { FLASHCARD_RATINGS, flashcardOptions, flashcardInterval, type FlashcardRating } from "@/app/lib/flashcard-scheduler";
 import type { VocabularyWord } from "@/app/vocabulary/data";
-import { buildVocabularyQuiz, startVocabularyQuiz, advanceVocabularyQuiz, type VocabularyQuizCursor } from "@/app/vocabulary/quiz";
-import { vocabularyGuessQueue, vocabularyPracticeQueue } from "@/app/vocabulary/review-queue";
+import {
+  buildVocabularyQuiz,
+  startVocabularyQuiz,
+  advanceVocabularyQuiz,
+  vocabularyQuizPrompt,
+  type VocabularyQuizCursor,
+} from "@/app/vocabulary/quiz";
+import { vocabularyCombinedQueue } from "@/app/vocabulary/review-queue";
 
 type Props = {
   words: VocabularyWord[];
@@ -16,24 +22,30 @@ type Props = {
   recordGuess: (word: VocabularyWord, correct: boolean) => void;
   rateFlashcard: (word: VocabularyWord, rating: FlashcardRating) => void | Promise<void>;
   pronounce: (word: VocabularyWord) => void;
+  compact?: boolean;
 };
 
+type PracticeQuestion = NonNullable<ReturnType<typeof buildVocabularyQuiz>> & { reviewing: boolean };
+
+/**
+ * One combined practice flow: due review words appear as recall cards, while
+ * new words are multiple-choice questions. There are no separate "guess" and
+ * "flashcard" boxes to choose between.
+ */
 export function VocabularyPractice(props: Props) {
-  return <div className="practice-boxes">
-    <PracticeBox {...props} mode="guess" />
-    <PracticeBox {...props} mode="flashcard" />
-  </div>;
+  return <PracticeCard {...props} />;
 }
 
-function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pronounce, mode }: Props & { mode: "guess" | "flashcard" }) {
+function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, pronounce, compact = false }: Props) {
   const [now, setNow] = useState(0);
   const [cursor, setCursor] = useState<VocabularyQuizCursor | null>(null);
-  const [question, setQuestion] = useState<ReturnType<typeof buildVocabularyQuiz>>(null);
+  const [question, setQuestion] = useState<PracticeQuestion | null>(null);
   const [answer, setAnswer] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [ratingPending, setRatingPending] = useState(false);
   const [ratingError, setRatingError] = useState(false);
   const [lastId, setLastId] = useState<string>();
+  const [seenIds, setSeenIds] = useState<string[]>([]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -46,32 +58,53 @@ function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pr
 
   useEffect(() => {
     if (!hydrated || !cursor || !now || question) return;
-    const queue = mode === "guess" ? vocabularyGuessQueue(words, progress) : vocabularyPracticeQueue(words, progress, now, false, lastId);
+    const queue = vocabularyCombinedQueue(words, progress, now, lastId);
     if (!queue.length) return;
-    const target = queue[(cursor.seed + cursor.round) % queue.length];
-    const frame = requestAnimationFrame(() => setQuestion(buildVocabularyQuiz(words, cursor, target)));
+    const unseen = queue.filter((word) => !seenIds.includes(word.id));
+    const pool = unseen.length ? unseen : queue;
+    const target = pool[(cursor.seed + cursor.round) % pool.length];
+    const frame = requestAnimationFrame(() => {
+      const built = buildVocabularyQuiz(words, cursor, target);
+      setQuestion(built ? { ...built, reviewing: isVocabularyReview(progress, target) } : null);
+    });
     return () => cancelAnimationFrame(frame);
-  }, [cursor, hydrated, lastId, now, progress, question, mode, words]);
+  }, [cursor, hydrated, lastId, now, progress, question, seenIds, words]);
 
   const reviews = words.filter((word) => isVocabularyReview(progress, word));
   const due = reviews.filter((word) => vocabularyReviewDueAt(progress, word) <= now);
   const nextDue = Math.min(...reviews.map((word) => vocabularyReviewDueAt(progress, word)).filter((time) => time > now));
-  const finished = Boolean(answer) || revealed;
-  const needsReview = question && isVocabularyReview(progress, question.word);
-  const options = mode === "flashcard" && question && finished ? flashcardOptions(progress.cards?.[vocabularyCardKey(question.word)], now) : null;
+  const reviewing = Boolean(question?.reviewing);
+  const answeredChoice = question && answer ? question.choices.find((choice) => choice.id === answer) : undefined;
+  const correctAnswer = question
+    ? question.direction === "en-de" ? question.word.german : vocabularyQuizPrompt(question.word)
+    : "";
+  const answeredCorrectly = Boolean(question && answeredChoice && (
+    question.direction === "en-de"
+      ? answeredChoice.german === question.word.german
+      : vocabularyQuizPrompt(answeredChoice) === vocabularyQuizPrompt(question.word)
+  ));
+  const finished = reviewing ? revealed : Boolean(answer);
+  const options = reviewing && question && revealed
+    ? flashcardOptions(progress.cards?.[vocabularyCardKey(question.word)], now)
+    : null;
 
   function next() {
     setLastId(question?.word.id);
+    if (question) setSeenIds((current) => current.includes(question.word.id) ? current : [...current, question.word.id]);
     setQuestion(null);
     setAnswer(null);
     setRevealed(false);
+    setRatingError(false);
     setCursor((current) => current ? advanceVocabularyQuiz(localStorage, current) : current);
   }
 
-  function guess(german: string) {
+  function guess(choice: VocabularyWord) {
     if (!question || answer) return;
-    setAnswer(german);
-    recordGuess(question.word, german === question.word.german);
+    setAnswer(choice.id);
+    const correct = question.direction === "en-de"
+      ? choice.german === question.word.german
+      : vocabularyQuizPrompt(choice) === vocabularyQuizPrompt(question.word);
+    recordGuess(question.word, correct);
   }
 
   async function rate(rating: FlashcardRating) {
@@ -85,41 +118,57 @@ function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pr
     finally { setRatingPending(false); }
   }
 
-  return <section className="vocabulary-practice" aria-label={mode === "guess" ? "Quick guess" : "Review flashcards"}>
+  return <section className={`vocabulary-practice${compact ? " is-compact" : ""}`} aria-label="Practice and review">
     <div className="practice-controls">
-      <h2>{mode === "guess" ? "Quick guess" : "Flashcards"}</h2>
-      {mode === "guess" && <dl className="guess-streaks" aria-live="polite">
+      <div className="practice-controls-copy">
+        <span className="reading-eyebrow">{compact ? "Vocabulary · Quick practice" : "Vocabulary · One practice flow"}</span>
+        <h2>{compact ? "Practise a word" : "Quick quiz & review"}</h2>
+        <p className="practice-description">{compact
+          ? "Answer one quick question. Due review cards come first, then new words; every answer updates your progress."
+          : "Quiz new words and revisit due cards in the same flow. Correct quiz answers become familiar; missed words join spaced review."}</p>
+      </div>
+      <dl className="guess-streaks practice-stats" aria-live="polite">
         <div><dt>Current streak</dt><dd>{hydrated ? progress.guessStreak?.current ?? 0 : "—"}</dd></div>
         <div><dt>Best streak</dt><dd>{hydrated ? progress.guessStreak?.best ?? 0 : "—"}</dd></div>
-      </dl>}
-      {mode === "flashcard" && <span>{due.length ? `${due.length} due` : "Reviews up to date"} · {reviews.length} in review</span>}
+        <div><dt>Due now</dt><dd>{hydrated ? due.length : "—"}</dd></div>
+        <div><dt>In review</dt><dd>{hydrated ? reviews.length : "—"}</dd></div>
+      </dl>
     </div>
-    <p className="practice-description">{mode === "guess"
-      ? "Choose the German translation. Correct choices are marked familiar; words you miss move to Review for spaced practice."
-      : "Recall the German word, reveal the answer, then rate how it felt. Due reviews come first, followed by new words from this level."}</p>
+
     {!hydrated || !cursor ? <p role="status">Loading your progress…</p> : !question ? <div className="practice-empty" role="status">
-      <strong>{mode === "guess" ? "You’ve practised every word in this selection." : "You’re all caught up in this selection."}</strong>
-      {mode === "flashcard" && Number.isFinite(nextDue) && <p>Next review: {new Date(nextDue).toLocaleString()}.</p>}
-      <p>{mode === "guess" ? "Change the level or topic filters, or review missed words in Flashcards." : "Words you mark familiar and have reviewed stay here until they come due again."}</p>
+      <strong>{reviews.length ? "You’re all caught up." : "You’ve practised every word in this selection."}</strong>
+      {Number.isFinite(nextDue) && <p>Next review: {new Date(nextDue).toLocaleString()}.</p>}
+      <p>{reviews.length
+        ? "Words you mark familiar and have reviewed stay here until they come due again."
+        : "Change the level or topic filters, or add words to Review from the word library."}</p>
     </div> : <div className="vocabulary-quiz">
       <div className="vocabulary-quiz-heading">
-        <span>{needsReview ? "Review" : "Practice"} · {question.word.level}{mode === "flashcard" ? " · Recall before revealing" : ""}</span>
-        <h2>What is <strong lang="en">{question.word.english}</strong> in German?</h2>
+        <span>{reviewing ? "Review" : "Practice"} · {question.word.level}{reviewing ? " · Recall before revealing" : ""}</span>
+        <h2>{question.direction === "en-de" || reviewing
+          ? <>What is <strong lang="en">{vocabularyQuizPrompt(question.word)}</strong> in German?</>
+          : <>What does <strong lang="de">{question.word.german}</strong> mean in English?</>}</h2>
       </div>
-      {mode === "guess" ? <div className="vocabulary-quiz-answers" role="group" aria-label="Choose the German answer">
-        {question.choices.map((choice) => <button key={choice.id} lang="de" disabled={Boolean(answer)}
-          className={answer ? choice.german === question.word.german ? "is-correct" : choice.german === answer ? "is-wrong" : "" : ""}
-          onClick={() => guess(choice.german)}>{choice.german}</button>)}
-      </div> : <div className="practice-flashcard">
+
+      {reviewing ? <div className="practice-flashcard">
         {revealed ? <strong lang="de">{question.word.german}</strong> : <Button onClick={() => setRevealed(true)}>Show answer</Button>}
+      </div> : <div className="vocabulary-quiz-answers" role="group" aria-label="Choose the answer">
+        {question.choices.map((choice) => <button key={choice.id} lang={question.direction === "en-de" ? "de" : "en"} disabled={Boolean(answer)}
+          className={answer ? choice.id === answer
+            ? answeredCorrectly ? "is-correct" : "is-wrong"
+            : choice.id !== answer && (question.direction === "en-de" ? choice.german === correctAnswer : vocabularyQuizPrompt(choice) === correctAnswer) ? "is-correct" : ""
+            : ""}
+          onClick={() => guess(choice)}>{question.direction === "en-de" ? choice.german : vocabularyQuizPrompt(choice)}</button>)}
       </div>}
+
       {finished && <div className="practice-feedback">
-        <p role="status">{mode === "flashcard" ? question.word.german : answer === question.word.german
-          ? "Correct. Marked as familiar."
-          : `The answer is ${question.word.german}. Added to Review.`}</p>
+        <p role="status">{reviewing
+          ? "The answer is shown. Rate how well you remembered it."
+          : answeredCorrectly
+            ? "Correct. Marked as familiar."
+            : `The answer is ${correctAnswer}. Added to Review.`}</p>
         <div className="practice-actions">
           <Button variant="outline" onClick={() => pronounce(question.word)}><Volume2 /> Listen</Button>
-          {mode === "guess" && <Button variant="outline" onClick={next}>Next word</Button>}
+          {!reviewing && <Button onClick={next}>Next word</Button>}
         </div>
         {options && <div className="practice-ratings" role="group" aria-label="Rate your recall">
           {FLASHCARD_RATINGS.map(({ rating, label, hint }) => <Button variant="outline" key={rating} title={hint} disabled={ratingPending} onClick={() => void rate(rating)}>
