@@ -11,7 +11,7 @@ import { PODCAST_PROGRESS_STORAGE_KEY, markPodcastEpisode, readPodcastProgress, 
 import { recordLearningActivity } from '@/app/lib/learning-activity';
 
 const PODCAST_POSTERS: Record<string, string> = {
-  'a1-first-24-hours-germany': '/video-course/thumbs/a1-p01.webp',
+  'a1-first-24-hours-germany': '/illustrations/podcast-cover.webp',
 };
 
 function formatMinutes(sec: number): number {

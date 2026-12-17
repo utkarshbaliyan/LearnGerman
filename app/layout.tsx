@@ -31,7 +31,8 @@ import { PUBLIC_ANALYTICS_PATH } from './lib/rum-privacy';
 const analyticsStopPolicy = securityHeaders['Content-Security-Policy'].split(';').find(value => value.trim().startsWith('connect-src '))?.replace(' https://cloudflareinsights.com/cdn-cgi/rum', '').trim();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_ORIGIN),
+  // Keep icon URLs relative in local dev so the dev CSP img-src 'self' allows them.
+  ...(process.env.NODE_ENV === 'development' ? {} : { metadataBase: new URL(SITE_ORIGIN) }),
   applicationName: 'LeseLaut',
   title: 'Learn German with Stories, Audio & Practice | LeseLaut',
   description: SITE_DESCRIPTION,

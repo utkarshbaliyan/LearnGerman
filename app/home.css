@@ -406,18 +406,18 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: var(--format-tint);
+  background: var(--paper);
 }
 .learning-hub .home-format-art img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: center;
   transition: transform 300ms ease;
 }
 .learning-hub .home-format-card:hover .home-format-art img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 .learning-hub .home-format-copy {
   display: flex;
@@ -651,17 +651,8 @@ body:has(.learning-hub) .site-footer {
   .learning-hub .home-format-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .learning-hub .home-format-card {
-    flex-direction: row;
-    align-items: stretch;
-  }
-  .learning-hub .home-format-art {
-    flex: 0 0 116px;
-    aspect-ratio: auto;
-    min-height: 118px;
-  }
   .learning-hub .home-format-copy {
-    padding: 13px 15px;
+    padding: 14px 16px 16px;
   }
 }
 

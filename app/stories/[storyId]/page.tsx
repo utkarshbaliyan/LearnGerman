@@ -15,10 +15,14 @@ import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, clampDes
 import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
-import artwork from '@/content/illustrations/story-art-manifest.json';
 import { getPodcastCompanion } from '@/app/lib/podcast-companions';
 
-type Cover = { url: string };
+const LEVEL_ART: Record<string, string> = {
+  A1: '/illustrations/stories-level-a1.webp',
+  A2: '/illustrations/stories-level-a2.webp',
+  B1: '/illustrations/stories-level-b1.webp',
+  B2: '/illustrations/stories-level-b2.webp',
+};
 
 function storyMetaTitle(title: string, level: string) {
   const full = `${title} — ${level} German Story`;
@@ -34,12 +38,12 @@ export async function generateMetadata({ params }: { params: Promise<{ storyId: 
   if (!content) {
     return { title: 'Story not found', ...PRIVATE_PAGE_METADATA };
   }
-  const cover = (artwork as Record<string, Cover>)[content.story.id];
+  const cover = LEVEL_ART[content.story.level];
   return pageMetadata(
     storyMetaTitle(content.story.title, content.story.level),
     clampDescription(`${content.story.level} German short story with audio, English translations and a comprehension quiz. ${content.story.goal}`),
     `/stories/${content.story.id}`,
-    cover ? { url: cover.url, width: 1024, height: 1024, alt: `${content.story.title} — ${content.story.level} German story` } : undefined,
+    cover ? { url: cover, width: 1200, height: 900, alt: `${content.story.level} German stories illustration` } : undefined,
   );
 }
 export default async function StoryPage({ params }: { params: Promise<{ storyId: string }> }) {
@@ -70,7 +74,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     <StructuredData data={{ '@context': 'https://schema.org', '@type': 'LearningResource', name: story.title, description: story.goal, url: absoluteUrl(`/stories/${story.id}`), inLanguage: 'de', educationalLevel: story.level, learningResourceType: 'Reading and listening practice', isAccessibleForFree: true, publisher: organization }} />
     <Link className="reading-back" href={storyLevelPath(story.level)}><ArrowLeft size={17} />{story.level} stories</Link>
     <header><span className="reading-eyebrow">{story.level} · {READING_SECTIONS[story.level][story.section - 1]} · {story.number}/{total}</span><h1 lang="de">{story.title}</h1><p>{story.goal} <span className="reading-length">~{readingMinutes(words)} min · {words} words</span></p></header>
-    <ReadingNarrationProvider key={story.id}>
+    <ReadingNarrationProvider key={`narration-${story.id}`}>
     <div id="story-audio" data-member-content={member ? "" : undefined}>
       {member ? <ReadingAudio storyId={story.id} asset={content.audio} /> : content.audio && (
         <div className="discovery-actions" data-guest-audio="">
@@ -80,7 +84,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     </div>
     <ReadingText story={story} glosses={glosses} sentenceTranslations={sentenceTranslations} />
     </ReadingNarrationProvider>
-    <ReadingCheck key={story.id} story={story} nextStory={nextHint} />
+    <ReadingCheck key={`check-${story.id}`} story={story} nextStory={nextHint} />
     {companion && <section className="reception-teaser"><h2>Use this in everyday life</h2><Link href={`/stories/practice/${companion.id}`}>Try a practical reading and listening task →</Link></section>}
     {related.length > 0 && <section className="reception-teaser" aria-labelledby="related-stories">
       <h2 id="related-stories">More from {READING_SECTIONS[story.level][story.section - 1]}</h2>

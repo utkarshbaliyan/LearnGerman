@@ -2,12 +2,10 @@ import Link from 'next/link';
 import { grammarLessonPath } from '@/app/grammar/seo';
 import { permanentRedirect } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
-import { StoryArt } from '@/app/components/story-art';
 import { StructuredData } from '@/app/components/structured-data';
 import { LevelFinder } from '@/app/components/level-finder';
-import { READING_STORIES, READING_LEVELS, readingWordCount } from '@/app/lib/reading-path';
+import { READING_STORIES, READING_LEVELS } from '@/app/lib/reading-path';
 import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
-import { readingMinutes } from '@/app/lib/book-catalog';
 import { absoluteUrl, pageMetadata, breadcrumbs } from '@/app/lib/seo';
 export const metadata = pageMetadata('Free German Stories with Audio (A1–B2)',
   `Explore ${READING_STORIES.length} free German short stories from A1 to B2. Read and listen at your level, check English translations, learn words and test your understanding.`, '/stories');
@@ -19,32 +17,19 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German stories', path: '/stories' }])} />
     <StructuredData data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free German Stories with Audio (A1–B2)', url: absoluteUrl('/stories'), mainEntity: { '@type': 'ItemList', itemListElement: READING_LEVELS.map((lvl, idx) => ({ '@type': 'ListItem', position: idx + 1, name: `${lvl} German stories`, url: absoluteUrl(storyLevelPath(lvl)) })) } }} />
     <header className="discovery-intro"><h1>German stories with audio and English translations</h1><p>Explore {READING_STORIES.length} free German short stories about everyday life. Choose a level, listen to the narration and use the English translation or word meanings when you need help.</p></header>
-    <nav className="story-level-nav" aria-label="Jump to a level">{READING_LEVELS.map(level => <a key={level} href={`#level-${level.toLowerCase()}`}>{level} · {STORY_LEVELS[level].label}</a>)}</nav>
     <p className="stories-start-hint">New to German? Start with <Link href={storyLevelPath('A1')}>A1</Link>. Every story has audio, tap-to-translate words and a short quiz.</p>
     <LevelFinder />
-    <div className="stories-levels">{READING_LEVELS.map(level => {
-      const stories = READING_STORIES.filter(story => story.level === level), info = STORY_LEVELS[level];
-      return <section className="stories-level" id={`level-${level.toLowerCase()}`} key={level} aria-labelledby={`stories-${level}`}>
-        <header className="stories-level-header">
-          <div>
-            <h2 id={`stories-${level}`}><Link href={storyLevelPath(level)}>{level} German stories</Link></h2>
-            <p className="reading-eyebrow">{info.label} · {stories.length} stories</p>
-            <p>{info.introduction}</p>
-          </div>
-          <Link className="discovery-more" href={storyLevelPath(level)}>Browse all {stories.length} →</Link>
-        </header>
-        <ul className="stories-level-grid">{stories.slice(0, 4).map(story => {
-          const words = readingWordCount(story.text);
-          return <li key={story.id}>
-            <Link className="stories-card" href={`/stories/${story.id}`}>
-              <StoryArt storyId={story.id} className="stories-card-art" alt={`${story.title} — ${story.level} German story illustration`} />
-              <strong lang="de">{story.title}</strong>
-              <span className="stories-card-goal">{story.goal}</span>
-              <span>~{readingMinutes(words)} min · {words} words · Audio & quiz</span>
-            </Link>
-          </li>;
-        })}</ul>
-      </section>;
+    <div className="stories-level-cards">{READING_LEVELS.map(level => {
+      const count = READING_STORIES.filter(story => story.level === level).length, info = STORY_LEVELS[level], slug = level.toLowerCase();
+      return <Link className="stories-level-card" href={storyLevelPath(level)} data-level={slug} key={level}>
+        <span className="stories-level-art"><img src={`/illustrations/stories-level-${slug}.webp`} alt={`${level} German stories — an editorial illustration of a calm reading scene`} width="1200" height="900" loading={level === 'A1' ? 'eager' : 'lazy'} decoding="async" /></span>
+        <span className="stories-level-body">
+          <span className="stories-level-top"><span className="stories-level-tag">{level}</span><span className="stories-level-count">{count} stories</span></span>
+          <strong>{info.label}</strong>
+          <span className="stories-level-desc">{info.introduction}</span>
+          <span className="stories-level-cta">Open {level} stories <span aria-hidden="true">→</span></span>
+        </span>
+      </Link>;
     })}</div>
     <section className="discovery-guide" aria-labelledby="listening-challenge">
       <h2 id="listening-challenge">Choose a story by listening task</h2>
