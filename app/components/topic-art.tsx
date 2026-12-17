@@ -43,7 +43,6 @@ export function TopicArt({ kind, className = '' }: { kind: ArtKind; className?: 
     '--art-tint': tint,
     '--art-x': `${column / 3 * 100}%`,
     '--art-y': `${row / 2 * 100}%`,
-    '--art-clip-top': row === 1 ? '8%' : '0%',
   } as CSSProperties;
   return <span className={`topic-art ${className}`} style={style} data-art={kind} aria-hidden="true"><span className="topic-art-picture" /></span>;
 }

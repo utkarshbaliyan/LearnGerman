@@ -33,6 +33,7 @@
   --art-lilac: var(--tone-lilac);
   --art-peach: var(--tone-peach);
   --art-butter: var(--tone-butter);
+  --art-paper: #f9dfbd;
   --primary-foreground: #ffffff;
   --destructive: var(--tone-peach-ink);
   --action: #173f32;

@@ -78,7 +78,7 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   assert.match(todayHtml, /aria-label="LeseLaut home"/);
   assert.match(todayHtml, /Try it: tap any German word/);
   assert.match(todayHtml, /class="story-preview-word"/);
-  assert.match(todayHtml, /src="\/illustrations\/home-stories\.webp"/);
+  assert.match(todayHtml, /src="\/illustrations\/gouache-stories\.webp"/);
   assert.match(todayHtml, /href="\/stories\/reading-a1-01-v1"[^>]*>Read the full story/);
   assert.doesNotMatch(todayHtml, /href="\/active-learning"|data-area="active"/);
   assert.doesNotMatch(todayHtml, /role="tablist"|aria-label="Today and Review"/);
@@ -346,8 +346,11 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   assert.match(storiesHtml, /href="\/stories\/practice"/);
   const homeHtml = await (await renderRoute('/')).text();
   assert.match(homeHtml, /Your German, at a glance/);
-  assert.match(homeHtml, /\/illustrations\/home-stories\.webp/);
-  assert.match(homeHtml, /src="\/illustrations\/home-stories\.webp"[^>]*loading="eager"/);
+  const guestHomeHtml = await (await renderRoute('/', '')).text();
+  for (const section of ['stories', 'books', 'video-course', 'podcasts', 'vocabulary', 'grammar']) {
+    assert.ok(guestHomeHtml.includes(`src="/illustrations/gouache-${section}.webp"`), `Missing ${section} card art`);
+  }
+  assert.match(homeHtml, /src="\/illustrations\/gouache-stories\.webp"[^>]*loading="eager"/);
   assert.doesNotMatch(homeHtml, /\/illustrations\/reading-room\.png/);
   const { default: worker } = await workerModule;
   const wwwHome = await worker.fetch(new Request('https://www.leselaut.com/', { headers: { accept: 'text/html' } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });

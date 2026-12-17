@@ -380,7 +380,6 @@
   gap: 18px;
 }
 .learning-hub .home-format-card {
-  --format-tint: var(--tone-sage);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -392,11 +391,6 @@
   text-decoration: none;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
-.learning-hub .home-format-card[data-area="books"] { --format-tint: var(--tone-peach); }
-.learning-hub .home-format-card[data-area="video-course"] { --format-tint: var(--tone-butter); }
-.learning-hub .home-format-card[data-area="podcasts"] { --format-tint: var(--tone-sky); }
-.learning-hub .home-format-card[data-area="vocabulary"] { --format-tint: var(--tone-sky); }
-.learning-hub .home-format-card[data-area="grammar"] { --format-tint: var(--tone-lilac); }
 .learning-hub .home-format-card:hover {
   border-color: color-mix(in srgb, var(--action) 55%, var(--line));
   transform: translateY(-2px);
@@ -406,14 +400,15 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: var(--format-tint);
+  background: var(--art-paper);
 }
 .learning-hub .home-format-art img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
+  object-fit: contain;
   transition: transform 300ms ease;
 }
 .learning-hub .home-format-card:hover .home-format-art img {
