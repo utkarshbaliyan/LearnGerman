@@ -4,7 +4,11 @@ import { SITE_OWNER_EMAIL } from '@/app/lib/site-owner';
 export const dynamic = 'force-dynamic';
 const headers = { 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' };
 
-type TrafficRecorder = { snapshot(): unknown; history?(days: number): unknown };
+type TrafficRecorder = {
+  snapshot(): unknown;
+  history?(days: number): unknown;
+  insights?(): unknown;
+};
 const RANGES: Record<string, number> = { '7d': 7, '30d': 30, '90d': 90 };
 
 // The team address is already public on /support; LESELAUT_OWNER_EMAILS in the
@@ -25,7 +29,13 @@ export async function GET(request: Request) {
   const range = new URL(request.url).searchParams.get('range');
   if (range && range in RANGES) {
     const history = recorder.history?.(RANGES[range]) ?? null;
-    return Response.json(history ? { available: true, range, history } : { available: false }, { headers });
+    if (!history || typeof history !== 'object') return Response.json({ available: false }, { headers });
+    const insights = recorder.insights?.();
+    return Response.json({
+      available: true,
+      range,
+      history: insights ? { ...history, insights } : history,
+    }, { headers });
   }
   return Response.json(recorder.snapshot(), { headers });
 }
