@@ -71,7 +71,7 @@ test('public pages expose one canonical, crawlable topic guides and private-page
   const bookPage = await (await renderRoute('/books/a1/der-schluessel-im-blauen-korb/1')).text(); assert.match(bookPage, /<meta name="robots" content="noindex, follow"/);
 });
 
-test("Home previews a story for new visitors, keeps Flashcards and Review cards and preserves review bookmarks and the story library", async () => {
+test("Home previews a story for new visitors, highlights word practice and keeps a combined review entry", async () => {
   const response = await renderRoute("/");
   assert.equal(response.status, 200);
   const todayHtml = await response.text();
@@ -80,6 +80,9 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   assert.match(todayHtml, /class="story-preview-word"/);
   assert.match(todayHtml, /src="\/illustrations\/home-stories\.webp"/);
   assert.match(todayHtml, /href="\/stories\/reading-a1-01-v1"[^>]*>Read the full story/);
+  assert.match(todayHtml, /aria-label="Vocabulary practice"/);
+  assert.match(todayHtml, /Practise a word/);
+  assert.match(todayHtml, /Open the word library/);
   assert.doesNotMatch(todayHtml, /href="\/active-learning"|data-area="active"/);
   assert.doesNotMatch(todayHtml, /role="tablist"|aria-label="Today and Review"/);
   const oldReview = await renderRoute('/review');
@@ -88,9 +91,10 @@ test("Home previews a story for new visitors, keeps Flashcards and Review cards 
   const review = await renderRoute('/?view=review');
   assert.equal(review.status, 200);
   const reviewHtml = await review.text();
-  assert.match(reviewHtml, /aria-label="Flashcards and Review"/);
+  assert.match(reviewHtml, /aria-label="Practice and review"/);
   assert.match(reviewHtml, /Practice flashcards/);
-  assert.match(reviewHtml, /Open review/);
+  assert.match(reviewHtml, /Review words/);
+  assert.doesNotMatch(reviewHtml, /aria-label="Flashcards and Review"|>Open review</);
   assert.doesNotMatch(reviewHtml, /Try it: tap any German word/);
   const stories = await renderRoute("/stories");
   assert.equal(stories.status, 200);

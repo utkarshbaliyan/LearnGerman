@@ -5,6 +5,16 @@ export function vocabularyGuessQueue(words: VocabularyWord[], progress: Vocabula
   return words.filter((word) => !isVocabularyLearned(progress, word) && !isVocabularyReview(progress, word));
 }
 
+/** One queue for the combined flow: due review cards first, then new words. */
+export function vocabularyCombinedQueue(words: VocabularyWord[], progress: VocabularyProgress, now: number, lastId?: string) {
+  const due = words.filter((word) => vocabularyReviewDueAt(progress, word) <= now)
+    .sort((a, b) => vocabularyReviewDueAt(progress, a) - vocabularyReviewDueAt(progress, b));
+  const fresh = vocabularyGuessQueue(words, progress);
+  const queue = [...due, ...fresh];
+  const others = queue.filter((word) => word.id !== lastId);
+  return others.length ? others : queue;
+}
+
 export function vocabularyPracticeQueue(words: VocabularyWord[], progress: VocabularyProgress, now: number, reviewOnly: boolean, lastId?: string) {
   const due = words.filter((word) => vocabularyReviewDueAt(progress, word) <= now)
     .sort((a, b) => vocabularyReviewDueAt(progress, a) - vocabularyReviewDueAt(progress, b));

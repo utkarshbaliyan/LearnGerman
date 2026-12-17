@@ -7,6 +7,8 @@ import { TodayDashboard } from './today-dashboard';
 import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';
 import { StoryPreview, type StoryPreviewData } from './story-preview';
+import { HomeWordPractice } from './home-word-practice';
+import type { VocabularyWord } from '@/app/vocabulary/data';
 import { ArrowRight, BookOpen, CalendarDays, Flame } from 'lucide-react';
 
 const HOME_LEVELS = [
@@ -18,7 +20,7 @@ const HOME_LEVELS = [
 
 export type HomeCatalogCounts = { books: number; podcasts: number; vocabulary: number };
 
-export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC, catalogCounts }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean; catalogCounts: HomeCatalogCounts }) {
+export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC, catalogCounts, practiceWords }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean; catalogCounts: HomeCatalogCounts; practiceWords: VocabularyWord[] }) {
   return <main className="learning-page learning-hub">
     <section className={`home-hero${member ? ' home-hero--member' : ''}`} aria-labelledby="home-title">
       <header className="home-welcome">
@@ -39,9 +41,10 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
       {member ? <HomeTodayPanel stories={stories} grammarLessons={grammarLessons} /> : <div className="home-hero-demo"><StoryPreview preview={preview} /></div>}
     </section>
     {member ? (
-      <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} />
+      <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} practiceWords={practiceWords} />
     ) : (
       <>
+        <HomeWordPractice words={practiceWords} member={false} />
         <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={stories.length} grammarCount={grammarLessons.length} catalogCounts={catalogCounts} />
         <LevelPath stories={stories} />
         <HowItWorks />

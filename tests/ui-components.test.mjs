@@ -579,11 +579,13 @@ test("rotates vocabulary quiz questions and records answer progress", async () =
 
 test("quick guesses update status automatically and flashcards obey due dates", async () => {
   const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts"), ...await vite.ssrLoadModule("/app/lib/flashcard-progress.ts") };
-  const { vocabularyPracticeQueue } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
+  const { vocabularyPracticeQueue, vocabularyCombinedQueue } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
   const a = { id: "a", german: "lernen", english: "to learn", level: "A2", category: "Verben" };
   const b = { id: "b", german: "gehen", english: "to go", level: "A1", category: "Verben" };
   let state = p.recordVocabularyGuess(p.emptyVocabularyProgress(), a, false, 1000);
   assert.deepEqual(vocabularyPracticeQueue([a, b], state, 1000, false), [a]);
+  assert.deepEqual(vocabularyCombinedQueue([a, b], state, 1000), [a, b]);
+  assert.deepEqual(vocabularyCombinedQueue([a, b], state, 1000, "a"), [b]);
   state = p.recordVocabularyGuess(state, a, true, 2000);
   assert.equal(p.isVocabularyReview(state, a), false);
   assert.equal(p.isVocabularyLearned(state, a), true);
@@ -603,7 +605,7 @@ test("quick guesses update status automatically and flashcards obey due dates", 
   assert.deepEqual(vocabularyPracticeQueue([a, b], secondReview, 2000, true, "a"), [b]);
 });
 
-test("separates guess and flashcard boxes and never requeues answered guesses", async () => {
+test("combines quick guess and flashcards into one practice flow and puts Next below the options", async () => {
   const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts"), ...await vite.ssrLoadModule("/app/lib/flashcard-progress.ts") };
   const { vocabularyGuessQueue } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
   const { VocabularyPractice } = await vite.ssrLoadModule("/app/vocabulary/practice.tsx");
@@ -617,15 +619,63 @@ test("separates guess and flashcard boxes and never requeues answered guesses", 
   assert.deepEqual(vocabularyGuessQueue(words, p.readVocabularyProgress(storage)), []);
   const html = renderToStaticMarkup(React.createElement(VocabularyPractice, { words, progress, hydrated: false,
     recordGuess() {}, rateFlashcard() {}, pronounce() {} }));
-  assert.equal((html.match(/class="vocabulary-practice"/g) ?? []).length, 2);
-  assert.match(html, /aria-label="Quick guess"/);
-  assert.match(html, /aria-label="Review flashcards"/);
-  assert.match(html, /Correct choices are marked familiar/);
-  assert.match(html, /words you miss move to Review for spaced practice/);
-  assert.match(html, /Due reviews come first, followed by new words from this level/);
+  assert.equal((html.match(/class="vocabulary-practice"/g) ?? []).length, 1);
+  assert.match(html, /aria-label="Practice and review"/);
+  assert.match(html, /Quick quiz &amp; review/);
   assert.match(html, /Current streak/);
   assert.match(html, /Best streak/);
-  assert.doesNotMatch(html, /Mark learned|Practice mode|Review only/);
+  assert.match(html, /Due now/);
+  assert.match(html, /In review/);
+  assert.doesNotMatch(html, /practice-boxes|Review flashcards/);
+  const source = await readFile(path.join(root, "app/vocabulary/practice.tsx"), "utf8");
+  assert.ok(source.indexOf("vocabulary-quiz-answers") < source.indexOf("Next word"), "Next word must render after the answer options");
+  const css = await readFile(path.join(root, "app/globals.css"), "utf8");
+  assert.match(css, /\.vocabulary-quiz \{[^}]*grid-template-columns: minmax\(0,1fr\)/);
+});
+
+test("builds unambiguous quiz questions for every vocabulary word and cleans dictionary prompts", async () => {
+  const { ALL_VOCABULARY } = await vite.ssrLoadModule("/app/vocabulary/data.ts");
+  const { auditVocabularyQuiz, buildVocabularyQuiz, vocabularyQuizPrompt, vocabularyQuizPromptDuplicates } = await vite.ssrLoadModule("/app/vocabulary/quiz.ts");
+  assert.deepEqual(auditVocabularyQuiz(ALL_VOCABULARY), []);
+  const byGerman = new Map(ALL_VOCABULARY.map((word) => [word.german, word]));
+  assert.equal(vocabularyQuizPrompt(byGerman.get("die Hinsicht")), "regard");
+  assert.equal(vocabularyQuizPrompt(byGerman.get("die Blaue")), "blue one");
+
+  const duplicates = new Set(vocabularyQuizPromptDuplicates(ALL_VOCABULARY).flat().map((word) => word.id));
+  const answer = byGerman.get("antworten");
+  assert.ok(duplicates.has(answer.id));
+  const reverse = buildVocabularyQuiz(ALL_VOCABULARY, { seed: 11, round: 0 }, answer);
+  assert.equal(reverse.direction, "de-en");
+  assert.equal(reverse.choices.length, 4);
+  assert.equal(reverse.choices.filter((choice) => choice.id === answer.id).length, 1);
+  assert.equal(reverse.choices.filter((choice) => vocabularyQuizPrompt(choice) === "to answer").length, 1);
+  assert.equal(new Set(reverse.choices.map((choice) => choice.german)).size, 4);
+
+  const unique = byGerman.get("der Herzog");
+  assert.ok(unique && !duplicates.has(unique.id));
+  assert.equal(vocabularyQuizPrompt(unique), "duke");
+  const forward = buildVocabularyQuiz(ALL_VOCABULARY, { seed: 11, round: 0 }, unique);
+  assert.equal(forward.direction, "en-de");
+  assert.equal(forward.choices.length, 4);
+  assert.ok(forward.choices.some((choice) => choice.id === unique.id));
+  assert.ok(!forward.choices.some((choice) => choice.id !== unique.id && vocabularyQuizPrompt(choice) === vocabularyQuizPrompt(unique)));
+});
+
+test("home word practice uses a clean, unique sample across levels with four-choice questions", async () => {
+  const { homePracticeWords } = await vite.ssrLoadModule("/app/lib/home-practice.ts");
+  const { buildVocabularyQuiz, vocabularyQuizPrompt } = await vite.ssrLoadModule("/app/vocabulary/quiz.ts");
+  const words = homePracticeWords();
+  assert.ok(words.length >= 36, `expected at least 36 words, found ${words.length}`);
+  assert.equal(new Set(words.map((word) => word.id)).size, words.length);
+  assert.equal(new Set(words.map((word) => word.german)).size, words.length);
+  assert.equal(new Set(words.map((word) => vocabularyQuizPrompt(word))).size, words.length);
+  for (const level of ["A1", "A2", "B1"]) assert.ok(words.some((word) => word.level === level), level);
+  for (const word of words) {
+    const question = buildVocabularyQuiz(words, { seed: 23, round: 0 }, word);
+    assert.equal(question.choices.length, 4);
+    assert.equal(new Set(question.choices.map((choice) => choice.german)).size, 4);
+    assert.ok(question.choices.some((choice) => choice.id === word.id));
+  }
 });
 
 test("newer review schedules and learned decisions survive storage and cross-browser merges", async () => {
