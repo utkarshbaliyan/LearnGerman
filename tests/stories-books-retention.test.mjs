@@ -33,33 +33,37 @@ test('book catalog provides English subtitles, hooks, structured data, and readi
   assert.equal(readingMinutes(935), 7);
 });
 
-test('story pages use story watercolor artwork as Open Graph image while default metadata stays unchanged', async () => {
+test('story pages use their level illustration as Open Graph image while default metadata stays unchanged', async () => {
   const { generateMetadata } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
   const meta = await generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-01-v1' }) });
-  assert.match(meta.openGraph.images[0].url, /^https:\/\/leselaut\.com\/media\/illustrations\/stories\/reading-a1-01-v1-[a-f0-9]{12}\.webp$/);
+  assert.equal(meta.openGraph.images[0].url, 'https://leselaut.com/illustrations/stories-level-a1.webp');
   assert.equal(meta.twitter.images[0], meta.openGraph.images[0].url);
   const missing = await generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-999-v1' }) });
   assert.equal(missing.robots.index, false);
 });
 
-test('stories discovery includes 30-second level finder, reading times, unread filter, topic chips, and A1-B1 book cross-links', async () => {
+test('stories discovery includes 30-second level finder, reading times, unread filter, and topic chips on focused level libraries', async () => {
   const { default: StoriesPage } = await vite.ssrLoadModule('/app/stories/page.tsx');
   const indexHtml = renderToStaticMarkup(await StoriesPage({ searchParams: Promise.resolve({}) }));
   assert.match(indexHtml, /Find your starting level in 30 seconds/);
-  assert.match(indexHtml, /stories-card-goal/);
-  assert.match(indexHtml, /~1 min · /);
+  for (const level of ['a1', 'a2', 'b1', 'b2']) {
+    assert.match(indexHtml, new RegExp(`class="stories-level-card"[^>]+href="/stories/${level}"`));
+    assert.match(indexHtml, new RegExp(`/illustrations/stories-level-${level}\\.webp`));
+  }
+  assert.doesNotMatch(indexHtml, /media\/illustrations\/stories\//);
 
   const { LevelLibrary } = await vite.ssrLoadModule('/app/stories/level-library.tsx');
-  for (const [level, bookPath] of [
-    ['A1', '/books/a1/der-schluessel-im-blauen-korb'],
-    ['A2', '/books/a2/nicht-nur-ein-profil'],
-    ['B1', '/books/b1/zwischen-hoersaal-und-arbeitswelt'],
-  ]) {
+  for (const level of ['A1', 'A2', 'B1', 'B2']) {
     const html = renderToStaticMarkup(React.createElement(LevelLibrary, { level }));
-    assert.match(html, new RegExp(`href="${bookPath}"`), `${level} level library links to its 200-page book`);
+    assert.match(html, /class="reading-level-banner"/);
+    assert.match(html, new RegExp(`/illustrations/stories-level-${level.toLowerCase()}\\.webp`));
     assert.match(html, /Unread only/);
     assert.match(html, /class="reading-topic-chips"/);
     assert.match(html, /~\d+ min · /);
+    assert.doesNotMatch(html, /story-level-nav/);
+    assert.doesNotMatch(html, /book-from-stories/);
+    assert.doesNotMatch(html, /reception-teaser/);
+    assert.doesNotMatch(html, /discovery-guide/);
   }
 });
 

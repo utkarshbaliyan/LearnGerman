@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 309" width="156" height="309">
+    <rect width="156" height="309" fill="#eaf1fe"/>
+    <circle cx="78" cy="84" r="92" fill="#ffffff" opacity="0.3"/>
+    <path d="M156 0 L156 309 L70 309 Z" fill="#ffffff" opacity="0.14"/>
+    <ellipse cx="78" cy="297" rx="48" ry="9" fill="#202d28" opacity="0.1"/>
+    <circle cx="78" cy="36" r="15" fill="#241f1c"/>
+    <rect x="47" y="236" width="23" height="52" rx="9" fill="#4a5568"/>
+    <rect x="86" y="236" width="23" height="52" rx="9" fill="#4a5568"/>
+    <rect x="42" y="284" width="31" height="15" rx="7.5" fill="#ffffff"/>
+    <rect x="83" y="284" width="31" height="15" rx="7.5" fill="#ffffff"/>
+    <rect x="24" y="144" width="22" height="78" rx="11" fill="#c96b35"/>
+    <rect x="110" y="144" width="22" height="78" rx="11" fill="#c96b35"/>
+    <circle cx="35" cy="226" r="10" fill="#c88a5e"/>
+    <circle cx="121" cy="226" r="10" fill="#c88a5e"/>
+    <rect x="38" y="134" width="80" height="106" rx="26" fill="#c96b35"/>
+    
+    <path d="M56 134 C 62 158 94 158 100 134 C 92 148 64 148 56 134 Z" fill="#b25a2b"/>
+      <rect x="58" y="186" width="40" height="36" rx="12" fill="#b25a2b"/>
+      <path d="M68 146 C 66 158 66 168 68 176 M88 146 C 90 158 90 168 88 176" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="110" width="20" height="24" rx="7" fill="#b0764d"/>
+    <circle cx="45" cy="84" r="7" fill="#c88a5e"/>
+    <circle cx="111" cy="84" r="7" fill="#c88a5e"/>
+    <rect x="46" y="46" width="64" height="74" rx="30" fill="#c88a5e"/>
+    <path d="M45 78 C 44 42 112 42 111 78 C 100 58 58 58 45 78 Z" fill="#241f1c"/>
+    <circle cx="63" cy="85" r="3.6" fill="#202d28"/>
+    <circle cx="93" cy="85" r="3.6" fill="#202d28"/>
+    <circle cx="54" cy="97" r="6" fill="#e5a585" opacity="0.5"/>
+    <circle cx="102" cy="97" r="6" fill="#e5a585" opacity="0.5"/>
+    <path d="M68 101 C 73 107 83 107 88 101" fill="none" stroke="#202d28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  </svg>

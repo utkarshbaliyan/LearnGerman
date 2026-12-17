@@ -54,12 +54,12 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
 
 function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCounts }: { showVideoCourse: boolean; storiesCount: number; grammarCount: number; catalogCounts: HomeCatalogCounts }) {
   const formats = [
-    { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', meta: `${storiesCount} stories · A1–B2`, image: '/illustrations/home-stories.webp', width: 480, height: 640 },
-    { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', meta: `${catalogCounts.books} graded novels · A1–B1`, image: '/illustrations/home-books.webp', width: 480, height: 640 },
-    { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', meta: `${PUBLISHED_EPISODES.length} full A1 lessons`, image: '/illustrations/home-video-course.webp', width: 480, height: 640 },
-    { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', meta: `${catalogCounts.podcasts} episode${catalogCounts.podcasts === 1 ? '' : 's'} · transcript & quiz`, image: '/video-course/thumbs/a1-p01.webp', width: 1280, height: 720 },
-    { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', meta: `${catalogCounts.vocabulary.toLocaleString('en')} words · A1–C1`, image: '/illustrations/home-vocabulary-v2.webp', width: 480, height: 640 },
-    { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', meta: `${grammarCount} lessons · A1–C1`, image: '/illustrations/home-grammar-v2.webp', width: 480, height: 640 },
+    { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', meta: `${storiesCount} stories · A1–B2`, image: '/illustrations/home-resource-stories.webp', width: 1200, height: 750 },
+    { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', meta: `${catalogCounts.books} graded novels · A1–B1`, image: '/illustrations/home-resource-books.webp', width: 1200, height: 750 },
+    { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', meta: `${PUBLISHED_EPISODES.length} full A1 lessons`, image: '/illustrations/home-resource-video-course.webp', width: 1200, height: 750 },
+    { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', meta: `${catalogCounts.podcasts} episode${catalogCounts.podcasts === 1 ? '' : 's'} · transcript & quiz`, image: '/illustrations/home-resource-podcasts.webp', width: 1200, height: 750 },
+    { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', meta: `${catalogCounts.vocabulary.toLocaleString('en')} words · A1–C1`, image: '/illustrations/home-resource-vocabulary.webp', width: 1200, height: 750 },
+    { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', meta: `${grammarCount} lessons · A1–C1`, image: '/illustrations/home-resource-grammar.webp', width: 1200, height: 750 },
   ];
   return <section className="home-block home-formats" aria-labelledby="home-formats-title">
     <header className="home-block-head">

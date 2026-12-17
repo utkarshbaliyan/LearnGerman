@@ -87,8 +87,8 @@
 .level-finder-links a{font-weight:650}
 
 /* Story filters: topic chips & unread toggle */
-.reading-unread-toggle{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;align-self:end;min-height:44px;cursor:pointer;font-weight:600}
-.reading-unread-toggle input{width:18px;height:18px;margin:0}
+.reading-filters .reading-unread-toggle{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;align-self:end;min-height:44px;width:auto;cursor:pointer;font-weight:600}
+.reading-filters .reading-unread-toggle input{width:18px;height:18px;margin:0}
 .reading-topic-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.25rem}
 .reading-topic-chips button{padding:.45rem .85rem;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--foreground);font-size:.86rem;font-weight:550;cursor:pointer}
 .reading-topic-chips button[aria-pressed=true]{background:var(--section-ink,var(--primary));color:var(--section-on,var(--background));border-color:var(--section-ink,var(--primary))}
@@ -121,3 +121,46 @@
 .ll-step-card p{margin:0;line-height:1.65;color:var(--muted-foreground)}
 .ll-step-num{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:var(--section-soft);color:var(--section-ink);font-weight:750;font-size:.92rem}
 @media (max-width:760px){.ll-steps-grid{grid-template-columns:1fr}}
+
+/* Unified editorial art: four level boxes on the stories index and text-first level lists */
+.reading-path.level-library{max-width:1168px}
+.level-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:center;gap:clamp(1.5rem,4vw,3rem);margin-bottom:2rem}
+.level-intro .reading-heading{margin-bottom:0}
+.level-intro .reading-heading p:last-child{max-width:none}
+.reading-level-banner{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}
+.reading-level-banner img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.stories-level-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin:0 0 2.5rem;align-items:stretch}
+.stories-level-card{--level-tint:var(--tone-sage);--level-ink:var(--tone-sage-ink);display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--white);color:var(--ink);text-decoration:none;transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.stories-level-card[data-level="a2"]{--level-tint:var(--tone-sky);--level-ink:var(--tone-sky-ink)}
+.stories-level-card[data-level="b1"]{--level-tint:var(--tone-lilac);--level-ink:var(--tone-lilac-ink)}
+.stories-level-card[data-level="b2"]{--level-tint:var(--tone-butter);--level-ink:var(--tone-butter-ink)}
+.stories-level-card:hover{border-color:var(--level-ink);transform:translateY(-3px);box-shadow:0 22px 40px -32px color-mix(in srgb,var(--level-ink) 60%,transparent)}
+.stories-level-card:focus-visible{outline:2px solid var(--level-ink);outline-offset:3px}
+.stories-level-art{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--level-tint);border-bottom:1px solid var(--line)}
+.stories-level-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 320ms ease}
+.stories-level-card:hover .stories-level-art img{transform:scale(1.03)}
+.stories-level-body{display:flex;flex-direction:column;gap:.45rem;flex:1;padding:1rem 1.1rem 1.2rem}
+.stories-level-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.stories-level-tag{display:inline-grid;place-items:center;min-width:42px;height:28px;padding:0 10px;border-radius:999px;background:var(--level-tint);color:var(--level-ink);font-size:12.5px;font-weight:750;line-height:1;letter-spacing:.02em}
+.stories-level-count{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.stories-level-body > strong{font-size:18px;font-weight:650;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.stories-level-desc{flex:1;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+.stories-level-cta{display:inline-flex;align-items:center;gap:6px;margin-top:.4rem;font-size:13px;font-weight:650;color:var(--level-ink)}
+.stories-level-cta span{transition:transform 160ms ease}
+.stories-level-card:hover .stories-level-cta span{transform:translateX(2px)}
+.reading-gallery.reading-gallery-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;row-gap:1rem;margin-top:.5rem}
+.book-from-stories a{display:inline}
+.book-from-stories a svg{display:inline-block;vertical-align:-.18em;margin-left:.15rem}
+.reading-gallery-list .reading-story-card{display:block;height:100%;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:16px;background:var(--white);transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.reading-gallery-list .reading-story-card:hover{border-color:var(--section-ink);transform:translateY(-2px);text-decoration:none;box-shadow:0 18px 32px -28px color-mix(in srgb,var(--section-ink) 55%,transparent)}
+.reading-gallery-list .reading-card-copy{display:flex;flex-direction:column;gap:.3rem;padding:0}
+.reading-gallery-list .reading-card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:12px;color:var(--ink-soft)}
+.reading-gallery-list .reading-card-copy > strong{font-size:17px;font-weight:650;line-height:1.35}
+.reading-gallery-list .reading-card-copy > small{font-size:13.5px;line-height:1.55}
+.reading-gallery-list .reading-item-length{font-size:11.5px;color:var(--ink-soft)}
+.reading-card-meta > span:last-child{display:inline-flex;align-items:center;gap:.3rem}
+@media (max-width:1050px){.stories-level-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.level-intro{grid-template-columns:1fr;gap:1.25rem}.reading-level-banner{max-width:560px}}
+@media (max-width:700px){.reading-gallery.reading-gallery-list{grid-template-columns:1fr}.stories-level-cards{gap:1rem}}
+@media (max-width:560px){.stories-level-cards{grid-template-columns:1fr}.stories-level-body{padding:.95rem 1rem 1.1rem}.reading-level-banner{max-width:none}}
+@media (prefers-reduced-motion:reduce){.stories-level-card,.stories-level-art img,.stories-level-cta span,.reading-gallery-list .reading-story-card{transition:none}.stories-level-card:hover,.reading-gallery-list .reading-story-card:hover{transform:none}.stories-level-card:hover .stories-level-art img{transform:none}}

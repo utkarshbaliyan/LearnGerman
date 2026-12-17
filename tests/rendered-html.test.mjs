@@ -240,7 +240,7 @@ test("renders the graded reading path and independent story pages", async () => 
     assert.equal(old.headers.get("location"), `https://leselaut.com/stories/${level.toLowerCase()}`);
     const response = await renderRoute(`/stories/${level.toLowerCase()}`); assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /<main class="reading-path">/); assert.doesNotMatch(html, /Previous story library/);
+    assert.match(html, /<main class="reading-path level-library">/); assert.doesNotMatch(html, /Previous story library/);
     assert.ok(html.includes(editionId(level, 1)));
   }
   for (const id of [editionId("A1", 1), editionId("A2", 18), editionId("B1", 24)]) {
