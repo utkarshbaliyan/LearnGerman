@@ -1,0 +1,980 @@
+/* Homepage polish. Scoped to .learning-hub so other discovery pages keep their layout. */
+
+.learning-hub {
+  max-width: 1180px;
+  padding: 0 28px 48px;
+}
+
+/* Hero: one promise + one live product moment */
+.learning-hub .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(380px, 0.98fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 4.5vw, 56px) 0 clamp(28px, 4vw, 44px);
+}
+.learning-hub .home-hero--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.learning-hub .home-hero--solo .home-welcome {
+  max-width: 44rem;
+}
+.learning-hub .home-welcome {
+  max-width: none;
+  padding: 0;
+}
+.learning-hub .home-welcome .reading-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--action);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.learning-hub .home-welcome .reading-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action);
+}
+.learning-hub .home-hero h1 {
+  max-width: 15ch;
+  margin: 0.8rem 0 1rem;
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif !important;
+  font-size: clamp(2.4rem, 4.7vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+.learning-hub .home-welcome > p {
+  max-width: 33rem;
+  margin: 0 0 1.1rem;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.2vw, 1.075rem);
+  line-height: 1.65;
+}
+.learning-hub .home-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.learning-hub .home-facts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+.learning-hub .home-facts strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.learning-hub .home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 1.4rem;
+}
+.learning-hub .home-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--action);
+  color: var(--action-foreground);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--action) 65%, transparent);
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.learning-hub .home-primary-cta:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+}
+.learning-hub .home-primary-cta:active {
+  transform: translateY(0);
+}
+.learning-hub .home-primary-cta svg {
+  width: 16px;
+  height: 16px;
+}
+.learning-hub .home-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+  color: var(--action);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+.learning-hub .home-secondary-link:hover {
+  border-bottom-color: currentColor;
+}
+.learning-hub :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+
+/* Tap-a-word demo card */
+.learning-hub .home-hero-demo {
+  min-width: 0;
+}
+.learning-hub .home-hero-demo .story-preview {
+  gap: 14px;
+  margin: 0;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 28px 60px -48px color-mix(in srgb, var(--action) 45%, transparent);
+}
+.learning-hub .home-hero-demo .story-preview-copy .reading-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--action);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.learning-hub .home-hero-demo .story-preview-copy h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.learning-hub .home-hero-demo .story-preview-copy p {
+  max-width: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.learning-hub .home-hero-demo .story-preview-text {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.35vw, 1.16rem);
+  line-height: 1.75;
+}
+.learning-hub .home-hero-demo .story-preview-text p {
+  margin: 0 0 0.35rem;
+}
+.learning-hub .home-hero-demo .story-preview-word {
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--foreground) 35%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.learning-hub .home-hero-demo .story-preview-word:hover {
+  background: color-mix(in srgb, var(--action) 12%, transparent);
+}
+.learning-hub .home-hero-demo .story-preview-word[aria-pressed="true"] {
+  background: var(--action-soft);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--action);
+}
+.learning-hub .home-hero-demo .story-preview-meaning {
+  min-height: 3.1rem;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--action-soft) 70%, var(--paper));
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.learning-hub .home-hero-demo .story-preview-meaning strong {
+  color: var(--ink);
+}
+.learning-hub .home-hero-demo .story-preview-actions {
+  gap: 10px 18px;
+}
+.learning-hub .home-hero-demo .story-preview-actions .reading-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--action);
+  color: var(--action-foreground);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.learning-hub .home-hero-demo .story-preview-actions .reading-primary:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+}
+.learning-hub .home-hero-demo .story-preview-actions a:not(.reading-primary) {
+  color: var(--action);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.learning-hub .home-hero-demo .story-preview-actions a:not(.reading-primary):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Shared section heading */
+.learning-hub .home-block {
+  margin-top: clamp(26px, 4vw, 44px);
+}
+.learning-hub .home-block-head {
+  max-width: 42rem;
+  margin-bottom: 20px;
+}
+.learning-hub .home-block-head .reading-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--action);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.learning-hub .home-block-head h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.learning-hub .home-block-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Pick your level */
+.learning-hub .home-level-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.learning-hub .home-level-card {
+  --level-tint: var(--tone-sage);
+  --level-ink: var(--tone-sage-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.learning-hub .home-level-card[data-level="a2"] {
+  --level-tint: var(--tone-sky);
+  --level-ink: var(--tone-sky-ink);
+}
+.learning-hub .home-level-card[data-level="b1"] {
+  --level-tint: var(--tone-lilac);
+  --level-ink: var(--tone-lilac-ink);
+}
+.learning-hub .home-level-card[data-level="b2"] {
+  --level-tint: var(--tone-butter);
+  --level-ink: var(--tone-butter-ink);
+}
+.learning-hub .home-level-card:hover {
+  border-color: var(--level-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -30px color-mix(in srgb, var(--level-ink) 60%, transparent);
+}
+.learning-hub .home-level-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.learning-hub .home-level-tag {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--level-tint);
+  color: var(--level-ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.learning-hub .home-level-count {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.learning-hub .home-level-card > strong {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.learning-hub .home-level-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.learning-hub .home-level-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--level-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.learning-hub .home-level-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms ease;
+}
+.learning-hub .home-level-card:hover .home-level-cta svg {
+  transform: translateX(2px);
+}
+
+/* Explore German resources */
+.learning-hub .home-format-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.learning-hub .home-format-card {
+  --format-tint: var(--tone-sage);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.learning-hub .home-format-card[data-area="books"] { --format-tint: var(--tone-peach); }
+.learning-hub .home-format-card[data-area="video-course"] { --format-tint: var(--tone-butter); }
+.learning-hub .home-format-card[data-area="podcasts"] { --format-tint: var(--tone-sky); }
+.learning-hub .home-format-card[data-area="vocabulary"] { --format-tint: var(--tone-sky); }
+.learning-hub .home-format-card[data-area="grammar"] { --format-tint: var(--tone-lilac); }
+.learning-hub .home-format-card:hover {
+  border-color: color-mix(in srgb, var(--action) 55%, var(--line));
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -30px color-mix(in srgb, var(--action) 55%, transparent);
+}
+.learning-hub .home-format-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--format-tint);
+}
+.learning-hub .home-format-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  transition: transform 300ms ease;
+}
+.learning-hub .home-format-card:hover .home-format-art img {
+  transform: scale(1.03);
+}
+.learning-hub .home-format-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+.learning-hub .home-format-copy h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.learning-hub .home-format-copy p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.learning-hub .home-format-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--action);
+  font-size: 13px;
+  font-weight: 650;
+}
+.learning-hub .home-format-cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms ease;
+}
+.learning-hub .home-format-card:hover .home-format-cta svg {
+  transform: translateX(2px);
+}
+
+/* Three-step method */
+.learning-hub .home-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.learning-hub .home-method-step {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.learning-hub .home-method-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--action-soft);
+  color: var(--action);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.learning-hub .home-method-step h3 {
+  margin: 3px 0 5px;
+  color: var(--ink);
+  font-size: 15px !important;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.learning-hub .home-method-step p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Sign-in rationale */
+.learning-hub .home-signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--action-line);
+  border-radius: 20px;
+  background: var(--action-soft);
+  color: var(--ink);
+}
+.learning-hub .home-signin-copy {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+.learning-hub .home-signin h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.learning-hub .home-signin p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.learning-hub .home-signin-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--action);
+  color: var(--action-foreground);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.learning-hub .home-signin-cta:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+}
+.learning-hub .home-signin-cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Homepage footer rhythm */
+body:has(.learning-hub) .site-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .learning-hub .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .learning-hub .home-welcome {
+    max-width: 40rem;
+  }
+  .learning-hub .home-hero h1 {
+    max-width: 18ch;
+  }
+  .learning-hub .home-format-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learning-hub .home-level-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learning-hub .home-method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .learning-hub {
+    padding: 0 20px 36px;
+  }
+  .learning-hub .home-hero {
+    padding-top: 22px;
+  }
+  .learning-hub .home-hero h1 {
+    font-size: clamp(2.2rem, 9.5vw, 2.9rem);
+  }
+  .learning-hub .home-facts {
+    font-size: 12.5px;
+  }
+  .learning-hub .home-hero-actions {
+    gap: 8px 18px;
+  }
+  .learning-hub .home-level-grid {
+    gap: 12px;
+  }
+  .learning-hub .home-level-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .learning-hub .home-level-card > strong {
+    font-size: 16px;
+  }
+  .learning-hub .home-level-card p {
+    font-size: 13px;
+  }
+  .learning-hub .home-level-count {
+    font-size: 11px;
+  }
+  .learning-hub .home-format-grid {
+    gap: 12px;
+  }
+  .learning-hub .home-format-copy {
+    padding: 14px 16px 16px;
+  }
+  .learning-hub .home-format-copy h3 {
+    font-size: 1.05rem;
+  }
+  .learning-hub .home-format-copy p {
+    font-size: 13px;
+  }
+  .learning-hub .home-hero-demo .story-preview {
+    border-radius: 18px;
+  }
+  .learning-hub .home-signin {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .learning-hub .home-signin-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .learning-hub .home-format-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learning-hub .home-format-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .learning-hub .home-format-art {
+    flex: 0 0 116px;
+    aspect-ratio: auto;
+    min-height: 118px;
+  }
+  .learning-hub .home-format-copy {
+    padding: 13px 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .learning-hub .home-primary-cta {
+    width: 100%;
+  }
+  .learning-hub .home-secondary-link {
+    min-height: 40px;
+  }
+  .learning-hub .home-level-card {
+    padding: 14px;
+  }
+  .learning-hub .home-hero-demo .story-preview-actions .reading-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-hub .home-primary-cta,
+  .learning-hub .home-level-card,
+  .learning-hub .home-level-cta svg,
+  .learning-hub .home-format-card,
+  .learning-hub .home-format-art img,
+  .learning-hub .home-format-cta svg,
+  .learning-hub .home-signin-cta,
+  .learning-hub .home-hero-demo .story-preview-word,
+  .learning-hub .home-hero-demo .story-preview-actions .reading-primary {
+    transition: none !important;
+  }
+  .learning-hub .home-primary-cta:hover,
+  .learning-hub .home-level-card:hover,
+  .learning-hub .home-format-card:hover,
+  .learning-hub .home-format-card:hover .home-format-art img,
+  .learning-hub .home-signin-cta:hover,
+  .learning-hub .home-hero-demo .story-preview-actions .reading-primary:hover {
+    transform: none;
+  }
+  .learning-hub .home-level-card:hover .home-level-cta svg,
+  .learning-hub .home-format-card:hover .home-format-cta svg {
+    transform: none;
+  }
+}
+
+
+/* Signed-in Today panel beside the hero promise */
+.learning-hub .home-hero--member {
+  align-items: start;
+}
+.learning-hub .home-today {
+  min-width: 0;
+}
+.learning-hub .home-today--loading {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+}
+.learning-hub .home-today--loading p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.learning-hub .home-today .daily-learning--hero {
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 24px);
+  border-radius: 22px;
+  box-shadow: 0 28px 60px -48px color-mix(in srgb, var(--action) 45%, transparent);
+}
+.learning-hub .home-today .daily-learning-heading {
+  align-items: flex-start;
+  gap: 12px;
+}
+.learning-hub .home-today .daily-learning-heading h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.learning-hub .home-today .daily-learning-heading p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.learning-hub .home-today .daily-streak {
+  padding: 9px 12px;
+  gap: 7px;
+  border-radius: 14px;
+}
+.learning-hub .home-today .daily-streak > svg {
+  width: 22px;
+  height: 28px;
+}
+.learning-hub .home-today .daily-streak strong {
+  font-size: 24px;
+}
+.learning-hub .home-today .daily-hero-action {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+.learning-hub .home-today .daily-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--action);
+  color: var(--action-foreground) !important;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none !important;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.learning-hub .home-today .daily-continue:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+}
+.learning-hub .home-today .daily-continue svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.learning-hub .home-today .daily-hero-action p {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.learning-hub .home-today .daily-calendar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  color: var(--action) !important;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.learning-hub .home-today .daily-calendar-link svg {
+  width: 14px;
+  height: 14px;
+}
+.learning-hub .home-today .daily-week {
+  gap: 4px;
+  margin: 14px 0;
+  padding: 12px 0;
+}
+.learning-hub .home-today .daily-day {
+  gap: 5px;
+  font-size: 11px;
+}
+.learning-hub .home-today .daily-day-mark {
+  width: 30px;
+  height: 30px;
+  font-size: 11.5px;
+}
+.learning-hub .home-today .daily-day-mark svg {
+  width: 15px;
+  height: 15px;
+}
+.learning-hub .home-today .daily-day.is-practice .daily-day-mark {
+  border-color: color-mix(in srgb, var(--tone-sky-ink) 35%, var(--line));
+  background: var(--tone-sky);
+  color: var(--tone-sky-ink);
+}
+.daily-day-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.learning-hub .home-today .daily-goals {
+  gap: 10px;
+}
+.learning-hub .home-today .daily-goals article {
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+}
+.learning-hub .home-today .daily-goal-icon {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.learning-hub .home-today .daily-goal-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.learning-hub .home-today .daily-goal-copy h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.learning-hub .home-today .daily-goal-copy p {
+  margin: 4px 0 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.learning-hub .home-today .daily-goal-progress {
+  margin: 6px 0;
+  font-size: 11px;
+}
+.learning-hub .home-today .daily-goal-copy a {
+  min-height: 32px;
+  gap: 6px;
+  color: var(--action) !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+.learning-hub .home-today .daily-learning-note {
+  margin-top: 14px;
+}
+.learning-hub .home-today .daily-learning-note p {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.learning-hub .home-today .daily-learning-note > span {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#today {
+  scroll-margin-top: 92px;
+}
+@media (max-width: 760px) {
+  .learning-hub .home-today .daily-learning-heading {
+    flex-wrap: wrap;
+  }
+  .learning-hub .home-today .daily-streak {
+    padding: 8px 12px;
+  }
+  .learning-hub .home-today .daily-goals {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Guest habit explainer and format counts */
+.learning-hub .home-format-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--action);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.learning-hub .home-habit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.learning-hub .home-habit-card {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.learning-hub .home-habit-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--tone-butter);
+  color: var(--tone-butter-ink);
+}
+.learning-hub .home-habit-card:nth-child(2) .home-habit-icon {
+  background: var(--tone-sky);
+  color: var(--tone-sky-ink);
+}
+.learning-hub .home-habit-card:nth-child(3) .home-habit-icon {
+  background: var(--tone-sage);
+  color: var(--tone-sage-ink);
+}
+.learning-hub .home-habit-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.learning-hub .home-habit-card h3 {
+  margin: 4px 0 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.learning-hub .home-habit-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .learning-hub .home-habit-grid { grid-template-columns: minmax(0, 1fr); }
+}

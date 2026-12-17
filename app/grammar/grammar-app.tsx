@@ -33,6 +33,7 @@ import {
 } from "@/app/lib/progress-sync";
 import { PROGRESS_SYNCED_EVENT } from "@/app/lib/cloud-progress-keys";
 import { queueCloudProgress } from "@/app/lib/cloud-progress-save";
+import { recordLearningActivity } from "@/app/lib/learning-activity";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -343,8 +344,10 @@ export function GrammarHub({ initialLessonId = null }: { initialLessonId?: strin
       scores: { ...progress.scores, [selectedLessonId]: average },
       sets: { ...progress.sets, [selectedLessonId]: lessonSets },
     };
+    writeGrammarProgress(localStorage, next);
     setProgress(next);
     queueCloudProgress("course", syncGrammarLessonToCourse(localStorage, selectedLessonId, lessonSets, average));
+    recordLearningActivity("grammar", `${selectedLessonId}:${setName}`);
   }
 
   const searchResults = query.trim() ? ALL_GRAMMAR_LESSONS.filter(lesson => {

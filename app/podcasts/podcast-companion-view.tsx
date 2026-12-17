@@ -1,10 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Headphones, Languages, NotebookText, CheckCircle2, Eye, EyeOff, HelpCircle, Sparkles } from 'lucide-react';
+import { BookOpen, Check, Headphones, Languages, NotebookText, CheckCircle2, Eye, EyeOff, HelpCircle, Sparkles } from 'lucide-react';
 import type { PodcastCompanion, PublishedPodcast } from '@/app/lib/podcast-companions';
 import { VideoEmbed } from '@/app/video-course/video-embed';
+import { PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
+import { queueCloudProgress } from '@/app/lib/cloud-progress-save';
+import { PODCAST_PROGRESS_STORAGE_KEY, markPodcastEpisode, readPodcastProgress, type PodcastProgress } from '@/app/lib/podcast-progress';
+import { recordLearningActivity } from '@/app/lib/learning-activity';
 
 const PODCAST_POSTERS: Record<string, string> = {
   'a1-first-24-hours-germany': '/video-course/thumbs/a1-p01.webp',
@@ -35,6 +39,39 @@ export function PodcastCompanionView({
   const [dilemmaChoice, setDilemmaChoice] = useState<number | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [podcastProgress, setPodcastProgress] = useState<PodcastProgress>({ episodes: {} });
+  const [progressReady, setProgressReady] = useState(false);
+
+  useEffect(() => {
+    const refresh = () => {
+      try { setPodcastProgress(readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'))); }
+      catch { setPodcastProgress({ episodes: {} }); }
+      setProgressReady(true);
+    };
+    const frame = requestAnimationFrame(refresh);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === PODCAST_PROGRESS_STORAGE_KEY || event.key === null) refresh();
+    };
+    window.addEventListener(PROGRESS_SYNCED_EVENT, refresh);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(PROGRESS_SYNCED_EVENT, refresh);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  const listened = podcastProgress.episodes[companion.slug]?.completed === true;
+  function markListened(completed = true) {
+    try {
+      const latest = readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'));
+      const next = markPodcastEpisode(latest, companion.slug, completed, Date.now());
+      if (next === latest) return;
+      queueCloudProgress('podcasts', next);
+      setPodcastProgress(next);
+      if (completed) recordLearningActivity('podcast', companion.slug);
+    } catch { /* local progress remains optional if storage is blocked */ }
+  }
 
   // Group transcript lines by scene
   const scenes: { scene: string; lines: PodcastCompanion['transcript'] }[] = [];
@@ -63,6 +100,11 @@ export function PodcastCompanionView({
         <div className="pod-meta">
           <span className={`pod-level-badge pod-level-${companion.level.toLowerCase()}`}>{companion.level}</span>
           {formatMinutes(companion.durationSec)} min · {companion.hosts.join(' & ')}
+        </div>
+        <div className="pod-episode-progress">
+          {progressReady && (listened
+            ? <span className="pod-listened"><Check aria-hidden="true" /> Episode listened</span>
+            : <button type="button" className="pod-btn-secondary" onClick={() => markListened(true)}><Check aria-hidden="true" /> Mark episode listened</button>)}
         </div>
       </header>
       <div className="pod-workspace">
@@ -244,7 +286,7 @@ export function PodcastCompanionView({
                     type="button"
                     className="pod-btn-primary"
                     disabled={!allQuizAnswered}
-                    onClick={() => setQuizSubmitted(true)}
+                    onClick={() => { setQuizSubmitted(true); if (!listened) markListened(true); }}
                   >
                     Check my answers
                   </button>

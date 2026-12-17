@@ -4,8 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useReviewWords } from '@/app/hooks/use-review-words';
-import { dailyLearningSummary, previouslyCompletedStories } from '@/app/lib/daily-learning';
-import { DailyLearning } from './daily-learning';
 import { useLearningProgress } from '@/app/hooks/use-learning-progress';
 import { useVocabularyProgress } from '@/app/hooks/use-vocabulary-progress';
 import { useStoryProgress } from '@/app/hooks/use-story-progress';
@@ -53,12 +51,9 @@ export function TodayDashboard({ stories, grammarLessons, initialReview = false,
   const session = activeId ? progress.sessions[activeId] : undefined;
   const prefs = progress.preferences;
   const recommended = prefs ? recommendStory(stories, prefs, completedIds, sessions) : undefined;
-  const completedBefore = previouslyCompletedStories(storyProgress);
-  const dailyStory = prefs ? recommendStory(stories, prefs, completedBefore, sessions) : stories.find(s => s.level === 'A1' && !completedBefore.has(s.id));
   const featuredStory = unfinished ? stories.find(s => s.id === unfinished.storyId) : recommended;
   const plan = unfinished ?? prefs;
   const now = reviewWords.now;
-  const daily = dailyLearningSummary(storyProgress, vocabulary, progress.daily, now);
   useEffect(() => { if (activeId && !progress.sessions[activeId]) { setActiveId(null); setOutput(null); setMaterial(null); } }, [activeId, progress.sessions]);
   const materialKey = session ? `${session.id}:${session.storyId}:${session.reviewKeys.join('|')}` : '';
   useEffect(() => {
@@ -93,12 +88,11 @@ export function TodayDashboard({ stories, grammarLessons, initialReview = false,
   const outputReady = checked && (checked.feedback.every(f => f.verdict === 'correct') || output!.session.checks.length > 1);
   const ready = hydrated && vocabReady && storiesReady;
   const firstVisit = ready && !signedIn && !memoryLoading && !prefs && sessions.length === 0 && completedIds.size === 0 && Object.keys(vocabulary.words ?? {}).length === 0 && reviewWords.dueWords.length === 0;
-  return <div className="learning-today-panel">
+  return <div className="learning-today-panel" id="today">
     {!session && !initialReview && (!ready || firstVisit) && preview && <StoryPreview preview={preview} />}
     {!session && (initialReview || (ready && !firstVisit)) && <ReviewDeck sharedWords={reviewWords} compact initialOpen={initialReview} mistakeDue={memory?.due} reviewExtra={<TranslationMistakeReview state={{ memory, loading: memoryLoading, error: memoryError, signedIn, refresh }} />} />}
     {!hydrated || !vocabReady || !storiesReady ? <p role="status">Loading your learning plan…</p> : <>
     {(storageError || vocabularyError || storyError) && <p role="alert">{storageError || vocabularyError || storyError}</p>}
-    {!session && !firstVisit && progress.daily && !storageError && !vocabularyError && !storyError && <DailyLearning summary={daily} story={dailyStory && !completedBefore.has(dailyStory.id) ? dailyStory : undefined} level={prefs?.level ?? 'A1'} signedIn={signedIn} />}
     {!session && reviewWords.error && <p role="alert">{reviewWords.error} <button type="button" onClick={reviewWords.retry}>Retry loading words</button></p>}
     {(!prefs || settings) && <Setup key={prefs?.updatedAt ?? 'new'} preferences={prefs} onSave={p => { if (update(state => ({ ...state, preferences: p }))) { setSettings(false); if (!prefs) start(p); } }} />}
     {!session && prefs && <section className="learning-start"><TopicArt kind={storyArt(featuredStory?.topics ?? [])} className="learning-feature-art" /><div><span className="reading-eyebrow">{plan?.level} · {plan?.minutes} minute plan</span><h2>{unfinished ? 'Pick up where you left off' : 'Your next useful session'}</h2><p className="learning-feature-title" lang="de">{featuredStory?.title}</p><p className="learning-due-summary">{reviewWords.loading || reviewWords.error ? '…' : reviewWords.dueWords.length} word reviews due{memory ? ` · ${memory.due} mistake reviews due` : ''}</p></div><div className="learning-actions"><Button onClick={() => start()} disabled={Boolean(storageError || vocabularyError || storyError || (!unfinished && (reviewWords.loading || reviewWords.error)))}>{unfinished ? 'Resume session' : 'Start session'}</Button><Button variant="outline" onClick={() => setSettings(!settings)}>Change preferences</Button><Link href="/review">Personal review →</Link></div><div className="learning-feature-note">{plan?.level === 'C1' && <p>C1 output practice uses B2 stories: our reading library currently ends at B2.</p>}<p>Time is a guide. Longer stories can take more than one visit.</p></div></section>}

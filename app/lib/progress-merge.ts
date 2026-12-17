@@ -5,6 +5,7 @@ import { mergeVocabularyProgress } from "./progress-sync";
 import { mergeStoryProgress } from "./story-progress";
 import { mergeBookBookmark } from './book-bookmark';
 import { mergeLearningProgress } from './learning-state';
+import { mergePodcastProgress } from './podcast-progress';
 import type { CloudProgressScope } from "./cloud-progress-save";
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const safeKey = (key: string) => !UNSAFE_KEYS.has(key);
@@ -94,5 +95,6 @@ export function mergeProgress(scope: CloudProgressScope, local: unknown, remote:
   if (scope === "grammar") return mergeGrammar(local, remote);
   if (scope === "books") return mergeBookBookmark(local, remote);
   if (scope === 'learning') return mergeLearningProgress(local, remote);
+  if (scope === 'podcasts') return mergePodcastProgress(local, remote);
   return mergeVocabulary(local, remote);
 }
