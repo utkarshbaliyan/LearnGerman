@@ -31,6 +31,7 @@ import {
 } from "@/app/lib/progress-sync";
 import { PROGRESS_SYNCED_EVENT } from "@/app/lib/cloud-progress-keys";
 import { queueCloudProgress } from "@/app/lib/cloud-progress-save";
+import { recordLearningActivity } from "@/app/lib/learning-activity";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -301,6 +302,7 @@ export default function GrammarPage() {
       sets: { ...progress.sets, [selectedLessonId]: lessonSets },
     };
     setProgress(next);
+    recordLearningActivity('grammar', `${selectedLessonId}:${setName}`);
     queueCloudProgress("course", syncGrammarLessonToCourse(localStorage, selectedLessonId, lessonSets, average));
   }
 

@@ -20,6 +20,7 @@ import { BOOK_BOOKMARK_STORAGE_KEY } from './book-bookmark';
 import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
 import { mergeProgress } from "./progress-merge";
 import { LEARNING_STORAGE_KEY } from './learning-state';
+import { PODCAST_PROGRESS_STORAGE_KEY } from './podcast-progress';
 import { accountWasDeleted, clearAccountDrafts } from './account-storage';
 
 export { PROGRESS_SYNCED_EVENT, STORY_PROGRESS_STORAGE_KEY } from "@/app/lib/cloud-progress-keys";
@@ -31,6 +32,7 @@ const STORAGE_KEYS: Record<CloudProgressScope, string> = {
   vocabulary: VOCABULARY_PROGRESS_STORAGE_KEY,
   books: BOOK_BOOKMARK_STORAGE_KEY,
   learning: LEARNING_STORAGE_KEY,
+  podcasts: PODCAST_PROGRESS_STORAGE_KEY,
 };
 
 export { mergeProgress } from "./progress-merge";

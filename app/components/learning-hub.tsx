@@ -2,11 +2,12 @@
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { HomeGrammarLesson } from '@/app/lib/home-progress';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { A1_EPISODES } from '@/app/video-course/course';
+import { A1_EPISODES, PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { TodayDashboard } from './today-dashboard';
+import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';
 import { StoryPreview, type StoryPreviewData } from './story-preview';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarDays, Flame } from 'lucide-react';
 
 const HOME_LEVELS = [
   { level: 'A1', label: 'Beginner', description: 'Everyday situations with short sentences and plenty of support.' },
@@ -15,18 +16,11 @@ const HOME_LEVELS = [
   { level: 'B2', label: 'Upper intermediate', description: 'Nuanced arguments, implied meaning and richer vocabulary.' },
 ] as const;
 
-const HOME_FORMATS = [
-  { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', image: '/illustrations/home-stories.webp', width: 480, height: 640 },
-  { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', image: '/illustrations/home-books.webp', width: 480, height: 640 },
-  { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', image: '/illustrations/home-video-course.webp', width: 480, height: 640 },
-  { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', image: '/video-course/thumbs/a1-p01.webp', width: 1280, height: 720 },
-  { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', image: '/illustrations/home-vocabulary-v2.webp', width: 480, height: 640 },
-  { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', image: '/illustrations/home-grammar-v2.webp', width: 480, height: 640 },
-] as const;
+export type HomeCatalogCounts = { books: number; podcasts: number; vocabulary: number };
 
-export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean }) {
+export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC, catalogCounts }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean; catalogCounts: HomeCatalogCounts }) {
   return <main className="learning-page learning-hub">
-    <section className={`home-hero${member ? ' home-hero--solo' : ''}`} aria-labelledby="home-title">
+    <section className={`home-hero${member ? ' home-hero--member' : ''}`} aria-labelledby="home-title">
       <header className="home-welcome">
         <span className="reading-eyebrow">German through stories · A1–B2</span>
         <h1 id="home-title">Learn German, one story at a time.</h1>
@@ -42,22 +36,31 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
           <Link className="home-secondary-link" href="/stories#level-finder">Find your level</Link>
         </div>
       </header>
-      {!member && <div className="home-hero-demo"><StoryPreview preview={preview} /></div>}
+      {member ? <HomeTodayPanel stories={stories} grammarLessons={grammarLessons} /> : <div className="home-hero-demo"><StoryPreview preview={preview} /></div>}
     </section>
     {member ? (
       <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} />
     ) : (
       <>
-        <ExploreFormats showVideoCourse={showVideoCourse} />
+        <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={stories.length} grammarCount={grammarLessons.length} catalogCounts={catalogCounts} />
         <LevelPath stories={stories} />
         <HowItWorks />
+        <DailyHabit />
         <SignInNote />
       </>
     )}
   </main>;
 }
 
-function ExploreFormats({ showVideoCourse }: { showVideoCourse: boolean }) {
+function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCounts }: { showVideoCourse: boolean; storiesCount: number; grammarCount: number; catalogCounts: HomeCatalogCounts }) {
+  const formats = [
+    { href: '/stories', title: 'Stories', description: 'Short stories from A1 to B2 with audio, English help and a quick quiz.', meta: `${storiesCount} stories · A1–B2`, image: '/illustrations/home-stories.webp', width: 480, height: 640 },
+    { href: '/books', title: 'Books', description: 'Graded novels and chapter books you can follow one chapter at a time.', meta: `${catalogCounts.books} graded novels · A1–B1`, image: '/illustrations/home-books.webp', width: 480, height: 640 },
+    { href: '/video-course', title: 'Video course', description: 'Animated A1 lessons with practice, audio and printable PDFs.', meta: `${PUBLISHED_EPISODES.length} full A1 lessons`, image: '/illustrations/home-video-course.webp', width: 480, height: 640 },
+    { href: '/podcasts', title: 'Podcasts', description: 'Everyday German episodes with bilingual transcripts and quick checks.', meta: `${catalogCounts.podcasts} episode${catalogCounts.podcasts === 1 ? '' : 's'} · transcript & quiz`, image: '/video-course/thumbs/a1-p01.webp', width: 1280, height: 720 },
+    { href: '/vocabulary', title: 'Vocabulary', description: 'Browse words by level and topic, then review the ones you save.', meta: `${catalogCounts.vocabulary.toLocaleString('en')} words · A1–C1`, image: '/illustrations/home-vocabulary-v2.webp', width: 480, height: 640 },
+    { href: '/grammar', title: 'Grammar', description: 'Clear rules, examples and practice from A1 to C1.', meta: `${grammarCount} lessons · A1–C1`, image: '/illustrations/home-grammar-v2.webp', width: 480, height: 640 },
+  ];
   return <section className="home-block home-formats" aria-labelledby="home-formats-title">
     <header className="home-block-head">
       <span className="reading-eyebrow">Every way to learn</span>
@@ -65,7 +68,7 @@ function ExploreFormats({ showVideoCourse }: { showVideoCourse: boolean }) {
       <p>Read, listen and practise at your level. All free to browse.</p>
     </header>
     <div className="home-format-grid">
-      {HOME_FORMATS.filter(format => showVideoCourse || format.href !== '/video-course').map(format =>
+      {formats.filter(format => showVideoCourse || format.href !== '/video-course').map(format =>
         <Link key={format.href} className="home-format-card" data-area={format.href.slice(1)} href={format.href}>
           <div className="home-format-art">
             <img src={format.image} alt="" width={format.width} height={format.height} loading="lazy" decoding="async" />
@@ -73,6 +76,7 @@ function ExploreFormats({ showVideoCourse }: { showVideoCourse: boolean }) {
           <div className="home-format-copy">
             <h3>{format.title}</h3>
             <p>{format.description}</p>
+            <span className="home-format-meta">{format.meta}</span>
             <span className="home-format-cta">Open {format.title} <ArrowRight aria-hidden="true" /></span>
           </div>
         </Link>
@@ -128,11 +132,35 @@ function HowItWorks() {
   </section>;
 }
 
+function DailyHabit() {
+  return <section className="home-block home-habit" aria-labelledby="home-habit-title">
+    <header className="home-block-head">
+      <span className="reading-eyebrow">Build a habit</span>
+      <h2 id="home-habit-title">A little German, every day</h2>
+      <p>Sign in and LeseLaut keeps your place: a daily goal, a streak, a learning calendar and a clear next step.</p>
+    </header>
+    <div className="home-habit-grid">
+      <article className="home-habit-card">
+        <span className="home-habit-icon"><Flame aria-hidden="true" /></span>
+        <div><h3>One small daily goal</h3><p>Finish one new story or make five words familiar. Either task keeps your streak going.</p></div>
+      </article>
+      <article className="home-habit-card">
+        <span className="home-habit-icon"><CalendarDays aria-hidden="true" /></span>
+        <div><h3>A real learning calendar</h3><p>Goal days and practice days are marked in your timezone. Page visits and sign-ins never count.</p></div>
+      </article>
+      <article className="home-habit-card">
+        <span className="home-habit-icon"><BookOpen aria-hidden="true" /></span>
+        <div><h3>Continue where you left off</h3><p>Stories, book pages, vocabulary, grammar and video lessons remember your last step.</p></div>
+      </article>
+    </div>
+  </section>;
+}
+
 function SignInNote() {
   return <section className="home-signin" aria-labelledby="home-signin-title">
     <div className="home-signin-copy">
       <h2 id="home-signin-title">Free to use. Sign in to keep your progress.</h2>
-      <p>Save words, track completed stories and sync everything across your devices. No paywall.</p>
+      <p>Save words, keep your daily streak and place in every book, story and lesson, and sync everything across your devices. No paywall.</p>
     </div>
     <Link className="home-signin-cta" href="/account">Sign in or create account <ArrowRight aria-hidden="true" /></Link>
   </section>;

@@ -58,6 +58,13 @@ test("cloud sync preserves in-flight edits, receives merged saves, and avoids sa
     save.queueCloudProgress("course", unchanged);
     await save.flushCloudProgress("course");
     assert.equal(puts, before, "hydrating unchanged data must not trigger an endless save loop");
+    const podcasts = await vite.ssrLoadModule('/app/lib/podcast-progress.ts');
+    const episode = 'a1-first-24-hours-germany';
+    const podProgress = podcasts.markPodcastEpisode(podcasts.readPodcastProgress(null), episode, true, 300);
+    save.queueCloudProgress('podcasts', podProgress);
+    await save.flushCloudProgress('podcasts');
+    assert.equal(remote.podcasts.episodes[episode].completed, true, 'podcast completion syncs in its own progress scope');
+    assert.equal(JSON.parse(localStorage.getItem(keys.PROGRESS_STORAGE_KEYS.podcasts)).episodes[episode].completed, true);
     const decks = await vite.ssrLoadModule('/app/lib/recall-decks.ts');
     const deckWords = Array.from({ length: 5 }, (_, i) => ({ german: `Wort ${i}`, english: `word ${i}`, key: `de:wort ${i}`, progressByHeadword: true }));
     const deck = decks.createRecallDeck('alice-deck', 'My words', deckWords, 1000);
@@ -77,6 +84,7 @@ test("cloud sync preserves in-flight edits, receives merged saves, and avoids sa
     assert.equal(JSON.parse(localStorage.getItem(keys.PROGRESS_STORAGE_KEYS.learning)).reviewSession, undefined, 'another account cannot receive the previous account flashcards');
     assert.equal(p.isVocabularyLearned(JSON.parse(localStorage.getItem(keys.PROGRESS_STORAGE_KEYS.vocabulary)), a), false);
     assert.equal(JSON.parse(localStorage.getItem(keys.PROGRESS_STORAGE_KEYS.books)).page ?? null, null, "the previous account's bookmark is cleared");
+    assert.deepEqual(JSON.parse(localStorage.getItem(keys.PROGRESS_STORAGE_KEYS.podcasts)).episodes, {}, 'another account cannot receive the previous account podcast progress');
   } finally {
     save?.setCloudAuthenticated(false);
     save?.clearPendingProgress();

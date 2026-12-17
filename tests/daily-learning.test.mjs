@@ -10,6 +10,7 @@ const s = await vite.ssrLoadModule('/app/lib/story-progress.ts');
 const v = await vite.ssrLoadModule('/app/lib/progress-sync.ts');
 const learning = await vite.ssrLoadModule('/app/lib/learning-state.ts');
 const sync = await vite.ssrLoadModule('/app/lib/cloud-progress.ts');
+const activities = await vite.ssrLoadModule('/app/lib/activity-sources.ts');
 const emptyStories = () => ({ entries: {} });
 const at = date => Date.parse(date);
 const settings = { timeZone: 'UTC', startedAt: at('2026-10-29T00:00:00Z') };
@@ -159,4 +160,125 @@ test('account cleanup removes every source of a streak before another account is
   clearAccountStorage(storage, 'account-a');
   for (const key of [PROGRESS_STORAGE_KEYS.learning, PROGRESS_STORAGE_KEYS.stories, PROGRESS_STORAGE_KEYS.vocabulary, CLOUD_PROGRESS_OWNER_STORAGE_KEY]) assert.equal(storage.getItem(key), null);
   assert.equal(summary(s.readStoryProgress(JSON.parse(storage.getItem(PROGRESS_STORAGE_KEYS.stories))), v.readVocabularyProgress(storage)).streak, 0);
+});
+
+test('calendar marks goal days and lighter practice days without counting visits, toggles or imports', () => {
+  const settings = { timeZone: 'UTC', startedAt: at('2026-10-01T00:00:00Z') };
+  let stories = s.readStoryProgress(['old-story']);
+  stories = s.markStory(stories, 'old-story', false, at('2026-10-24T10:00:00Z'));
+  stories = s.markStory(stories, 'old-story', true, at('2026-10-24T11:00:00Z'));
+  stories = s.markStory(stories, 'goal-story', true, at('2026-10-27T10:00:00Z'));
+  const words = fiveWords(at('2026-10-28T10:00:00Z'));
+  const recallOnly = v.recordVocabularyGuess(v.setVocabularyStatus(v.emptyVocabularyProgress(), word('Baum'), 'review', at('2026-10-25T10:00:00Z')), word('Baum'), true, at('2026-10-25T11:00:00Z'));
+  let act = learning.addLearningActivity(learning.emptyLearningProgress(), 'grammar', 'a1-lesson:set:1', at('2026-10-26T09:00:00Z'));
+  act = learning.addLearningActivity(act, 'review', 'unrelated', at('2026-10-29T09:00:00Z'));
+  act = { ...act, sessions: { s1: { id: 's1', startedAt: at('2026-10-23T09:00:00Z'), updatedAt: at('2026-10-23T09:20:00Z'), day: '2026-10-23', level: 'A1', goal: 'everyday', minutes: 10, storyId: 'goal-story', step: 4, reviewKeys: [], reviewIndex: 0, finishedAt: at('2026-10-23T09:20:00Z') } } };
+  const now = at('2026-10-29T12:00:00Z');
+  const result = d.dailyLearningSummary(stories, words, settings, now, { practiceTimes: activities.learningPracticeTimes(act) });
+  // Recall attempts from vocabulary are included by the summary itself.
+  const resultWithVocab = d.dailyLearningSummary(stories, recallOnly, settings, at('2026-10-25T12:00:00Z'));
+  assert.equal(resultWithVocab.todayPractice, true); assert.equal(resultWithVocab.todayComplete, false);
+  assert.equal(result.activityDays['2026-10-23'].practice, true);
+  assert.equal(result.activityDays['2026-10-23'].goalComplete, false, 'a finished session alone does not complete the daily goal');
+  assert.equal(result.activityDays['2026-10-24'], undefined, 'marking a story complete then incomplete leaves no first completion');
+  assert.equal(result.activityDays['2026-10-26'].goalComplete, false);
+  assert.equal(result.activityDays['2026-10-26'].practice, true, 'grammar practice marks an active day');
+  assert.equal(result.activityDays['2026-10-27'].goalComplete, true);
+  assert.equal(result.activityDays['2026-10-28'].goalComplete, true);
+  assert.equal(result.activityDays['2026-10-29'].goalComplete, false);
+  assert.equal(result.activityDays['2026-10-29'].practice, true);
+  assert.equal(result.todayComplete, false); assert.equal(result.todayPractice, true);
+  assert.equal(result.streak, 2); assert.equal(result.goalDays, 2); assert.equal(result.practiceDays, 5);
+
+  const untouched = d.dailyLearningSummary(emptyStories(), v.emptyVocabularyProgress(), settings, now);
+  assert.equal(untouched.todayPractice, false);
+  assert.deepEqual(untouched.activityDays, {}, 'opening the site or browsing creates no activity');
+
+  const october = d.calendarMonth(result.activityDays, 2026, 10);
+  assert.equal(october.label, 'October 2026');
+  assert.equal(october.offset, 3, 'October 2026 starts on Thursday in a Monday-first grid');
+  assert.equal(october.days.length, 31);
+  assert.equal(october.goalDays, 2); assert.equal(october.activeDays, 5);
+  assert.equal(october.days[26].goalComplete, true);
+  assert.equal(october.days[25].practice, true); assert.equal(october.days[25].goalComplete, false);
+  const november = d.calendarMonth(result.activityDays, 2026, 11);
+  assert.equal(november.days.length, 30); assert.equal(november.goalDays, 0);
+  const clamped = d.calendarMonth(result.activityDays, 2026, 14);
+  assert.equal(clamped.month, 12);
+});
+
+test('practice timestamps follow the saved timezone across midnight and DST', () => {
+  const india = { timeZone: 'Asia/Kolkata', startedAt: at('2026-10-01T00:00:00Z') };
+  const summaryIndia = d.dailyLearningSummary(emptyStories(), v.emptyVocabularyProgress(), india, at('2026-10-29T12:00:00Z'), {
+    practiceTimes: [at('2026-10-28T18:29:59Z'), at('2026-10-28T18:30:01Z')],
+  });
+  assert.deepEqual(Object.keys(summaryIndia.activityDays).sort(), ['2026-10-28', '2026-10-29']);
+  assert.equal(summaryIndia.activityDays['2026-10-29'].practice, true);
+  const berlin = { timeZone: 'Europe/Berlin', startedAt: at('2026-03-01T00:00:00Z') };
+  const spring = d.dailyLearningSummary(emptyStories(), v.emptyVocabularyProgress(), berlin, at('2026-03-30T12:00:00Z'), {
+    practiceTimes: [at('2026-03-28T22:59:59Z'), at('2026-03-28T23:00:01Z'), at('2026-03-29T21:59:59Z'), at('2026-03-29T22:00:01Z')],
+  });
+  assert.deepEqual(Object.keys(spring.activityDays).sort(), ['2026-03-28', '2026-03-29', '2026-03-30']);
+  assert.equal(spring.week.filter(day => day.practice).length, 3);
+  // Zero and future timestamps are never invented as activity.
+  const ignored = d.dailyLearningSummary(emptyStories(), v.emptyVocabularyProgress(), { ...berlin, startedAt: 0 }, at('2026-03-30T12:00:00Z'), { practiceTimes: [0, at('2026-04-01T00:00:00Z')] });
+  assert.equal(Object.keys(ignored.activityDays).length, 0);
+});
+
+test('timestamped practice events merge across devices and invalid activity is ignored', () => {
+  const empty = learning.emptyLearningProgress();
+  const a = learning.addLearningActivity(empty, 'grammar', 'lesson-a:set', at('2026-10-29T09:00:00Z'));
+  const b = learning.addLearningActivity(empty, 'video', '1:test', at('2026-10-29T10:00:00Z'));
+  const ab = learning.mergeLearningProgress(a, b), ba = learning.mergeLearningProgress(b, a);
+  assert.deepEqual(ab.activity, ba.activity);
+  assert.equal(Object.keys(ab.activity).length, 2);
+  assert.equal(learning.addLearningActivity(a, 'grammar', 'lesson-a:set', at('2026-10-29T09:00:00Z')), a, 'repeating the same event is idempotent');
+  assert.equal(learning.addLearningActivity(empty, 'grammar', '', 1000), empty);
+  assert.equal(learning.addLearningActivity(empty, 'grammar', 'x', 0), empty);
+  const read = learning.readLearningProgress({ activity: { 'grammar:lesson:1': { kind: 'grammar', id: 'lesson', at: 1000 }, 'bad key!': { kind: 'grammar', id: 'x', at: 1 }, 'video:1': { kind: 'video', id: '1', at: 'today' } } });
+  assert.deepEqual(Object.keys(read.activity ?? {}), ['grammar:lesson:1']);
+  const safe = learning.addLearningActivity(empty, 'podcast', '__proto__/../../bad slug', 1000);
+  assert.equal(Object.keys(safe.activity).length, 1);
+  assert.ok(Object.keys(safe.activity)[0].startsWith('podcast:'));
+});
+
+test('hero daily panel shows a concrete continue action and calendar link', async () => {
+  const { DailyLearning } = await vite.ssrLoadModule('/app/components/daily-learning.tsx');
+  const markup = renderToStaticMarkup(React.createElement(DailyLearning, {
+    summary: summary(),
+    level: 'A1',
+    signedIn: true,
+    variant: 'hero',
+    continueAction: { href: '/books/a1/der-schluessel-im-blauen-korb/12', label: 'Continue where you left off', detail: 'Der Schlüssel im blauen Korb · page 12 of 200' },
+  }));
+  assert.match(markup, /daily-learning--hero/);
+  assert.match(markup, /Continue where you left off/);
+  assert.match(markup, /href="\/books\/a1\/der-schluessel-im-blauen-korb\/12"/);
+  assert.match(markup, /href="\/account#learning-activity"/);
+  assert.match(markup, /Activity calendar/);
+  assert.equal((markup.match(/<progress /g) ?? []).length, 2);
+});
+
+test('video practice timestamps follow saved lesson activity and ignore future or zero values', () => {
+  const previous = globalThis.localStorage;
+  const now = at('2026-10-29T12:00:00Z');
+  const past = at('2026-10-28T10:00:00Z');
+  const future = at('2026-10-30T10:00:00Z');
+  const store = {
+    '1': { blocks: { test: { score: 4, total: 4 } }, updatedAt: past, firstPassedAt: past },
+    '2': { blocks: {}, updatedAt: future, lastReviewedAt: 0 },
+  };
+  globalThis.localStorage = {
+    getItem: key => key === 'leselaut.videoCourse.v3' ? JSON.stringify(store) : null,
+    setItem() {}, removeItem() {},
+  };
+  try {
+    const times = activities.videoPracticeTimes(now);
+    assert.ok(times.includes(past));
+    assert.ok(!times.includes(0));
+    assert.ok(!times.includes(future));
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previous;
+  }
 });

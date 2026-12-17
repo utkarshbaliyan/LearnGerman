@@ -2,7 +2,7 @@
 import { authenticatedFetch } from '@/app/lib/authenticated-fetch';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, BookMarked, BookOpen, GraduationCap, Languages, PenLine, PlayCircle } from 'lucide-react';
+import { ArrowUpRight, BookMarked, BookOpen, GraduationCap, Headphones, Languages, PenLine, PlayCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CLOUD_PROGRESS_OWNER_STORAGE_KEY, PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
 import { readBookBookmark, BOOK_PAGE_COUNT } from '@/app/lib/book-bookmark';
@@ -14,6 +14,8 @@ import type { TranslationMemory } from '@/app/lib/translation-memory';
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 import { A1_EPISODES, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/course';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
+import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { PODCAST_PROGRESS_STORAGE_KEY, readPodcastProgress } from '@/app/lib/podcast-progress';
 
 const number = (n: number) => n.toLocaleString('en');
 function Meter({ value, total, label }: { value: number; total: number; label: string }) {
@@ -31,6 +33,7 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
   const [words, setWords] = useState<VocabularyOverview | null>(null), [wordError, setWordError] = useState(''), [retry, setRetry] = useState(0);
   const [activeBook, setActiveBook] = useState<{ book: BookCatalogEntry; page: number } | null>(null);
   const [videoCourse, setVideoCourse] = useState<{ passed: number; nextEpisode: number | null; started: boolean } | null>(null);
+  const [podcasts, setPodcasts] = useState<{ completed: number; next: { slug: string; title: string } | null } | null>(null);
   useEffect(() => {
     function refresh() {
       try {
@@ -53,6 +56,12 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
         const nextEpisode = lastEp && !lastPassed ? lastEp : nextUnpassed;
         setVideoCourse({ passed: passed.length, nextEpisode, started: passed.length > 0 || meta.activeDays.length > 0 || Object.keys(all).length > 0 });
       } catch { setVideoCourse(null); }
+      try {
+        const stored = readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'));
+        const completed = PODCAST_COMPANIONS.filter(episode => stored.episodes[episode.slug]?.completed).length;
+        const next = PODCAST_COMPANIONS.find(episode => !stored.episodes[episode.slug]?.completed) ?? PODCAST_COMPANIONS[0];
+        setPodcasts({ completed, next: next ? { slug: next.slug, title: next.title } : null });
+      } catch { setPodcasts(null); }
     }
     const frame = requestAnimationFrame(refresh);
     const stopVc = onProgressChange(refresh);
@@ -82,14 +91,15 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
     void load(); return () => controller.abort();
   }, [vocabularyReady, vocabularyKey, owner, retry]);
   const storyCount = stories.filter(story => completedIds.has(story.id)).length;
+  const nextStory = stories.find(story => !completedIds.has(story.id));
   const activity = memory?.activity;
   return <section className="home-sections" aria-labelledby="home-sections-title">
-    <header className="home-sections-heading"><div><h2 id="home-sections-title">Your German, at a glance</h2><p>Start with real stories and graded novels — then reinforce with video lessons, vocabulary, and grammar.</p></div><Link href="/books">Continue a book <ArrowUpRight aria-hidden="true" /></Link></header>
+    <header className="home-sections-heading"><div><h2 id="home-sections-title">Your German, at a glance</h2><p>Continue where you left off across stories, books, vocabulary, grammar, video lessons and podcasts.</p></div><Link href="/account#learning-activity">Streak calendar <ArrowUpRight aria-hidden="true" /></Link></header>
     <div className="home-section-grid home-section-grid-featured">
       <article className="home-section-card is-featured" data-area="stories" aria-labelledby="home-stories-title">
         <div className="home-section-art"><img src="/illustrations/home-stories.webp" alt="Editorial illustration of an open German storybook and reading lamp" width="480" height="640" loading="eager" fetchPriority="high" decoding="async" /></div>
         <div className="home-section-copy"><span className="home-section-label"><BookOpen aria-hidden="true" /> Flagship · Read &amp; listen · A1–B2</span><h3 id="home-stories-title">Stories</h3><p>Follow everyday life in German with narration, English translations and comprehension questions.</p></div>
-        <div className="home-section-progress"><div className="home-section-stat"><strong>{storiesReady ? number(storyCount) : '…'}</strong><span>of {number(stories.length)} stories completed</span></div><Meter value={storiesReady ? storyCount : 0} total={stories.length} label={`Stories: ${storyCount} of ${stories.length} completed`} /><div className="home-section-footer"><span>Save useful words as you read.</span><Link href="/stories">Explore stories <ArrowUpRight aria-hidden="true" /></Link></div></div>
+        <div className="home-section-progress"><div className="home-section-stat"><strong>{storiesReady ? number(storyCount) : '…'}</strong><span>of {number(stories.length)} stories completed</span></div><Meter value={storiesReady ? storyCount : 0} total={stories.length} label={`Stories: ${storyCount} of ${stories.length} completed`} /><div className="home-section-footer"><span>{nextStory && storyCount > 0 ? `Next: ${nextStory.title} · ${nextStory.level}` : 'Save useful words as you read.'}</span><Link href={nextStory && storyCount > 0 ? `/stories/${nextStory.id}` : '/stories'}>{nextStory && storyCount > 0 ? 'Continue next story' : 'Explore stories'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
       </article>
       <article className="home-section-card is-featured" data-area="books" aria-labelledby="home-books-title">
         <div className="home-section-art"><img src="/illustrations/home-books.webp" alt="Editorial illustration of a hardcover German novel with headphones and teacup" width="480" height="640" loading="eager" decoding="async" /></div>
@@ -109,12 +119,17 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
         <div className="home-section-progress">{wordError ? <p className="home-section-error" role="alert">{wordError} <Button variant="outline" size="sm" onClick={() => setRetry(n => n + 1)}>Retry</Button></p> : <>
           <div className="home-section-stat"><strong>{words ? number(words.learned) : '…'}</strong><span>words learned <small>marked familiar</small></span></div>
           {words ? <><div className="home-word-meter" role="img" aria-label={`${words.learned} learned, ${words.review} in review, ${words.unlearned} unlearned`}><span className="is-learned" style={{ width: `${words.total ? words.learned / words.total * 100 : 0}%` }} /><span className="is-review" style={{ width: `${words.total ? words.review / words.total * 100 : 0}%` }} /><span className="is-unlearned" style={{ width: `${words.total ? words.unlearned / words.total * 100 : 0}%` }} /></div><dl className="home-word-counts"><div><dt>Learned</dt><dd>{number(words.learned)}</dd></div><div><dt>Review</dt><dd>{number(words.review)}</dd></div><div><dt>Unlearned</dt><dd>{number(words.unlearned)}</dd></div></dl></> : <p role="status">Loading your word progress…</p>}
-        </>}<div className="home-section-footer"><a href="/?view=review" rel="nofollow">Practise your review deck</a><Link href="/vocabulary">Open word library <ArrowUpRight aria-hidden="true" /></Link></div></div>
+        </>}<div className="home-section-footer"><span>{words ? `${number(words.review)} in review · ${number(words.learned)} familiar` : 'Loading your word progress…'}</span><Link href={words && words.review > 0 ? '/?view=review' : '/vocabulary'} rel={words && words.review > 0 ? 'nofollow' : undefined}>{words && words.review > 0 ? 'Review saved words' : 'Open word library'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
       </article>
       <article className="home-section-card" data-area="grammar" aria-labelledby="home-grammar-title">
         <div className="home-section-art"><img src="/illustrations/home-grammar-v2.webp" alt="Editorial illustration of geometric blocks and notebook for German grammar" width="480" height="640" loading="lazy" decoding="async" /></div>
         <div className="home-section-copy"><span className="home-section-label"><GraduationCap aria-hidden="true" /> Patterns &amp; practice · A1–C1</span><h3 id="home-grammar-title">Grammar</h3><p>Understand cases, verb forms and word order, then use them in focused exercises.</p></div>
-        <div className="home-section-progress"><div className="home-section-stat"><strong>{grammar ? number(grammar.completed) : '…'}</strong><span>{grammarError ? 'Progress unavailable' : `of ${number(grammarLessons.length)} lessons completed`}</span></div><Meter value={grammar?.completed ?? 0} total={grammarLessons.length} label={`Grammar: ${grammar?.completed ?? 0} of ${grammarLessons.length} completed`} /><div className="home-section-footer"><span>{grammar ? `${number(grammar.started)} lessons started` : 'Loading your lesson progress…'}</span><Link href={grammar?.next ? `/grammar?lesson=${grammar.next.id}` : '/grammar'} rel={grammar?.next ? 'nofollow' : undefined}>{grammar?.started ? 'Continue grammar' : 'Start grammar'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
+        <div className="home-section-progress"><div className="home-section-stat"><strong>{grammar ? number(grammar.completed) : '…'}</strong><span>{grammarError ? 'Progress unavailable' : `of ${number(grammarLessons.length)} lessons completed`}</span></div><Meter value={grammar?.completed ?? 0} total={grammarLessons.length} label={`Grammar: ${grammar?.completed ?? 0} of ${grammarLessons.length} completed`} /><div className="home-section-footer"><span>{grammar?.next ? `Next: ${grammar.next.title}` : grammar ? 'All lessons completed' : 'Loading your lesson progress…'}</span><Link href={grammar?.next ? `/grammar?lesson=${grammar.next.id}` : '/grammar'} rel={grammar?.next ? 'nofollow' : undefined}>{grammar?.started && grammar.next ? 'Continue next lesson' : grammar ? 'Review grammar' : 'Start grammar'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
+      </article>
+      <article className="home-section-card" data-area="podcasts" aria-labelledby="home-podcasts-title">
+        <div className="home-section-art"><img src="/video-course/thumbs/a1-p01.webp" alt="Illustrated cover for the LeseLaut Café German podcast episode" width="1280" height="720" loading="lazy" decoding="async" /></div>
+        <div className="home-section-copy"><span className="home-section-label"><Headphones aria-hidden="true" /> Listen &amp; follow along · A1</span><h3 id="home-podcasts-title">Podcasts</h3><p>Short German conversations with bilingual transcripts, vocabulary and a listening quiz.</p></div>
+        <div className="home-section-progress"><div className="home-section-stat"><strong>{podcasts ? number(podcasts.completed) : '…'}</strong><span>of {number(PODCAST_COMPANIONS.length)} {PODCAST_COMPANIONS.length === 1 ? 'episode' : 'episodes'} listened</span></div><Meter value={podcasts?.completed ?? 0} total={PODCAST_COMPANIONS.length} label={`Podcasts: ${podcasts?.completed ?? 0} of ${PODCAST_COMPANIONS.length} episodes listened`} /><div className="home-section-footer"><span>{podcasts?.next ? `Next: ${podcasts.next.title}` : 'Transcript · vocabulary · quiz'}</span><Link href={podcasts?.next ? `/podcasts/${podcasts.next.slug}` : '/podcasts'}>{podcasts && podcasts.completed > 0 ? 'Continue podcast' : 'Explore podcasts'} <ArrowUpRight aria-hidden="true" /></Link></div></div>
       </article>
       {ACTIVE_LEARNING_ENABLED && <article className="home-section-card" data-area="active" aria-labelledby="home-active-title">
         <div className="home-section-art"><img src="/illustrations/home-active-learning.webp" alt="Illustrated notebook for German active translation practice" width="640" height="640" loading="lazy" decoding="async" /></div>

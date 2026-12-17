@@ -38,6 +38,7 @@
 .home-section-card[data-area="books"] { --home-tint: var(--tone-peach); --home-accent: var(--tone-peach-ink); }
 .home-section-card[data-area="grammar"] { --home-tint: var(--tone-lilac); --home-accent: var(--tone-lilac-ink); }
 .home-section-card[data-area="vocabulary"] { --home-tint: var(--tone-sky); --home-accent: var(--tone-sky-ink); }
+.home-section-card[data-area="podcasts"] { --home-tint: var(--tone-sky); --home-accent: var(--tone-sky-ink); }
 .home-section-card[data-area="active"] { --home-tint: var(--tone-lilac); --home-accent: var(--tone-lilac-ink); }
 .home-section-art { display: flex; align-items: stretch; justify-content: center; padding: 0; background: var(--home-tint); min-width: 0; overflow: hidden; }
 .home-section-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; border-radius: 0; }
