@@ -28,6 +28,8 @@ test('Home grammar completion matches required course sets and ignores retired l
   assert.equal(result.next.id, 'a1-1-2', 'a high partial score does not finish a lesson');
   assert.deepEqual(grammar.completed, ['a1-1-1', 'retired-lesson']);
   course.chapters['a1-1-2'].grammarSets.Apply = 0;
+  assert.equal(home.grammarOverview(grammar, course, lessons).next.id, 'a1-1-2', 'a low set score does not finish a lesson');
+  course.chapters['a1-1-2'].grammarSets.Apply = 100;
   assert.equal(home.grammarOverview(grammar, course, lessons).next, undefined);
 });
 

@@ -108,7 +108,7 @@ body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]
 .topnav > a[aria-current="page"] { background: var(--section-soft); color: var(--section-ink); box-shadow: inset 0 -2px var(--section-ink); }
 .topnav > a:hover { color: var(--section-ink); }
 .theme-toggle { background: var(--white); border-color: var(--section-line); color: var(--section-ink); }
-.reading-eyebrow, .grammar-section-label { color: var(--section-ink); }
+.reading-eyebrow { color: var(--section-ink); }
 .site-shell > footer { background: var(--section-soft); border-color: var(--section-line); }
 .site-shell :is(input, textarea, select, [data-slot="select-trigger"]) { accent-color: var(--section-ink); }
 .site-shell [data-slot="progress"] { background: var(--section-soft); }
@@ -132,6 +132,9 @@ body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]
 .vocab-pie-review { fill: var(--vocab-review); background: var(--vocab-review); }
 .vocab-pie-unlearned { fill: var(--vocab-unlearned); background: var(--vocab-unlearned); }
 .vocab-pie-empty { fill: var(--muted); }
+.vocab-pie-hole { fill: color-mix(in srgb, var(--tone-sky) 40%, var(--white)); }
+.vocab-pie-label text { fill: var(--ink); font-family: var(--font-ui); font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+.vocab-pie-label .vocab-pie-caption { fill: var(--ink-soft); font-size: 10px; font-weight: 600; letter-spacing: 0; }
 .vocab-progress-copy h2 { margin: 0 0 4px; font-size: 28px; }
 .vocab-progress-copy p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; }
 .vocab-progress-copy small { display: block; max-width: 390px; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
@@ -163,38 +166,20 @@ body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]
 .guess-streaks dd { color: var(--section-ink); }
 .practice-flashcard { background: var(--section-soft); border: 1px solid var(--section-line); border-radius: 12px; }
 .vocabulary-page .practice-flashcard { background: var(--tone-sky); border-color: var(--line); }
-.progress-filters button.is-active, .grammar-level-switcher button.is-active { background: var(--section-ink); color: var(--section-on); }
-.progress-filters button.is-active b, .grammar-level-switcher button.is-active b, .grammar-level-switcher button.is-active span { color: var(--section-on); }
+.progress-filters button.is-active { background: var(--section-ink); color: var(--section-on); }
+.progress-filters button.is-active b { color: var(--section-on); }
 .vocab-filter-drawer { border-color: var(--section-line); }
 .vocab-filter-drawer > summary { color: var(--section-ink); }
 .vocabulary-sources-content { background: var(--white); border-top: 4px solid var(--section-ink); }
 .vocabulary-sources-content h1, .vocabulary-sources-content a { color: var(--section-ink); }
 
-/* Grammar: lilac landmarks, coloured patterns and quiet reference tables. */
-.grammar-page .grammar-hero { width: 1180px; max-width: calc(100% - 64px); margin: 32px auto; padding: 32px; background: var(--section-soft); border: 1px solid var(--section-line); border-radius: 18px; }
-.grammar-hero h1, .grammar-hero h1 em { color: var(--section-ink); }
-.grammar-hero > div, .grammar-progress-card { min-width: 0; }
-.grammar-page .grammar-progress-card { border: 1px solid var(--section-line); background: var(--white); }
-.grammar-method { width: calc(100% - 64px); max-width: 1180px; margin: 32px auto; padding: 0; gap: 16px; border: 0; background: transparent; }
-.grammar-method > div { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--tone-sky); }
-.grammar-method > div:nth-child(2) { background: var(--tone-sage); }
-.grammar-method > div:nth-child(3) { background: var(--tone-lilac); }
-.grammar-module-card > header { background: var(--section-soft); border-bottom-color: var(--section-line); }
-.grammar-module-card > header > span { color: var(--section-ink); }
-.grammar-module-card button.is-active { background: var(--section-soft); border-left-color: var(--section-ink); }
-.grammar-lesson-heading { padding: 22px; background: var(--section-soft); border-radius: 12px; }
-.grammar-page .grammar-pattern { background: var(--section-ink); color: var(--section-on); border-left-color: var(--tone-butter-ink); }
-.grammar-page .grammar-pattern span { color: inherit; }
-.grammar-page .grammar-memory-tip { background: var(--tone-butter); color: var(--ink); border-color: color-mix(in srgb, var(--tone-butter-ink) 25%, var(--line)); }
-.grammar-memory-tip :is(svg, span) { color: var(--tone-butter-ink); }
+/* Grammar reference and recall sheets. */
 .grammar-reference-page > header, .recall-header { padding: 28px; background: var(--section-soft); border: 1px solid var(--section-line); border-radius: 18px; }
 .grammar-reference-page h1, .recall-header h1 { color: var(--section-ink); }
 .grammar-reference-page a { color: var(--section-ink); }
-.grammar-rule-sources a { color: var(--section-ink); }
 .grammar-reference-page nav a, .recall-nav a { background: var(--section-soft); padding: 10px 14px; border-radius: 7px; }
 .recall-layout > * { min-width: 0; }
 :is(.reference-scroll, .recall-table-scroll, .grammar-reference-table) thead th { background: var(--section-soft); color: var(--ink); }
-.grammar-page .grammar-reference-table thead th { background: var(--section-soft); color: var(--ink); }
 :is(.reference-scroll, .recall-table-scroll, .grammar-reference-table) tbody tr:nth-child(even) { background: color-mix(in srgb, var(--section-soft) 50%, var(--white)); }
 .coverage-levels article { background: var(--section-soft); border-color: var(--section-line); }
 .recall-sheet { border-top: 4px solid var(--section-ink); background: var(--white); }
@@ -264,21 +249,23 @@ html[data-theme] .analytics-consent { background: var(--white); color: var(--ink
 .site-shell :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) { background-color: var(--white); color: var(--ink); border-color: var(--line); }
 
 /* Controls use the same accent pair in light mode, dark mode and reader dialogs. */
-html[data-theme] :is(.reading-primary, .account-submit, .grammar-level-switcher button.is-active, .level-switcher button.is-active, .vocabulary-levels button.is-active) { background: var(--section-ink); color: var(--section-on); border-color: var(--section-ink); }
-html[data-theme] :is(.grammar-level-switcher, .level-switcher, .vocabulary-levels) button.is-active :is(b, span) { color: var(--section-on); }
-html[data-theme] :is(.grammar-pattern, .audio-bar) { background: var(--section-soft); color: var(--section-ink); border-color: var(--section-line); }
+html[data-theme] :is(.reading-primary, .account-submit, .level-switcher button.is-active, .vocabulary-levels button.is-active) { background: var(--section-ink); color: var(--section-on); border-color: var(--section-ink); }
+html[data-theme] :is(.level-switcher, .vocabulary-levels) button.is-active :is(b, span) { color: var(--section-on); }
+html[data-theme] .audio-bar { background: var(--section-soft); color: var(--section-ink); border-color: var(--section-line); }
 html[data-theme] .audio-bar > button:last-child { color: var(--section-ink); }
-html[data-theme] .grammar-pattern span { color: inherit; }
-html[data-theme] .grammar-reference-table th { background: var(--section-soft); color: var(--ink); }
-.grammar-module-card button { border-bottom-color: var(--line); }
-.grammar-module-card button:hover:not(:disabled) { background: var(--section-soft); }
-.grammar-page :is(.grammar-explanation p, .grammar-deep-dive > p, .grammar-memory-tip p) { color: var(--ink); }
-.grammar-page :is(.grammar-examples article, .grammar-deep-dive article, .exercise-card, .next-grammar-lesson) { background: var(--white); border-color: var(--line); }
-.grammar-page .grammar-examples small { background: var(--section-soft); color: var(--section-ink); }
+.grammar-page .exercise-card { background: var(--white); border-color: var(--line); }
+.practice-set-grid > button { background: var(--white); color: var(--ink); border-color: var(--line); }
+.practice-set-grid > button:hover { background: var(--section-soft); border-color: var(--section-line); }
+.practice-set-grid > button small { color: var(--ink-soft); }
+.practice-threshold-note { margin: 12px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+.order-clear { justify-self: start; padding: 4px 0; border: 0; background: transparent; color: var(--section-ink); font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.exercise-answer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.exercise-answer-row > p { margin: 0; flex: 1; min-width: 0; }
+.order-answer { color: var(--ink); }
 html[data-theme] :is(.choice-grid button.is-selected, .choice-grid button:hover:not(:disabled), .order-answer button) { background: var(--section-soft); color: var(--section-ink); border-color: var(--section-ink); }
 html[data-theme] :is(.exercise-feedback.is-correct, .vocabulary-quiz-answers button.is-correct, .complete-story-button.is-completed, .grammar-lesson-heading .mastery-badge) { background: var(--tone-sage); color: var(--tone-sage-ink); border-color: var(--tone-sage-ink); }
 html[data-theme] :is(.exercise-feedback.is-wrong, .vocabulary-quiz-answers button.is-wrong) { background: var(--tone-peach); color: var(--tone-peach-ink); border-color: var(--tone-peach-ink); }
-html[data-theme] :is(.vocabulary-empty, .grammar-release-note, .level-switcher, .vocabulary-levels button:not(.is-active), .order-answer) { background: var(--white); color: var(--ink); border-color: var(--line); }
+html[data-theme] :is(.vocabulary-empty, .level-switcher, .vocabulary-levels button:not(.is-active), .order-answer) { background: var(--white); color: var(--ink); border-color: var(--line); }
 
 /* Repeated information cards share the same five restrained tints. */
 .discovery-levels > article:nth-child(5n+1), .level-journey-grid > article:nth-child(5n+1) { background: var(--tone-sage); }
@@ -318,15 +305,12 @@ html[data-theme] .story-word.is-active { background: var(--tone-sky); color: var
   .vocab-progress-legend { grid-column: 1 / -1; gap: 10px; }
   .vocab-progress-copy h2 { font-size: 24px; }
   .vocab-page-heading, .reading-heading, .illustrated-intro, .grammar-reference-page > header, .recall-header, .account-intro { padding: 20px; }
-  .grammar-page .grammar-hero { max-width: calc(100% - 40px); margin: 24px auto; padding: 22px; }
   .reading-next { padding: 14px; }
-  .grammar-method > div { padding: 16px; }
-  .grammar-method { width: calc(100% - 40px); }
   .module-kicker { flex-wrap: wrap; }
   .recall-layout { grid-template-columns: minmax(0, 1fr); }
   .recall-nav { grid-template-columns: minmax(0, 1fr); }
   .account-shell { grid-template-columns: minmax(0, 1fr); padding: 32px 20px 60px; gap: 24px; }
-  .grammar-lesson-heading, .book-page-header { padding: 18px; }
+  .book-page-header { padding: 18px; }
 }
 @media (max-width: 480px) {
   .module-kicker > .topic-art--sticker { display: none; }

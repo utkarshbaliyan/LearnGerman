@@ -215,7 +215,7 @@ export const B2_TEXT: AdvancedDefinition[] = [
 'Distinguish evidence, reported claims and your own inference; do not silently turn one into another.',
 'Use causal, conditional and concessive connectors according to their actual relationship, rather than for variety alone.',
 'The controlled tasks practise model sentences. For production, write a five-sentence update and check agreement, cases, verb chains and commas.',
-'B2 progress here records practice completion; a high fixed-answer score does not independently certify communicative proficiency.'
+'B2 progress here records practice completion; revisit any set below 70% before moving on so the patterns stay active.'
 ],rows:[
 ['Nachdem wir die Daten geprüft [hatten~hätte], begannen wir mit dem Bericht.','After we had checked the data, we began the report.'],
 ['Die Ergebnisse müssen veröffentlicht [werden~haben].','The results must be published.'],

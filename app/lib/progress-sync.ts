@@ -422,6 +422,8 @@ export function mergeCourseProgressWithGrammar(course: StoredCourseProgress, gra
   return { chapters };
 }
 
+export const GRAMMAR_COMPLETION_THRESHOLD = 70;
+
 export function mergeGrammarProgressWithCourse(
   grammar: GrammarProgress,
   course: StoredCourseProgress,
@@ -437,7 +439,9 @@ export function mergeGrammarProgressWithCourse(
     sets[lessonId] = maximumScores(sets[lessonId], chapterSets);
     scores[lessonId] = Math.max(scores[lessonId] ?? 0, chapter.skillScores?.grammar ?? 0);
     const requirements = requiredSets[lessonId] ?? [];
-    if (requirements.length && requirements.every((name) => sets[lessonId]?.[name] !== undefined)) completed.add(lessonId);
+    if (!requirements.length || !requirements.every((name) => sets[lessonId]?.[name] !== undefined)) continue;
+    const average = Math.round(requirements.reduce((sum, name) => sum + (sets[lessonId]?.[name] ?? 0), 0) / requirements.length);
+    if (average >= GRAMMAR_COMPLETION_THRESHOLD) completed.add(lessonId);
   }
 
   return { completed: [...completed], scores, sets };

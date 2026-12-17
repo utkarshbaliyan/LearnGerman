@@ -42,6 +42,12 @@ type ProgressFilter = "all" | "unlearned" | "completed" | "review" | "new";
 type LevelFilter = "all" | VocabularyWord["level"];
 type WordClassFilter = VocabularyWordClass | `verb:${VocabularyVerbType}` | "all";
 const VISIBLE_BATCH = 120;
+const VOCABULARY_LEVEL_STORAGE_KEY = "leselaut:vocabulary-level:v1";
+const LEVEL_FILTERS: LevelFilter[] = ["all", "A1", "A2", "B1", "B2", "C1"];
+
+function isLevelFilter(value: string | null): value is LevelFilter {
+  return value !== null && LEVEL_FILTERS.includes(value as LevelFilter);
+}
 
 function isVerbTypeFilter(filter: WordClassFilter): filter is `verb:${VocabularyVerbType}` {
   return filter.startsWith("verb:");
@@ -60,7 +66,7 @@ function vocabularyFilterLabel(filter: WordClassFilter): string {
 export default function VocabularyPage() {
   const [view, setView] = useState("library");
   const [query, setQuery] = useState("");
-  const [level, setLevel] = useState<LevelFilter>("all");
+  const [level, setLevel] = useState<LevelFilter>("A1");
   const [category, setCategory] = useState<VocabularyCategory | "all">("all");
   const [progressFilter, setProgressFilter] = useState<ProgressFilter>("all");
   const [wordClassFilter, setWordClassFilter] = useState<WordClassFilter>("all");
@@ -75,7 +81,20 @@ export default function VocabularyPage() {
 
   const catalog = useMemo(() => connectedVocabulary(ALL_VOCABULARY, vocabularyProgress), [vocabularyProgress]);
   const levelWords = useMemo(() => catalog.filter(word => level === "all" || word.level === level), [catalog, level]);
-  useEffect(() => { const params = new URLSearchParams(window.location.search); if (params.get('view') === 'practice') setView('practice'); if (params.get('goal') === 'daily') setProgressFilter('new'); const requestedLevel = params.get('level'); if (requestedLevel && ['A1', 'A2', 'B1', 'B2', 'C1'].includes(requestedLevel)) setLevel(requestedLevel as LevelFilter); }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'practice') setView('practice');
+    if (params.get('goal') === 'daily') setProgressFilter('new');
+    const requestedLevel = params.get('level');
+    if (isLevelFilter(requestedLevel)) {
+      setLevel(requestedLevel);
+      return;
+    }
+    try {
+      const savedLevel = localStorage.getItem(VOCABULARY_LEVEL_STORAGE_KEY);
+      if (isLevelFilter(savedLevel)) setLevel(savedLevel);
+    } catch { /* Keep the A1 default when storage is unavailable. */ }
+  }, []);
   const selectedCompleted = useMemo(() => levelWords.filter(isLearned).length, [isLearned, levelWords]);
   const selectedReview = useMemo(() => levelWords.filter(isReview).length, [isReview, levelWords]);
   const selectedUnlearned = useMemo(() => levelWords.filter((word) => !isLearned(word) && !isReview(word)).length, [isLearned, isReview, levelWords]);
@@ -110,6 +129,7 @@ export default function VocabularyPage() {
     setLevel(next);
     setVisibleLimit(VISIBLE_BATCH);
     setCategory("all");
+    try { localStorage.setItem(VOCABULARY_LEVEL_STORAGE_KEY, next); } catch { /* The choice still applies for this visit. */ }
   }
 
   function chooseProgressFilter(next: ProgressFilter) {
@@ -184,7 +204,7 @@ export default function VocabularyPage() {
             </Select>
           </label>
         </header>
-        {level === "C1" && <p className="vocabulary-scope-note">C1 extension: advanced and specialist vocabulary, plus useful gaps from earlier levels. Placement is editorial. <Link href="/vocabulary/sources">Sources and level guidance →</Link></p>}
+        {level === "C1" && <p className="vocabulary-scope-note">C1 adds advanced and specialist vocabulary alongside useful gaps from earlier levels. <Link href="/vocabulary/sources">How levels and sources work →</Link></p>}
         <VocabularyProgressChart learned={selectedCompleted} review={selectedReview} unlearned={selectedUnlearned}
           hydrated={hydrated} scope={`${levelLabel} · all vocabulary`} />
 
@@ -276,7 +296,7 @@ export default function VocabularyPage() {
         </Tabs>
       </section>
 
-      <footer><Link href="/" prefetch className="brand footer-brand"><span className="brand-mark">ä</span><span><strong>LeseLaut</strong><small>German through stories</small></span></Link><p>{VOCABULARY_LEVEL_COUNTS.all.toLocaleString("en")} vocabulary words across A1–C1. Level placements are editorial and have not been independently CEFR-certified.</p><div><Link href="/vocabulary/sources">Vocabulary sources</Link><Link href="/vocabulary/a1">A1 word list</Link><Link href="/vocabulary/a2">A2 word list</Link><Link href="/vocabulary/b1">B1 word list</Link><Link href="/stories" prefetch>Stories</Link><a href="#top">Back to top</a></div></footer>
+      <footer><Link href="/" prefetch className="brand footer-brand"><span className="brand-mark">ä</span><span><strong>LeseLaut</strong><small>German through stories</small></span></Link><p>{VOCABULARY_LEVEL_COUNTS.all.toLocaleString("en")} vocabulary words across A1–C1, with topic filters, audio and spaced review.</p><div><Link href="/vocabulary/sources">Sources &amp; word lists</Link><Link href="/stories" prefetch>Stories</Link><Link href="/grammar">Grammar</Link><a href="#top">Back to top</a></div></footer>
     </main>
   );
 }

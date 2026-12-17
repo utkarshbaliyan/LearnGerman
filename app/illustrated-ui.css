@@ -163,25 +163,10 @@ h1, h2, h3, h4 { font-optical-sizing: auto; }
 .topic-art--sticker .topic-art-picture { width: 100px; }
 .vocab-progress-strip { padding: 18px 22px; background: var(--accent); border: 0; border-radius: 16px; }
 .word-grid .word-card, .practice-boxes > section { border-radius: 16px; }
-.grammar-hero { max-width: 1240px; padding: 42px 32px; gap: 48px; grid-template-columns: minmax(0, 1fr) 320px; }
-.grammar-hero h1 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.06; font-weight: 750; letter-spacing: -.05em; }
-.grammar-hero h1 em { font-style: normal; }
-.grammar-hero > div > p { font-size: 16px; }
 .module-kicker { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .module-kicker .topic-art--sticker { width: 95px; min-height: 95px; }
 .module-kicker .topic-art-picture { width: 90px; }
 .module-kicker .eyebrow { border-radius: 22px; padding: 8px 12px; }
-.grammar-page .grammar-progress-card { background: var(--white); color: var(--ink); border-radius: 22px; border-color: var(--line); box-shadow: 5px 5px 0 var(--accent); }
-.grammar-progress-card > span { color: var(--orange-dark); }
-.grammar-progress-card .grammar-score strong, .grammar-progress-meta b { color: var(--ink); font-family: var(--font-display); }
-.grammar-progress-card .grammar-score small, .grammar-progress-card > p, .grammar-progress-meta span { color: var(--ink-soft); }
-.grammar-progress-card [data-slot="progress"] { background: var(--accent); }
-.grammar-progress-meta { border-color: var(--line); }
-.grammar-module-card { border-radius: 18px; }
-.grammar-course > *, .grammar-module-card { min-width: 0; }
-.grammar-module-card > header { background: color-mix(in srgb, var(--accent) 40%, var(--white)); }
-.grammar-level-switcher { border-radius: 16px; }
-.grammar-level-switcher button { border-radius: 12px; }
 .translation-page { max-width: 1240px; padding: 42px 32px 64px; }
 .translation-page .illustrated-intro { margin-bottom: 24px; }
 .translation-page .active-intro { margin-top: 0; }
@@ -194,7 +179,6 @@ html[data-theme="dark"] .reading-hero-art { border-color: var(--line); box-shado
   .topnav > a { padding: 0 9px; font-size: 12px; }
   .topnav > a svg { display: none; }
   .reading-heading { gap: 32px; }
-  .grammar-hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
   .reading-section ol { gap: 16px; }
 }
 @media (max-width: 850px) {
@@ -207,8 +191,6 @@ html[data-theme="dark"] .reading-hero-art { border-color: var(--line); box-shado
   .illustrated-bookshelf { gap: 22px; }
   .book-cover--illustrated strong { font-size: 22px; }
   .book-cover.book-cover--illustrated { min-height: 345px; padding: 16px; }
-  .grammar-hero { grid-template-columns: 1fr; }
-  .grammar-progress-card { max-width: none; }
 }
 @media (max-width: 600px) {
   .topbar { padding: 12px 18px 10px; }
@@ -259,14 +241,12 @@ html[data-theme="dark"] .reading-hero-art { border-color: var(--line); box-shado
   .vocab-page-heading > .topic-art--sticker .topic-art-picture { width: 78px; }
   .vocab-level-picker { grid-column: 1 / -1; width: 100%; }
   .vocab-progress-strip { padding: 16px; }
-  .grammar-hero { padding: 28px 20px; }
-  .grammar-hero h1 { font-size: 40px; }
   .module-kicker .topic-art--sticker { width: 76px; min-height: 76px; }
   .module-kicker .topic-art-picture { width: 70px; }
 }
 @media (max-width: 370px) {
   .reading-section ol { grid-template-columns: 1fr; }
-  .reading-heading h1, .illustrated-intro h1, .grammar-hero h1 { font-size: 37px; }
+  .reading-heading h1, .illustrated-intro h1 { font-size: 37px; }
   .reading-card-copy { padding: 18px; }
   .reading-section li strong { font-size: 20px; }
 }
@@ -324,10 +304,9 @@ h1, h2, h3, h4 { font-weight: 400; letter-spacing: .015em; text-transform: upper
 .reading-check label { border: 1px solid transparent; border-radius: 0; background: var(--muted); padding: 14px 18px; }
 .reading-check label:has(input:checked) { border-color: var(--ink-soft); background: var(--accent); }
 .reading-prose, .reader-copy, .book-paragraph { font-family: var(--font-ui); }
-.illustrated-intro h1, .vocab-page-heading h1, .grammar-hero h1 { font-size: 42px; letter-spacing: .015em; font-weight: 400; }
-.illustrated-intro h1 em, .grammar-hero h1 em { color: var(--ink); }
-.grammar-course > *, .grammar-module-card { min-width: 0; }
-.grammar-progress-card, .translation-setup, .translation-sentence, .grammar-module-card, .vocab-progress-strip, .word-grid .word-card, .practice-boxes > section { box-shadow: none !important; border-radius: 5px !important; }
+.illustrated-intro h1, .vocab-page-heading h1 { font-size: 42px; letter-spacing: .015em; font-weight: 400; }
+.illustrated-intro h1 em { color: var(--ink); }
+.translation-setup, .translation-sentence, .vocab-progress-strip, .word-grid .word-card, .practice-boxes > section { box-shadow: none !important; border-radius: 5px !important; }
 @media (max-width: 1050px) {
   .reading-path { padding-left: 28px; padding-right: 28px; }
   .reading-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
@@ -339,7 +318,7 @@ h1, h2, h3, h4 { font-weight: 400; letter-spacing: .015em; text-transform: upper
 }
 @media (max-width: 600px) {
   .reading-path { padding: 24px 20px 56px; }
-  .reading-heading h1, .illustrated-intro h1, .vocab-page-heading h1, .grammar-hero h1 { font-size: 36px; }
+  .reading-heading h1, .illustrated-intro h1, .vocab-page-heading h1 { font-size: 36px; }
   .reading-heading > p:last-child { font-size: 15px; }
   .reading-gallery { grid-template-columns: 1fr; gap: 38px; }
   .reading-gallery .reading-card-copy > strong { font-size: 19px; }

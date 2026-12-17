@@ -87,6 +87,6 @@ audio { min-inline-size: 0; }
   .learning-word-save { position: static; }
 }
 @media (orientation: landscape) and (max-width: 1023px) {
-  :is(.learning-page, .reading-reader, .book-reader, .discovery-page, .vocabulary-page, .account-shell, .grammar-hero, .grammar-course, .site-footer) { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  :is(.learning-page, .reading-reader, .book-reader, .discovery-page, .vocabulary-page, .account-shell, .site-footer) { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

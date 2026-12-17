@@ -3,6 +3,7 @@
 import { ArrowRight, Eye, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { TopicArt } from '../components/topic-art';
+import { PronounceButton } from '@/app/components/pronounce-button';
 import { lessonScene } from './lesson-scenes';
 
 export function LessonScene({ lessonId }: { lessonId: string }) {
@@ -15,8 +16,8 @@ export function LessonScene({ lessonId }: { lessonId: string }) {
   const moduleId = lessonId.split('-').slice(0, 2).join('-');
 
   return <section className="grammar-scene" id="grammar-scene" aria-labelledby="grammar-scene-title">
-    <header className="grammar-scene-heading"><div><span className="grammar-editorial-kicker">A little story, a useful pattern</span><h3 id="grammar-scene-title">{scene.title}</h3><p>{scene.setting}</p></div><TopicArt kind={scene.art} className="grammar-scene-art" /></header>
-    <div className="grammar-scene-toolbar"><p>Tap a sentence to explore its meaning and grammar.</p><button type="button" className="lesson-text-button" aria-pressed={showFocus} onClick={() => setShowFocus(value => !value)}><Sparkles aria-hidden="true" />{showFocus ? 'Hide highlight' : 'Highlight the pattern'}</button></div>
+    <header className="grammar-scene-heading"><div><span className="grammar-editorial-kicker">Step 1 · Scene</span><h3 id="grammar-scene-title">{scene.title}</h3><p>{scene.setting}</p></div><TopicArt kind={scene.art} className="grammar-scene-art" /></header>
+    <div className="grammar-scene-toolbar"><p>Tap a sentence to explore its meaning and grammar.</p><div className="grammar-scene-actions"><PronounceButton text={line.german} showText label={`Listen to sentence ${selected + 1} in German`} /><button type="button" className="lesson-text-button" aria-pressed={showFocus} onClick={() => setShowFocus(value => !value)}><Sparkles aria-hidden="true" />{showFocus ? 'Hide highlight' : 'Highlight the pattern'}</button></div></div>
     <div className="grammar-scene-story" lang="de" aria-label="Story sentences">
       {scene.lines.map((item, index) => <span key={item.german}><button type="button" aria-pressed={selected === index} aria-label={`Explore sentence ${index + 1}: ${item.german}`} onClick={() => setSelected(index)}>
         {selected === index && showFocus ? <>{line.german.slice(0, start)}<mark>{line.focus}</mark>{line.german.slice(start + line.focus.length)}</> : item.german}

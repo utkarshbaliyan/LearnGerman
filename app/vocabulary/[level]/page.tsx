@@ -39,7 +39,7 @@ function vocabLevelFaqs(level: string, count: number) {
   return [
     {
       question: `How many words are in this ${level} German vocabulary list?`,
-      answer: `This ${level} German word list includes ${count.toLocaleString('en')} everyday words organized by topic with English translations. Level placement is an editorial study guide rather than an official exam list.`,
+      answer: `This ${level} German word list includes ${count.toLocaleString('en')} everyday words organized by topic with English translations. It is a study guide that you can follow in order or browse by topic.`,
     },
     {
       question: 'Are German nouns listed with der, die, das?',
@@ -87,7 +87,7 @@ export default async function VocabularyLevelList({ params }: { params: Promise<
         <li><Link href="/grammar/cheat-sheets">Review German case tables (der, die, das)</Link></li>
         {others.map(([key, name]) => <li key={key}><Link href={`/vocabulary/${key}`}>{name} German vocabulary list</Link></li>)}
       </ul>
-      <p>Level placement is an editorial guide, not an official exam list. See <Link href="/vocabulary/sources">sources and level guidance</Link>.</p>
+      <p>See how levels and sources are selected on the <Link href="/vocabulary/sources">sources and level guidance</Link> page.</p>
     </section>
   </main>;
 }
