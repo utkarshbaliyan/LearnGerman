@@ -33,10 +33,10 @@ test('book catalog provides English subtitles, hooks, structured data, and readi
   assert.equal(readingMinutes(935), 7);
 });
 
-test('story pages use story watercolor artwork as Open Graph image while default metadata stays unchanged', async () => {
+test('story pages reuse their level illustration as the social image', async () => {
   const { generateMetadata } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
   const meta = await generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-01-v1' }) });
-  assert.match(meta.openGraph.images[0].url, /^https:\/\/leselaut\.com\/media\/illustrations\/stories\/reading-a1-01-v1-[a-f0-9]{12}\.webp$/);
+  assert.equal(meta.openGraph.images[0].url, 'https://leselaut.com/illustrations/gouache-stories-a1.webp');
   assert.equal(meta.twitter.images[0], meta.openGraph.images[0].url);
   const missing = await generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-999-v1' }) });
   assert.equal(missing.robots.index, false);
@@ -46,7 +46,11 @@ test('stories discovery includes 30-second level finder, reading times, unread f
   const { default: StoriesPage } = await vite.ssrLoadModule('/app/stories/page.tsx');
   const indexHtml = renderToStaticMarkup(await StoriesPage({ searchParams: Promise.resolve({}) }));
   assert.match(indexHtml, /Find your starting level in 30 seconds/);
-  assert.match(indexHtml, /stories-card-goal/);
+  const levelImages = [...indexHtml.matchAll(/<img[^>]*src="(\/illustrations\/gouache-stories-[^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(levelImages, ['a1', 'a2', 'b1', 'b2'].map(level => '/illustrations/gouache-stories-' + level + '.webp'));
+  assert.doesNotMatch(indexHtml, /\/media\/illustrations\/stories\//);
+  assert.equal((indexHtml.match(/class="story-row"/g) ?? []).length, 16);
+  assert.match(indexHtml, /href="\/stories\/reading-a1-01-v1#story-audio"/);
   assert.match(indexHtml, /~1 min · /);
 
   const { LevelLibrary } = await vite.ssrLoadModule('/app/stories/level-library.tsx');
@@ -54,9 +58,12 @@ test('stories discovery includes 30-second level finder, reading times, unread f
     ['A1', '/books/a1/der-schluessel-im-blauen-korb'],
     ['A2', '/books/a2/nicht-nur-ein-profil'],
     ['B1', '/books/b1/zwischen-hoersaal-und-arbeitswelt'],
+    ['B2', null],
   ]) {
     const html = renderToStaticMarkup(React.createElement(LevelLibrary, { level }));
-    assert.match(html, new RegExp(`href="${bookPath}"`), `${level} level library links to its 200-page book`);
+    if (bookPath) assert.match(html, new RegExp(`href="${bookPath}"`), `${level} level library links to its 200-page book`);
+    assert.doesNotMatch(html, /\/media\/illustrations\/stories\//);
+    assert.match(html, /#story-audio"/);
     assert.match(html, /Unread only/);
     assert.match(html, /class="reading-topic-chips"/);
     assert.match(html, /~\d+ min · /);

@@ -209,11 +209,6 @@ body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]
 .reading-heading, .illustrated-intro { padding: 28px; background: var(--section-soft); border: 1px solid var(--section-line); border-radius: 18px; }
 .reading-heading h1, .illustrated-intro h1, .illustrated-intro h1 em { color: var(--section-ink); }
 .reading-next { padding: 16px; background: var(--section-soft); border-color: var(--section-line); border-radius: 10px; }
-.reading-gallery > li:nth-child(5n+1) .story-art { background: var(--tone-sage); }
-.reading-gallery > li:nth-child(5n+2) .story-art { background: var(--tone-lilac); }
-.reading-gallery > li:nth-child(5n+3) .story-art { background: var(--tone-butter); }
-.reading-gallery > li:nth-child(5n+4) .story-art { background: var(--tone-sky); }
-.reading-gallery > li:nth-child(5n+5) .story-art { background: var(--tone-peach); }
 .reading-reader > header { padding: 22px; background: var(--section-soft); border-left: 4px solid var(--section-ink); border-radius: 0 12px 12px 0; }
 .reading-reader > header h1 { color: var(--section-ink); }
 .reading-check fieldset { background: color-mix(in srgb, var(--section-soft) 35%, var(--white)); }
