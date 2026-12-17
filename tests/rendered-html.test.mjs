@@ -294,16 +294,37 @@ test('old B1 story bookmarks open the current edition and invalid editions remai
     assert.equal((await renderRoute(`/stories/${id}`)).status, 404);
 });
 
-test('grammar presents A1–C1 counts, topic search and a complete linked reference', async () => {
+test('grammar hub presents A1–C1 counts, topic search and linked course lessons', async () => {
   const grammar=await renderRoute('/grammar');
   assert.equal(grammar.status,200);
   const html=(await grammar.text()).replaceAll('<!-- -->','');
   assert.match(html,/German Grammar Practice — A1 to C1/);
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.match(html,/144 lessons from A1 to C1/);
+  assert.match(html,/Your grammar progress/);
+  assert.match(html,/Choose a level and a lesson\./);
+  assert.match(html,/Find a topic across A1–C1/);
+  assert.match(html,/<b>B2<\/b><span>36 lessons<\/span>/);
+  assert.match(html,/<b>C1<\/b><span>36 lessons<\/span>/);
+  assert.match(html,/href="\/grammar\/lessons\/personal-pronouns-and-sein"/);
   for (const slug of ['accusative-prepositions', 'genitive-case', 'konjunktiv-2-present']) {
     assert.ok(html.includes(`href="/grammar/lessons/${slug}"`), slug);
   }
+  assert.match(html,/href="\/grammar\/reference"/);
+  assert.match(html,/href="\/grammar\/lessons"/);
+  assert.match(html,/href="\/grammar\/cheat-sheets"/);
+  assert.match(html,/German grammar in everyday sentences/);
+  assert.doesNotMatch(html,/Lesson explanation/);
+});
+
+test('grammar lesson player presents concise, interactive steps and closed reference notes', async () => {
+  const response=await renderRoute('/grammar?lesson=a1-1-1');
+  assert.equal(response.status,200);
+  const html=(await response.text()).replaceAll('<!-- -->','');
   assert.match(html,/Lesson explanation/);
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
+  assert.match(html,/<h1>Personal pronouns and sein<\/h1>/);
+  assert.match(html,/A1 · Module 1/);
   assert.match(html,/A first afternoon in Bonn/);
   assert.match(html,/Tap a sentence to explore its meaning and grammar/);
   assert.match(html,/When and how to use it/);
@@ -311,17 +332,25 @@ test('grammar presents A1–C1 counts, topic search and a complete linked refere
   assert.match(html,/data-art="friends"/);
   assert.equal((html.match(/aria-label="Explore sentence /g) ?? []).length, 6);
   assert.ok(html.indexOf('id="grammar-scene"') < html.indexOf('id="grammar-understand"'));
+  assert.match(html,/Step 2 · The rule/);
+  assert.match(html,/One rule to remember/);
+  assert.match(html,/Quick check/);
   assert.match(html,/Complete present-tense conjugation of sein/);
+  assert.match(html,/Which German pronoun means I/);
   assert.match(html,/Examples in context/);
   assert.match(html,/Reveal the revision/);
+  assert.ok(html.indexOf('id="grammar-understand"') < html.indexOf('id="grammar-forms"'));
+  assert.ok(html.indexOf('id="grammar-forms"') < html.indexOf('id="grammar-explore"'));
+  assert.ok(html.indexOf('id="grammar-explore"') < html.indexOf('id="grammar-practice"'));
   assert.ok(html.indexOf('id="lesson-forms-table"') < html.indexOf('id="grammar-practice"'));
   assert.ok(html.indexOf('id="grammar-practice"') < html.indexOf('class="grammar-reference-notes"'));
   assert.doesNotMatch(html.match(/<details class="grammar-reference-notes"[^>]*>/)?.[0] ?? '', /\bopen\b/);
-  assert.doesNotMatch(html.match(/<details class="grammar-roadmap"[^>]*>/)?.[0] ?? '', /\bopen\b/);
-  assert.match(html,/Find a topic across A1–C1/);
-  assert.match(html,/<b>B2<\/b><span>36 lessons<\/span>/);
-  assert.match(html,/<b>C1<\/b><span>36 lessons<\/span>/);
+  assert.doesNotMatch(html.match(/<details class="lesson-deep-dive"[^>]*>/)?.[0] ?? '', /\bopen\b/);
+  assert.match(html,/Back to grammar course|Grammar course/);
   assert.match(html,/href="\/grammar\/reference"/);
+});
+
+test('grammar reference exposes a complete linked reference', async () => {
   const reference=await renderRoute('/grammar/reference');
   assert.equal(reference.status,200);
   const content=await reference.text();

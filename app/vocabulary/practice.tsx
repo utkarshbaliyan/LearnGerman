@@ -46,7 +46,7 @@ function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pr
 
   useEffect(() => {
     if (!hydrated || !cursor || !now || question) return;
-    const queue = mode === "guess" ? vocabularyGuessQueue(words, progress) : vocabularyPracticeQueue(words, progress, now, true, lastId);
+    const queue = mode === "guess" ? vocabularyGuessQueue(words, progress) : vocabularyPracticeQueue(words, progress, now, false, lastId);
     if (!queue.length) return;
     const target = queue[(cursor.seed + cursor.round) % queue.length];
     const frame = requestAnimationFrame(() => setQuestion(buildVocabularyQuiz(words, cursor, target)));
@@ -87,20 +87,20 @@ function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pr
 
   return <section className="vocabulary-practice" aria-label={mode === "guess" ? "Quick guess" : "Review flashcards"}>
     <div className="practice-controls">
-      <h2>{mode === "guess" ? "Quick guess" : "Review flashcards"}</h2>
+      <h2>{mode === "guess" ? "Quick guess" : "Flashcards"}</h2>
       {mode === "guess" && <dl className="guess-streaks" aria-live="polite">
         <div><dt>Current streak</dt><dd>{hydrated ? progress.guessStreak?.current ?? 0 : "—"}</dd></div>
         <div><dt>Best streak</dt><dd>{hydrated ? progress.guessStreak?.best ?? 0 : "—"}</dd></div>
       </dl>}
-      {mode === "flashcard" && <span>{due.length} due · {reviews.length} in review</span>}
+      {mode === "flashcard" && <span>{due.length ? `${due.length} due` : "Reviews up to date"} · {reviews.length} in review</span>}
     </div>
     <p className="practice-description">{mode === "guess"
-      ? "Correct choices are marked familiar. This recognition game does not establish lasting recall. Wrong answers go to Review; answered words do not repeat here."
-      : "Reveal the answer, then rate your recall. Again means forgotten; Hard means you remembered with difficulty. Review intervals adjust automatically."}</p>
+      ? "Choose the German translation. Correct choices are marked familiar; words you miss move to Review for spaced practice."
+      : "Recall the German word, reveal the answer, then rate how it felt. Due reviews come first, followed by new words from this level."}</p>
     {!hydrated || !cursor ? <p role="status">Loading your progress…</p> : !question ? <div className="practice-empty" role="status">
-      <strong>{mode === "guess" ? "No new words left in this selection." : reviews.length ? "All scheduled reviews are caught up." : "Your review deck is empty."}</strong>
+      <strong>{mode === "guess" ? "You’ve practised every word in this selection." : "You’re all caught up in this selection."}</strong>
       {mode === "flashcard" && Number.isFinite(nextDue) && <p>Next review: {new Date(nextDue).toLocaleString()}.</p>}
-      <p>{mode === "guess" ? "Change the level or topic filters, or practise your review words in Flashcards." : "Wrong guesses and words you mark Review appear here."}</p>
+      <p>{mode === "guess" ? "Change the level or topic filters, or review missed words in Flashcards." : "Words you mark familiar and have reviewed stay here until they come due again."}</p>
     </div> : <div className="vocabulary-quiz">
       <div className="vocabulary-quiz-heading">
         <span>{needsReview ? "Review" : "Practice"} · {question.word.level}{mode === "flashcard" ? " · Recall before revealing" : ""}</span>
@@ -115,8 +115,8 @@ function PracticeBox({ words, progress, hydrated, recordGuess, rateFlashcard, pr
       </div>}
       {finished && <div className="practice-feedback">
         <p role="status">{mode === "flashcard" ? question.word.german : answer === question.word.german
-          ? "Correct choice. Marked familiar."
-          : `The answer is ${question.word.german}. Added to review.`}</p>
+          ? "Correct. Marked as familiar."
+          : `The answer is ${question.word.german}. Added to Review.`}</p>
         <div className="practice-actions">
           <Button variant="outline" onClick={() => pronounce(question.word)}><Volume2 /> Listen</Button>
           {mode === "guess" && <Button variant="outline" onClick={next}>Next word</Button>}

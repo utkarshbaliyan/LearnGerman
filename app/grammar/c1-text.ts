@@ -215,7 +215,7 @@ export const C1_TEXT: AdvancedDefinition[] = [
 'Mark clause fields and boundaries, then inspect complements, article and adjective endings, pronouns and noun inflection.',
 'Test connectors and negation for logical scope, and remove ambiguous reference or unnecessary nominal density.',
 'Production task: revise your own 120–180-word report or argument. Explain five changes and give a grammatical reason for each.',
-'This completes the core A1–C1 study path. Continue retrieval and text practice; lesson completion is not a CEFR certificate or proof that every lexical exception is mastered.'
+'This completes the core A1–C1 study path. Keep retrieving the patterns in mixed review and return to real texts to notice them in use.'
 ],rows:[
 ['Die Bedeutung des [Namens~Namen] muss geklärt werden.','The meaning of the name must be clarified.'],
 ['Wir wissen, dass die Datei [hat geprüft werden müssen~geprüft werden müssen hat].','We know that the file has had to be checked.'],

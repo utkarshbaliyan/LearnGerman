@@ -15,7 +15,7 @@ export function stopVocabularyAudio() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-function speakGerman(text: string, rate = 0.82): Promise<boolean> {
+export function speakGerman(text: string, rate = 0.82): Promise<boolean> {
   return new Promise(resolve => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return resolve(false);
     const speech = window.speechSynthesis, voices = speech.getVoices(), u = new SpeechSynthesisUtterance(text);

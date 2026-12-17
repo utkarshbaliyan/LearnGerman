@@ -10,11 +10,14 @@ export type VocabularySortDirection = "asc" | "desc";
 const collator = new Intl.Collator("de", { sensitivity: "base", numeric: true });
 const article = /^((?:der|die|das)(?:\/(?:der|die|das))?)\s+(.+)$/u;
 
-/** Sort the complete filtered collection before taking a visible batch. */
+const LEVEL_ORDER: Record<string, number> = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+
+/** Sort the complete filtered collection before taking a visible batch. Levels stay grouped A1 to C1; within each level, words sort alphabetically. */
 export function sortVocabularyWords(words: VocabularyWord[], direction: VocabularySortDirection) {
   const sortKey = (word: VocabularyWord) => word.german.replace(/^(?:(?:der|die|das)(?:\/(?:der|die|das))?|sich)\s+/u, "");
+  const levelRank = (word: VocabularyWord) => word.level ? LEVEL_ORDER[word.level] ?? 99 : 0;
   const multiplier = direction === "asc" ? 1 : -1;
-  return [...words].sort((left, right) => multiplier * (collator.compare(sortKey(left), sortKey(right)) || collator.compare(left.id, right.id)));
+  return [...words].sort((left, right) => (levelRank(left) - levelRank(right)) || multiplier * (collator.compare(sortKey(left), sortKey(right)) || collator.compare(left.id, right.id)));
 }
 
 export function VocabularyTable({ children, direction, translationsVisible, onSort, onToggleTranslations }: {
@@ -70,7 +73,6 @@ export function VocabularyRow({ word, saved, translationVisible, completed, revi
         {parts ? <><span className="vocab-word-article">{parts[1]} </span>{parts[2]}</> : word.german}
       </button>
       <span className="vocab-word-meta"><span className="vocab-mobile-level">{word.level} · </span>{grammarLabel}</span>
-      {word.sourceUrl && <a className="vocab-row-source" href={word.sourceUrl} target="_blank" rel="noreferrer">Dictionary ↗</a>}
       {saved && <Link className="vocab-row-source" href={saved.source.href}>{saved.source.kind === "book" ? "From your book" : saved.source.kind === "course" ? "From your course" : "From your story"} →</Link>}
     </td>
     <td className="vocab-col-translation" id={translationId}>

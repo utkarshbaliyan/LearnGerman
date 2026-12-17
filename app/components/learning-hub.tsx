@@ -10,7 +10,7 @@ import { StoryPreview, type StoryPreviewData } from './story-preview';
 export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean }) {
   return <main className="learning-page learning-hub">
     <header className="home-welcome">
-      <span className="reading-eyebrow">German through stories · A1 to B2</span>
+      <span className="reading-eyebrow">German through stories · A1–B2 stories · A1–C1 grammar &amp; vocabulary</span>
       <h1>Learn German, one story at a time.</h1>
       <p>Explore {stories.length} German stories, graded books, animated lessons and practice at your level.</p>
       <ul className="home-facts" aria-label="What LeseLaut includes">

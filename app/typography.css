@@ -14,14 +14,14 @@ main h4 { font-size: 1rem; }
 .reading-next .reading-eyebrow { font-size: 12px; }
 
 /* Size caps: the reading font is much wider than the old condensed display face */
-main .grammar-lesson-heading h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem) !important; letter-spacing: -.025em; }
+main .grammar-lesson-heading h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem) !important; letter-spacing: -.025em; }
 main .grammar-roadmap-heading h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem) !important; }
 main h3 { max-width: 100%; }
 main .grammar-scene-heading h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem) !important; }
 @media (max-width: 600px) {
   main h2 { font-size: 1.35rem !important; }
   main h3 { font-size: 1.1rem !important; }
-  main .grammar-lesson-heading h2 { font-size: 1.6rem !important; }
+  main .grammar-lesson-heading h1 { font-size: 1.6rem !important; }
 }
 
 /* Quiz questions: keep the question inside its box instead of on the border */

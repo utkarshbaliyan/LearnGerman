@@ -11,7 +11,10 @@
 .discovery-level li span{display:block;font-size:.82rem;opacity:.7;margin-top:.2rem}
 .discovery-more{font-weight:700}
 .discovery-guide{max-width:850px;margin:2.5rem 0}
-.grammar-page > .discovery-guide{width:min(850px, calc(100% - 40px));margin-inline:auto}
+.grammar-page > .discovery-guide{width:calc(100% - 32px);max-width:1180px;margin:0 auto 64px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.grammar-page > .discovery-guide h2{margin-top:0}
+.grammar-page > .discovery-guide > p:last-child{margin-bottom:0}
+@media(max-width:640px){.grammar-page > .discovery-guide{width:calc(100% - 24px);margin-bottom:52px;padding:18px}}
 .discovery-guide h2{font-size:1.65rem;margin-bottom:1rem}
 .discovery-guide h3{margin-top:1.5rem}
 .discovery-guide li{line-height:1.75;margin:.75rem 0}

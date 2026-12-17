@@ -55,13 +55,14 @@ test("vocabulary pie shows shared states, including a full slice, an empty colle
   const render = props => renderToStaticMarkup(React.createElement(VocabularyProgressChart, { hydrated: true, scope: "A1 · all vocabulary", ...props }));
   assert.deepEqual(counts(), { learned: 1, review: 1, unlearned: 2 });
   const mixed = render(counts());
-  assert.match(mixed, /aria-label="1 learned, 1 in review, 2 unlearned"/);
+  assert.match(mixed, /aria-label="25% learned: 1 learned, 1 in review, 2 unlearned"/);
+  assert.match(mixed, /<text x="60" y="59" text-anchor="middle">25%<\/text>/);
   assert.equal((mixed.match(/<path /g) ?? []).length, 3);
   assert.match(mixed, /25%/); assert.match(mixed, /50%/);
   assert.doesNotMatch(mixed, /NaN|Infinity/);
   progress = p.setVocabularyStatus(progress, words[0], "review", 102);
   assert.deepEqual(counts(), { learned: 0, review: 2, unlearned: 2 });
-  assert.match(render(counts()), /aria-label="0 learned, 2 in review, 2 unlearned"/);
+  assert.match(render(counts()), /aria-label="0% learned: 0 learned, 2 in review, 2 unlearned"/);
   for (const state of ["learned", "review", "unlearned"]) {
     const full = render({ learned: 0, review: 0, unlearned: 0, [state]: 4 });
     assert.match(full, new RegExp(`<circle class="vocab-pie-${state}"`));
@@ -620,8 +621,8 @@ test("separates guess and flashcard boxes and never requeues answered guesses", 
   assert.match(html, /aria-label="Quick guess"/);
   assert.match(html, /aria-label="Review flashcards"/);
   assert.match(html, /Correct choices are marked familiar/);
-  assert.match(html, /does not establish lasting recall/);
-  assert.match(html, /Wrong answers go to Review/);
+  assert.match(html, /words you miss move to Review for spaced practice/);
+  assert.match(html, /Due reviews come first, followed by new words from this level/);
   assert.match(html, /Current streak/);
   assert.match(html, /Best streak/);
   assert.doesNotMatch(html, /Mark learned|Practice mode|Review only/);
