@@ -12,13 +12,10 @@ import { ReadingAudio, ReadingNarrationProvider } from '@/app/components/reading
 import { getReadingContent } from '@/app/lib/reading-content';
 import { READING_STORIES, READING_SECTIONS, readingWordCount } from '@/app/lib/reading-path';
 import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, clampDescription, organization } from '@/app/lib/seo';
-import { storyLevelPath } from '@/app/lib/story-levels';
+import { storyLevelImage, storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
-import artwork from '@/content/illustrations/story-art-manifest.json';
 import { getPodcastCompanion } from '@/app/lib/podcast-companions';
-
-type Cover = { url: string };
 
 function storyMetaTitle(title: string, level: string) {
   const full = `${title} — ${level} German Story`;
@@ -34,12 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ storyId: 
   if (!content) {
     return { title: 'Story not found', ...PRIVATE_PAGE_METADATA };
   }
-  const cover = (artwork as Record<string, Cover>)[content.story.id];
   return pageMetadata(
     storyMetaTitle(content.story.title, content.story.level),
     clampDescription(`${content.story.level} German short story with audio, English translations and a comprehension quiz. ${content.story.goal}`),
     `/stories/${content.story.id}`,
-    cover ? { url: cover.url, width: 1024, height: 1024, alt: `${content.story.title} — ${content.story.level} German story` } : undefined,
+    { ...storyLevelImage(content.story.level), alt: `${content.story.level} German stories` },
   );
 }
 export default async function StoryPage({ params }: { params: Promise<{ storyId: string }> }) {

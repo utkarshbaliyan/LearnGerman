@@ -2,12 +2,11 @@ import Link from 'next/link';
 import { grammarLessonPath } from '@/app/grammar/seo';
 import { permanentRedirect } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
-import { StoryArt } from '@/app/components/story-art';
+import { StoryRow } from './story-row';
 import { StructuredData } from '@/app/components/structured-data';
 import { LevelFinder } from '@/app/components/level-finder';
-import { READING_STORIES, READING_LEVELS, readingWordCount } from '@/app/lib/reading-path';
-import { STORY_LEVELS, storyLevelPath } from '@/app/lib/story-levels';
-import { readingMinutes } from '@/app/lib/book-catalog';
+import { READING_STORIES, READING_LEVELS, readingSummary } from '@/app/lib/reading-path';
+import { STORY_LEVELS, storyLevelImage, storyLevelPath } from '@/app/lib/story-levels';
 import { absoluteUrl, pageMetadata, breadcrumbs } from '@/app/lib/seo';
 export const metadata = pageMetadata('Free German Stories with Audio (A1–B2)',
   `Explore ${READING_STORIES.length} free German short stories from A1 to B2. Read and listen at your level, check English translations, learn words and test your understanding.`, '/stories');
@@ -24,26 +23,19 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
     <LevelFinder />
     <div className="stories-levels">{READING_LEVELS.map(level => {
       const stories = READING_STORIES.filter(story => story.level === level), info = STORY_LEVELS[level];
+      const image = storyLevelImage(level);
       return <section className="stories-level" id={`level-${level.toLowerCase()}`} key={level} aria-labelledby={`stories-${level}`}>
-        <header className="stories-level-header">
+        <header className="stories-level-header" data-level={level.toLowerCase()}>
+          <img src={image.url} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
           <div>
             <h2 id={`stories-${level}`}><Link href={storyLevelPath(level)}>{level} German stories</Link></h2>
             <p className="reading-eyebrow">{info.label} · {stories.length} stories</p>
-            <p>{info.introduction}</p>
+            <Link className="discovery-more" href={storyLevelPath(level)}>Browse all {stories.length} {level} stories →</Link>
           </div>
-          <Link className="discovery-more" href={storyLevelPath(level)}>Browse all {stories.length} →</Link>
         </header>
-        <ul className="stories-level-grid">{stories.slice(0, 4).map(story => {
-          const words = readingWordCount(story.text);
-          return <li key={story.id}>
-            <Link className="stories-card" href={`/stories/${story.id}`}>
-              <StoryArt storyId={story.id} className="stories-card-art" alt={`${story.title} — ${story.level} German story illustration`} />
-              <strong lang="de">{story.title}</strong>
-              <span className="stories-card-goal">{story.goal}</span>
-              <span>~{readingMinutes(words)} min · {words} words · Audio & quiz</span>
-            </Link>
-          </li>;
-        })}</ul>
+        <ol className="story-row-list" role="list">
+          {stories.slice(0, 4).map(story => <StoryRow key={story.id} story={readingSummary(story)} />)}
+        </ol>
       </section>;
     })}</div>
     <section className="discovery-guide" aria-labelledby="listening-challenge">

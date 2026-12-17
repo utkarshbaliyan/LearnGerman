@@ -49,3 +49,11 @@ export const STORY_LEVELS: Record<ReadingLevel, { label: string; title: string; 
   },
 };
 export const storyLevelPath = (level: ReadingLevel) => `/stories/${level.toLowerCase()}`;
+
+export function storyLevelImage(level: ReadingLevel) {
+  return {
+    url: '/illustrations/gouache-stories-' + level.toLowerCase() + '.webp',
+    width: 512,
+    height: 512,
+  };
+}
