@@ -13,7 +13,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 // Preserve the existing character limit while staying below D1's 2 MB row limit.
 const validSize = (text: string) => text.length <= 1_000_000 && new TextEncoder().encode(text).byteLength <= 1_900_000;
 
-const SCOPES = ["course", "stories", "grammar", "vocabulary", "books", "learning"] as const;
+const SCOPES = ["course", "stories", "grammar", "vocabulary", "books", "learning", "podcasts"] as const;
 type ProgressScope = (typeof SCOPES)[number];
 
 function isScope(value: unknown): value is ProgressScope {

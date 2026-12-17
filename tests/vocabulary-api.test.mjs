@@ -95,6 +95,14 @@ test("vocabulary API persists schedules, merges concurrent browsers, and isolate
     assert.equal((await put("alice", mistake)).status, 200);
     assert.equal((await put("alice", streakRun)).status, 200);
     assert.deepEqual((await get("alice")).progress.vocabulary.guessStreak, { current: 0, best: 1, updatedAt: 800000 });
+    const podcasts = await vite.ssrLoadModule('/app/lib/podcast-progress.ts');
+    const episode = 'a1-first-24-hours-germany';
+    const podProgress = podcasts.markPodcastEpisode(podcasts.readPodcastProgress(null), episode, true, 1200000);
+    assert.equal((await put('alice', podProgress, 'podcasts')).status, 200);
+    assert.equal((await put('alice', podcasts.markPodcastEpisode(podProgress, episode, false, 1300000), 'podcasts')).status, 200);
+    const savedPodcasts = (await get('alice')).progress.podcasts;
+    assert.equal(savedPodcasts.episodes[episode].completed, false);
+    assert.equal(savedPodcasts.episodes[episode].firstCompletedAt, 1200000, 'podcast completion history survives later changes');
     const source = { kind: 'book', id: 'der-schluessel-im-blauen-korb', title: 'Page 1', href: '/books/a1/der-schluessel-im-blauen-korb/1', level: 'A1' };
     const readingWord = { german: 'Bücherkorb', english: 'book basket', context: 'Der Bücherkorb ist blau.', source };
     const custom = p.collectVocabularyWord((await get('alice')).progress.vocabulary, readingWord, 900000);

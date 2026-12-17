@@ -8,19 +8,25 @@ import { browserSession } from "@/app/lib/browser-session";
 import { VIDEO_COURSE_PUBLIC } from "@/app/lib/feature-availability";
 import { isSiteOwnerEmail } from "@/app/lib/site-owner";
 
-export function SiteMenu({ accountActive }: { accountActive: boolean }) {
+export type SiteMenuLink = { href: string; label: string; active?: boolean };
+
+export function SiteMenu({ accountActive, links = [] }: { accountActive: boolean; links?: SiteMenuLink[] }) {
   const [open, setOpen] = useState(false);
   const [owner, setOwner] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   // Only a link: /api/admin/live checks the signed-in account on the server.
   useEffect(() => {
-    if (!open) return;
     let cancelled = false;
-    browserSession(AbortSignal.timeout(5_000)).then(session => { if (!cancelled) setOwner(isSiteOwnerEmail(session?.user?.email)); }, () => {});
+    browserSession(AbortSignal.timeout(5_000)).then(session => {
+      if (cancelled) return;
+      setSignedIn(Boolean(session));
+      setOwner(isSiteOwnerEmail(session?.user?.email));
+    }, () => {});
     return () => { cancelled = true; };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -42,13 +48,20 @@ export function SiteMenu({ accountActive }: { accountActive: boolean }) {
   }, [open]);
 
   return <div className="site-menu" ref={menu}>
+    <Link className="site-menu-account" href="/account" prefetch={false} aria-current={accountActive ? "page" : undefined} onClick={() => setOpen(false)}>
+      <CircleUserRound aria-hidden="true" /><span>{signedIn || accountActive ? 'Account' : 'Sign in'}</span>
+    </Link>
     <button ref={trigger} className="site-menu-trigger" type="button" aria-label="Menu"
       aria-expanded={open} aria-controls="site-menu-panel" onClick={() => setOpen(value => !value)}>
       <Menu aria-hidden="true" />
     </button>
-    {open && <div id="site-menu-panel" className="site-menu-panel" aria-label="Account and appearance">
+    {open && <div id="site-menu-panel" className="site-menu-panel" aria-label="Site menu">
+      {links.map(link => <Link key={link.href} className="site-menu-mobile-link" href={link.href} prefetch={false} aria-current={link.active ? "page" : undefined} onClick={() => setOpen(false)}>
+        <span>{link.label}</span>
+      </Link>)}
+      {links.length > 0 && <span className="site-menu-divider" aria-hidden="true" />}
       <Link href="/account" prefetch={false} aria-current={accountActive ? "page" : undefined} onClick={() => setOpen(false)}>
-        <CircleUserRound aria-hidden="true" /><span>Account</span>
+        <CircleUserRound aria-hidden="true" /><span>{accountActive ? 'Account' : 'Sign in / Account'}</span>
       </Link>
       {owner && !VIDEO_COURSE_PUBLIC && <Link href="/video-course" prefetch={false} onClick={() => setOpen(false)}>
         <PlayCircle aria-hidden="true" /><span>Video course (preview)</span>

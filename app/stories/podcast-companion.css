@@ -580,3 +580,33 @@
 .pod-more-eps a:hover {
   color: var(--section-ink);
 }
+
+/* Episode listening progress */
+.pod-episode-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .8rem;
+}
+
+.pod-episode-progress .pod-btn-secondary {
+  min-height: 44px;
+}
+
+.pod-listened {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--tone-sage-ink) 35%, var(--line));
+  border-radius: 999px;
+  background: var(--tone-sage);
+  color: var(--tone-sage-ink);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.pod-listened svg {
+  width: 16px;
+  height: 16px;
+}

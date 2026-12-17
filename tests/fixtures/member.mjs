@@ -38,7 +38,10 @@ export async function checkGuestAccess(get) {
     assert.equal(response.status, 200, `public catalog ${path}`);
     await response.body?.cancel();
   }
+  assert.match(html, /Pick your level/);
   assert.match(html, /Explore German resources/);
+  assert.match(html, /class="home-format-card"/);
+  for (const level of ['a1', 'a2', 'b1', 'b2']) assert.ok(html.includes(`href="/stories/${level}"`), level);
   const story = await get('/stories/reading-a1-01-v1');
   assert.equal(story.status, 200);
   assert.match(story.headers.get('cache-control') ?? '', /no-store/);

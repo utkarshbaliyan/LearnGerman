@@ -8,6 +8,7 @@ import { AUTH_CONFIRM_URL } from "@/app/lib/public-site";
 import { supabase } from "@/app/lib/supabase-client";
 import { googleProviderEnabled, signInWithGoogle } from '@/app/lib/google-auth';
 import { AccountDeletion } from './account-deletion';
+import { AccountActivity } from '@/app/components/account-activity';
 import { submitEmailAuth, type CaptchaConfig } from '@/app/lib/auth-captcha';
 import { AuthCaptcha } from '@/app/components/auth-captcha';
 import { updateLearningSession } from '@/app/components/learning-session';
@@ -127,6 +128,7 @@ export function AccountClient() {
   if (!sessionReady) return <section className="account-shell"><div className="account-panel account-session-loading" aria-live="polite">Checking your account…</div></section>;
   if (user) return <section className="account-shell account-shell--signed-in">
     <h1 className="account-simple-name">Welcome, {displayName}.</h1>
+    <AccountActivity />
     <div className="account-actions">
       <AccountDeletion userId={user.id} email={user.email ?? ''} />
       <button className="account-action" type="button" onClick={signOut} disabled={busy}><LogOut aria-hidden="true" /> Sign out</button>

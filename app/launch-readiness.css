@@ -2,7 +2,8 @@
 .information-page h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.2; }
 .information-page h2 { font-size: 1.25rem; margin-top: 2rem; }
 .information-page a, .site-footer a { text-decoration: underline; text-underline-offset: .2em; }
-.site-footer { max-width: 1280px; margin: 2rem auto 0; padding: 1.5rem max(1rem, env(safe-area-inset-left)); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: .875rem; }
+.site-footer { max-width: 1280px; margin: 2rem auto 0; padding: 1.5rem max(1rem, env(safe-area-inset-left)); display: block; font-size: .875rem; }
+.site-footer-meta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .account-delete { margin: 1.5rem 0; }
 .account-delete form { display: grid; gap: 1rem; }
@@ -10,7 +11,7 @@
 .account-delete input { width: 100%; max-width: 100%; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; background: transparent; color: inherit; }
 
 html[data-theme] .account-page .account-panel button.account-submit { color: var(--section-on); }
-.analytics-preferences { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.analytics-preferences { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .analytics-consent { margin: 1rem auto; width: min(760px, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid currentColor; border-radius: 1rem; background: #fffdf9; color: #20392f; box-shadow: 0 8px 36px #0003; }
 .analytics-consent p { margin: .5rem 0; line-height: 1.5; }
 .analytics-consent-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }

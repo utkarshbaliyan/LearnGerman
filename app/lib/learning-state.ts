@@ -17,7 +17,10 @@ const recallSchema = z.object({ id, key: id, at: time, correct: z.boolean(), ass
 export type RecallAttempt = z.infer<typeof recallSchema>;
 const sessionSchema = z.object({ id, startedAt: time, updatedAt: time, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), level: z.enum(TRANSLATION_LEVELS), goal: z.enum(['everyday', 'work', 'study']), minutes: z.union([z.literal(10), z.literal(15), z.literal(20)]), storyId: id, step: z.number().int().min(0).max(4), reviewKeys: z.array(id).max(8), reviewIndex: z.number().int().min(0).max(8), translationId: id.optional(), finishedAt: time.optional(), comprehensionScore: z.number().min(0).max(100).optional(), outputSkipped: z.boolean().optional() });
 export type LearningSession = z.infer<typeof sessionSchema>;
-export type LearningProgress = { daily?: DailyLearningSettings; preferences?: LearningPreferences; words: Record<string, SavedWord>; recalls: Record<string, RecallAttempt>; sessions: Record<string, LearningSession>; decks: Record<string, RecallDeck>; reviewSession?: RecallDeck };
+const activitySchema = z.object({ kind: z.enum(['grammar', 'video', 'podcast', 'review']), id: z.string().min(1).max(240), at: time });
+export type LearningActivityEvent = z.infer<typeof activitySchema>;
+export type LearningActivityKind = LearningActivityEvent['kind'];
+export type LearningProgress = { daily?: DailyLearningSettings; preferences?: LearningPreferences; words: Record<string, SavedWord>; recalls: Record<string, RecallAttempt>; sessions: Record<string, LearningSession>; decks: Record<string, RecallDeck>; reviewSession?: RecallDeck; activity?: Record<string, LearningActivityEvent> };
 export function emptyLearningProgress(): LearningProgress { return { words: {}, recalls: {}, sessions: {}, decks: {} }; }
 function object(value: unknown): Record<string, unknown> { return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}; }
 function records<T>(value: unknown, schema: z.ZodType<T>, limit: number): Record<string, T> {
@@ -32,7 +35,8 @@ export function readLearningProgress(value: unknown): LearningProgress {
   }
   const reviewSession = readReviewSession(v.reviewSession);
   const daily = readDailyLearningSettings(v.daily);
-  return { ...(daily ? { daily } : {}), ...(prefs.success ? { preferences: prefs.data } : {}), ...(reviewSession ? { reviewSession } : {}), words: words as Record<string, SavedWord>, recalls: records(v.recalls, recallSchema, 1000), sessions: records(v.sessions, sessionSchema, 180), decks: readRecallDecks(v.decks) };
+  const activity = records(v.activity, activitySchema, 2000);
+  return { ...(daily ? { daily } : {}), ...(prefs.success ? { preferences: prefs.data } : {}), ...(reviewSession ? { reviewSession } : {}), words: words as Record<string, SavedWord>, recalls: records(v.recalls, recallSchema, 1000), sessions: records(v.sessions, sessionSchema, 180), decks: readRecallDecks(v.decks), ...(Object.keys(activity).length ? { activity } : {}) };
 }
 function latest<T>(a: T, b: T, getTime: (x: T) => number) { return getTime(a) > getTime(b) || (getTime(a) === getTime(b) && JSON.stringify(a) > JSON.stringify(b)) ? a : b; }
 function mergeRecords<T>(a: Record<string, T>, b: Record<string, T>, getTime: (x: T) => number, limit: number) {
@@ -45,7 +49,21 @@ export function mergeLearningProgress(a: unknown, b: unknown): LearningProgress 
   const preferences = x.preferences && y.preferences ? latest(x.preferences, y.preferences, p => p.updatedAt) : x.preferences ?? y.preferences;
   const reviewSession = mergeReviewSessions(x.reviewSession, y.reviewSession);
   const daily = mergeDailyLearningSettings(x.daily, y.daily);
-  return { ...(daily ? { daily } : {}), ...(preferences ? { preferences } : {}), ...(reviewSession ? { reviewSession } : {}), words: mergeRecords(x.words, y.words, w => w.updatedAt, 500), recalls: mergeRecords(x.recalls, y.recalls, r => r.at, 1000), sessions: mergeRecords(x.sessions, y.sessions, s => s.updatedAt, 180), decks: mergeRecallDecks(x.decks, y.decks) };
+  const activity = { ...(x.activity ?? {}), ...(y.activity ?? {}) };
+  const limitedActivity = Object.fromEntries(Object.entries(activity).sort((a, b) => a[1].at - b[1].at || a[0].localeCompare(b[0])).slice(-2000));
+  return { ...(daily ? { daily } : {}), ...(preferences ? { preferences } : {}), ...(reviewSession ? { reviewSession } : {}), words: mergeRecords(x.words, y.words, w => w.updatedAt, 500), recalls: mergeRecords(x.recalls, y.recalls, r => r.at, 1000), sessions: mergeRecords(x.sessions, y.sessions, s => s.updatedAt, 180), decks: mergeRecallDecks(x.decks, y.decks), ...(Object.keys(limitedActivity).length ? { activity: limitedActivity } : {}) };
+}
+export function addLearningActivity(progress: LearningProgress, kind: LearningActivityKind, id: string, at = Date.now()): LearningProgress {
+  if (!['grammar', 'video', 'podcast', 'review'].includes(kind) || !Number.isSafeInteger(at) || at <= 0) return progress;
+  const rawId = String(id).trim().slice(0, 240);
+  const clean = rawId.replace(/[^\p{L}\p{N}_:-]+/gu, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 120);
+  if (!clean) return progress;
+  const key = `${kind}:${clean}:${at}`;
+  const existing = progress.activity ?? {};
+  if (Object.hasOwn(existing, key)) return progress;
+  const activity = { ...existing, [key]: { kind, id: rawId, at } };
+  const limited = Object.fromEntries(Object.entries(activity).sort((a, b) => a[1].at - b[1].at || a[0].localeCompare(b[0])).slice(-2000));
+  return { ...progress, activity: limited };
 }
 export const personalWordKey = (german: string) => `word:${sentenceKey(german)}`;
 export function saveStoryWord(progress: LearningProgress, word: Omit<SavedWord, 'createdAt' | 'updatedAt' | 'dueAt' | 'card'>, now = Date.now()) {

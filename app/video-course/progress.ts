@@ -1,4 +1,5 @@
 'use client';
+import { recordLearningActivity } from '@/app/lib/learning-activity';
 // Progress lives in this browser for now; server sync comes with accounts for the paid course.
 export const KEY = 'leselaut.videoCourse.v3';
 export const LEGACY_V2_KEY = 'leselaut.videoCourse.v2';
@@ -176,6 +177,7 @@ export function saveBlock(n: number, block: string, score: number, total: number
   }
   save(s);
   touchActivity(n, block);
+  if (total > 0 && score / total >= 0.8) recordLearningActivity('video', `${n}:${block}`, now);
 }
 export function saveCards(n: number, known: number, total: number, now = Date.now()) {
   const s = load(), e = episode(s, n);
