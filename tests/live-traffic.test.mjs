@@ -388,3 +388,102 @@ test('Safari fallback counts direct document loads only and requires matching br
   recorder.record(visit);
   assert.equal(recorder.snapshot().browserLast5, 1);
 });
+
+test('successful API calls are activity, not visitors, and the daily browser token deduplicates networks', async () => {
+  const { createTrafficStore } = await import('../deploy/aws/traffic-store.mjs');
+  const clock = Date.UTC(2026, 11, 18, 8, 0, 0);
+  const store = createTrafficStore(':memory:', { now: () => clock });
+  const recorder = createTrafficRecorder({ now: () => clock, store });
+  try {
+    // API syncs and health/config calls alone must never look like visitors.
+    recorder.record({ url: '/api/progress', method: 'GET', status: 200, address: '203.0.113.5', userAgent: browser });
+    recorder.record({ url: '/api/learning/overview', method: 'GET', status: 200, address: '203.0.113.5', userAgent: browser });
+    recorder.record({ url: '/stories', status: 200, address: '203.0.113.5', userAgent: browser });
+    assert.equal(recorder.snapshot().activeVisitors.last5, 1, 'only the page view counted');
+
+    // Same anonymous daily browser across two networks is one browser; a
+    // second browser on a shared network is two.
+    recorder.record({ url: '/stories', status: 200, address: '198.51.100.1', userAgent: browser, visitorId: 'browser-token-one-123456' });
+    recorder.record({ url: '/books', status: 200, address: '198.51.100.2', userAgent: browser, visitorId: 'browser-token-one-123456' });
+    recorder.record({ url: '/grammar', status: 200, address: '198.51.100.1', userAgent: browser, visitorId: 'browser-token-two-123456' });
+    const today = recorder.history(1).series.at(-1);
+    assert.equal(today.visitors, 3, 'one fallback network visitor plus two cookie browsers');
+    assert.equal(today.pageviews, 4);
+    assert.equal(recorder.snapshot().activeVisitors.last5, 3);
+  } finally {
+    store.close();
+  }
+});
+
+test('HTTP wrapper issues a short-lived HttpOnly daily cookie for page loads and reuses it', async () => {
+  const recorder = createTrafficRecorder();
+  const isolatedHttp = { createServer: http.createServer };
+  installTrafficRecorder(isolatedHttp, recorder);
+  const server = isolatedHttp.createServer((_request, response) => {
+    response.writeHead(200, 'OK', { 'Content-Type': 'text/html; charset=utf-8' });
+    response.end('ok');
+  });
+  const request = ({ path, address, cookie }) => new Promise((resolve, reject) => {
+    http.get({
+      hostname: '127.0.0.1',
+      port: server.address().port,
+      path,
+      headers: {
+        'user-agent': browser,
+        'x-forwarded-for': `${address}, 10.0.0.1`,
+        ...(cookie ? { cookie } : {}),
+      },
+    }, response => {
+      response.resume();
+      response.once('end', () => resolve({ setCookie: response.headers['set-cookie'] }));
+    }).on('error', reject);
+  });
+  try {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const first = await request({ path: '/stories', address: '203.0.113.10' });
+    assert.equal(first.setCookie?.length, 1);
+    assert.match(first.setCookie[0], /^__Host-leselaut-traffic=[A-Za-z0-9_-]{24,}; Path=\/; Max-Age=\d+; HttpOnly; Secure; SameSite=Lax$/);
+    const cookie = first.setCookie[0].split(';')[0];
+    // Same cookie on a different network counts once; the cookie itself is issued once.
+    const second = await request({ path: '/books', address: '203.0.113.11', cookie });
+    assert.equal(second.setCookie, undefined);
+    const third = await request({ path: '/grammar', address: '203.0.113.12' });
+    assert.ok(third.setCookie);
+    const api = await new Promise((resolve, reject) => {
+      http.get({ hostname: '127.0.0.1', port: server.address().port, path: '/api/health', headers: { 'user-agent': browser } }, response => {
+        response.resume(); response.once('end', () => resolve(response.headers['set-cookie']));
+      }).on('error', reject);
+    });
+    assert.equal(api, undefined, 'API responses never receive a visitor cookie');
+    assert.equal(recorder.snapshot().activeVisitors.last5, 2);
+    assert.equal(recorder.snapshot().last5.pages, 3);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    delete globalThis.__leselautTraffic;
+  }
+});
+
+test('daily store hashes the browser token instead of storing it or the network address', async () => {
+  const { createTrafficStore } = await import('../deploy/aws/traffic-store.mjs');
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { DatabaseSync } = await import('node:sqlite');
+  const file = join(mkdtempSync(join(tmpdir(), 'leselaut-traffic-cookie-')), 'traffic.sqlite');
+  const clock = Date.UTC(2026, 11, 18, 8, 0, 0);
+  const store = createTrafficStore(file, { now: () => clock });
+  const page = extra => store.add({ time: clock, kind: 'page', method: 'GET', status: 200, bot: false, path: '/stories', ...extra });
+  page({ address: '198.51.100.1', userAgent: 'Safari', visitorId: 'browser-token-one-123456' });
+  page({ address: '198.51.100.2', userAgent: 'Safari', visitorId: 'browser-token-one-123456' });
+  page({ address: '198.51.100.1', userAgent: 'Safari', visitorId: 'browser-token-two-123456' });
+  store.add({ time: clock, kind: 'api', method: 'GET', status: 200, bot: false, path: '/api/progress', address: '203.0.113.9', userAgent: 'Safari', visitorId: 'browser-token-three-123456' });
+  store.flush();
+  store.close();
+  const history = createTrafficStore(file, { now: () => clock });
+  assert.equal(history.history(1).series.at(-1).visitors, 2);
+  history.close();
+  const db = new DatabaseSync(file);
+  const raw = JSON.stringify(db.prepare('SELECT * FROM traffic_day_visitors').all());
+  assert.doesNotMatch(raw, /browser-token|198\.51\.100|Safari/);
+  db.close();
+});

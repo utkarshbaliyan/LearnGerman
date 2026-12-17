@@ -1,8 +1,9 @@
 // Daily traffic history for /admin/live, kept in its own SQLite file next to
 // (never inside) the learner database. Separate opt-in browser aggregates
-// retain a hashed random ID for up to 90 IST days. Server estimates use a salted hash of
-// (address + user agent) is stored for today and yesterday only; the salt and
-// hashes are deleted after that, so older days cannot be re-identified.
+// retain a hashed random ID for up to 90 IST days. Server estimates use a
+// salted hash of a short-lived anonymous daily browser token (falling back to
+// address + user agent); hashes are stored for today and yesterday only, then
+// deleted with the salt, so older days cannot be re-identified.
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
@@ -87,10 +88,11 @@ export function isRealPageView({ kind, method = 'GET', status = 200, bot = false
     && !isInternalPath(path);
 }
 
+// A visitor must have viewed a real page. Successful API calls, background
+// syncs and health/config requests are activity, not visits, and must not
+// inflate the browser estimate.
 export function isRealVisitorEvent({ kind, method = 'GET', status = 200, bot = false, probe = false, path = '' }) {
-  if (bot || probe || isInternalPath(path)) return false;
-  if (isRealPageView({ kind, method, status, bot, probe, path })) return true;
-  return kind === 'api' && status >= 200 && status < 300 && !String(path).endsWith('/config');
+  return !bot && !probe && !isInternalPath(path) && isRealPageView({ kind, method, status, bot, probe, path });
 }
 
 export function summarizePaths(entries, limit = 30) {
@@ -245,7 +247,7 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
   }
 
   // Called for every counted request (same filtering as the live view).
-  function add({ time = now(), kind, method = 'GET', status = 200, bot = false, probe = false, address = '', userAgent = '', path = '', source = null }) {
+  function add({ time = now(), kind, method = 'GET', status = 200, bot = false, probe = false, address = '', userAgent = '', path = '', source = null, visitorId = '' }) {
     const cleanPath = normalisePath(path);
     const isProbe = Boolean(probe) || isProbePath(cleanPath);
     const isBot = Boolean(bot) || isProbe;
@@ -262,7 +264,14 @@ export function createTrafficStore(filename, { now = () => Date.now() } = {}) {
       }
     }
     if (isRealVisitorEvent({ kind, method, status, bot: isBot, probe: isProbe, path: cleanPath })) {
-      const digest = createHash('sha256').update(saltFor(day)).update(String(address)).update('\0').update(String(userAgent).slice(0, 300)).digest('base64url').slice(0, 22);
+      // Prefer the short-lived anonymous daily browser token (stable across
+      // network changes, and one per browser on shared networks). Browsers
+      // without the cookie fall back to a rotating network + browser hash.
+      // Only the salted digest is retained, never the token or address.
+      const identity = visitorId
+        ? `browser\0${visitorId}`
+        : `network\0${String(address)}\0${String(userAgent).slice(0, 300)}`;
+      const digest = createHash('sha256').update(saltFor(day)).update(identity).digest('base64url').slice(0, 22);
       value.visitors.add(digest);
       if (realPage && source && !value.signals.has(digest)) value.signals.set(digest, ['browser', source]);
     }

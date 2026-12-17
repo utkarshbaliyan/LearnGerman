@@ -20,6 +20,13 @@ function isScope(value: unknown): value is ProgressScope {
   return typeof value === "string" && SCOPES.includes(value as ProgressScope);
 }
 
+function recordSignedInTraffic(account: string) {
+  try {
+    const traffic = (globalThis as { __leselautTraffic?: { progress?(account: string): void } }).__leselautTraffic;
+    traffic?.progress?.(account);
+  } catch { /* Statistics must never interrupt progress sync. */ }
+}
+
 async function authenticatedDb(request: Request) {
   const user = await getAuthenticatedUser(request);
   if (!user) return null;
@@ -38,6 +45,7 @@ async function getProgress(request: Request) {
   const progress = Object.fromEntries(rows.flatMap((row) => {
     try { return [[row.scope, JSON.parse(row.data)]]; } catch { return []; }
   }));
+  recordSignedInTraffic(auth.user.id);
   return json({ progress, userId: auth.user.id });
 }
 
@@ -83,10 +91,7 @@ async function putProgress(request: Request) {
         : await auth.db.insert(userProgress).values({ userId: auth.user.id, scope, data })
           .onConflictDoNothing().returning({ scope: userProgress.scope });
       if (saved.length) {
-        try {
-          const traffic = (globalThis as { __leselautTraffic?: { progress?(account: string): void } }).__leselautTraffic;
-          traffic?.progress?.(auth.user.id);
-        } catch { /* Statistics must never interrupt progress sync. */ }
+        recordSignedInTraffic(auth.user.id);
         return json({ saved: true, scope, data: JSON.parse(data), userId: auth.user.id });
       }
     }

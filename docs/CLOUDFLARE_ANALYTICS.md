@@ -81,11 +81,18 @@ Official references: [setup](https://developers.cloudflare.com/web-analytics/get
 
 ## First-party learning analytics
 
-The owner’s live view at /admin/live reports consenting browsers separately
-from Cloudflare, network estimates and progress syncs. A fresh learning opt-in
-enables a random UUID for 90 days. Declining removes it. Do Not Track, Global
-Privacy Control, missing navigation protection and private routes block sends.
-Old performance opt-ins never enable learning analytics.
+The owner’s live view at /admin/live separates three different measures:
+consent-free **unique browsers** (server estimate from real page views only),
+**signed-in learners** (distinct accounts that synced or saved progress), and
+the **opted-in browser sample**. Successful API syncs never create visitors.
+Unique browsers use a short-lived anonymous daily browser token that expires
+at IST midnight, with a rotating network + browser hash fallback when cookies
+are unavailable; only salted hashes are stored, then deleted after yesterday.
+The dashboard labels the opt-in panel as a sample so a zero there is not
+mistaken for zero site traffic. A fresh learning opt-in enables a random UUID
+for 90 days. Declining removes it. Do Not Track, Global Privacy Control,
+missing navigation protection and private routes block sends. Old performance
+opt-ins never enable learning analytics.
 
 The AWS recorder stores one row per hashed browser ID per IST day in
 traffic.sqlite and expires rows after 90 calendar days. No learner database

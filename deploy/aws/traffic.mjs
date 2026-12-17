@@ -1,7 +1,8 @@
 // In-memory, privacy-preserving live traffic counter for the single AWS host.
-// Daily history uses the separate SQLite store. Visitors are counted with a salted hash of
-// (address + user agent) that rotates every few hours and is never exposed;
-// query strings, IP addresses, account IDs and headers are never stored.
+// Daily history uses the separate SQLite store. Visitors are counted with a
+// salted hash of a short-lived anonymous daily browser token (or address + user
+// agent fallback) that rotates every few hours and is never exposed; query
+// strings, IP addresses, account IDs and headers are never stored.
 import { createHash, randomBytes } from 'node:crypto';
 import { syncBuiltinESMExports } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -35,6 +36,27 @@ export {
 };
 
 const MINUTES = 60, RECENT = 80, VISITOR_WINDOW_MS = 60 * 60_000, MAX_VISITORS = 50_000, MAX_PATHS_PER_MINUTE = 300;
+const VISITOR_COOKIE = '__Host-leselaut-traffic';
+const VISITOR_TOKEN = /^[A-Za-z0-9_-]{20,64}$/;
+const OFFSET_MS = 330 * 60_000; // IST, matching the daily history
+
+function readVisitorId(headers) {
+  const raw = String(headers?.cookie ?? '');
+  for (const part of raw.split(';')) {
+    const index = part.indexOf('=');
+    if (index < 0) continue;
+    if (part.slice(0, index).trim() !== VISITOR_COOKIE) continue;
+    const value = part.slice(index + 1).trim();
+    return VISITOR_TOKEN.test(value) ? value : '';
+  }
+  return '';
+}
+
+function visitorCookie(id, time) {
+  const dayStart = Math.floor((time + OFFSET_MS) / 86_400_000) * 86_400_000;
+  const maxAge = Math.max(60, Math.ceil((dayStart + 86_400_000 - (time + OFFSET_MS)) / 1000) + 300);
+  return `${VISITOR_COOKIE}=${id}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+}
 
 // Safari can omit Sec-Fetch-User on address-bar loads. Limit the fallback
 // to direct Safari HTML document requests with the remaining fetch metadata.
@@ -64,6 +86,7 @@ export function navigationSource(headers, contentType) {
 
 export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, store = null } = {}) {
   let salt = randomBytes(16), saltSince = now();
+  const tokenSecret = randomBytes(32);
   const browsers = new Map(), minutes = new Map(), visitors = new Map(), recent = [];
   const startedAt = now();
 
@@ -78,12 +101,15 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     }
     return entry;
   }
-  function visitorKey(address, agent, time) {
+  function visitorKey(address, agent, time, visitorId = '') {
     if (time - saltSince > saltHours * 3_600_000) { salt = randomBytes(16); saltSince = time; visitors.clear(); browsers.clear(); }
-    return createHash('sha256').update(salt).update(String(address)).update('\0').update(String(agent).slice(0, 300)).digest('base64url').slice(0, 16);
+    const hash = createHash('sha256').update(salt);
+    if (visitorId) hash.update('browser\0').update(String(visitorId));
+    else hash.update('network\0').update(String(address)).update('\0').update(String(agent).slice(0, 300));
+    return hash.digest('base64url').slice(0, 16);
   }
 
-  function record({ method = 'GET', url = '/', status = 200, durationMs = 0, address = '', userAgent = '', prefetch = false, rsc = undefined, headers, contentType }) {
+  function record({ method = 'GET', url = '/', status = 200, durationMs = 0, address = '', userAgent = '', prefetch = false, rsc = undefined, headers, contentType, visitorId = '' }) {
     const rawRsc = rsc ?? isRscUrl(url);
     const path = normalisePath(url), kind = classify(path, { prefetch });
     if (kind === 'ignored') return;
@@ -94,13 +120,13 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
     const source = !rawRsc && isRealPageView({ kind, method: upperMethod, status, bot, probe, path })
       ? navigationSource(headers, contentType) : null;
     if (source) {
-      const key = visitorKey(address, userAgent, time);
+      const key = visitorKey(address, userAgent, time, visitorId);
       browsers.delete(key);
       browsers.set(key, time);
       if (browsers.size > MAX_VISITORS) browsers.delete(browsers.keys().next().value);
     }
     if (store && kind !== 'prefetch') {
-      try { store.add({ source, time, kind, method: upperMethod, status, bot, probe, address, userAgent, path }); } catch { /* history is best effort */ }
+      try { store.add({ source, time, kind, method: upperMethod, status, bot, probe, address, userAgent, path, visitorId }); } catch { /* history is best effort */ }
     }
     entry.requests++; entry.totalMs += durationMs;
     if (durationMs > 1000) entry.slow++;
@@ -120,7 +146,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
       }
     }
     if (realVisitor) {
-      const key = visitorKey(address, userAgent, time);
+      const key = visitorKey(address, userAgent, time, visitorId);
       entry.visitors.add(key);
       visitors.set(key, time);
       if (visitors.size > MAX_VISITORS) {
@@ -129,6 +155,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
         }
       }
     }
+    const realApi = kind === 'api' && status >= 200 && status < 300 && !bot && !probe && !isInternalPath(path);
     if (kind !== 'asset' && kind !== 'prefetch') {
       recent.push({
         at: time,
@@ -139,7 +166,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
         bot,
         probe,
         rsc: Boolean(rawRsc),
-        real: realPage || (realVisitor && kind === 'api'),
+        real: realPage || realApi,
         section: kind === 'page' && !probe && !isInternalPath(path) ? sectionForPath(path) : null,
       });
       if (recent.length > RECENT) recent.shift();
@@ -215,8 +242,7 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
         }
       } catch { /* daily summary is best effort */ }
     }
-    let insights;
-    try { insights = store?.insights?.(); } catch { /* keep live traffic available */ }
+    const insights = readInsights();
     return {
       insights,
       available: true,
@@ -253,8 +279,17 @@ export function createTrafficRecorder({ now = () => Date.now(), saltHours = 6, s
   }
 
   function history(days) { return store ? store.history(days) : null; }
+  function readInsights() { try { return store?.insights?.(); } catch { return undefined; } }
+  // Deterministic per-process token for cookie-less clients on one network, so
+  // a blocking browser still collapses to one daily browser instead of minting
+  // a new identity on every request. Cookie clients keep this token across networks.
+  function browserToken(address, agent) {
+    return createHash('sha256').update(tokenSecret).update('issue\0')
+      .update(String(address)).update('\0').update(String(agent).slice(0, 300))
+      .digest('base64url').slice(0, 24);
+  }
 
-  return { record, snapshot, history, insight, progress: account => store?.progress(account) };
+  return { record, snapshot, history, insights: readInsights, insight, browserToken, progress: account => store?.progress(account) };
 }
 
 // Wraps Node's HTTP request handler without changing responses.
@@ -297,6 +332,24 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
       const handler = args[index];
       args[index] = function trafficHandler(request, response) {
         const started = process.hrtime.bigint();
+        const userAgent = String(request.headers['user-agent'] ?? '');
+        const prefetch = isPrefetchRequest(request.headers);
+        const path = normalisePath(request.url);
+        const address = clientAddress(request.headers, request.socket?.remoteAddress);
+        const probe = isProbePath(path);
+        const bot = isBotAgent(userAgent) || probe;
+        // Issue a short-lived anonymous daily browser token on real page
+        // requests only. It is not an account identifier and expires at IST
+        // midnight; the history store only keeps a salted digest.
+        let visitorId = readVisitorId(request.headers);
+        if (!visitorId && !bot && !isInternalPath(path) && !prefetch
+          && String(request.method || 'GET').toUpperCase() === 'GET'
+          && classify(path) === 'page') {
+          visitorId = recorder.browserToken
+            ? recorder.browserToken(address, userAgent)
+            : randomBytes(18).toString('base64url');
+          response.setHeader('Set-Cookie', visitorCookie(visitorId, Date.now()));
+        }
         // Node may skip the header cache for writeHead(status, headers).
         let explicitType;
         if (browserNavigation(request.headers)) {
@@ -315,8 +368,6 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
         }
         response.once('finish', () => {
           try {
-            const address = clientAddress(request.headers, request.socket?.remoteAddress);
-            const prefetch = isPrefetchRequest(request.headers);
             const rsc = isRscUrl(request.url) || String(request.headers?.rsc ?? '') === '1';
             recorder.record({
               headers: request.headers,
@@ -326,9 +377,10 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
               status: response.statusCode,
               durationMs: Number(process.hrtime.bigint() - started) / 1e6,
               address,
-              userAgent: String(request.headers['user-agent'] ?? ''),
+              userAgent,
               prefetch,
               rsc,
+              visitorId,
             });
           } catch { /* never affect serving */ }
         });

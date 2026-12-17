@@ -28,9 +28,11 @@ type Snapshot = {
   topPages: TopPage[];
   recent: RecentRequest[];
 };
-type Day = { metrics?: { browsers: number; syncing: number; sources: Record<string, number> } | null; day: string; visitors: number; pageviews: number; requests: number; errors4xx?: number; errors5xx: number; bots: number };
+type DayMetrics = { browsers: number; syncing: number; sources: Record<string, number> };
+type Day = { metrics?: DayMetrics | null; day: string; visitors: number; pageviews: number; requests: number; errors4xx?: number; errors5xx: number; bots: number };
 type DailySummary = { days: number; today?: string | null; from?: string | null; to?: string | null; series: Day[] };
 type History = {
+  insights?: Insights;
   days: number; from: string; to: string; series: Day[];
   totals: {
     visitorDays: number; pageviews: number; cleanPageviews?: number; requests: number;
@@ -55,6 +57,40 @@ const dayLabel = (day: string, long = false, withYear = false) => new Date(`${da
 const time = (value: number) => new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const shortTime = (value: number) => new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const count = (value: number) => value.toLocaleString('en');
+
+function RangeTabs({ range, onChange }: { range: Range; onChange: (next: Range) => void }) {
+  return (
+    <div className="live-traffic-ranges" role="group" aria-label="Time range">
+      {RANGES.map(option => (
+        <button key={option.value} type="button" aria-pressed={range === option.value} onClick={() => onChange(option.value)}>
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function MethodCards() {
+  return (
+    <section className="live-traffic-method" aria-label="How users are counted">
+      <article className="live-traffic-method-card">
+        <span className="live-traffic-kicker">Server estimate</span>
+        <h2>Unique browsers</h2>
+        <p>Real page views from non-bot visitors, deduplicated per day with an anonymous browser token that expires at IST midnight (network hash fallback). Includes guests and signed-in learners. Network or cookie changes can still split or merge browsers.</p>
+      </article>
+      <article className="live-traffic-method-card live-traffic-method-card--account">
+        <span className="live-traffic-kicker">Account-based</span>
+        <h2>Signed-in learners</h2>
+        <p>Distinct signed-in accounts that synced or saved progress that day, counted with a separate daily hash. Exact for this action; guests and visitors who never sync are not included.</p>
+      </article>
+      <article className="live-traffic-method-card live-traffic-method-card--sample">
+        <span className="live-traffic-kicker">Consent sample</span>
+        <h2>Opted-in browsers</h2>
+        <p>Only visitors who explicitly allowed learning analytics in Privacy. This is a small sample, never total traffic. A zero here usually means nobody opted in yet, not that nobody visited.</p>
+      </article>
+    </section>
+  );
+}
 
 function DailyTotalsPanel({
   title,
@@ -83,7 +119,10 @@ function DailyTotalsPanel({
   return (
     <section className="live-traffic-panel" aria-labelledby="traffic-daily-totals-title">
       <div className="live-traffic-panel-head">
-        <h2 id="traffic-daily-totals-title">{title}</h2>
+        <div>
+          <span className="live-traffic-kicker">Daily totals · IST</span>
+          <h2 id="traffic-daily-totals-title">{title}</h2>
+        </div>
         <div className="live-traffic-daily-actions">
           {onSelectRange && (
             <>
@@ -105,39 +144,41 @@ function DailyTotalsPanel({
 
       {ordered.length ? (
         <>
-          {(todayRow || yesterdayRow) && (
-            <div className="live-traffic-daily-summary">
+          {(todayRow || yesterdayRow || peakCompleted) && (
+            <div className="live-traffic-daily-cards">
               {todayRow && (
-                <span>
-                  Today so far: <strong>{todayRow.metrics?.browsers ?? '—'}</strong> estimated browsers · {todayRow.metrics?.syncing ?? '—'} accounts syncing
-                </span>
+                <div className="live-traffic-daily-card">
+                  <span>Today so far</span>
+                  <strong>{count(todayRow.visitors)}</strong>
+                  <small>unique browsers · {count(todayRow.pageviews)} page views · {todayRow.metrics?.syncing ?? 0} signed-in learners</small>
+                </div>
               )}
               {yesterdayRow && (
-                <span>
-                  Yesterday (end of day): <strong>{yesterdayRow.metrics?.browsers ?? '—'}</strong> estimated browsers · {yesterdayRow.metrics?.syncing ?? '—'} accounts syncing
-                </span>
+                <div className="live-traffic-daily-card">
+                  <span>Yesterday · full day</span>
+                  <strong>{count(yesterdayRow.visitors)}</strong>
+                  <small>unique browsers · {count(yesterdayRow.pageviews)} page views · {yesterdayRow.metrics?.syncing ?? 0} signed-in learners</small>
+                </div>
               )}
               {peakCompleted && peakCompleted.visitors > 0 && (
-                <span>
-                  Peak server estimate: <strong>{count(peakCompleted.visitors)}</strong> ({dayLabel(peakCompleted.day)})
-                </span>
+                <div className="live-traffic-daily-card">
+                  <span>Peak completed day</span>
+                  <strong>{count(peakCompleted.visitors)}</strong>
+                  <small>{dayLabel(peakCompleted.day, true, spansMultipleYears)} · unique browsers</small>
+                </div>
               )}
             </div>
           )}
 
-          <p className="live-traffic-note">
-            Browser estimates include user-initiated page loads and direct Safari visits inferred from browser headers. Missing headers and in-app navigation can hide visits. Automated browsers can still qualify. Server estimates also include API activity. Both use the network address and browser signature, so shared devices and network changes can affect counts.
-          </p>
           <div className="live-traffic-table-wrap">
             <table className="live-traffic-daily-table">
               <thead>
                 <tr>
                   <th>Day</th>
-                  <th>Browsers (est.)</th>
-                  <th>Accounts syncing</th>
-                  <th>Server estimate</th>
+                  <th>Unique browsers (est.)</th>
+                  <th>Signed-in learners</th>
                   <th>Page views</th>
-                  <th>Bots</th>
+                  <th>Bots filtered</th>
                   <th>5xx</th>
                 </tr>
               </thead>
@@ -158,8 +199,6 @@ function DailyTotalsPanel({
                         {isToday && <small className="live-traffic-pill live-traffic-pill--live">Today · live</small>}
                         {isPeak && <small className="live-traffic-pill">Peak</small>}
                       </td>
-                      <td>{row.metrics?.browsers ?? '—'}</td>
-                      <td>{row.metrics?.syncing ?? '—'}</td>
                       <td>
                         <div className="live-traffic-day-users">
                           <strong>{count(row.visitors)}</strong>
@@ -168,6 +207,7 @@ function DailyTotalsPanel({
                           </span>
                         </div>
                       </td>
+                      <td>{row.metrics?.syncing ?? '—'}</td>
                       <td>{count(row.pageviews)}</td>
                       <td>{count(row.bots)}</td>
                       <td>{row.errors5xx > 0 ? count(row.errors5xx) : '—'}</td>
@@ -178,7 +218,7 @@ function DailyTotalsPanel({
             </table>
           </div>
           <p className="live-traffic-note">
-            Each day closes at midnight India time (IST). A dash means no measurement. Accounts count once after a successful progress save, including background sync. Counts overlap and should not be added.
+            Each day closes at midnight India time (IST). A dash means no measurement. Signed-in learners count once after syncing or saving progress. Unique browsers and signed-in learners overlap and are per-day counts—do not add them together across days.
           </p>
         </>
       ) : (
@@ -205,7 +245,10 @@ function SectionsPanel({
   return (
     <section className="live-traffic-panel" aria-labelledby="traffic-sections-title">
       <div className="live-traffic-panel-head">
-        <h2 id="traffic-sections-title">{title}</h2>
+        <div>
+          <span className="live-traffic-kicker">Content mix</span>
+          <h2 id="traffic-sections-title">{title}</h2>
+        </div>
         {selected !== 'All' && (
           <button type="button" className="live-traffic-clear" onClick={() => onSelect('All')}>
             Show all sections
@@ -267,7 +310,10 @@ function TopPagesPanel({
   return (
     <section className="live-traffic-panel" aria-labelledby="traffic-top-pages-title">
       <div className="live-traffic-panel-head">
-        <h2 id="traffic-top-pages-title">{title}</h2>
+        <div>
+          <span className="live-traffic-kicker">Most requested</span>
+          <h2 id="traffic-top-pages-title">{title}</h2>
+        </div>
         {selectedSection !== 'All' && <span className="live-traffic-badge">{selectedSection}</span>}
       </div>
       {sections.length > 1 && (
@@ -313,6 +359,48 @@ function TopPagesPanel({
   );
 }
 
+function ScopeDetails() {
+  return (
+    <details className="live-traffic-scope">
+      <summary>What is counted, filtered and excluded</summary>
+      <div className="live-traffic-scope-body">
+        <p>
+          Bots, exploit probes (such as <code>/wp-admin/*</code> and <code>*.php</code>), 4xx/5xx responses, prefetches and owner <code>/admin</code> checks are excluded from filtered page and visitor counts. Visitors are counted only after a real page view; background API syncs never create visitors.
+        </p>
+        <p>
+          Unique browsers use a short-lived anonymous browser token that expires at IST midnight, falling back to a rotating hash of network address and browser signature when cookies are unavailable. Signed-in learners use a separate daily hash of the account ID. No raw IP addresses, account IDs, query strings or cookie values are stored, and older daily hashes are deleted after yesterday.
+        </p>
+        <p>
+          Static files served from CloudFront cache are not counted. Earlier days before the latest filter update may still contain legacy auto-prefetch rows in their historical totals.
+        </p>
+      </div>
+    </details>
+  );
+}
+
+function DashboardHero({
+  title,
+  subtitle,
+  kicker = 'Owner dashboard · private',
+  actions,
+}: {
+  title: string;
+  subtitle: ReactNode;
+  kicker?: string;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="live-traffic-hero">
+      <div className="live-traffic-hero-copy">
+        <span className="live-traffic-kicker">{kicker}</span>
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+      </div>
+      {actions && <div className="live-traffic-hero-actions">{actions}</div>}
+    </header>
+  );
+}
+
 export function LiveTraffic() {
   const [state, setState] = useState<State>({ kind: 'loading' });
   const [paused, setPaused] = useState(false);
@@ -349,15 +437,7 @@ export function LiveTraffic() {
     return () => { cancelled = true; clearInterval(timer); };
   }, [paused, range]);
 
-  const filter = (
-    <div className="live-traffic-ranges" role="group" aria-label="Time range">
-      {RANGES.map(option => (
-        <button key={option.value} type="button" aria-pressed={range === option.value} onClick={() => selectRange(option.value)}>
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
+  const filter = <RangeTabs range={range} onChange={selectRange} />;
 
   if (state.kind === 'history') {
     return (
@@ -380,7 +460,7 @@ export function LiveTraffic() {
     }[state.kind];
     return (
       <article className="live-traffic">
-        <header className="live-traffic-header"><div><h1>Traffic</h1><p>{message}</p></div></header>
+        <DashboardHero title="Live traffic" subtitle={message} />
         {(state.kind === 'loading' || state.kind === 'unavailable') && filter}
       </article>
     );
@@ -397,63 +477,73 @@ export function LiveTraffic() {
   const firstMinute = data.series[0]?.minute;
   const lastMinute = data.series[data.series.length - 1]?.minute;
   const windowLabel = data.windowMinutes === 60 ? 'last hour' : `last ${data.windowMinutes ?? 60} min`;
+  const todayKey = data.daily?.today ?? data.daily?.to ?? undefined;
+  const todayRow = (todayKey ? data.daily?.series.find(row => row.day === todayKey) : undefined) ?? data.daily?.series.at(-1);
+  const signedInToday = todayRow?.metrics?.syncing;
 
   return (
     <article className="live-traffic" aria-labelledby="live-traffic-title">
-      <header className="live-traffic-header">
-        <div>
-          <h1 id="live-traffic-title">Traffic</h1>
-          <p>Live · updated {time(data.generatedAt)} · counting since {new Date(data.since).toLocaleString()} (resets on deploy)</p>
-        </div>
-        <button type="button" className="live-traffic-toggle" onClick={() => setPaused(value => !value)}>
-          {paused ? 'Resume updates' : 'Pause updates'}
-        </button>
-      </header>
-      {data.insights && <LearningInsights report={data.insights} />}
+      <DashboardHero
+        title="Live traffic"
+        subtitle={`Updated ${time(data.generatedAt)} · counting since ${new Date(data.since).toLocaleString()} (resets on deploy)`}
+        actions={(
+          <button type="button" className="live-traffic-toggle" onClick={() => setPaused(value => !value)}>
+            {paused ? 'Resume updates' : 'Pause updates'}
+          </button>
+        )}
+      />
       {filter}
+      <MethodCards />
 
-      <section className="live-traffic-stats" aria-label="Current filtered server activity">
-        <div data-emphasis="true">
-          <strong>{data.browserLast5 ?? '—'}</strong>
-          <span>estimated browsers (last 5 min)</span>
-        </div>
-        <div>
+      <section className="live-traffic-kpis" aria-label="Reliable traffic overview">
+        <div className="live-traffic-kpi" data-emphasis="true">
+          <span className="live-traffic-kpi-label">Unique browsers · last 5 min</span>
           <strong>{count(data.activeVisitors.last5)}</strong>
-          <span>server estimates (last 5 min · {count(data.activeVisitors.last1)} in 1 min)</span>
+          <span className="live-traffic-kpi-detail">server estimate · {count(data.activeVisitors.last1)} in 1 min · {count(data.activeVisitors.last30)} in 30 min{typeof data.activeVisitors.last60 === 'number' ? ` · ${count(data.activeVisitors.last60)} in 1 hr` : ''}</span>
         </div>
-        <div>
-          <strong>{count(data.activeVisitors.last30)}</strong>
-          <span>server estimates (last 30 min{typeof data.activeVisitors.last60 === 'number' ? ` · ${count(data.activeVisitors.last60)} in 1 hr` : ''})</span>
-        </div>
-        <div>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Page views · last hour</span>
           <strong>{count(data.lastHour.pages)}</strong>
-          <span>filtered page views (1 hr · {count(data.last5.pages)} in 5 min)</span>
+          <span className="live-traffic-kpi-detail">{count(data.last5.pages)} in last 5 min · avg response {data.lastHour.avgMs} ms</span>
         </div>
-        <div>
-          <strong>{count(botsHour)}</strong>
-          <span>bots &amp; probes filtered (1 hr{probesHour > 0 ? ` · ${count(probesHour)} probes` : ''})</span>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Signed-in learners · today</span>
+          <strong>{signedInToday ?? '—'}</strong>
+          <span className="live-traffic-kpi-detail">accounts syncing or saving progress (IST day)</span>
         </div>
-        <div data-alert={data.lastHour.errors5xx > 0 || undefined}>
+        <div className="live-traffic-kpi" data-alert={data.lastHour.errors5xx > 0 || undefined}>
+          <span className="live-traffic-kpi-label">Server errors · last hour</span>
           <strong>{count(data.lastHour.errors5xx)}</strong>
-          <span>server errors (1 hr · {count(data.last5.errors5xx)} in 5 min)</span>
-        </div>
-        <div>
-          <strong>{data.lastHour.avgMs} ms</strong>
-          <span>avg response (1 hr · {count(data.lastHour.requests)} total req)</span>
+          <span className="live-traffic-kpi-detail">{count(data.last5.errors5xx)} in 5 min · {count(data.last5.errors4xx)} 4xx (5 min)</span>
         </div>
       </section>
 
-      {data.daily && <BrowserSummary days={data.daily.series.slice(-1)} />}
+      <section className="live-traffic-mini-stats" aria-label="Additional live signals">
+        <span>Landing browsers (5 min) <strong>{data.browserLast5 ?? '—'}</strong></span>
+        <span>Bots &amp; probes filtered (1 hr) <strong>{count(botsHour)}</strong>{probesHour > 0 ? ` · ${count(probesHour)} probes` : ''}</span>
+        <span>Slow &gt;1 s (5 min) <strong>{count(data.last5.slow)}</strong></span>
+        <span>Total requests (1 hr) <strong>{count(data.lastHour.requests)}</strong></span>
+      </section>
+
       <section className="live-traffic-panel" aria-labelledby="live-traffic-chart">
-        <h2 id="live-traffic-chart">Server estimates and page views per minute (last 60 minutes)</h2>
-        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Filtered page views and server estimates per minute over the last hour, peak ${peakActivity}`}>
+        <div className="live-traffic-panel-head">
+          <div>
+            <span className="live-traffic-kicker">Last 60 minutes</span>
+            <h2 id="live-traffic-chart">Page views and unique browsers per minute</h2>
+          </div>
+          <div className="live-traffic-legend" aria-hidden="true">
+            <span><i className="live-traffic-key live-traffic-key--visitors" /> unique browsers</span>
+            <span><i className="live-traffic-key live-traffic-key--views" /> page views</span>
+          </div>
+        </div>
+        <div className="live-traffic-chart" role="img" aria-label={`Filtered page views and unique browsers per minute over the last hour, peak ${peakActivity}`}>
           {data.series.map(minute => (
             <span
               key={minute.minute}
-              title={`${time(minute.minute)}: ${minute.visitors} server estimates, ${minute.pages} page views (${minute.requests} total req${minute.bots ? `, ${minute.bots} bots` : ''}${minute.errors ? `, ${minute.errors} errors` : ''})`}
+              title={`${time(minute.minute)}: ${minute.visitors} unique browsers, ${minute.pages} page views (${minute.requests} total req${minute.bots ? `, ${minute.bots} bots` : ''}${minute.errors ? `, ${minute.errors} errors` : ''})`}
             >
-              <i className="live-traffic-bar-views" style={{ height: `${minute.pages ? Math.max(4, (minute.pages / peakActivity) * 100) : 0}%` }} />
-              <i className="live-traffic-bar-visitors" style={{ height: `${minute.visitors ? Math.max(4, (minute.visitors / peakActivity) * 100) : 0}%` }} data-error={minute.errors > 0 || undefined} />
+              <i className="live-traffic-bar live-traffic-bar--views" style={{ height: `${minute.pages ? Math.max(4, (minute.pages / peakActivity) * 100) : 0}%` }} />
+              <i className="live-traffic-bar live-traffic-bar--visitors" style={{ height: `${minute.visitors ? Math.max(4, (minute.visitors / peakActivity) * 100) : 0}%` }} data-error={minute.errors > 0 || undefined} />
             </span>
           ))}
         </div>
@@ -463,11 +553,7 @@ export function LiveTraffic() {
             <span>{shortTime(lastMinute)}</span>
           </div>
         )}
-        <p className="live-traffic-note">
-          <span className="live-traffic-key live-traffic-key-visitors" /> server estimates
-          <span className="live-traffic-key live-traffic-key-views" /> filtered page views
-          {' · '}slow (&gt;1 s, 5 min): {data.last5.slow} · 4xx (5 min): {data.last5.errors4xx}
-        </p>
+        <p className="live-traffic-note">Hover a bar for that minute’s numbers. Peak {count(peakActivity)} in the selected window.</p>
       </section>
 
       {data.daily?.series?.length ? (
@@ -500,7 +586,10 @@ export function LiveTraffic() {
 
       <section className="live-traffic-panel" aria-labelledby="live-traffic-recent">
         <div className="live-traffic-panel-head">
-          <h2 id="live-traffic-recent">Latest requests</h2>
+          <div>
+            <span className="live-traffic-kicker">Request log</span>
+            <h2 id="live-traffic-recent">Latest requests</h2>
+          </div>
           <div className="live-traffic-segmented" role="group" aria-label="Request filter">
             <button type="button" aria-pressed={!showAllTraffic} onClick={() => setShowAllTraffic(false)}>
               Filtered requests
@@ -539,9 +628,8 @@ export function LiveTraffic() {
         )}
       </section>
 
-      <p className="live-traffic-note">
-        Bots, exploit probes (such as <code>/wp-admin/*</code> and <code>*.php</code>), 4xx/5xx responses, prefetches, and owner <code>/admin</code> checks are excluded from filtered server and top-page counts. Visitors are estimated from a rotating anonymous hash; no raw IP addresses, account IDs or query strings are stored. Static files served from CloudFront cache are not counted.
-      </p>
+      {data.insights && <LearningInsights report={data.insights} />}
+      <ScopeDetails />
     </article>
   );
 }
@@ -561,44 +649,86 @@ function HistoryView({
   const { totals } = data;
   const sections = data.sections ?? [];
   const realPageViews = totals.cleanPageviews ?? totals.pageviews;
+  const measuredDays = data.series.filter(day => day.metrics);
+  const syncingCounts = measuredDays.map(day => day.metrics?.syncing ?? 0);
+  const averageSyncing = measuredDays.length
+    ? Math.round((syncingCounts.reduce((sum, value) => sum + value, 0) / measuredDays.length) * 10) / 10
+    : null;
+  const peakSyncing = syncingCounts.length ? Math.max(...syncingCounts) : null;
 
   return (
     <article className="live-traffic" aria-labelledby="traffic-history-title">
-      <header className="live-traffic-header">
-        <div>
-          <h1 id="traffic-history-title">Traffic</h1>
-          <p>Last {data.days} days · {dayLabel(data.from)} – {dayLabel(data.to)} (India time) · updates every minute</p>
-        </div>
-      </header>
+      <DashboardHero
+        title="Traffic history"
+        kicker={`Traffic · last ${data.days} days`}
+        subtitle={`${dayLabel(data.from)} – ${dayLabel(data.to)} (India time) · updates every minute`}
+      />
       {filter}
+      <MethodCards />
 
-      <BrowserSummary days={data.series} />
-      <section className="live-traffic-stats" aria-label="Totals for this period">
-        <div data-emphasis="true">
+      <section className="live-traffic-kpis live-traffic-kpis--history" aria-label="Totals for this period">
+        <div className="live-traffic-kpi" data-emphasis="true">
+          <span className="live-traffic-kpi-label">Avg unique browsers / day</span>
           <strong>{totals.averageDailyVisitors}</strong>
-          <span>avg server estimates per day ({totals.activeDays}/{data.days} active days)</span>
+          <span className="live-traffic-kpi-detail">{totals.activeDays}/{data.days} active days · server estimate</span>
         </div>
-        <div>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Busiest day</span>
           <strong>{count(totals.peakDay ? totals.peakDay.visitors : 0)}</strong>
-          <span>{totals.peakDay ? `busiest day (${dayLabel(totals.peakDay.day)})` : 'busiest day'}</span>
+          <span className="live-traffic-kpi-detail">{totals.peakDay ? `${dayLabel(totals.peakDay.day)} · unique browsers` : 'no traffic recorded yet'}</span>
         </div>
-        <div>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Avg signed-in learners / day</span>
+          <strong>{averageSyncing ?? '—'}</strong>
+          <span className="live-traffic-kpi-detail">{measuredDays.length ? `${measuredDays.length} measured days · peak ${peakSyncing} in a day` : 'no measured days yet'}</span>
+        </div>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Filtered page views</span>
           <strong>{count(realPageViews)}</strong>
-          <span>filtered page views (clean paths)</span>
+          <span className="live-traffic-kpi-detail">real page views · clean paths</span>
         </div>
-        <div>
-          <strong>{count(totals.visitorDays)}</strong>
-          <span>sum of daily server estimates</span>
-        </div>
-        <div>
+        <div className="live-traffic-kpi">
+          <span className="live-traffic-kpi-label">Bots &amp; probes filtered</span>
           <strong>{count(totals.bots)}</strong>
-          <span>bots &amp; probes filtered</span>
+          <span className="live-traffic-kpi-detail">excluded from page and browser counts</span>
         </div>
-        <div data-alert={totals.errors5xx > 0 || undefined}>
+        <div className="live-traffic-kpi" data-alert={totals.errors5xx > 0 || undefined}>
+          <span className="live-traffic-kpi-label">Server errors (5xx)</span>
           <strong>{count(totals.errors5xx)}</strong>
-          <span>server errors (5xx)</span>
+          <span className="live-traffic-kpi-detail">{count(totals.errors4xx ?? 0)} 4xx responses</span>
         </div>
       </section>
+
+      <section className="live-traffic-panel" aria-labelledby="traffic-history-chart">
+        <div className="live-traffic-panel-head">
+          <div>
+            <span className="live-traffic-kicker">Daily trend</span>
+            <h2 id="traffic-history-chart">Unique browsers and page views per day</h2>
+          </div>
+          <div className="live-traffic-legend" aria-hidden="true">
+            <span><i className="live-traffic-key live-traffic-key--visitors" /> unique browsers</span>
+            <span><i className="live-traffic-key live-traffic-key--views" /> page views</span>
+          </div>
+        </div>
+        <div className="live-traffic-chart live-traffic-chart--daily" role="img" aria-label={`Daily unique browsers and page views over the last ${data.days} days`}>
+          {data.series.map(day => (
+            <span key={day.day} title={`${dayLabel(day.day, true)}: ${day.visitors} unique browsers, ${day.pageviews} page views, ${day.metrics?.syncing ?? '—'} signed-in learners, ${day.bots} bots${day.errors5xx ? `, ${day.errors5xx} server errors` : ''}`}>
+              <i className="live-traffic-bar live-traffic-bar--views" style={{ height: `${day.pageviews ? Math.max(3, (day.pageviews / peak) * 100) : 0}%` }} />
+              <i className="live-traffic-bar live-traffic-bar--visitors" style={{ height: `${day.visitors ? Math.max(3, (day.visitors / peak) * 100) : 0}%` }} data-error={day.errors5xx > 0 || undefined} />
+            </span>
+          ))}
+        </div>
+        <div className="live-traffic-axis" aria-hidden="true"><span>{dayLabel(data.from)}</span><span>{dayLabel(data.to)}</span></div>
+        <p className="live-traffic-note">Hover a bar for that day’s numbers.</p>
+      </section>
+
+      <DailyTotalsPanel
+        key={`${data.days}-${data.to}`}
+        title={`Daily traffic (last ${data.days} days)`}
+        series={data.series}
+        today={data.to}
+        initialLimit={14}
+      />
 
       <div className="live-traffic-columns">
         <SectionsPanel
@@ -618,58 +748,11 @@ function HistoryView({
         />
       </div>
 
-      <section className="live-traffic-panel" aria-labelledby="traffic-history-chart">
-        <h2 id="traffic-history-chart">Server estimates and page views per day</h2>
-        <div className="live-traffic-chart live-traffic-days" role="img" aria-label={`Daily server estimates over the last ${data.days} days`}>
-          {data.series.map(day => (
-            <span key={day.day} title={`${dayLabel(day.day, true)}: ${day.visitors} server estimates, ${day.pageviews} page views, ${day.bots} bots${day.errors5xx ? `, ${day.errors5xx} server errors` : ''}`}>
-              <i className="live-traffic-bar-views" style={{ height: `${day.pageviews ? Math.max(3, (day.pageviews / peak) * 100) : 0}%` }} />
-              <i className="live-traffic-bar-visitors" style={{ height: `${day.visitors ? Math.max(3, (day.visitors / peak) * 100) : 0}%` }} data-error={day.errors5xx > 0 || undefined} />
-            </span>
-          ))}
-        </div>
-        <div className="live-traffic-axis" aria-hidden="true"><span>{dayLabel(data.from)}</span><span>{dayLabel(data.to)}</span></div>
-        <p className="live-traffic-note">
-          <span className="live-traffic-key live-traffic-key-visitors" /> server estimates
-          <span className="live-traffic-key live-traffic-key-views" /> page views · hover a bar for the day’s numbers
-        </p>
-      </section>
-
-      <DailyTotalsPanel
-        key={`${data.days}-${data.to}`}
-        title={`Daily traffic (last ${data.days} days)`}
-        series={data.series}
-        today={data.to}
-        initialLimit={14}
-      />
-
-      <p className="live-traffic-note">
-        Bots, exploit probes, 4xx/5xx responses, prefetches and owner <code>/admin</code> hits are excluded from filtered counts. Earlier days before this filter update have their <code>.rsc</code> suffixes merged and probe paths removed, though their historical daily totals may still include earlier auto-prefetches. Each server signature is counted once per day with no cross-day tracking.
-      </p>
+      {data.insights && <LearningInsights report={data.insights} />}
+      <ScopeDetails />
     </article>
   );
 }
-
-function BrowserSummary({ days }: { days: Day[] }) {
-  const measured = days.flatMap(day => day.metrics ? [day.metrics] : []);
-  const sources = new Map<string, number>();
-  for (const row of measured) {
-    for (const [source, n] of Object.entries(row.sources)) sources.set(source, (sources.get(source) ?? 0) + n);
-  }
-  return (
-    <section className="live-traffic-panel">
-      <h2>{days.length === 1 ? 'Today in India' : 'Browser visits by source'}</h2>
-      {measured.length ? <>
-        <p><strong>{count(measured.reduce((sum, row) => sum + row.browsers, 0))}</strong> estimated browsers · <strong>{count(measured.reduce((sum, row) => sum + row.syncing, 0))}</strong> accounts syncing progress{days.length > 1 && ' (sum of daily counts)'}</p>
-        <div className="live-traffic-daily-summary">
-          {[...sources].sort((a, b) => b[1] - a[1]).map(([source, n]) => <span key={source}>{source} <strong>{count(n)}</strong></span>)}
-        </div>
-        <p className="live-traffic-note">First qualifying page load per browser estimate each day. Missing referrals appear under direct or unknown. {measured.length} of {days.length} days measured.</p>
-      </> : <p>Browser and progress counts unavailable for this period.</p>}
-    </section>
-  );
-}
-
 
 export function LearningInsights({ report }: { report: Insights }) {
   const sources = Object.entries(report.sources).sort((a, b) => b[1] - a[1]);
@@ -677,28 +760,46 @@ export function LearningInsights({ report }: { report: Insights }) {
   const rate = (value: number, total: number) => total
     ? `${(100 * value / total).toFixed(1)}% (${count(value)} of ${count(total)})`
     : '—';
-  return <section className="live-traffic-panel" aria-labelledby="learning-insights">
-    <h2 id="learning-insights">Opted-in browsers</h2>
-    <p className="live-traffic-note">Each browser counts once per period, including today (IST). One person may use several browsers or clear their data. Keep these counts separate from server estimates below.</p>
-    <div className="live-traffic-stats">
-      <div data-emphasis="true"><strong>{count(report.today)}</strong><span>today</span></div>
-      <div><strong>{count(report.week)}</strong><span>last 7 days</span></div>
-      <div><strong>{count(report.month)}</strong><span>last 30 days</span></div>
-    </div>
-    <p className="live-traffic-note">Today · {count(report.fresh)} new · {count(report.today - report.fresh)} returning · {count(report.guests)} guest only · {count(report.members)} signed in at least once</p>
-    <p className="live-traffic-note">{Math.floor(report.seconds / 60)}m {report.seconds % 60}s estimated active learning today · {count(report.stories)} {report.stories === 1 ? 'story completion' : 'story completions'} · {count(report.practice)} vocabulary attempts and flashcard ratings</p>
-    <div className="live-traffic-columns">
-      <div>
-        <h3>First visits · last 30 days</h3>
-        <p className="live-traffic-note">{sources.map(([name, value]) => name + ' ' + count(value)).join(' · ') || 'No first visits yet.'}</p>
-        <p>Estimated signup rate · {rate(report.signups, acquired)}</p>
-        <p className="live-traffic-note">Source is recorded at opt-in. We count new accounts observed on public pages after opt-in, once per browser.</p>
+  const noOptIns = report.today === 0 && report.week === 0 && report.month === 0;
+  return (
+    <section className="live-traffic-panel live-traffic-optin" aria-labelledby="learning-insights">
+      <div className="live-traffic-panel-head">
+        <div>
+          <span className="live-traffic-kicker">Consent sample · not total traffic</span>
+          <h2 id="learning-insights">Opted-in browsers</h2>
+        </div>
+        <span className="live-traffic-badge">Optional analytics</span>
       </div>
-      <div>
-        <h3>Return visits</h3>
-        {report.retention.map(row => <p key={row.day}>Day {row.day} · {rate(row.returned, row.eligible)}</p>)}
-        <p className="live-traffic-note">Returns on the exact day after the first visit, across the latest 30 start dates with a full return day. A dash means no eligible browsers yet.</p>
+      <p className="live-traffic-note">Each opted-in browser counts once per period, including today (IST). One person may use several browsers or clear their data. Keep these counts separate from the server estimates and signed-in learner totals above.</p>
+      {noOptIns && (
+        <p className="live-traffic-callout" role="status">
+          <strong>0 opted-in browsers is expected when nobody has allowed learning analytics.</strong> This is not a traffic count: use unique browsers for overall reach and signed-in learners for known accounts. Visitors can opt in from Privacy → Analytics preferences.
+        </p>
+      )}
+      <div className="live-traffic-stats live-traffic-stats--compact">
+        <div data-emphasis="true"><strong>{count(report.today)}</strong><span>today</span></div>
+        <div><strong>{count(report.week)}</strong><span>last 7 days</span></div>
+        <div><strong>{count(report.month)}</strong><span>last 30 days</span></div>
       </div>
-    </div>
-  </section>;
+      <p className="live-traffic-note">Today · {count(report.fresh)} new · {count(report.today - report.fresh)} returning · {count(report.guests)} guest only · {count(report.members)} signed in at least once</p>
+      <p className="live-traffic-note">{Math.floor(report.seconds / 60)}m {report.seconds % 60}s estimated active learning today · {count(report.stories)} {report.stories === 1 ? 'story completion' : 'story completions'} · {count(report.practice)} vocabulary attempts and flashcard ratings</p>
+      <div className="live-traffic-columns">
+        <div className="live-traffic-subpanel">
+          <h3>First visits · last 30 days</h3>
+          {sources.length
+            ? <div className="live-traffic-chips live-traffic-chips--static">{sources.map(([name, value]) => <span key={name}>{name} <strong>{count(value)}</strong></span>)}</div>
+            : <p className="live-traffic-note">No first visits yet.</p>}
+          <p>Estimated signup rate · {rate(report.signups, acquired)}</p>
+          <p className="live-traffic-note">Source is recorded at opt-in. We count new accounts observed on public pages after opt-in, once per browser.</p>
+        </div>
+        <div className="live-traffic-subpanel">
+          <h3>Return visits</h3>
+          <div className="live-traffic-retention">
+            {report.retention.map(row => <p key={row.day}>Day {row.day} · {rate(row.returned, row.eligible)}</p>)}
+          </div>
+          <p className="live-traffic-note">Returns on the exact day after the first visit, across the latest 30 start dates with a full return day. A dash means no eligible browsers yet.</p>
+        </div>
+      </div>
+    </section>
+  );
 }
