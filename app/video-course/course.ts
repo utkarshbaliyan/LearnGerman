@@ -38,8 +38,9 @@ export const episodeThumbnail = (n: number) =>
 export const PUBLISHED_EPISODES = A1_EPISODES.filter(e => hasFullPractice(e.n));
 export const VIDEO_READY_EPISODES = A1_EPISODES.filter(e => hasPlayableVideo(e.n));
 export const isEpisodeIndexable = (n: number, isPublic: boolean) => episodeReleaseState(n, isPublic).indexable;
+// Episode pages require an account, so only the public course hubs belong in the sitemap.
 export const videoCourseSitemapPaths = (isPublic: boolean) =>
-  isPublic ? ['/video-course', '/video-course/first-week', '/video-course/a1/episode-0', ...PUBLISHED_EPISODES.map(e => episodePath(e.n))] : [];
+  isPublic ? ['/video-course', '/video-course/first-week'] : [];
 export const flashcardWords = (e: Episode) => e.vocab.filter(v => ['core', 'topic', 'sentence'].includes(v.section));
 export const bonusWords = (e: Episode) => e.vocab.filter(v => v.section === 'website');
 

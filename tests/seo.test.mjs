@@ -12,6 +12,13 @@ test('sitemap covers the published catalog once and excludes private, filtered a
     const entries = sitemap(), urls = new Set(entries.map(row => row.url));
     assert.equal(urls.size, entries.length);
     assert.ok(urls.size > 700);  // stories and grammar; single book pages are excluded
+    const { requiresLearningAccount } = await vite.ssrLoadModule('/app/lib/learning-path.ts');
+    for (const row of entries) {
+      const path = new URL(row.url).pathname;
+      assert.equal(requiresLearningAccount(path, new URLSearchParams()), false, `sitemap must exclude account-gated URL: ${row.url}`);
+    }
+    for (const path of ['/stories/practice', '/video-course', '/video-course/first-week']) assert.ok(urls.has(`https://leselaut.com${path}`), `public hub in sitemap: ${path}`);
+    for (const path of ['/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-8']) assert.ok(!urls.has(`https://leselaut.com${path}`), `account-gated URL must stay out of sitemap: ${path}`);
     const { ALL_GRAMMAR_LESSONS } = await vite.ssrLoadModule('/app/grammar/course.ts');
     const { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } = await vite.ssrLoadModule('/app/grammar/seo.ts');
     for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => item.released)) assert.ok(urls.has(`https://leselaut.com${grammarLessonPath(lesson.id)}`), lesson.id);
