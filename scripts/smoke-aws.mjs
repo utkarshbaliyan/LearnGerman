@@ -77,7 +77,7 @@ try{
     assert.match(html,/<meta name="robots" content="[^"]*noindex/,`private ${path}`);
   }
   const sitemap=await fetch(base+'/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/xml/);
-  const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);
+  const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);assert.doesNotMatch(xml,/<loc>[^<]*(?:\/video-course\/a1\/|\/stories\/practice\/[^<])/,'account-gated lesson URLs stay out of sitemap');
   const robots=await fetch(base+'/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
   for(const path of ['/llms.txt','/llms-full.txt','/.well-known/ai-catalog.json']){
     const res=await fetch(base+path);assert.equal(res.status,200,path);
