@@ -163,6 +163,56 @@
  
  
  def synthesize_batch(backend, segments):
+@@ -139,7 +143,8 @@
+     backend.synthesize_batch(segments)
+     if any(not path.is_file() for path in pending):
+         raise RuntimeError("Voice synthesis left missing clips")
+-    # Auto-repair any Chatterbox fluency defects in this episode BEFORE rendering (fail fast if still defective).
++    # Auto-repair any flagged fluency defects before rendering (fail fast if still defective).
++    backend_name = getattr(backend, "__name__", "voice backend")
+     if all(hasattr(backend, attr) for attr in ("clip_key", "normalize_text", "defective_entries", "repair_defects")):
+         episode_keys = {
+             backend.clip_key(who, lang, text)
+@@ -148,7 +153,7 @@
+         }
+         flagged = backend.defective_entries(keys=episode_keys)
+         if flagged:
+-            print(f"[run_production] Auto-repairing {len(flagged)} defective Chatterbox clip(s) before render...", flush=True)
++            print(f"[run_production] Auto-repairing {len(flagged)} defective {backend_name} clip(s) before render...", flush=True)
+             backend.repair_defects(keys=list(flagged.keys()))
+             still_bad = backend.defective_entries(keys=episode_keys)
+             if still_bad:
+@@ -158,7 +163,7 @@
+                     f"drops={e.get('micro_dropouts',0)},cuts={e.get('hard_cuts',0)})"
+                     for e in still_bad.values()
+                 )
+-                raise RuntimeError(f"Chatterbox left {len(still_bad)} defective clip(s) after auto-repair: {details}")
++                raise RuntimeError(f"{backend_name} left {len(still_bad)} defective clip(s) after auto-repair: {details}")
+ 
+ 
+ def vertical_ids(targets):
+@@ -523,6 +528,12 @@
+ 
+ 
+ def repair_voices():
++    if os.environ.get("LESELAUT_TTS", "").strip().lower() == "zonos3":
++        import zonos3_voices as Z
++        repaired, total = Z.repair_defects()
++        if repaired != total:
++            raise RuntimeError(f"ZONOS3 repaired {repaired}/{total} flagged clips")
++        return "PASS"
+     cmd = [str(PY_MLX), "-B", str(VOICES_DIR / "chatterbox_voices.py"), "--repair-defects"]
+     proc = subprocess.run(cmd, check=False)
+     if proc.returncode:
+@@ -536,7 +547,7 @@
+     ap.add_argument("--verticals", nargs="+", help="Vertical preset (week1|week2|launch21|month1) or episode IDs")
+     ap.add_argument("--a1", nargs="+", help="A1 course IDs (e.g. E03 E04 E09 M1)")
+     ap.add_argument("--podcast", nargs="+", help="v3 Podcast IDs (e.g. A1-P01 A1-P02)")
+-    ap.add_argument("--repair-voices", action="store_true", help="Repair flagged Chatterbox clips at 48kHz")
++    ap.add_argument("--repair-voices", action="store_true", help="Repair flagged Chatterbox or ZONOS3 clips at 48kHz")
+     ap.add_argument("--dry-run", action="store_true", help="Show what would run without rendering")
+     args = ap.parse_args()
+ 
 --- a/youtube-course/production/dependency_fingerprint.py
 +++ b/youtube-course/production/dependency_fingerprint.py
 @@ -112,8 +112,8 @@
@@ -215,7 +265,7 @@
              k = nv_mod._edge_cache_key(who, lang, text, speed=speed)
 --- /dev/null
 +++ b/youtube-course/production/voices/zonos3_voices.py
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,255 @@
 +"""Opt-in ZONOS3-Mini adapter. Synthesis runs only in the isolated bakeoff venv."""
 +from __future__ import annotations
 +
@@ -240,10 +290,10 @@
 +MODEL_ID = "mlx-community/ZONOS3-Mini"
 +SR = CB.SR
 +DEFECTS = CB.DEFECTS
-+# Preserve the available character-specific reference clips. O/S/K use built-ins.
++# Preserve distinct character voices; K uses the locked legacy reference.
 +CAST = {"T": "refs_v2/T.wav", "A": "refs_v2/A.wav", "N": "refs_v2/N.wav",
 +        "M": "refs_v2/M.wav", "Y": "refs_v2/Y.wav", "O": "wolfgang",
-+        "S": "liesel", "K": "liesel"}
++        "S": "liesel", "K": "refs/K.wav"}
 +canonical_who = NV.canonical_who
 +
 +
@@ -275,16 +325,25 @@
 +    if lang != "de":
 +        return text
 +
++    # Normalize unambiguous German time and thousands notation before generic digits.
++    text = re.sub(r"(?<!\w)([01]?\d|2[0-3]):([0-5]\d)(?:\s*Uhr\b)?",
++                  lambda m: german_int(int(m[1])) + " Uhr" +
++                  (" " + german_int(int(m[2])) if int(m[2]) else ""), text)
++    text = re.sub(r"(?<!\d)\d{1,3}(?:\.\d{3})+(?!\d)",
++                  lambda m: m[0].replace(".", ""), text)
++
 +    def number(match):
 +        sign, whole, fraction = match.groups()
-+        spoken = german_int(int(whole))
++        spoken = (" ".join(german_int(int(d)) for d in whole)
++                  if len(whole) > 1 and whole.startswith("0") else german_int(int(whole)))
 +        if fraction:
 +            spoken += " Komma " + " ".join(german_int(int(d)) for d in fraction)
 +        return ("minus " if sign else "") + spoken
 +
 +    text = re.sub(r"([ABC])([12])\b", lambda m: m[1] + " " + german_int(int(m[2])), text)
 +    text = re.sub(r"(-?)(\d+)(?:[,.](\d+))?", number, text)
-+    return re.sub(r"\beins (?=Euro\b)", "ein ", text)
++    text = re.sub(r"\beins (?=(?:Euro|Cent|Tag|Monat|Jahr|Wort)\b)", "ein ", text)
++    return re.sub(r"\beins (?=(?:Minute|Stunde|Sekunde|Flasche|Woche)\b)", "eine ", text)
 +
 +
 +def engine_fingerprint():
@@ -319,6 +378,12 @@
 +    return pending
 +
 +
++def plausible_duration(text, audio):
++    """Reject stalled or repeating model output even when its waveform sounds continuous."""
++    words = len(text.split())
++    return bool(audio.size) and len(audio) / SR <= max(4.0, 3.0 + 1.0 * words)
++
++
 +def _synthesize(pending, repair=False):
 +    import fluency
 +    import mlx.core as mx
@@ -351,6 +416,8 @@
 +                    continue
 +                source_sr = int(results[0].sample_rate)
 +                clean = NV.trim_fade_norm(NV.resample_pcm(raw, source_sr, SR), sr=SR)
++                if not plausible_duration(line, clean):
++                    continue
 +                report = fluency.analyze_signal(clean, SR)
 +                if np.max(np.abs(raw)) >= .99:
 +                    report["clipping_bursts"] = fluency.analyze_signal(raw, source_sr)["clipping_bursts"]
@@ -365,7 +432,7 @@
 +            best = take(text)
 +            if best is None or any(best[0]):
 +                joined = CB._synthesize_clauses(text, lambda clause: take(clause, calm=True))
-+                if joined is not None:
++                if joined is not None and plausible_duration(text, joined):
 +                    report = fluency.analyze_signal(joined, SR)
 +                    score = tuple(report[k] for k in DEFECTS)
 +                    if best is None or score < best[0]:
@@ -374,10 +441,12 @@
 +            if best is None:
 +                raise RuntimeError(f"No usable ZONOS3 audio for {path.stem}")
 +            score, clean, seed = best
-+            if not repair or not any(score):
-+                with CB._atomic_wav(path) as tmp, wave.open(str(tmp), "wb") as wav:
-+                    wav.setparams((1, 2, SR, 0, "NONE", "not compressed"))
-+                    wav.writeframes((np.clip(clean, -1, 1) * 32767).astype("<i2").tobytes())
++            if repair and any(score):
++                print(f"[zonos3] Repair still defective for {path.stem}: {score}", flush=True)
++                continue
++            with CB._atomic_wav(path) as tmp, wave.open(str(tmp), "wb") as wav:
++                wav.setparams((1, 2, SR, 0, "NONE", "not compressed"))
++                wav.writeframes((np.clip(clean, -1, 1) * 32767).astype("<i2").tobytes())
 +            row = dict(key=path.stem, who=who, lang=lang, text=text, ref=ref, seed=seed,
 +                       attempts=attempts, clause_fallback=fallback, **dict(zip(DEFECTS, score)))
 +            with (OUT / "manifest.jsonl").open("a", encoding="utf-8") as manifest:
@@ -452,3 +521,65 @@
 +            raise ValueError("ZONOS3 cross-process cache key mismatch")
 +        pending[path] = (who, lang, text)
 +    _synthesize(pending, repair=bool(int(sys.argv[2])))
+--- /dev/null
++++ b/youtube-course/production/voices/test_zonos3_voices.py
+@@ -0,0 +1,59 @@
++"""CPU-only regression checks for the opt-in ZONOS3 voice adapter."""
++import unittest
++import tempfile
++import wave
++from pathlib import Path
++from unittest.mock import patch
++
++import numpy as np
++
++import zonos3_voices as Z
++
++
++class Zonos3AdapterTests(unittest.TestCase):
++    def test_german_number_normalization(self):
++        samples = {
++            "Bitte warte 3 Sekunden.": "Bitte warte drei Sekunden.",
++            "1.000 Euro.": "eintausend Euro.",
++            "19:30 Uhr.": "neunzehn Uhr dreißig.",
++            "1 Minute.": "eine Minute.",
++            "A1.": "A eins.",
++            "3,50 €.": "drei Euro fünfzig.",
++            "3,50.": "drei Komma fünf null.",
++        }
++        for raw, expected in samples.items():
++            normalized = Z.normalize_text(raw, "de")
++            self.assertEqual(normalized, expected)
++            self.assertEqual(Z.normalize_text(normalized, "de"), normalized)
++
++    def test_duration_rejects_runaway_generation(self):
++        self.assertTrue(Z.plausible_duration("Ein kurzer Satz.", np.zeros(3 * Z.SR)))
++        self.assertFalse(Z.plausible_duration("Ein kurzer Satz.", np.zeros(40 * Z.SR)))
++        self.assertFalse(Z.plausible_duration("Ein kurzer Satz.", np.zeros(0)))
++
++    def test_cast_and_cache_isolation(self):
++        self.assertEqual(set(Z.CAST), set("TANMYOSK"))
++        self.assertEqual(len(set(Z.CAST.values())), len(Z.CAST))
++        for ref in Z.CAST.values():
++            if ref.endswith(".wav"):
++                self.assertTrue((Z.HERE / ref).is_file())
++        key = Z.clip_key("T", "de", "Hallo!")
++        self.assertEqual(key, Z.clip_key("T_pod", "de", "Hallo!"))
++        self.assertNotEqual(key, Z.clip_key("A", "de", "Hallo!"))
++        self.assertNotEqual(key, Z.clip_key("T", "en", "Hallo!"))
++        self.assertNotEqual(key, Z.clip_key("T", "de", "Guten Tag!"))
++        with tempfile.TemporaryDirectory() as folder, patch.object(Z, "OUT", Path(folder)):
++            path = Z.clip_path("T", "de", "Hallo!")
++            self.assertIn(path, Z._missing([("T", "de", "Hallo!")]))
++            pcm = (np.sin(np.arange(Z.SR) * 2 * np.pi * 220 / Z.SR) * 16000).astype("<i2")
++            with wave.open(str(path), "wb") as wav:
++                wav.setparams((1, 2, Z.SR, 0, "NONE", "not compressed"))
++                wav.writeframes(pcm.tobytes())
++            self.assertFalse(Z._missing([("T", "de", "Hallo!")]))
++            result = Z.get_audio("T", "de", "Hallo!", target_sr=Z.SR)
++            self.assertEqual(len(result), Z.SR)
++            self.assertAlmostEqual(float(np.max(np.abs(result))), .86, places=5)
++
++
++if __name__ == "__main__":
++    unittest.main()
