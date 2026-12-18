@@ -94,11 +94,7 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
   try {
     const course = await vite.ssrLoadModule('/app/video-course/course.ts');
     assert.deepEqual(course.videoCourseSitemapPaths(false), []);
-    const publicPaths = course.videoCourseSitemapPaths(true);
-    assert.equal(publicPaths[0], '/video-course');
-    assert.ok(publicPaths.includes('/video-course/a1/episode-1'));
-    assert.ok(publicPaths.includes('/video-course/a1/episode-8'));
-    assert.ok(!publicPaths.includes('/video-course/a1/episode-9'), 'thin coming-soon episodes stay out of sitemap.xml');
+    assert.deepEqual(course.videoCourseSitemapPaths(true), ['/video-course', '/video-course/first-week'], 'account-gated episodes stay out of sitemap.xml');
     assert.equal(course.isEpisodeIndexable(1, false), false);
     assert.equal(course.isEpisodeIndexable(1, true), true);
     assert.equal(course.isEpisodeIndexable(8, true), true);

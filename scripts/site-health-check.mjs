@@ -328,6 +328,7 @@ export async function runSiteHealthCheck(base, {
     const locs = [...xml.matchAll(/<loc>/g)].length;
     assert.ok(locs > 700, `sitemap has >700 URLs (got ${locs})`);
     assert.doesNotMatch(xml, /<loc>[^<]*(?:account|auth\/|cloudfront|\?)/, 'no private URLs in sitemap');
+    assert.doesNotMatch(xml, /<loc>[^<]*(?:\/video-course\/a1\/|\/stories\/practice\/[^<])/, 'no account-gated lesson URLs in sitemap');
     for (const book of BOOK_ROUTES) {
       assert.ok(xml.includes(`<loc>https://leselaut.com${book.base}</loc>`), `sitemap includes ${book.base}`);
     }
