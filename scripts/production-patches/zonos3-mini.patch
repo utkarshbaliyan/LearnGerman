@@ -1,0 +1,454 @@
+--- a/youtube-course/production/code/ep_engine.py
++++ b/youtube-course/production/code/ep_engine.py
+@@ -10,6 +10,7 @@
+ if _VOICES_PY_DIR not in sys.path:
+     sys.path.insert(0, _VOICES_PY_DIR)
+ import chatterbox_voices as CB
++import zonos3_voices as Z
+ import neural_voices as NV
+ import qwen_voices_v3 as QV3
+ LIB = os.environ.get("LESELAUT_LIB") or (os.path.join(_ROOT, "assets", "sounds") if os.path.isdir(os.path.join(_ROOT, "assets", "sounds")) else "/home/claude/sample/lib")
+@@ -92,8 +93,8 @@
+ def qkey(text, who, lang): return hashlib.md5(f"{who}|{lang}|{text}".encode()).hexdigest()[:16]
+ 
+ def tts(text, who, lang, slow=False):
+-    tts_mode = NV.default_tts_mode()
+-    if tts_mode not in {"chatterbox", "neural", "qwen_v3", "qwen"}:
++    tts_mode = "zonos3" if Z.selected() else NV.default_tts_mode()
++    if tts_mode not in {"chatterbox", "neural", "qwen_v3", "qwen", "zonos3"}:
+         raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox, neural, qwen_v3, or qwen)")
+     if tts_mode == "qwen_v3":
+         norm_text = QV3.normalize_text(text, lang)
+@@ -111,11 +112,12 @@
+             return np.full(n, 0.1, np.float32)
+         return QV3.get_audio(who, lang, norm_text, target_sr=SR, speed=spd, peak=0.86)
+ 
+-    if tts_mode in {"chatterbox", "neural"}:
+-        chatterbox = tts_mode == "chatterbox"
+-        norm_text = CB.normalize_text(text, lang) if chatterbox else NV.normalize_tts_text(text, lang)
++    if tts_mode in {"chatterbox", "neural", "zonos3"}:
++        chatterbox = tts_mode in {"chatterbox", "zonos3"}
++        local_backend = Z if tts_mode == "zonos3" else CB
++        norm_text = local_backend.normalize_text(text, lang) if chatterbox else NV.normalize_tts_text(text, lang)
+         if chatterbox:
+-            who = CB.canonical_who(who)
++            who = local_backend.canonical_who(who)
+         if not norm_text:
+             return np.zeros(int(SR * 0.2), np.float32)
+         spd = (0.90 if chatterbox else 0.82) if slow else 1.0
+@@ -128,7 +130,7 @@
+         if os.environ.get("DRY"):
+             n = int(SR * (0.45 + 0.34 * len(norm_text.split())) * (1.22 if slow else 1.0))
+             return np.full(n, 0.1, np.float32)
+-        backend = CB if chatterbox else NV
++        backend = local_backend if chatterbox else NV
+         return backend.get_audio(who, lang, norm_text, target_sr=SR, speed=spd, peak=0.85)
+ 
+     # Legacy Qwen3-TTS fallback (only when LESELAUT_TTS=qwen is explicitly requested)
+--- a/youtube-course/production/code/podcast_engine.py
++++ b/youtube-course/production/code/podcast_engine.py
+@@ -51,6 +51,7 @@
+ 
+ import cast2 as C
+ import chatterbox_voices as CB
++import zonos3_voices as Z
+ import neural_voices as NV
+ import qwen_voices_v3 as QV3
+ import sets2
+@@ -269,12 +270,13 @@
+         self.cache: dict[tuple[str, float], np.ndarray] = {}
+ 
+     def get(self, who: str, lang: str, text: str, speed: float = 1.0) -> np.ndarray:
+-        tts_mode = NV.default_tts_mode()
+-        if tts_mode not in {"chatterbox", "neural", "qwen_v3", "qwen"}:
++        tts_mode = "zonos3" if Z.selected() else NV.default_tts_mode()
++        if tts_mode not in {"chatterbox", "neural", "qwen_v3", "qwen", "zonos3"}:
+             raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox, neural, qwen_v3, or qwen)")
+-        chatterbox = tts_mode == "chatterbox"
++        chatterbox = tts_mode in {"chatterbox", "zonos3"}
++        local_backend = Z if tts_mode == "zonos3" else CB
+         raw_text = text.strip()
+-        spoken_text = CB.normalize_text(raw_text, lang) if chatterbox else NV.normalize_tts_text(raw_text, lang)
++        spoken_text = local_backend.normalize_text(raw_text, lang) if chatterbox else NV.normalize_tts_text(raw_text, lang)
+         if chatterbox and not spoken_text:
+             return np.zeros(int(SR * 0.2), np.float32)
+         base_who = NV.canonical_who(who)
+@@ -283,7 +285,7 @@
+             # Chatterbox MLX already speaks calm, natural German at 1.0x;
+             # ffmpeg atempo time-stretching introduces WSOLA micro-dropouts & click spikes.
+             spd = 1.0
+-        k = NV.cache_key(base_who, lang, spoken_text, speed=spd)
++        k = Z.clip_key(base_who, lang, spoken_text) if Z.selected() else NV.cache_key(base_who, lang, spoken_text, speed=spd)
+         ck = (k, spd)
+         if ck in self.cache:
+             return self.cache[ck]
+@@ -306,7 +308,7 @@
+             self.cache[ck] = a
+             return a
+ 
+-        if tts_mode in {"chatterbox", "neural"}:
++        if tts_mode in {"chatterbox", "neural", "zonos3"}:
+             collect_path = os.environ.get(f"LESELAUT_COLLECT_{tts_mode.upper()}")
+             if collect_path:
+                 with open(collect_path, "a", encoding="utf-8") as cf:
+@@ -320,7 +322,7 @@
+                 a = (env * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+                 self.cache[ck] = a
+                 return a
+-            backend = CB if chatterbox else NV
++            backend = local_backend if chatterbox else NV
+             a = backend.get_audio(base_who, lang, spoken_text, target_sr=SR, speed=spd, peak=0.86)
+             self.cache[ck] = a
+             return a
+@@ -482,7 +484,7 @@
+     h0, h1 = hosts[0], (hosts[1] if len(hosts) > 1 else "A")
+     story_speed = float(ep.get("story_speed", theme["default_speed"]))
+     # Enforce natural neural speed floor so A1/A2 podcasts stay smooth & fluent (never robotic slow-mo)
+-    if NV.default_tts_mode() != "qwen":
++    if Z.selected() or NV.default_tts_mode() != "qwen":
+         story_speed = max(story_speed, theme["default_speed"])
+     ev_cards = ep.get("visual_evidence_cards", [])
+     ev_first = ev_cards[0]["id"] if ev_cards and "id" in ev_cards[0] else (ev_cards[0]["title"] if ev_cards else None)
+--- a/youtube-course/production/code/shorts_v3/audio_master.py
++++ b/youtube-course/production/code/shorts_v3/audio_master.py
+@@ -17,6 +17,7 @@
+ if str(VOICES_DIR) not in sys.path:
+     sys.path.insert(0, str(VOICES_DIR))
+ 
++import zonos3_voices as Z
+ import neural_voices as NV  # noqa: E402
+ 
+ MUSIC_DIR = COURSE_DIR / "assets" / "sounds" / "music"
+@@ -56,7 +57,7 @@
+             seen.add(k)
+             jobs.append((seg_who, seg_lang, seg_text, seg_spd))
+     if jobs:
+-        NV.synthesize_batch(jobs, max_concurrency=3)
++        Z.synthesize_batch(jobs) if Z.selected() else NV.synthesize_batch(jobs, max_concurrency=3)
+ 
+ 
+ def get_voice_pcm(who: str, lang: str, text: str, speed: float = 1.0) -> np.ndarray:
+@@ -66,13 +67,13 @@
+         return np.zeros(0, dtype=np.float32)
+     if len(segs) == 1:
+         s_who, s_lang, s_text, s_spd = segs[0]
+-        return NV.get_audio(s_who, s_lang, s_text, target_sr=SR, speed=s_spd, peak=0.85)
++        return (Z if Z.selected() else NV).get_audio(s_who, s_lang, s_text, target_sr=SR, speed=s_spd, peak=0.85)
+     parts: List[np.ndarray] = []
+     pause = np.zeros(int(0.18 * SR), dtype=np.float32)
+     for idx, (s_who, s_lang, s_text, s_spd) in enumerate(segs):
+         if idx > 0:
+             parts.append(pause)
+-        parts.append(NV.get_audio(s_who, s_lang, s_text, target_sr=SR, speed=s_spd, peak=0.85))
++        parts.append((Z if Z.selected() else NV).get_audio(s_who, s_lang, s_text, target_sr=SR, speed=s_spd, peak=0.85))
+     return np.concatenate(parts)
+ 
+ 
+--- a/youtube-course/production/run_production.py
++++ b/youtube-course/production/run_production.py
+@@ -126,11 +126,15 @@
+         import chatterbox_voices as CB
+ 
+         return mode, CB
++    if mode == "zonos3":
++        import zonos3_voices as Z
++
++        return mode, Z
+     if mode == "neural":
+         import neural_voices as NV
+ 
+         return mode, NV
+-    raise ValueError(f"Unsupported LESELAUT_TTS backend: '{mode}' (expected chatterbox or neural)")
++    raise ValueError(f"Unsupported LESELAUT_TTS backend: '{mode}' (expected chatterbox, neural, or zonos3)")
+ 
+ 
+ def synthesize_batch(backend, segments):
+--- a/youtube-course/production/dependency_fingerprint.py
++++ b/youtube-course/production/dependency_fingerprint.py
+@@ -112,8 +112,8 @@
+     nv_mod = NV if hasattr(NV, "CAST_NEURAL") else _load_real_module("neural_voices", VOICES_DIR / "neural_voices.py")
+ 
+     tts_mode = os.environ.get("LESELAUT_TTS", "chatterbox").lower().strip()
+-    if tts_mode not in {"chatterbox", "neural"}:
+-        raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox or neural)")
++    if tts_mode not in {"chatterbox", "neural", "zonos3"}:
++        raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox, neural, or zonos3)")
+     cb_cast = cb_mod.get_cast_summary() if hasattr(cb_mod, "get_cast_summary") else dict(cb_mod.CHAR_REFS)
+     nv_cast = nv_mod.get_cast_summary() if hasattr(nv_mod, "get_cast_summary") else dict(nv_mod.CAST_NEURAL)
+     settings = {
+@@ -133,6 +133,10 @@
+         if not ref_path.is_file():
+             raise FileNotFoundError(f"Missing voice reference file for cast '{who}': {ref_path}")
+         ref_files.append(ref_path)
++    if tts_mode == "zonos3":
++        import zonos3_voices as Z
++        settings["zonos3"] = {"fingerprint": Z.engine_fingerprint(), "cast": Z.CAST}
++        ref_files.extend(VOICES_DIR / ref for ref in Z.CAST.values() if ref.endswith(".wav"))
+     return settings, ref_files
+ 
+ 
+@@ -144,8 +148,8 @@
+     import neural_voices as NV
+ 
+     tts_mode = os.environ.get("LESELAUT_TTS", "chatterbox").lower().strip()
+-    if tts_mode not in {"chatterbox", "neural"}:
+-        raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox or neural)")
++    if tts_mode not in {"chatterbox", "neural", "zonos3"}:
++        raise ValueError(f"Unsupported LESELAUT_TTS backend: '{tts_mode}' (expected chatterbox, neural, or zonos3)")
+     cb_mod = CB if hasattr(CB, "clip_path") and hasattr(CB, "CHAR_REFS") else _load_real_module("chatterbox_voices", VOICES_DIR / "chatterbox_voices.py")
+     nv_mod = NV if hasattr(NV, "_edge_cache_key") and hasattr(NV, "CAST_NEURAL") else _load_real_module("neural_voices", VOICES_DIR / "neural_voices.py")
+ 
+@@ -163,7 +167,13 @@
+             speed = float(item[3]) if len(item) > 3 else 1.0
+         if not text.strip():
+             continue
+-        if tts_mode == "neural":
++        if tts_mode == "zonos3":
++            import zonos3_voices as Z
++            if not Z.normalize_text(text, lang):
++                continue
++            k = Z.clip_key(who, lang, text)
++            wav_path = Z.clip_path(who, lang, text)
++        elif tts_mode == "neural":
+             if not nv_mod.normalize_tts_text(text, lang):
+                 continue
+             k = nv_mod._edge_cache_key(who, lang, text, speed=speed)
+--- /dev/null
++++ b/youtube-course/production/voices/zonos3_voices.py
+@@ -0,0 +1,236 @@
++"""Opt-in ZONOS3-Mini adapter. Synthesis runs only in the isolated bakeoff venv."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import re
++import subprocess
++import sys
++import tempfile
++import wave
++from pathlib import Path
++
++import numpy as np
++import chatterbox_voices as CB
++import neural_voices as NV
++
++HERE = Path(__file__).resolve().parent
++VENV = HERE.parents[2] / ".local-piper/tts-bakeoff-venv"
++PYTHON = VENV / "bin/python"
++OUT = HERE / "out_zonos3"
++MODEL_ID = "mlx-community/ZONOS3-Mini"
++SR = CB.SR
++DEFECTS = CB.DEFECTS
++# Preserve the available character-specific reference clips. O/S/K use built-ins.
++CAST = {"T": "refs_v2/T.wav", "A": "refs_v2/A.wav", "N": "refs_v2/N.wav",
++        "M": "refs_v2/M.wav", "Y": "refs_v2/Y.wav", "O": "wolfgang",
++        "S": "liesel", "K": "liesel"}
++canonical_who = NV.canonical_who
++
++
++def selected():
++    return os.environ.get("LESELAUT_TTS", "").strip().lower() == "zonos3"
++
++
++def german_int(n):
++    small = ("null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben",
++             "acht", "neun", "zehn", "elf", "zwölf", "dreizehn", "vierzehn",
++             "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn")
++    tens = ("", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig",
++            "siebzig", "achtzig", "neunzig")
++    if n < 20:
++        return small[n]
++    if n < 100:
++        q, r = divmod(n, 10)
++        return (("ein" if r == 1 else small[r]) + "und" if r else "") + tens[q]
++    if n < 1_000_000:
++        base, unit = (100, "hundert") if n < 1000 else (1000, "tausend")
++        q, r = divmod(n, base)
++        return ("ein" if q == 1 else german_int(q)) + unit + (german_int(r) if r else "")
++    q, r = divmod(n, 1_000_000)
++    return ("eine Million" if q == 1 else german_int(q) + " Millionen") + (" " + german_int(r) if r else "")
++
++
++def normalize_text(text, lang):
++    text = CB.normalize_text(text, lang)
++    if lang != "de":
++        return text
++
++    def number(match):
++        sign, whole, fraction = match.groups()
++        spoken = german_int(int(whole))
++        if fraction:
++            spoken += " Komma " + " ".join(german_int(int(d)) for d in fraction)
++        return ("minus " if sign else "") + spoken
++
++    text = re.sub(r"([ABC])([12])\b", lambda m: m[1] + " " + german_int(int(m[2])), text)
++    text = re.sub(r"(-?)(\d+)(?:[,.](\d+))?", number, text)
++    return re.sub(r"\beins (?=Euro\b)", "ein ", text)
++
++
++def engine_fingerprint():
++    fields = [MODEL_ID, str(SR), CB._model_revision_digest(MODEL_ID)]
++    fields.extend(NV._venv_pkg_version(VENV, pkg) for pkg in ("mlx", "mlx_audio", "numpy", "scipy"))
++    fields.extend(CB._file_sha256(HERE / name) for name in
++                  ("zonos3_voices.py", "neural_voices.py", "chatterbox_voices.py", "fluency.py"))
++    fields.append(NV._ffmpeg_version_line())
++    return hashlib.sha256("|".join(fields).encode()).hexdigest()
++
++
++def clip_key(who, lang, text):
++    who = canonical_who(who)
++    ref = CAST[who]
++    digest = CB._file_sha256(HERE / ref) if ref.endswith(".wav") else ref
++    signature = "|".join((engine_fingerprint(), who, lang, ref, digest, normalize_text(text, lang)))
++    return hashlib.md5(signature.encode()).hexdigest()
++
++
++def clip_path(who, lang, text):
++    return OUT / (clip_key(who, lang, text) + ".wav")
++
++
++def _missing(items):
++    pending = {}
++    for who, lang, text, *_ in items:
++        text = normalize_text(text, lang)
++        if text:
++            path = clip_path(who, lang, text)
++            if not path.is_file():
++                pending[path] = (canonical_who(who), lang, text)
++    return pending
++
++
++def _synthesize(pending, repair=False):
++    import fluency
++    import mlx.core as mx
++    from mlx_audio.tts.utils import load_model
++
++    model = load_model(MODEL_ID)
++    embeddings = {}
++    for i, (path, (who, lang, text)) in enumerate(pending.items(), 1):
++        ref = CAST[who]
++        if ref.endswith(".wav") and who not in embeddings:
++            embeddings[who] = np.asarray(model.extract_speaker_embedding(HERE / ref), dtype=np.float32)
++        voice = {"speaker_embedding": embeddings[who]} if who in embeddings else {"voice": ref}
++        attempts = 0
++        fallback = False
++
++        def take(line, calm=False):
++            nonlocal attempts
++            best = None
++            seeds = range(100, 108) if repair or calm else range(5)
++            for seed in seeds:
++                attempts += 1
++                temperature = (0.70, 0.60, 0.50, 0.40, 0.55)[seed % 5]
++                results = list(model.generate(text=normalize_text(line, lang), lang_code=lang,
++                                              seed=seed, temperature=temperature,
++                                              text_normalization=False, **voice))
++                if not results:
++                    continue
++                raw = np.concatenate([np.asarray(r.audio, dtype=np.float32).reshape(-1) for r in results])
++                if not raw.size or not np.isfinite(raw).all() or not np.any(raw):
++                    continue
++                source_sr = int(results[0].sample_rate)
++                clean = NV.trim_fade_norm(NV.resample_pcm(raw, source_sr, SR), sr=SR)
++                report = fluency.analyze_signal(clean, SR)
++                if np.max(np.abs(raw)) >= .99:
++                    report["clipping_bursts"] = fluency.analyze_signal(raw, source_sr)["clipping_bursts"]
++                score = tuple(report[k] for k in DEFECTS)
++                if not any(score):
++                    return score, clean, seed
++                if best is None or score < best[0]:
++                    best = score, clean, seed
++            return best
++
++        try:
++            best = take(text)
++            if best is None or any(best[0]):
++                joined = CB._synthesize_clauses(text, lambda clause: take(clause, calm=True))
++                if joined is not None:
++                    report = fluency.analyze_signal(joined, SR)
++                    score = tuple(report[k] for k in DEFECTS)
++                    if best is None or score < best[0]:
++                        best = score, joined, None
++                        fallback = True
++            if best is None:
++                raise RuntimeError(f"No usable ZONOS3 audio for {path.stem}")
++            score, clean, seed = best
++            if not repair or not any(score):
++                with CB._atomic_wav(path) as tmp, wave.open(str(tmp), "wb") as wav:
++                    wav.setparams((1, 2, SR, 0, "NONE", "not compressed"))
++                    wav.writeframes((np.clip(clean, -1, 1) * 32767).astype("<i2").tobytes())
++            row = dict(key=path.stem, who=who, lang=lang, text=text, ref=ref, seed=seed,
++                       attempts=attempts, clause_fallback=fallback, **dict(zip(DEFECTS, score)))
++            with (OUT / "manifest.jsonl").open("a", encoding="utf-8") as manifest:
++                manifest.write(json.dumps(row, ensure_ascii=False) + "\n")
++            print(f"[zonos3] {i}/{len(pending)} {who}/{lang} score={score} attempts={attempts} fallback={fallback}", flush=True)
++        finally:
++            mx.clear_cache()
++
++
++def _dispatch(pending, repair=False):
++    if not pending:
++        return 0
++    with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as queue:
++        json.dump([dict(key=p.stem, who=w, lang=l, text=t) for p, (w,l,t) in pending.items()], queue)
++        queue.flush()
++        subprocess.run([str(PYTHON), "-B", str(Path(__file__).resolve()), queue.name, str(int(repair))], check=True)
++    return sum(p.is_file() for p in pending)
++
++
++def synthesize_batch(items):
++    return _dispatch(_missing(items))
++
++
++def defective_entries(keys=None):
++    manifest = OUT / "manifest.jsonl"
++    if not manifest.is_file():
++        return {}
++    latest = {}
++    for line in manifest.read_text().splitlines():
++        row = json.loads(line)
++        latest[row["key"]] = row
++    return {k: row for k, row in latest.items() if (keys is None or k in keys)
++            and any(row[d] for d in DEFECTS)}
++
++
++def repair_defects(keys=None):
++    pending = {}
++    for key, row in defective_entries(keys).items():
++        who, lang, text = (row[k] for k in ("who", "lang", "text"))
++        path = clip_path(who, lang, text)
++        if path.stem == key:
++            pending[path] = (who, lang, text)
++    _dispatch(pending, repair=True)
++    return len(pending) - len(defective_entries([p.stem for p in pending])), len(pending)
++
++
++def get_audio(who, lang, text, target_sr=44100, speed=1.0, peak=0.86):
++    path = clip_path(who, lang, text)
++    if not path.is_file():
++        synthesize_batch([(who, lang, text)])
++    speed = round(max(.90, min(1.12, float(speed))), 4)
++    if speed != 1.0:
++        scaled = OUT / "_speed_cache" / f"{path.stem}_{CB._file_sha256(path)[:16]}_x{speed:.4f}.wav"
++        if not scaled.is_file():
++            with CB._atomic_wav(scaled) as tmp:
++                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af",
++                                f"adelay=250,apad=pad_dur=0.25,atempo={speed:.4f}",
++                                "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(tmp)], check=True)
++        return NV.trim_fade_norm(NV.load_wav_mono(scaled, target_sr), sr=target_sr, peak=peak)
++    pcm = NV.load_wav_mono(path, target_sr)
++    measured = float(np.max(np.abs(pcm))) if pcm.size else 0
++    return pcm * (peak / measured) if measured else pcm
++
++
++if __name__ == "__main__":
++    rows = json.loads(Path(sys.argv[1]).read_text())
++    pending = {}
++    for row in rows:
++        who, lang, text = (row[k] for k in ("who", "lang", "text"))
++        path = clip_path(who, lang, text)
++        if path.stem != row["key"]:
++            raise ValueError("ZONOS3 cross-process cache key mismatch")
++        pending[path] = (who, lang, text)
++    _synthesize(pending, repair=bool(int(sys.argv[2])))
