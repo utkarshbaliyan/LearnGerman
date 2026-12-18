@@ -27,10 +27,11 @@ their source hashes participate in their cache keys.
   the runtime/model revision, source fingerprint, voice reference digest,
   language, and normalized utterance. Output is mono PCM at 48 kHz.
 - Stable cast: T/A/N/M/Y clone their existing refs_v2 clips; O uses Wolfgang,
-  S and K use Liesel. The S/K voice is shared in this candidate configuration.
+  S uses Liesel and K clones the locked legacy reference in refs/K.wav.
 - The launcher scores each take with the production fluency analyzer and
   retries seeded generations, clause fallback, and targeted extended repair.
-  A remaining defect blocks the normal unified render.
+  A remaining defect blocks the normal unified render. Takes and stitched
+  clauses with implausibly long duration are rejected before caching.
 
 Inspect status and run the read-only dry run before generating an owner-selected
 episode. Replace the shell variable with the chosen existing episode ID.
@@ -48,18 +49,18 @@ separate human listening, visual and editorial approval before publishing.
 ## Verification and candidate limitations
 
 ```sh
+.local-piper/render-venv/bin/python3 -B youtube-course/production/voices/test_zonos3_voices.py
 .local-piper/render-venv/bin/python3 -B youtube-course/production/voices/test_voice_parity.py
 .local-piper/render-venv/bin/python3 -B youtube-course/production/voices/test_fluency.py
 .local-piper/render-venv/bin/python3 -B youtube-course/production/test_engine_defects.py
 ```
 
 The candidate uses the existing normalization pipeline and expands German
-cardinal numbers and decimal digits before synthesis. Ambiguous formats such as
-thousands separators, times, dates, telephone numbers and grammatical number
-inflection require editorially spelled-out inputs until broader normalization
-is verified. The standalone `--repair-voices` launcher option remains the
-existing Chatterbox repair command; ZONOS3 repairs run automatically during
-the selected production job.
+cardinal numbers and decimal digits before synthesis. Unambiguous thousands and clock times are also expanded. Dates, telephone
+number conventions, currency notations and grammatical number inflection can require editorially
+spelled-out inputs. The standalone `--repair-voices` launcher option supports
+ZONOS3 when explicitly selected; repairs also run automatically in the
+selected production job.
 
 This patch is intended for the opt-in candidate evaluation. The local
 production assets, episode scripts, rendered files, reference audio, venvs,
