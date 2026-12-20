@@ -93,13 +93,13 @@ export function ReadingCheck({ story, onScore, nextStory }: { story: ReadingStor
   return <section className="reading-check" aria-label="Reading practice">
     {storageError && <p role="alert">{storageError}</p>}
     <h2>Comprehension quiz</h2>
-    {story.questions.map((question, i) => <fieldset key={question.prompt}><legend>{question.prompt}</legend>{question.options.map((option, j) => {
+    {story.questions.map((question, i) => <fieldset key={question.prompt} lang="de"><legend>{question.prompt}</legend>{question.options.map((option, j) => {
       const selected = answers[i] === j;
       const isCorrectChoice = checked && j === question.answer;
       const isWrongChoice = checked && selected && j !== question.answer;
       const optionState = isWrongChoice ? 'is-wrong' : isCorrectChoice ? 'is-correct' : undefined;
       return <label key={option} className={optionState}><input type="radio" name={`${story.id}-q${i}`} checked={selected} disabled={checked} onChange={() => setAnswers(current => ({ ...current, [i]: j }))} />{option}</label>;
-    })}{checked && <p className={answers[i] === question.answer ? 'reading-correct' : 'reading-retry'}>{answers[i] === question.answer ? 'Yes. ' : 'Read that part once more. '}{question.explanation}</p>}</fieldset>)}
+    })}{checked && <p className={answers[i] === question.answer ? 'reading-correct' : 'reading-retry'}>{answers[i] === question.answer ? 'Richtig. ' : 'Lies diesen Abschnitt noch einmal. '}{question.explanation}</p>}</fieldset>)}
     <div aria-live="polite">{checked && allCorrect ? <div className="reading-finished"><CheckCircle2 /><div><strong>Story complete.</strong><p>You followed a German story and checked its meaning.</p>{daily && <p className="reading-streak-note"><Flame size={15} aria-hidden="true" /> {daily.todayComplete ? `Daily goal complete · ${daily.streak}-day streak.` : 'Progress saved.'}</p>}{nextStory && <p className="reading-next-inline"><Link href={`/stories/${nextStory.id}`}>Up next ({nextStory.level}, ~{readingMinutes(nextStory.wordCount)} min): <span lang="de">{nextStory.title}</span> <ArrowRight size={15} aria-hidden="true" /></Link></p>}</div></div> : checked ? <p>You found {correct} of {story.questions.length}. Your right answers are kept—fix the missed ones and check again.</p> : hydrated && completedIds.has(story.id) ? <p>You completed this story before. You can practise it again.</p> : null}</div>
     {checked ? <Button variant="outline" onClick={retryMissed}>{allCorrect ? 'Try the questions again' : 'Try missed questions again'}</Button> : <Button onClick={check} disabled={!hydrated || Object.keys(answers).length !== story.questions.length}>Check my answers</Button>}
   </section>;
