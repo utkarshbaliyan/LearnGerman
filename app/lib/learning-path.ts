@@ -9,8 +9,12 @@ export function learningDestination(value: string | null) {
   return learningPath(url.pathname) || url.pathname === '/' ? url.pathname + url.search + url.hash : null;
 }
 
+export const PUBLIC_VIDEO_COURSE_PDFS = new Set(['a1-first-week-starter-pack.pdf']);
+
 export function requiresLearningAccount(path: string, search: URLSearchParams) {
   if (path === '/') return search.get('view') === 'review';
+  const pdfMatch = /^\/video-course\/pdf\/([^/]+)$/i.exec(path);
+  if (pdfMatch) return !PUBLIC_VIDEO_COURSE_PDFS.has(pdfMatch[1].toLowerCase());
   return /^\/(?:review|active-learning|practice)(?:\/|$)/i.test(path) ||
     /^\/stories\/practice\/[^/]/i.test(path) ||
     /^\/books\/[^/]+\/[^/]+\/[^/]/i.test(path) ||

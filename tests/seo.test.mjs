@@ -66,7 +66,7 @@ test('sitemap covers the published catalog once and excludes private, filtered a
 });
 
 test('metadata uses the preferred HTTPS origin and structured data cannot escape its script', async () => {
-  const vite = await createServer({ configFile: false, server: { middlewareMode: true, ws: false, watch: null } });
+  const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false, watch: null } });
   try {
     const seo = await vite.ssrLoadModule('/app/lib/seo.ts');
     const metadata = seo.pageMetadata('A1 German stories', 'Read with audio.', '/stories/a1');
@@ -91,10 +91,22 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     assert.ok(statSync(new URL('../public/llms-full.txt', import.meta.url)).size > 500, 'public/llms-full.txt must be present');
     const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
     const llmsFullTxt = readFileSync(new URL('../public/llms-full.txt', import.meta.url), 'utf8');
-    for (const requiredUrl of ['https://leselaut.com/video-course', 'https://leselaut.com/stories', 'https://leselaut.com/books', 'https://leselaut.com/grammar', 'https://leselaut.com/vocabulary']) {
+    for (const requiredUrl of ['https://leselaut.com/video-course', 'https://leselaut.com/podcasts', 'https://leselaut.com/stories', 'https://leselaut.com/books', 'https://leselaut.com/grammar', 'https://leselaut.com/vocabulary']) {
       assert.ok(llmsTxt.includes(requiredUrl), `llms.txt includes ${requiredUrl}`);
       assert.ok(llmsFullTxt.includes(requiredUrl), `llms-full.txt includes ${requiredUrl}`);
     }
+    assert.ok(!llmsFullTxt.includes('/video-course/a1/episode-1'), 'llms-full.txt must not link to 307 account-gated episode URLs');
+    const storyMod = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
+    const [m8, m25] = await Promise.all([
+      storyMod.generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-08-v1' }) }),
+      storyMod.generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-25-v1' }) }),
+    ]);
+    assert.notEqual(m8.title.absolute, m25.title.absolute, 'duplicate story titles must produce distinct page titles');
+    const aboutMod = await vite.ssrLoadModule('/app/about/page.tsx');
+    assert.ok(aboutMod.metadata.title.absolute.length <= 60, `about title too long: ${aboutMod.metadata.title.absolute}`);
+    assert.ok(aboutMod.metadata.description.length <= 160, 'about description too long');
+    const vcMod = await vite.ssrLoadModule('/app/video-course/page.tsx');
+    assert.ok(vcMod.metadata.description.length <= 160, 'video-course description too long');
     const aiCatalogRaw = readFileSync(new URL('../public/.well-known/ai-catalog.json', import.meta.url), 'utf8');
     assert.ok(aiCatalogRaw.length > 100, 'ai-catalog.json must be present');
     assert.doesNotMatch(aiCatalogRaw, /\bTODO\b/i, 'ai-catalog.json must not contain TODO placeholders');

@@ -24,12 +24,14 @@ const LEVEL_ART: Record<string, string> = {
   B2: '/illustrations/stories-level-b2.webp',
 };
 
-function storyMetaTitle(title: string, level: string) {
-  const full = `${title} — ${level} German Story`;
+function storyMetaTitle(title: string, level: string, number?: number) {
+  const hasDuplicate = READING_STORIES.filter(item => item.level === level && item.title === title).length > 1;
+  const baseTitle = hasDuplicate && number ? `${title} (#${number})` : title;
+  const full = `${baseTitle} — ${level} German Story`;
   if (full.length <= 49) return full;
-  const compact = `${title} (${level} Story)`;
+  const compact = `${baseTitle} (${level} Story)`;
   if (compact.length <= 49) return compact;
-  return `${title.slice(0, 49 - level.length - 5).trimEnd()}… (${level})`;
+  return `${baseTitle.slice(0, 49 - level.length - 5).trimEnd()}… (${level})`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ storyId: string }> }) {
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ storyId: 
   }
   const cover = LEVEL_ART[content.story.level];
   return pageMetadata(
-    storyMetaTitle(content.story.title, content.story.level),
+    storyMetaTitle(content.story.title, content.story.level, content.story.number),
     clampDescription(`${content.story.level} German short story with audio, English translations and a comprehension quiz. ${content.story.goal}`),
     `/stories/${content.story.id}`,
     cover ? { url: cover, width: 1200, height: 900, alt: `${content.story.level} German stories illustration` } : undefined,
@@ -54,7 +56,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
   if (!content) {
     const podcast = getPodcastCompanion(storyId);
     if (!podcast) notFound();
-    permanentRedirect(`/podcasts/${podcast.slug}`);
+    permanentRedirect(absoluteUrl(`/podcasts/${podcast.slug}`));
   }
   const { story, glosses, sentenceTranslations } = content;
   const member = await hasLearningAccess(await headers());

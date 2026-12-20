@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
-import { breadcrumbs, pageMetadata, PRIVATE_PAGE_METADATA } from '@/app/lib/seo';
+import { absoluteUrl, breadcrumbs, organization, pageMetadata, PRIVATE_PAGE_METADATA } from '@/app/lib/seo';
 import { getPodcastCompanion, PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 import { PodcastCompanionView } from '../podcast-companion-view';
 
@@ -19,6 +19,21 @@ export default async function PodcastPage({ params }: Props) {
   const episode = getPodcastCompanion((await params).slug);
   if (!episode) notFound();
   const others = PODCAST_COMPANIONS.filter(ep => ep.slug !== episode.slug);
+  const episodeSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'PodcastEpisode',
+    name: episode.title,
+    description: `Practise ${episode.level} German with this LeseLaut Café podcast, bilingual transcript, vocabulary and listening quiz.`,
+    url: absoluteUrl(`/podcasts/${episode.slug}`),
+    inLanguage: 'de',
+    timeRequired: `PT${Math.max(1, Math.round(episode.durationSec / 60))}M`,
+    partOfSeries: {
+      '@type': 'PodcastSeries',
+      name: 'LeseLaut Café',
+      url: absoluteUrl('/podcasts'),
+    },
+    publisher: organization,
+  };
   return (
     <div className="site-shell">
       <SiteHeader active="podcasts" />
@@ -27,6 +42,7 @@ export default async function PodcastPage({ params }: Props) {
         { name: 'Podcasts', path: '/podcasts' },
         { name: episode.title, path: `/podcasts/${episode.slug}` },
       ])} />
+      <StructuredData data={episodeSchema} />
       <PodcastCompanionView key={episode.slug} companion={episode}
         otherEpisodes={others.map(({ slug, title, level }) => ({ slug, title, level }))} />
     </div>
