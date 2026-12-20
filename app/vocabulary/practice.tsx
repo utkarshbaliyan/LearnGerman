@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { isVocabularyReview, vocabularyCardKey, vocabularyReviewDueAt, type VocabularyProgress } from "@/app/lib/progress-sync";
@@ -13,7 +13,7 @@ import {
   vocabularyQuizPrompt,
   type VocabularyQuizCursor,
 } from "@/app/vocabulary/quiz";
-import { vocabularyCombinedQueue } from "@/app/vocabulary/review-queue";
+import { filterVocabularyByLevel, vocabularyCombinedQueue, type PracticeLevelFilter } from "@/app/vocabulary/review-queue";
 
 type Props = {
   words: VocabularyWord[];
@@ -46,6 +46,16 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
   const [ratingError, setRatingError] = useState(false);
   const [lastId, setLastId] = useState<string>();
   const [seenIds, setSeenIds] = useState<string[]>([]);
+  const [levelFilter, setLevelFilter] = useState<PracticeLevelFilter>("all");
+
+  const practiceLevels = useMemo(
+    () => [...new Set(words.map((word) => word.level))].sort((left, right) => ["A1", "A2", "B1", "B2", "C1"].indexOf(left) - ["A1", "A2", "B1", "B2", "C1"].indexOf(right)),
+    [words],
+  );
+  const activeWords = useMemo(
+    () => (compact ? filterVocabularyByLevel(words, levelFilter) : words),
+    [compact, levelFilter, words],
+  );
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -58,19 +68,19 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
 
   useEffect(() => {
     if (!hydrated || !cursor || !now || question) return;
-    const queue = vocabularyCombinedQueue(words, progress, now, lastId);
+    const queue = vocabularyCombinedQueue(activeWords, progress, now, lastId);
     if (!queue.length) return;
     const unseen = queue.filter((word) => !seenIds.includes(word.id));
     const pool = unseen.length ? unseen : queue;
     const target = pool[(cursor.seed + cursor.round) % pool.length];
     const frame = requestAnimationFrame(() => {
-      const built = buildVocabularyQuiz(words, cursor, target);
+      const built = buildVocabularyQuiz(activeWords, cursor, target);
       setQuestion(built ? { ...built, reviewing: isVocabularyReview(progress, target) } : null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [cursor, hydrated, lastId, now, progress, question, seenIds, words]);
+  }, [activeWords, cursor, hydrated, lastId, now, progress, question, seenIds]);
 
-  const reviews = words.filter((word) => isVocabularyReview(progress, word));
+  const reviews = activeWords.filter((word) => isVocabularyReview(progress, word));
   const due = reviews.filter((word) => vocabularyReviewDueAt(progress, word) <= now);
   const nextDue = Math.min(...reviews.map((word) => vocabularyReviewDueAt(progress, word)).filter((time) => time > now));
   const reviewing = Boolean(question?.reviewing);
@@ -107,6 +117,15 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
     recordGuess(question.word, correct);
   }
 
+  function chooseLevel(level: PracticeLevelFilter) {
+    if (level === levelFilter) return;
+    setLevelFilter(level);
+    setQuestion(null);
+    setAnswer(null);
+    setRevealed(false);
+    setRatingError(false);
+  }
+
   async function rate(rating: FlashcardRating) {
     if (!question || !finished || ratingPending) return;
     setRatingPending(true);
@@ -124,8 +143,12 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
         <span className="reading-eyebrow">{compact ? "Vocabulary · Quick practice" : "Vocabulary · One practice flow"}</span>
         <h2>{compact ? "Practise a word" : "Quick quiz & review"}</h2>
         <p className="practice-description">{compact
-          ? "Answer one quick question. Due review cards come first, then new words; every answer updates your progress."
+          ? "Pick a level and answer one quick question. Due review cards come first, then new words; every answer updates your progress."
           : "Quiz new words and revisit due cards in the same flow. Correct quiz answers become familiar; missed words join spaced review."}</p>
+        {compact && practiceLevels.length > 1 && <div className="practice-level-filter" role="group" aria-label="Practice level">
+          <button type="button" className={levelFilter === "all" ? "is-active" : ""} aria-pressed={levelFilter === "all"} onClick={() => chooseLevel("all")}>All</button>
+          {practiceLevels.map((level) => <button key={level} type="button" className={levelFilter === level ? "is-active" : ""} aria-pressed={levelFilter === level} onClick={() => chooseLevel(level)}>{level}</button>)}
+        </div>}
       </div>
       <dl className="guess-streaks practice-stats" aria-live="polite">
         <div><dt>Current streak</dt><dd>{hydrated ? progress.guessStreak?.current ?? 0 : "—"}</dd></div>

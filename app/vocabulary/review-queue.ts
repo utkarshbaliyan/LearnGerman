@@ -23,3 +23,10 @@ export function vocabularyPracticeQueue(words: VocabularyWord[], progress: Vocab
   const others = candidates.filter((word) => word.id !== lastId);
   return others.length ? others : candidates;
 }
+
+export type PracticeLevelFilter = "all" | VocabularyWord["level"];
+
+/** Restrict the quick-practice pool to one CEFR level, preserving catalogue order. */
+export function filterVocabularyByLevel(words: VocabularyWord[], level: PracticeLevelFilter) {
+  return level === "all" ? words : words.filter((word) => word.level === level);
+}
