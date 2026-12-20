@@ -159,6 +159,7 @@ body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]
 .vocabulary-card-actions button:first-child.is-active { background: var(--tone-sage); color: var(--tone-sage-ink); }
 .vocabulary-card-actions button:nth-child(2).is-active { background: var(--tone-butter); color: var(--tone-butter-ink); }
 .vocabulary-practice { border-top: 4px solid var(--section-ink); background: var(--white); }
+.practice-level-filter button.is-active { border-color: var(--section-ink); background: var(--section-ink); color: var(--section-on); }
 .vocabulary-practice + .vocabulary-practice { border-top-color: var(--tone-sage-ink); }
 .vocabulary-page .vocabulary-practice { border-top: 1px solid var(--line); }
 .practice-controls { background: var(--section-soft); padding: 16px; border-radius: 10px; }

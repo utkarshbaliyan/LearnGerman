@@ -82,6 +82,7 @@ test("Home previews a story for new visitors, highlights word practice and keeps
   assert.match(todayHtml, /href="\/stories\/reading-a1-01-v1"[^>]*>Read the full story/);
   assert.match(todayHtml, /aria-label="Vocabulary practice"/);
   assert.match(todayHtml, /Practise a word/);
+  assert.match(todayHtml, /aria-label="Practice level"/);
   assert.match(todayHtml, /Open the word library/);
   assert.doesNotMatch(todayHtml, /href="\/active-learning"|data-area="active"/);
   assert.doesNotMatch(todayHtml, /role="tablist"|aria-label="Today and Review"/);

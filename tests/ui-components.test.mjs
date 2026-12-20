@@ -647,6 +647,26 @@ test("combines quick guess and flashcards into one practice flow and puts Next b
   assert.match(css, /\.vocabulary-quiz \{[^}]*grid-template-columns: minmax\(0,1fr\)/);
 });
 
+test("compact quick practice exposes a short level filter for its available levels", async () => {
+  const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts") };
+  const { filterVocabularyByLevel } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
+  const { VocabularyPractice } = await vite.ssrLoadModule("/app/vocabulary/practice.tsx");
+  const words = [
+    { id: "a1", german: "lernen", english: "to learn", level: "A1", category: "Verben" },
+    { id: "a2", german: "gehen", english: "to go", level: "A2", category: "Verben" },
+    { id: "b1", german: "bleiben", english: "to stay", level: "B1", category: "Verben" },
+  ];
+  assert.deepEqual(filterVocabularyByLevel(words, "all"), words);
+  assert.deepEqual(filterVocabularyByLevel(words, "A2").map((word) => word.id), ["a2"]);
+  const props = { words, progress: p.emptyVocabularyProgress(), hydrated: false, recordGuess() {}, rateFlashcard() {}, pronounce() {} };
+  const compact = renderToStaticMarkup(React.createElement(VocabularyPractice, { ...props, compact: true }));
+  assert.match(compact, /role="group" aria-label="Practice level"/);
+  for (const label of ["All", "A1", "A2", "B1"]) assert.match(compact, new RegExp(`aria-pressed="${label === "All" ? "true" : "false"}"[^>]*>${label}<\\/button>`));
+  assert.doesNotMatch(compact, />B2<\/button>/);
+  const full = renderToStaticMarkup(React.createElement(VocabularyPractice, props));
+  assert.doesNotMatch(full, /aria-label="Practice level"/);
+});
+
 test("builds unambiguous quiz questions for every vocabulary word and cleans dictionary prompts", async () => {
   const { ALL_VOCABULARY } = await vite.ssrLoadModule("/app/vocabulary/data.ts");
   const { auditVocabularyQuiz, buildVocabularyQuiz, vocabularyQuizPrompt, vocabularyQuizPromptDuplicates } = await vite.ssrLoadModule("/app/vocabulary/quiz.ts");
