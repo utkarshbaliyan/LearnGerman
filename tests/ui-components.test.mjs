@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -485,6 +485,20 @@ test("configures vocabulary pronunciation for German speech", async () => {
   assert.match(audioSource, /rate = 0\.82/);
   assert.match(audioSource, /v\.lang\.toLowerCase\(\)\.startsWith\('de'\)/);
   assert.match(pageSource, /Pronunciation is not available in this browser\./);
+});
+
+test("every vocabulary word has a playable recorded pronunciation", async () => {
+  const { ALL_VOCABULARY } = await vite.ssrLoadModule("/app/vocabulary/data.ts");
+  const { vocabularyAudioFile } = await vite.ssrLoadModule("/app/lib/vocabulary-audio.ts");
+  const missing = [];
+  for (const word of ALL_VOCABULARY) {
+    const file = path.join(root, "public/audio/vocabulary", `${vocabularyAudioFile(word.id)}.mp3`);
+    try {
+      const info = await stat(file);
+      if (!info.isFile() || info.size < 1000) missing.push(`${word.id} (invalid audio)`);
+    } catch { missing.push(word.id); }
+  }
+  assert.deepEqual(missing, []);
 });
 
 test("forwards progress semantics to the primitive", async () => {

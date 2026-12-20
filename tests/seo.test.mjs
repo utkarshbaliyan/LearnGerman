@@ -12,6 +12,13 @@ test('sitemap covers the published catalog once and excludes private, filtered a
     const entries = sitemap(), urls = new Set(entries.map(row => row.url));
     assert.equal(urls.size, entries.length);
     assert.ok(urls.size > 700);  // stories and grammar; single book pages are excluded
+    const { requiresLearningAccount } = await vite.ssrLoadModule('/app/lib/learning-path.ts');
+    for (const row of entries) {
+      const path = new URL(row.url).pathname;
+      assert.equal(requiresLearningAccount(path, new URLSearchParams()), false, `sitemap must exclude account-gated URL: ${row.url}`);
+    }
+    for (const path of ['/stories/practice', '/video-course', '/video-course/first-week']) assert.ok(urls.has(`https://leselaut.com${path}`), `public hub in sitemap: ${path}`);
+    for (const path of ['/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-8']) assert.ok(!urls.has(`https://leselaut.com${path}`), `account-gated URL must stay out of sitemap: ${path}`);
     const { ALL_GRAMMAR_LESSONS } = await vite.ssrLoadModule('/app/grammar/course.ts');
     const { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } = await vite.ssrLoadModule('/app/grammar/seo.ts');
     for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => item.released)) assert.ok(urls.has(`https://leselaut.com${grammarLessonPath(lesson.id)}`), lesson.id);
@@ -59,7 +66,7 @@ test('sitemap covers the published catalog once and excludes private, filtered a
 });
 
 test('metadata uses the preferred HTTPS origin and structured data cannot escape its script', async () => {
-  const vite = await createServer({ configFile: false, server: { middlewareMode: true, ws: false, watch: null } });
+  const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false, watch: null } });
   try {
     const seo = await vite.ssrLoadModule('/app/lib/seo.ts');
     const metadata = seo.pageMetadata('A1 German stories', 'Read with audio.', '/stories/a1');
@@ -84,10 +91,22 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     assert.ok(statSync(new URL('../public/llms-full.txt', import.meta.url)).size > 500, 'public/llms-full.txt must be present');
     const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
     const llmsFullTxt = readFileSync(new URL('../public/llms-full.txt', import.meta.url), 'utf8');
-    for (const requiredUrl of ['https://leselaut.com/video-course', 'https://leselaut.com/stories', 'https://leselaut.com/books', 'https://leselaut.com/grammar', 'https://leselaut.com/vocabulary']) {
+    for (const requiredUrl of ['https://leselaut.com/video-course', 'https://leselaut.com/podcasts', 'https://leselaut.com/stories', 'https://leselaut.com/books', 'https://leselaut.com/grammar', 'https://leselaut.com/vocabulary']) {
       assert.ok(llmsTxt.includes(requiredUrl), `llms.txt includes ${requiredUrl}`);
       assert.ok(llmsFullTxt.includes(requiredUrl), `llms-full.txt includes ${requiredUrl}`);
     }
+    assert.ok(!llmsFullTxt.includes('/video-course/a1/episode-1'), 'llms-full.txt must not link to 307 account-gated episode URLs');
+    const storyMod = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
+    const [m8, m25] = await Promise.all([
+      storyMod.generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-08-v1' }) }),
+      storyMod.generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-25-v1' }) }),
+    ]);
+    assert.notEqual(m8.title.absolute, m25.title.absolute, 'duplicate story titles must produce distinct page titles');
+    const aboutMod = await vite.ssrLoadModule('/app/about/page.tsx');
+    assert.ok(aboutMod.metadata.title.absolute.length <= 60, `about title too long: ${aboutMod.metadata.title.absolute}`);
+    assert.ok(aboutMod.metadata.description.length <= 160, 'about description too long');
+    const vcMod = await vite.ssrLoadModule('/app/video-course/page.tsx');
+    assert.ok(vcMod.metadata.description.length <= 160, 'video-course description too long');
     const aiCatalogRaw = readFileSync(new URL('../public/.well-known/ai-catalog.json', import.meta.url), 'utf8');
     assert.ok(aiCatalogRaw.length > 100, 'ai-catalog.json must be present');
     assert.doesNotMatch(aiCatalogRaw, /\bTODO\b/i, 'ai-catalog.json must not contain TODO placeholders');

@@ -5,12 +5,12 @@ import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs, creator, organization, absoluteUrl } from '@/app/lib/seo';
 import { READING_STORIES } from '@/app/lib/reading-path';
 import { ALL_GRAMMAR_LESSONS } from '@/app/grammar/course';
-import { A1_EPISODES, PUBLISHED_EPISODES, episodePath } from '@/app/video-course/course';
+import { A1_EPISODES, PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 
 export const metadata = pageMetadata(
-  'About LeseLaut — Learn German Through Stories, Video & Audio',
-  'Discover how LeseLaut helps you learn real German for free with an animated A1 video course, dual-subtitle podcasts, leveled stories, spaced-repetition vocabulary, and interactive grammar.',
+  'About — German Stories, Video Course & Podcasts',
+  'Learn German for free on LeseLaut with an animated A1 video course, survival podcasts, 654 leveled stories, spaced-repetition vocabulary and grammar.',
   '/about',
 );
 
@@ -59,8 +59,8 @@ export default function AboutPage() {
               <li><CheckCircle2 size={16} aria-hidden="true" /> Free to browse</li>
             </ul>
             <div className="vc-hero-actions">
-              <Link className="vc-btn vc-hero-start" href={episodePath(1)}>
-                Start Episode 1 free <ArrowRight size={16} aria-hidden="true" />
+              <Link className="vc-btn vc-hero-start" href="/video-course/first-week">
+                Start A1 Starter Course free <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link className="vc-btn-ghost vc-download-ghost" href="/stories">
                 Explore {storyCount} stories

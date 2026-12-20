@@ -94,11 +94,7 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
   try {
     const course = await vite.ssrLoadModule('/app/video-course/course.ts');
     assert.deepEqual(course.videoCourseSitemapPaths(false), []);
-    const publicPaths = course.videoCourseSitemapPaths(true);
-    assert.equal(publicPaths[0], '/video-course');
-    assert.ok(publicPaths.includes('/video-course/a1/episode-1'));
-    assert.ok(publicPaths.includes('/video-course/a1/episode-8'));
-    assert.ok(!publicPaths.includes('/video-course/a1/episode-9'), 'thin coming-soon episodes stay out of sitemap.xml');
+    assert.deepEqual(course.videoCourseSitemapPaths(true), ['/video-course', '/video-course/first-week'], 'account-gated episodes stay out of sitemap.xml');
     assert.equal(course.isEpisodeIndexable(1, false), false);
     assert.equal(course.isEpisodeIndexable(1, true), true);
     assert.equal(course.isEpisodeIndexable(8, true), true);
@@ -108,6 +104,7 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const courseHtml = renderToStaticMarkup(React.createElement(VideoCoursePage));
     assert.match(courseHtml, /"@type":"Course"/);
     assert.match(courseHtml, /"educationalLevel":"CEFR A1"/);
+    assert.doesNotMatch(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-/);
 
     const epModule = await vite.ssrLoadModule('/app/video-course/a1/[episode]/page.tsx');
     const ep1Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-1' }) });
@@ -192,7 +189,10 @@ test('worksheet URLs require access, return the original bytes and never use pub
     server: { middlewareMode: true, ws: false, watch: null },
     plugins: [{
       name: 'worksheet-access-fixture',
-      resolveId(id) { if (id === '@/app/lib/learning-access') return '\0worksheet-access'; },
+      resolveId(id) {
+        if (id === '@/app/lib/learning-access') return '\0worksheet-access';
+        if (id === '@/app/lib/learning-path') return `${process.cwd()}/app/lib/learning-path.ts`;
+      },
       load(id) { if (id === '\0worksheet-access') return 'export async function hasLearningAccess(headers) { return headers.has("x-fixture"); }'; },
     }],
   });
@@ -205,9 +205,15 @@ test('worksheet URLs require access, return the original bytes and never use pub
     assert.equal((await request('missing.pdf', true)).status, 404);
     for (const file of readdirSync('content/video-course/pdf').filter(name => name.endsWith('.pdf'))) {
       assert.ok(!existsSync(`public/video-course/pdf/${file}`));
-      assert.equal((await request(file, false)).status, 401);
+      const isStarter = file === 'a1-first-week-starter-pack.pdf';
+      const guestResponse = await request(file, false);
+      assert.equal(guestResponse.status, isStarter ? 200 : 401, file);
+      if (isStarter) {
+        assert.equal(guestResponse.headers.get('content-type'), 'application/pdf');
+        assert.equal(guestResponse.headers.get('cache-control'), 'public, max-age=3600');
+      }
       const response = await request(file, true);
-      assert.equal(response.headers.get('cache-control'), 'private, no-store');
+      assert.equal(response.headers.get('cache-control'), isStarter ? 'public, max-age=3600' : 'private, no-store');
       assert.equal(response.headers.get('content-type'), 'application/pdf');
       const expected = readFileSync(`content/video-course/pdf/${file}`);
       assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);

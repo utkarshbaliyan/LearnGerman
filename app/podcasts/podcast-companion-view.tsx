@@ -30,9 +30,11 @@ function articleClass(article: string): string {
 export function PodcastCompanionView({
   companion,
   otherEpisodes,
+  episodePermalink,
 }: {
   companion: PublishedPodcast;
   otherEpisodes: Pick<PodcastCompanion, 'slug' | 'title' | 'level'>[];
+  episodePermalink?: string;
 }) {
   const [showEnglish, setShowEnglish] = useState(true);
   const [revealMistake, setRevealMistake] = useState(false);
@@ -375,10 +377,18 @@ export function PodcastCompanionView({
           </details>
         </div>
       </div>
-      {otherEpisodes.length > 0 && (
-        <nav className="pod-more-eps" aria-label="More podcasts">
-          <h2>More episodes</h2>
+      {(otherEpisodes.length > 0 || episodePermalink) && (
+        <nav className="pod-more-eps" aria-label={otherEpisodes.length > 0 ? 'More podcasts' : 'Episode link'}>
+          <h2>{otherEpisodes.length > 0 ? 'More episodes' : 'Episode permalink'}</h2>
           <ul>
+            {episodePermalink && (
+              <li>
+                <Link href={episodePermalink}>
+                  <span className={`pod-level-badge pod-level-${companion.level.toLowerCase()}`}>{companion.level}</span>
+                  {companion.title}
+                </Link>
+              </li>
+            )}
             {otherEpisodes.map((ep) => (
               <li key={ep.slug}>
                 <Link href={`/podcasts/${ep.slug}`}>
