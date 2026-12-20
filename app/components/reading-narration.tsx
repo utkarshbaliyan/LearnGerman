@@ -13,6 +13,17 @@ function clock(seconds: number) {
 const NARRATION_SPEED_KEY = 'leselaut:narration-speed';
 const ALLOWED_SPEEDS = [.75, .85, 1, 1.15, 1.25, 1.5];
 
+// Browsers report playbackRate as float32 (e.g. 0.850000023841858). Snap it back
+// to the chosen speed so labels and select values always match.
+export function normalizeNarrationSpeed(rate: number): number {
+  const known = ALLOWED_SPEEDS.find(value => Math.abs(value - rate) < 0.01);
+  return known ?? Math.round(rate * 100) / 100;
+}
+
+export function narrationSpeedLabel(rate: number): string {
+  return `${normalizeNarrationSpeed(rate)}×`;
+}
+
 export function readSavedNarrationSpeed(): number | null {
   try {
     const value = Number(localStorage.getItem(NARRATION_SPEED_KEY));
@@ -149,7 +160,7 @@ export function ReadingAudio({ storyId, asset, onFinished }: { storyId: string; 
       onSeeking={syncWord} onSeeked={syncWord} onTimeUpdate={syncWord}
       onEnded={() => { setPlaying(false); setBuffering(false); cancelAnimationFrame(frame.current); setActiveWord(-1); onFinished?.(); }}
       onLoadedMetadata={() => { const d = audio.current?.duration; if (d && Number.isFinite(d)) setLength(d); }} onDurationChange={() => { const d = audio.current?.duration; if (d && Number.isFinite(d)) setLength(d); }}
-      onRateChange={() => setSpeed(audio.current?.playbackRate ?? 1)}
+      onRateChange={() => setSpeed(normalizeNarrationSpeed(audio.current?.playbackRate ?? 1))}
       onError={() => { setPlaying(false); setBuffering(false); cancelAnimationFrame(frame.current); setActiveWord(-1); setError('The recording could not load. Check your connection and try again.'); }}>
       {asset.compatibleSrc && <source src={asset.compatibleSrc} type="audio/mp4" />}
       <source src={asset.src} type={asset.src.endsWith('.webm') ? 'audio/webm' : 'audio/mp4'} onError={() => { setBuffering(false); setError('The recording could not load. Check your connection and try again.'); }} />
@@ -175,7 +186,7 @@ export function ReadingAudio({ storyId, asset, onFinished }: { storyId: string; 
       writeSavedNarrationSpeed(rate);
       if (audio.current) { audio.current.preservesPitch = true; audio.current.defaultPlaybackRate = rate; audio.current.playbackRate = rate; }
     }}>{ALLOWED_SPEEDS.map(rate => <option key={rate} value={rate}>{rate}×{rate === 1 ? ' · Normal' : ''}</option>)}
-      {!ALLOWED_SPEEDS.includes(speed) && <option value={speed}>{speed}×</option>}
+      {!ALLOWED_SPEEDS.includes(speed) && <option value={speed}>{narrationSpeedLabel(speed)}</option>}
     </select></label>
     <Button variant="outline" onClick={() => { if (audio.current) { audio.current.currentTime = Math.max(0, audio.current.currentTime - 5); syncWord(); } }}><Undo2 size={16} aria-hidden="true" />Back 5s</Button>
     <Button variant="outline" onClick={() => { if (audio.current) { audio.current.currentTime = 0; syncWord(); } }}><RotateCcw size={16} aria-hidden="true" />Restart</Button>

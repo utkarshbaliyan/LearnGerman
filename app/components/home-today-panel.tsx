@@ -16,7 +16,7 @@ import { PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
 import { PUBLISHED_EPISODES, episodePath } from '@/app/video-course/course';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
-import { PODCAST_PROGRESS_STORAGE_KEY, readPodcastProgress } from '@/app/lib/podcast-progress';
+import { PODCAST_PROGRESS_STORAGE_KEY, podcastEpisodeProgress, readPodcastProgress } from '@/app/lib/podcast-progress';
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import { DailyLearning } from './daily-learning';
 
@@ -58,8 +58,8 @@ function readResumeExtras(): ResumeExtras {
   let podcastNext: ResumeExtras['podcastNext'] = null;
   try {
     const stored = readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'));
-    const episode = PODCAST_COMPANIONS.find(item => stored.episodes[item.slug]?.completed);
-    const next = PODCAST_COMPANIONS.find(item => !stored.episodes[item.slug]?.completed);
+    const episode = PODCAST_COMPANIONS.find(item => podcastEpisodeProgress(stored, item.slug)?.completed);
+    const next = PODCAST_COMPANIONS.find(item => !podcastEpisodeProgress(stored, item.slug)?.completed);
     if (episode && next) podcastNext = { slug: next.slug, title: next.title };
   } catch { /* optional */ }
   return { grammar, course, book, video, podcastNext };

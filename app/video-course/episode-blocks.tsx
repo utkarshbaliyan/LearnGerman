@@ -4,12 +4,13 @@ import type { Block, BlockId } from '@/app/video-course/types';
 import { readEpisode, onProgressChange, type EpisodeProgress } from '@/app/video-course/progress';
 import { ExerciseSet, PASS } from '@/app/video-course/exercise-set';
 
-export function EpisodeBlocks({ episode, blocks, extras, next, story }: {
+export function EpisodeBlocks({ episode, blocks, extras, next, story, playable = false }: {
   episode: number;
   blocks: Block[];
   extras: Partial<Record<BlockId, ReactNode>>;
   next?: { href: string; title: string };
   story?: { href: string; title: string };
+  playable?: boolean;
 }) {
   const [active, setActive] = useState<BlockId>(blocks[0].id);
   const [progress, setProgress] = useState<EpisodeProgress>({ blocks: {} });
@@ -37,7 +38,7 @@ export function EpisodeBlocks({ episode, blocks, extras, next, story }: {
     {blocks.map((b, i) => <section key={b.id} hidden={active !== b.id} className="vc-block" data-block={b.id} aria-label={b.title}>
       <h2>{i + 1}. {b.title}</h2><p className="vc-block-intro">{b.intro}</p>
       {extras[b.id]}
-      <ExerciseSet episode={episode} block={b.id} sections={b.sections} />
+      <ExerciseSet episode={episode} block={b.id} sections={b.sections} playable={playable} />
       {i + 1 < blocks.length && <button type="button" className="vc-btn vc-next" onClick={() => go(blocks[i + 1].id)}>Next: {blocks[i + 1].title} →</button>}
     </section>)}
   </div>;

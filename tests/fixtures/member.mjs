@@ -52,11 +52,28 @@ export async function checkGuestAccess(get) {
   const book = await get('/books/a1/der-schluessel-im-blauen-korb');
   assert.equal(book.status, 200);
   assert.match(await book.text(), /class="book-chapters"/);
-  const starterPdf = await get('/video-course/pdf/a1-first-week-starter-pack.pdf');
-  assert.equal(starterPdf.status, 200, 'first-week starter PDF must stay publicly downloadable');
-  assert.equal(starterPdf.headers.get('content-type'), 'application/pdf');
-  await starterPdf.body?.cancel();
-  for (const path of ['/books/a1/der-schluessel-im-blauen-korb/1', '/books/a1/der-schluessel-im-blauen-korb/1.rsc', '/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-1', '/?view=review', '/video-course/pdf/a1-episode-1.pdf', '/practice', '/review']) {
+  for (const path of ['/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2', '/video-course/a1/episode-9']) {
+    const lesson = await get(path);
+    assert.equal(lesson.status, 200, `public video lesson ${path}`);
+    await lesson.body?.cancel();
+  }
+  for (const file of ['a1-first-week-starter-pack.pdf', 'a1-episode-1.pdf', 'a1-episode-2.pdf']) {
+    const pdf = await get(`/video-course/pdf/${file}`);
+    assert.equal(pdf.status, 200, `worksheet PDF must stay publicly downloadable: ${file}`);
+    assert.equal(pdf.headers.get('content-type'), 'application/pdf');
+    assert.equal(pdf.headers.get('cache-control'), 'public, max-age=3600');
+    await pdf.body?.cancel();
+  }
+  const podcast = await get('/podcasts/a1-karte-ab-10-euro-baeckerei');
+  assert.equal(podcast.status, 200, 'published podcast companion is public');
+  await podcast.body?.cancel();
+  for (const path of ['/podcasts/a1-first-24-hours-germany', '/stories/a1-first-24-hours-germany']) {
+    const retired = await get(path);
+    assert.ok([301, 308].includes(retired.status), `retired podcast alias redirects permanently: ${path}`);
+    assert.equal(new URL(retired.headers.get('location'), 'http://localhost').pathname, '/podcasts/a1-karte-ab-10-euro-baeckerei');
+    await retired.body?.cancel();
+  }
+  for (const path of ['/books/a1/der-schluessel-im-blauen-korb/1', '/books/a1/der-schluessel-im-blauen-korb/1.rsc', '/stories/practice/reception-a1-01-v1', '/?view=review', '/practice', '/review']) {
     const response = await get(path);
     assert.equal(response.status, 307, path);
     assert.match(response.headers.get('cache-control') ?? '', /no-store/);

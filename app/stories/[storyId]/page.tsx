@@ -16,6 +16,7 @@ import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
 import { getPodcastCompanion } from '@/app/lib/podcast-companions';
+import { resolvePodcastSlug } from '@/app/lib/podcast-aliases';
 
 const LEVEL_ART: Record<string, string> = {
   A1: '/illustrations/stories-level-a1.webp',
@@ -54,7 +55,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
   const content = getReadingContent(currentId);
   if (content && currentId !== storyId) permanentRedirect(absoluteUrl(`/stories/${currentId}`));
   if (!content) {
-    const podcast = getPodcastCompanion(storyId);
+    const podcast = getPodcastCompanion(resolvePodcastSlug(storyId));
     if (!podcast) notFound();
     permanentRedirect(absoluteUrl(`/podcasts/${podcast.slug}`));
   }

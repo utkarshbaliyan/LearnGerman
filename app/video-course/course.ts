@@ -31,16 +31,18 @@ export const episodeReleaseState = (n: number, isPublic = true): EpisodeReleaseS
   hasVideo: hasPlayableVideo(n),
   practice: hasFullPractice(n) ? 'full' : 'partial',
   hasWorksheet: hasFullPractice(n),
-  indexable: isPublic && hasFullPractice(n),
+  indexable: isPublic && (n === 0 || hasFullPractice(n)),
 });
 export const episodeThumbnail = (n: number) =>
   (hasFullPractice(n) || hasPlayableVideo(n)) ? `/video-course/thumbs/e${String(n).padStart(2, '0')}.webp` : null;
 export const PUBLISHED_EPISODES = A1_EPISODES.filter(e => hasFullPractice(e.n));
 export const VIDEO_READY_EPISODES = A1_EPISODES.filter(e => hasPlayableVideo(e.n));
 export const isEpisodeIndexable = (n: number, isPublic: boolean) => episodeReleaseState(n, isPublic).indexable;
-// Episode pages require an account, so only the public course hubs belong in the sitemap.
+// Public hubs, the prerequisite episode and every episode with full practice.
 export const videoCourseSitemapPaths = (isPublic: boolean) =>
-  isPublic ? ['/video-course', '/video-course/first-week'] : [];
+  isPublic
+    ? ['/video-course', '/video-course/first-week', episodePath(0), ...PUBLISHED_EPISODES.map(e => episodePath(e.n))]
+    : [];
 export const flashcardWords = (e: Episode) => e.vocab.filter(v => ['core', 'topic', 'sentence'].includes(v.section));
 export const bonusWords = (e: Episode) => e.vocab.filter(v => v.section === 'website');
 

@@ -48,7 +48,7 @@ const solution = (item: ExerciseItem) => {
   }
 };
 
-export function ExerciseSet({ episode, block, sections, ids }: { episode: number; block: string; sections: ExerciseSection[]; ids?: string[][] }) {
+export function ExerciseSet({ episode, block, sections, ids, playable = false }: { episode: number; block: string; sections: ExerciseSection[]; ids?: string[][]; playable?: boolean }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [step, setStep] = useState(0);
@@ -152,7 +152,7 @@ export function ExerciseSet({ episode, block, sections, ids }: { episode: number
             {item.type === 'speak' && <SpeakTask item={item} onDone={() => set(key, 'done')} />}
             {result === true && <CheckCircle2 className="vc-mark" aria-label="Correct" />}
             {result === false && <span className="vc-solution"><XCircle className="vc-mark" aria-label="Wrong" />{!['write', 'choice'].includes(item.type) && <span lang="de">{solution(item)}</span>}
-              {(item.at ?? section.at) && <button type="button" className="vc-rewatch" onClick={() => seekVideo((item.at ?? section.at)!)}><Clapperboard aria-hidden="true" /> Rewatch {item.at ?? section.at}</button>}</span>}
+              {playable && (item.at ?? section.at) && <button type="button" className="vc-rewatch" onClick={() => seekVideo((item.at ?? section.at)!)}><Clapperboard aria-hidden="true" /> Rewatch {item.at ?? section.at}</button>}</span>}
           </li>;
         })}
       </ol>

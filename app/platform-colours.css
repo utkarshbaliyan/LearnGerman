@@ -319,3 +319,23 @@ html[data-theme] .story-word.is-active { background: var(--tone-sky); color: var
   .vocab-progress-copy p { font-size: 12px; }
   .vocab-progress-copy small { font-size: 11px; }
 }
+
+/* Story quiz feedback: selected wrong answers turn red, correct answers green. */
+.reading-check label.is-correct,
+.reading-check label.is-correct:has(input:checked) { border-color: var(--tone-sage-ink); background: var(--tone-sage); color: var(--tone-sage-ink); }
+.reading-check label.is-correct input { accent-color: var(--tone-sage-ink); }
+.reading-check label.is-wrong,
+.reading-check label.is-wrong:has(input:checked) { border-color: #c75c58; background: #fcebea; color: #9a3735; }
+.reading-check label.is-wrong input { accent-color: #c75c58; }
+.reading-check .reading-correct { color: var(--tone-sage-ink); }
+.reading-check .reading-retry { color: #b3423e; }
+html[data-theme="dark"] .reading-check label.is-wrong,
+html[data-theme="dark"] .reading-check label.is-wrong:has(input:checked) { border-color: #f08b86; background: #3a1f1e; color: #ffd7d3; }
+html[data-theme="dark"] .reading-check .reading-retry { color: #ffaaa4; }
+
+/* Completed story cards stay visibly green in the library grid. */
+.reading-gallery .reading-story-card.is-completed,
+.reading-gallery-list .reading-story-card.is-completed,
+.reading-section .reading-story-card.is-completed { border: 1px solid var(--tone-sage-ink); border-radius: 16px; background: var(--tone-sage); color: var(--tone-sage-ink); padding: 1rem 1.15rem; }
+.reading-gallery .reading-story-card.is-completed .reading-card-copy { padding: 0; }
+.reading-gallery .reading-story-card.is-completed :is(.reading-card-copy > strong, .reading-card-copy > small, .reading-item-length, .reading-card-meta) { color: var(--tone-sage-ink); }

@@ -1,0 +1,467 @@
+{
+  "id": "A1-P02",
+  "slug": "a1-karte-ab-10-euro-baeckerei",
+  "kind": "podcast",
+  "level": "A1",
+  "publishDate": "2026-12-19",
+  "title": "Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)",
+  "youtubeTitle": "Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)",
+  "youtubeId": "xXo-_69yJ78",
+  "thumbHook": "AB 10 € KARTE?!",
+  "pillar": "Daily Life & Real Situations",
+  "grammarFocus": "möchten / können + Zahlen & höfliches Sie",
+  "hosts": [
+    "Frau Weber",
+    "Herr Özdemir"
+  ],
+  "guests": [
+    "Frau Schulz",
+    "Mateo"
+  ],
+  "durationSec": 395,
+  "storySpeed": 0.85,
+  "dualSubtitles": true,
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Cold Open"
+    },
+    {
+      "t": "0:11",
+      "title": "Was passiert jetzt?"
+    },
+    {
+      "t": "0:30",
+      "title": "Wichtige Sätze"
+    },
+    {
+      "t": "0:57",
+      "title": "Szene 1: Morgens in der Bäckerei"
+    },
+    {
+      "t": "1:44",
+      "title": "Szene 2: Wo ist der Geldautomat?"
+    },
+    {
+      "t": "2:38",
+      "title": "Szene 3: Zwölf Euro — klappt die Karte?"
+    },
+    {
+      "t": "3:27",
+      "title": "Im Café"
+    },
+    {
+      "t": "4:18",
+      "title": "Kikis Quiz"
+    },
+    {
+      "t": "5:46",
+      "title": "Noch einmal in natürlichem Tempo"
+    },
+    {
+      "t": "6:21",
+      "title": "Weiter üben"
+    }
+  ],
+  "evidenceCards": [
+    {
+      "id": "ev1",
+      "type": "sign",
+      "badge": "ECHTES DEUTSCHLAND",
+      "title": "KARTENZAHLUNG AB 10 €",
+      "subtitle": "Card minimum €10 (not the same as 'Nur Barzahlung' = cash only)",
+      "rows": [
+        [
+          "Unter 10 €",
+          "Nur Bargeld (cash only)"
+        ],
+        [
+          "Ab 10 €",
+          "EC-Karte / Girocard / Visa"
+        ],
+        [
+          "Tipp",
+          "Immer 20–30 € bar dabei haben"
+        ]
+      ],
+      "accent": "#c62828"
+    },
+    {
+      "id": "ev2",
+      "type": "card",
+      "badge": "GELD & ZAHLEN",
+      "title": "BARGELD ODER KARTE?",
+      "subtitle": "Two signs you see everywhere in Germany",
+      "rows": [
+        [
+          "Nur Barzahlung",
+          "Cash only — no card at all"
+        ],
+        [
+          "Erst ab 10 €",
+          "Card works from €10 upward"
+        ],
+        [
+          "Geldautomat",
+          "ATM (Sparkasse / Volksbank)"
+        ]
+      ],
+      "accent": "#1565c0"
+    },
+    {
+      "id": "ev3",
+      "type": "doc",
+      "badge": "KASSENBON",
+      "title": "BÄCKEREI ÖZDEMIR",
+      "subtitle": "2x Brezel + 1x Roggenbrot + 2x Kaffee",
+      "rows": [
+        [
+          "Zwei Brezeln",
+          "2,40 €"
+        ],
+        [
+          "Ein Roggenbrot",
+          "4,80 €"
+        ],
+        [
+          "Zwei Kaffee",
+          "4,80 € · Gesamt: 12,00 €"
+        ]
+      ],
+      "accent": "#2e7d32"
+    }
+  ],
+  "vocab": [
+    {
+      "de": "das Bargeld",
+      "article": "das",
+      "en": "cash",
+      "example_de": "Ich habe leider kein Bargeld dabei.",
+      "example_en": "Unfortunately I have no cash with me."
+    },
+    {
+      "de": "die Karte",
+      "article": "die",
+      "en": "card",
+      "example_de": "Kann ich mit Karte zahlen?",
+      "example_en": "Can I pay by card?"
+    },
+    {
+      "de": "die Brezel",
+      "article": "die",
+      "en": "pretzel",
+      "example_de": "Ich hätte gern zwei Brezeln.",
+      "example_en": "I would like two pretzels."
+    },
+    {
+      "de": "der Geldautomat",
+      "article": "der",
+      "en": "ATM",
+      "example_de": "Wo ist der nächste Geldautomat?",
+      "example_en": "Where is the nearest ATM?"
+    },
+    {
+      "de": "das Schild",
+      "article": "das",
+      "en": "sign",
+      "example_de": "Schauen Sie bitte auf das Schild.",
+      "example_en": "Please look at the sign."
+    },
+    {
+      "de": "zum Mitnehmen",
+      "article": "phrase",
+      "en": "to go / takeaway",
+      "example_de": "Einen Kaffee zum Mitnehmen, bitte.",
+      "example_en": "One coffee to go, please."
+    },
+    {
+      "de": "das Roggenbrot",
+      "article": "das",
+      "en": "rye bread",
+      "example_de": "Wir nehmen noch ein Roggenbrot.",
+      "example_en": "We'll also take a rye bread."
+    },
+    {
+      "de": "zahlen",
+      "article": "verb",
+      "en": "to pay",
+      "example_de": "Ich zahle bar, bitte.",
+      "example_en": "I'll pay cash, please."
+    },
+    {
+      "de": "die Kasse",
+      "article": "die",
+      "en": "checkout / till",
+      "example_de": "Zahlen Sie bitte an der Kasse.",
+      "example_en": "Please pay at the checkout."
+    },
+    {
+      "de": "das Kleingeld",
+      "article": "das",
+      "en": "small change / coins",
+      "example_de": "Haben Sie Kleingeld?",
+      "example_en": "Do you have small change?"
+    }
+  ],
+  "wordGlosses": {
+    "das Bargeld": "cash",
+    "die Karte": "card",
+    "die Brezel": "pretzel",
+    "der Geldautomat": "ATM",
+    "das Schild": "sign",
+    "zum Mitnehmen": "to go / takeaway",
+    "das Roggenbrot": "rye bread",
+    "zahlen": "to pay",
+    "die Kasse": "checkout / till",
+    "das Kleingeld": "small change / coins"
+  },
+  "storyText": "Szene 1: Morgens in der Bäckerei\nHerr Özdemir: Guten Morgen! Was darf es heute sein?\nArjun: Guten Morgen! Ich hätte gern zwei Brezeln und einen Kaffee, bitte.\nHerr Özdemir: Sehr gern. Zum Mitnehmen oder hier trinken?\nArjun: Zum Mitnehmen, bitte.\nHerr Özdemir: Alles klar. Das macht vier Euro zwanzig.\nArjun: Danke! Kann ich mit Karte zahlen?\nHerr Özdemir: Oh, tut mir leid! Schauen Sie das Schild: Karte erst ab zehn Euro.\nArjun: Oh nein! Ich habe heute kein Bargeld dabei.\n\nSzene 2: Wo ist der Geldautomat?\nArjun: Entschuldigung! Wo ist hier ein Geldautomat?\nFrau Schulz: Gehen Sie links an der Ecke. Dort ist eine Bank.\nArjun: Vielen Dank! Oh — Mateo! Was machst du hier?\nMateo: Haha, ich brauche auch Bargeld! Aber der Geldautomat ist kaputt!\nArjun: Im Ernst?! Der Automat funktioniert nicht?\nMateo: Ja! Und die Schlange in der Bäckerei wird immer länger!\nArjun: Moment! Ich habe eine Idee. Du willst doch auch Frühstück, oder?\nMateo: Klar! Ein großes Brot und zwei Kaffee! Zusammen sind wir über zehn Euro!\n\nSzene 3: Zwölf Euro — klappt die Karte?\nArjun: Hallo, ich bin wieder da! Und das ist mein Freund Mateo.\nHerr Özdemir: Aha! Haben Sie jetzt Bargeld, Herr Sharma?\nArjun: Leider nein, der Automat ist kaputt. Wir nehmen einfach noch ein Brot und einen zweiten Kaffee!\nHerr Özdemir: Sehr schlau! Alles zusammen macht genau zwölf Euro.\nArjun: Geht es jetzt mit Karte?\nHerr Özdemir: Ab zehn Euro natürlich! Einfach hier auflegen, bitte.\nMateo: Piep! Bezahlt! Endlich Brezeln!\nHerr Özdemir: Guten Appetit und bis morgen — aber bringen Sie ein paar Euro bar mit!",
+  "transcript": [
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Guten Morgen! Was darf es heute sein?",
+      "en": "Good morning! What can I get you today?"
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Morgen! Ich hätte gern zwei Brezeln und einen Kaffee, bitte.",
+      "en": "Good morning! I would like two pretzels and a coffee, please."
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Sehr gern. Zum Mitnehmen oder hier trinken?",
+      "en": "Gladly. To go or drink here?"
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Zum Mitnehmen, bitte.",
+      "en": "To go, please."
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Alles klar. Das macht vier Euro zwanzig.",
+      "en": "Alright. That comes to four euros twenty."
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Danke! Kann ich mit Karte zahlen?",
+      "en": "Thanks! Can I pay by card?"
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Oh, tut mir leid! Schauen Sie das Schild: Karte erst ab zehn Euro.",
+      "en": "Oh, I'm sorry! Look at the sign: card only from ten euros."
+    },
+    {
+      "scene": "Szene 1: Morgens in der Bäckerei",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh nein! Ich habe heute kein Bargeld dabei.",
+      "en": "Oh no! I don't have any cash with me today."
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Entschuldigung! Wo ist hier ein Geldautomat?",
+      "en": "Excuse me! Where is an ATM here?"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Gehen Sie links an der Ecke. Dort ist eine Bank.",
+      "en": "Go left at the corner. There is a bank there."
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Vielen Dank! Oh — Mateo! Was machst du hier?",
+      "en": "Many thanks! Oh — Mateo! What are you doing here?"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "M",
+      "speaker": "Mateo",
+      "de": "Haha, ich brauche auch Bargeld! Aber der Geldautomat ist kaputt!",
+      "en": "Haha, I need cash too! But the ATM is broken!"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Im Ernst?! Der Automat funktioniert nicht?",
+      "en": "Seriously?! The machine isn't working?"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "M",
+      "speaker": "Mateo",
+      "de": "Ja! Und die Schlange in der Bäckerei wird immer länger!",
+      "en": "Yes! And the line in the bakery is getting longer and longer!"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Moment! Ich habe eine Idee. Du willst doch auch Frühstück, oder?",
+      "en": "Wait! I have an idea. You want breakfast too, right?"
+    },
+    {
+      "scene": "Szene 2: Wo ist der Geldautomat?",
+      "location": "shop",
+      "who": "M",
+      "speaker": "Mateo",
+      "de": "Klar! Ein großes Brot und zwei Kaffee! Zusammen sind wir über zehn Euro!",
+      "en": "Of course! A big loaf of bread and two coffees! Together we are over ten euros!"
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Hallo, ich bin wieder da! Und das ist mein Freund Mateo.",
+      "en": "Hello, I'm back! And this is my friend Mateo."
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Aha! Haben Sie jetzt Bargeld, Herr Sharma?",
+      "en": "Aha! Do you have cash now, Mr. Sharma?"
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Leider nein, der Automat ist kaputt. Wir nehmen einfach noch ein Brot und einen zweiten Kaffee!",
+      "en": "Sadly no, the ATM is broken. We'll just take a loaf of bread and a second coffee too!"
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Sehr schlau! Alles zusammen macht genau zwölf Euro.",
+      "en": "Very clever! Everything together comes to exactly twelve euros."
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Geht es jetzt mit Karte?",
+      "en": "Does it work by card now?"
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Ab zehn Euro natürlich! Einfach hier auflegen, bitte.",
+      "en": "From ten euros of course! Just tap here, please."
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "M",
+      "speaker": "Mateo",
+      "de": "Piep! Bezahlt! Endlich Brezeln!",
+      "en": "Beep! Paid! Pretzels at last!"
+    },
+    {
+      "scene": "Szene 3: Zwölf Euro — klappt die Karte?",
+      "location": "bakery",
+      "who": "O",
+      "speaker": "Herr Özdemir",
+      "de": "Guten Appetit und bis morgen — aber bringen Sie ein paar Euro bar mit!",
+      "en": "Enjoy your meal and see you tomorrow — but bring a few euros cash!"
+    }
+  ],
+  "dilemma": {
+    "prompt_en": "What would you do? Your pretzel costs €4.20, card only from €10, no cash on you. A, B, or C?",
+    "options": [
+      "A) Einfach weglaufen",
+      "B) Nach einem Geldautomaten fragen",
+      "C) Mehr kaufen bis über zehn Euro"
+    ],
+    "best_index": 2
+  },
+  "germanyFacts": [
+    {
+      "title": "Card Minimum vs. Cash Only",
+      "detail": "'Erst ab 10 €' means cards are accepted starting at €10, whereas 'Nur Barzahlung' means cash only."
+    },
+    {
+      "title": "Carry €20–€30 in Small Notes",
+      "detail": "Small bakeries, kiosks, and ice cream shops frequently prefer cash or German Girocard for small amounts."
+    },
+    {
+      "title": "'Ich hätte gern...' Beats 'Ich will...'",
+      "detail": "Using 'Ich hätte gern' + 'bitte' is the warmest, most natural A1 way to order anywhere in Germany."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Was bedeutet das Schild 'Karte erst ab zehn Euro'?",
+      "options": [
+        "Man kann gar nicht mit Karte zahlen",
+        "Man kann ab zehn Euro mit Karte zahlen",
+        "Alles kostet genau zehn Euro"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Wie bestellst du höflich zwei Brezeln?",
+      "options": [
+        "Ich hätte gern zwei Brezeln, bitte.",
+        "Gib mir Brezeln!",
+        "Wo sind zwei Brezeln?"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "Wie löst Herr Sharma das Problem in Szene drei?",
+      "options": [
+        "Er holt Geld am Automaten",
+        "Er kauft gar nichts",
+        "Er bestellt zusammen mit Mateo über zehn Euro"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "listenerQuestion": "B oder C? Schreib deine Antwort auf Deutsch in die Kommentare!",
+  "aiTutorPrompt": ""
+}

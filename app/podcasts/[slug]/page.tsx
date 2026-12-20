@@ -1,14 +1,15 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { absoluteUrl, breadcrumbs, organization, pageMetadata, PRIVATE_PAGE_METADATA } from '@/app/lib/seo';
-import { getPodcastCompanion, PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { getPodcastCompanion, PODCAST_COMPANIONS, podcastRedirectTarget } from '@/app/lib/podcast-companions';
 import { PodcastCompanionView } from '../podcast-companion-view';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const episode = getPodcastCompanion((await params).slug);
+  const slug = (await params).slug;
+  const episode = getPodcastCompanion(podcastRedirectTarget(slug) ?? slug);
   if (!episode) return PRIVATE_PAGE_METADATA;
   return pageMetadata(episode.title,
     `Practise ${episode.level} German with this LeseLaut Café podcast, bilingual transcript, vocabulary and listening quiz.`,
@@ -16,7 +17,10 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function PodcastPage({ params }: Props) {
-  const episode = getPodcastCompanion((await params).slug);
+  const slug = (await params).slug;
+  const redirect = podcastRedirectTarget(slug);
+  if (redirect) permanentRedirect(absoluteUrl(`/podcasts/${redirect}`));
+  const episode = getPodcastCompanion(slug);
   if (!episode) notFound();
   const others = PODCAST_COMPANIONS.filter(ep => ep.slug !== episode.slug);
   const episodeSchema = {

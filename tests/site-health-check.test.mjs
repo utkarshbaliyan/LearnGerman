@@ -75,13 +75,13 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
         return new Response('', { status: 200, headers: { 'content-type': 'text/css' } });
       }
       if (pathname.endsWith('.pdf')) {
-        return new Response('', { status: 200, headers: { 'content-type': 'application/pdf' } });
+        return new Response('', { status: 200, headers: { 'content-type': 'application/pdf', 'cache-control': 'public, max-age=3600' } });
       }
       if (pathname === '/robots.txt') {
         return new Response('User-agent: *\nSitemap: https://leselaut.com/sitemap.xml\n', { status: 200 });
       }
       if (pathname === '/llms.txt' || pathname === '/llms-full.txt') {
-        return new Response('# LeseLaut\nhttps://leselaut.com/video-course\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+        return new Response('# LeseLaut\nhttps://leselaut.com/video-course\nhttps://leselaut.com/video-course/a1/episode-1\nhttps://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
       }
       if (pathname === '/.well-known/ai-catalog.json') {
         return new Response(JSON.stringify({ specVersion: '1.0', entries: [{ url: 'https://leselaut.com/llms.txt' }, { url: 'https://leselaut.com/llms-full.txt' }, { url: 'https://leselaut.com/sitemap.xml' }] }), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -93,13 +93,18 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
           '/books/b1/zwischen-hoersaal-und-arbeitswelt',
         ].map(p => `<url><loc>https://leselaut.com${p}</loc></url>`).join('');
         const urls = Array.from({ length: 710 }, (_, i) => `<url><loc>https://leselaut.com/p/${i}</loc></url>`).join('');
-        return new Response(`<urlset>${bookLocs}${urls}</urlset>`, { status: 200, headers: { 'content-type': 'application/xml' } });
+        const extraLocs = ['/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2', '/video-course/a1/episode-8', '/podcasts/a1-karte-ab-10-euro-baeckerei']
+          .map(p => `<url><loc>https://leselaut.com${p}</loc></url>`).join('');
+        return new Response(`<urlset>${bookLocs}${extraLocs}${urls}</urlset>`, { status: 200, headers: { 'content-type': 'application/xml' } });
       }
       if (pathname === '/grammar/lessons/a1-4-1') {
         return new Response(null, { status: 308, headers: { location: 'https://leselaut.com/grammar/lessons/dative-case-basics' } });
       }
       if (pathname === '/course/a1/chapter-1') {
         return new Response(null, { status: 308, headers: { location: 'https://leselaut.com/stories/reading-a1-01-v1' } });
+      }
+      if (pathname === '/podcasts/a1-first-24-hours-germany' || pathname === '/stories/a1-first-24-hours-germany') {
+        return new Response(null, { status: 308, headers: { location: 'https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei' } });
       }
       if (pathname.endsWith('.m4a')) return sliceResponse(mp4Bytes, 'audio/mp4', method, range);
       if (pathname.endsWith('.webm')) return sliceResponse(webmBytes, 'audio/webm', method, range);
@@ -136,7 +141,7 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
   const guest = async (input, init) => {
     const url = new URL(input);
     if (url.searchParams.get('view') === 'review' ||
-        /^\/(?:books\/[^/]+\/[^/]+\/\d+|video-course\/(?:pdf|a1)\/[^/]+)$/.test(url.pathname)) {
+        /^\/books\/[^/]+\/[^/]+\/\d+$/.test(url.pathname)) {
       assert.equal(init.redirect, 'manual');
       return new Response(null, { status: 307, headers: {
         location: '/account?next=' + encodeURIComponent(url.pathname + url.search),
@@ -148,11 +153,13 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
 
   const publicOnly = await runSiteHealthCheck('https://leselaut.com', { request: guest });
   assert.ok(publicOnly.ok);
-  const leakedWorksheet = await runSiteHealthCheck('https://leselaut.com', {
-    request: (url, init) => url.pathname?.endsWith('.pdf') ? signedIn(url, init) : guest(url, init),
+  const gatedWorksheet = await runSiteHealthCheck('https://leselaut.com', {
+    request: (url, init) => url.pathname?.endsWith('.pdf')
+      ? new Response(null, { status: 307, headers: { location: '/account?next=' + encodeURIComponent(url.pathname) } })
+      : guest(url, init),
   });
-  assert.equal(leakedWorksheet.failed, 1);
-  assert.match(leakedWorksheet.results.find(result => !result.ok).error, /pdf requires sign-in/);
+  assert.equal(gatedWorksheet.failed, 1);
+  assert.match(gatedWorksheet.results.find(result => !result.ok).error, /pdf must stay public/);
 
   const healthy = await runSiteHealthCheck('https://leselaut.com', { request: guest, memberRequest: signedIn, expectedRelease: sha });
   assert.equal(healthy.ok, true, JSON.stringify(healthy.results.filter(r => !r.ok), null, 2));

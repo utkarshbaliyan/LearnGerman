@@ -12,7 +12,7 @@ import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 export const metadata = {
   ...pageMetadata(
     'Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100 (Start Here)',
-    'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 in 11 minutes with dual subtitles and a free printable cheat sheet.',
+    'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 in 10 minutes with dual subtitles and a free printable cheat sheet.',
     '/video-course/a1/episode-0',
     { url: '/video-course/thumbs/e00.webp', width: 1280, height: 720, alt: 'LeseLaut A1 Episode 0 Start Here: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
   ),
@@ -21,15 +21,17 @@ export const metadata = {
 
 const E00_CHAPTERS = [
   { t: '0:00', title: 'Fünfzehn oder Fünfzig? (Cold Open)' },
-  { t: '0:20', title: 'Szene 1: Namen & Nummern' },
-  { t: '1:18', title: 'Das deutsche Alphabet + Ä Ö Ü ß' },
-  { t: '2:41', title: '5 Tricky German Sounds (Aussprache)' },
-  { t: '3:59', title: 'Szene 2: Zahlen im Café Özdemir' },
+  { t: '0:20', title: 'Szene 1: Im Klassenzimmer — Namen & Nummern' },
+  { t: '1:16', title: 'Das deutsche Alphabet (A–Z)' },
+  { t: '2:09', title: 'Ä, Ö, Ü & ß — The Four Extras' },
+  { t: '2:41', title: '5 Tricky German Sounds (ie vs ei, W/V, Z, sch, ch)' },
+  { t: '3:58', title: 'Szene 2: Im Café Özdemir — Preise' },
   { t: '4:37', title: 'Zahlen 0–100 (The Reverse Rule)' },
-  { t: '6:13', title: 'Du bist dran! (Spelling & Numbers Exam)' },
-  { t: '7:16', title: 'No-English Brain Check + Shadowing' },
-  { t: '8:29', title: 'Wortschatz-Blitz (Core Words & Cheat Sheets)' },
-  { t: '10:13', title: 'Recap + Next: Episode 1 (Café)' },
+  { t: '6:11', title: 'Du bist dran! (Numbers & Spelling)' },
+  { t: '7:16', title: 'Brain Check — Café Scene (No English)' },
+  { t: '7:58', title: 'Shadowing — 4 Day-One Survival Lines' },
+  { t: '8:26', title: 'Wortschatz-Blitz (Core Words & Cheat Sheets)' },
+  { t: '9:43', title: 'Recap + Next: Episode 1 (Café)' },
 ];
 
 const SPECIAL_LETTERS = [
@@ -59,10 +61,10 @@ export default function EpisodeZeroPage() {
   const e00VideoSchema = e00YoutubeId ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: 'START HERE: German Alphabet, 5 Tricky Sounds & Numbers 0–100 (A1 Ep 0)',
-    description: 'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 in 11 minutes with dual German–English subtitles.',
-    uploadDate: '2026-12-07T17:00:00+05:30',
-    duration: 'PT11M',
+    name: 'Start Here: How to Learn German A1 from Scratch (Ep 0)',
+    description: 'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 in 10 minutes with dual German–English subtitles.',
+    uploadDate: '2026-12-16T17:00:03+05:30',
+    duration: 'PT10M5S',
     thumbnailUrl: [absoluteUrl('/video-course/thumbs/e00.webp')],
     embedUrl: `https://www.youtube-nocookie.com/embed/${e00YoutubeId}`,
     inLanguage: 'de',
@@ -93,12 +95,12 @@ export default function EpisodeZeroPage() {
             <div className="vc-head">
               <span className="reading-eyebrow">Prerequisite · Episode 0 · Start Here{e00YoutubeId ? ' · Live on YouTube' : ''}</span>
               <h1 id="vc-start-here-heading">German Alphabet, 5 Tricky Sounds &amp; Numbers 0–100</h1>
-              <p>Watch this 11-minute foundation lesson first, then use the free printable cheat sheet below before jumping into Episode 1.</p>
+              <p>Watch this 10-minute foundation lesson first, then use the free printable cheat sheet below before jumping into Episode 1.</p>
             </div>
 
             <VideoEmbed
               youtubeId={e00YoutubeId}
-              title="START HERE: German Alphabet, 5 Tricky Sounds & Numbers 0–100 (A1 Ep 0)"
+              title="Start Here: How to Learn German A1 from Scratch (Ep 0)"
               chapters={E00_CHAPTERS}
               posterUrl="/video-course/thumbs/e00.webp"
             />

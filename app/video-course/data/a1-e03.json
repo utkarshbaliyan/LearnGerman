@@ -11,7 +11,7 @@
           "id": "listen-pick",
           "title": "Listen and pick",
           "instructions": "Press play. Which word does Frau Weber say?",
-          "at": "0:48",
+          "at": "0:45",
           "items": [
             {
               "type": "choice",
@@ -131,7 +131,7 @@
           "id": "hobbies",
           "title": "What do you like doing?",
           "instructions": "Complete the sentence with the right hobby.",
-          "at": "0:48",
+          "at": "0:45",
           "items": [
             {
               "type": "choice",
@@ -220,7 +220,7 @@
           "id": "frequency",
           "title": "Gern? Wie oft?",
           "instructions": "gern · nicht gern · lieber — and how often: immer, oft, manchmal, nie.",
-          "at": "0:48",
+          "at": "0:45",
           "items": [
             {
               "type": "choice",
@@ -298,7 +298,7 @@
           "id": "days",
           "title": "Montag … Sonntag",
           "instructions": "The days of the week. Type or pick.",
-          "at": "0:48",
+          "at": "0:45",
           "items": [
             {
               "type": "type",
@@ -351,7 +351,7 @@
           "id": "articles",
           "title": "der, die or das?",
           "instructions": "Every noun has an article. Learn them together.",
-          "at": "6:48",
+          "at": "6:42",
           "items": [
             {
               "type": "choice",
@@ -469,7 +469,7 @@
           "id": "recall",
           "title": "Say it in German",
           "instructions": "Type the German. Use the ä ö ü ß buttons if you need them.",
-          "at": "6:48",
+          "at": "6:42",
           "items": [
             {
               "type": "type",
@@ -629,7 +629,7 @@
           "id": "vowel-change",
           "title": "du liest, er fährt",
           "instructions": "Write the correct form of the verb in brackets.",
-          "at": "1:36",
+          "at": "1:31",
           "items": [
             {
               "type": "gap",
@@ -707,7 +707,7 @@
           "id": "gern",
           "title": "gern · nicht gern · lieber",
           "instructions": "Pick the correct German sentence.",
-          "at": "1:36",
+          "at": "1:31",
           "items": [
             {
               "type": "choice",
@@ -775,7 +775,7 @@
           "id": "questions",
           "title": "Ja/Nein-Fragen",
           "instructions": "Make a yes/no question: the verb goes first.",
-          "at": "1:36",
+          "at": "1:31",
           "items": [
             {
               "type": "type",
@@ -867,7 +867,7 @@
           "id": "fix",
           "title": "Fix the sentence",
           "instructions": "Each sentence has one mistake. Write the correct sentence.",
-          "at": "1:36",
+          "at": "1:31",
           "items": [
             {
               "type": "fix",
@@ -910,7 +910,7 @@
           "id": "order",
           "title": "Build the sentence",
           "instructions": "Tap the words in the right order. A day at the start? The verb stays second.",
-          "at": "1:36",
+          "at": "1:31",
           "items": [
             {
               "type": "order",
@@ -1077,7 +1077,8 @@
                 "text": "Am Wochenende gehe ich ins Museum."
               }
             }
-          ]
+          ],
+          "at": "4:11"
         },
         {
           "id": "diktat",
@@ -1129,7 +1130,8 @@
                 "text": "Liest du gern?"
               }
             }
-          ]
+          ],
+          "at": "4:11"
         },
         {
           "id": "lesen",
@@ -1407,7 +1409,8 @@
                 "text": "Ich sehe manchmal fern."
               }
             }
-          ]
+          ],
+          "at": "4:11"
         }
       ]
     },

@@ -1,4 +1,5 @@
 import { firstCompletion, validActivityTime } from './daily-learning';
+import { PODCAST_SLUG_ALIASES } from './podcast-aliases';
 
 export const PODCAST_PROGRESS_STORAGE_KEY = 'leselaut:podcast-progress:v1';
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,6 +37,17 @@ export function mergePodcastProgress(local: unknown, remote: unknown): PodcastPr
   return { episodes: entries };
 }
 
+export function podcastEpisodeProgress(progress: PodcastProgress, slug: string): PodcastEpisodeProgress | undefined {
+  const direct = Object.hasOwn(progress.episodes, slug) ? progress.episodes[slug] : undefined;
+  const legacySlug = Object.keys(PODCAST_SLUG_ALIASES).find(old => PODCAST_SLUG_ALIASES[old] === slug);
+  const legacy = legacySlug && Object.hasOwn(progress.episodes, legacySlug) ? progress.episodes[legacySlug] : undefined;
+  if (!legacy) return direct;
+  if (!direct) return legacy;
+  const winner = direct.updatedAt >= legacy.updatedAt ? direct : legacy;
+  const firstCompletedAt = firstCompletion(direct.firstCompletedAt, legacy.firstCompletedAt);
+  return { ...winner, ...(firstCompletedAt !== undefined ? { firstCompletedAt } : {}) };
+}
+
 export function markPodcastEpisode(progress: PodcastProgress, slug: string, completed = true, now = Date.now()): PodcastProgress {
   if (!validSlug(slug)) return progress;
   const previous = Object.hasOwn(progress.episodes, slug) ? progress.episodes[slug] : undefined;
@@ -53,8 +65,8 @@ export function markPodcastEpisode(progress: PodcastProgress, slug: string, comp
 }
 
 export function podcastProgressSummary(progress: PodcastProgress, episodes: readonly { slug: string }[], now = Date.now()) {
-  const completed = episodes.filter(episode => progress.episodes[episode.slug]?.completed);
-  const next = episodes.find(episode => !progress.episodes[episode.slug]?.completed) ?? episodes[0];
+  const completed = episodes.filter(episode => podcastEpisodeProgress(progress, episode.slug)?.completed);
+  const next = episodes.find(episode => !podcastEpisodeProgress(progress, episode.slug)?.completed) ?? episodes[0];
   const completedTimes = Object.values(progress.episodes)
     .map(entry => entry.firstCompletedAt)
     .filter((at): at is number => validActivityTime(at) && at > 0 && at <= now);

@@ -77,15 +77,19 @@ try{
     assert.match(html,/<meta name="robots" content="[^"]*noindex/,`private ${path}`);
   }
   const sitemap=await fetch(base+'/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/xml/);
-  const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);assert.doesNotMatch(xml,/<loc>[^<]*(?:\/video-course\/a1\/|\/stories\/practice\/[^<])/,'account-gated lesson URLs stay out of sitemap');
+  const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);assert.doesNotMatch(xml,/<loc>[^<]*(?:\/stories\/practice\/[^<])/,'account-gated practice URLs stay out of sitemap');
+  for(const p of ['/video-course/a1/episode-0','/video-course/a1/episode-1','/video-course/a1/episode-8','/podcasts/a1-karte-ab-10-euro-baeckerei']) assert.ok(xml.includes(`<loc>https://leselaut.com${p}</loc>`),`sitemap includes ${p}`);
+  for(const p of ['/video-course/a1/episode-9','/podcasts/a1-first-24-hours-germany']) assert.ok(!xml.includes(`<loc>https://leselaut.com${p}</loc>`),`sitemap excludes ${p}`);
   const robots=await fetch(base+'/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
   for(const path of ['/llms.txt','/llms-full.txt','/.well-known/ai-catalog.json']){
     const res=await fetch(base+path);assert.equal(res.status,200,path);
     const body=await res.text();
     assert.ok(body.length>100,path);
     if(path.endsWith('.json')) assert.doesNotMatch(body,/\bTODO\b/i,'ai-catalog.json has no TODO placeholders');
+    if(path==='/llms.txt'){assert.match(body,/a1-karte-ab-10-euro-baeckerei/);assert.doesNotMatch(body,/a1-first-24-hours-germany/);}
+    if(path==='/llms-full.txt'){assert.match(body,/video-course\/a1\/episode-1/);assert.match(body,/a1-karte-ab-10-euro-baeckerei/);assert.doesNotMatch(body,/a1-first-24-hours-germany/);}
   }
-  for(const path of ['/video-course','/podcasts','/video-course/a1/episode-1','/video-course/a1/episode-9']){
+  for(const path of ['/video-course','/podcasts','/video-course/a1/episode-0','/video-course/a1/episode-1','/video-course/a1/episode-2','/video-course/a1/episode-9']){
     const response=await memberPage(path);assert.equal(response.status,200,path);
     assert.equal(response.headers.get('x-frame-options'),'DENY',`framing protection: ${path}`);
     assert.ok((response.headers.get('content-security-policy')??'').includes('https://www.youtube-nocookie.com'),`YouTube embed CSP: ${path}`);
@@ -93,13 +97,26 @@ try{
     const canonicals=[...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(canonicals,[`https://leselaut.com${path}`],`canonical ${path}`);
     if(path==='/video-course/a1/episode-9') assert.match(html,/<meta name="robots" content="[^"]*noindex/,'coming-soon episode stays out of the index');
+    if(path==='/video-course/a1/episode-2'){
+      assert.match(html,/aria-label="Play video: LeseLaut A1 Episode 2/,'published Episode 2 shows a play control');
+      assert.ok(html.includes('youtube-nocookie.com/embed/Nc1h3R3MNV8'),'Episode 2 embeds the verified public video');
+    }
+    if(path==='/video-course/a1/episode-0') assert.ok(html.includes('youtube-nocookie.com/embed/K56AYZaMz7U'),'Episode 0 embeds the verified public video');
+    if(path==='/video-course/a1/episode-1'){
+      assert.doesNotMatch(html,/Play video:|youtube-nocookie\.com\/embed\//,'unpublished Episode 1 must not expose play controls');
+      assert.match(html,/Video not published yet/);
+    }
   }
-  const worksheet=await memberPage('/video-course/pdf/a1-episode-1.pdf');
+  const worksheet=await fetch(base+'/video-course/pdf/a1-episode-1.pdf');
+  assert.equal(worksheet.status,200,'Episode 1 worksheet PDF is public');
+  assert.match(worksheet.headers.get('content-type')??'',/application\/pdf/,'Worksheet PDF MIME type');
+  assert.match(worksheet.headers.get('cache-control')??'',/public, max-age=3600/,'Worksheet PDF public cache');
   assert.equal(Buffer.from(await worksheet.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
-  const pdf=await memberPage('/video-course/pdf/a1-episode-1.pdf',{method:'HEAD'});
-  assert.equal(pdf.status,200,'Episode 1 worksheet PDF');
+  const pdf=await fetch(base+'/video-course/pdf/a1-episode-1.pdf',{method:'HEAD'});
+  assert.equal(pdf.status,200,'Episode 1 worksheet PDF HEAD is public');
   assert.match(pdf.headers.get('content-type')??'',/application\/pdf/,'Worksheet PDF MIME type');
-  for(const [path,location] of [['/course/a1/chapter-1','/stories/reading-a1-01-v1'],['/stories?level=B2','/stories/b2']]) {
+  assert.ok(Number(pdf.headers.get('content-length'))>1000,'Worksheet PDF HEAD length');
+  for(const [path,location] of [['/course/a1/chapter-1','/stories/reading-a1-01-v1'],['/stories?level=B2','/stories/b2'],['/podcasts/a1-first-24-hours-germany','/podcasts/a1-karte-ab-10-euro-baeckerei'],['/stories/a1-first-24-hours-germany','/podcasts/a1-karte-ab-10-euro-baeckerei']]) {
     const response=await memberPage(path);assert.equal(response.status,308,path);assert.equal(response.headers.get('location'),'https://leselaut.com'+location);
   }
   assert.equal((await memberPage('/course/a1/no-such-chapter')).status,404);

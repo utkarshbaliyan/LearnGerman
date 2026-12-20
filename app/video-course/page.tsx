@@ -35,7 +35,7 @@ export default function VideoCoursePage() {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: 'LeseLaut German A1 Video Course',
-    description: 'Watch animated German A1 cartoon lessons in Frau Weber’s class starting with the Absolute Beginner Starter Pack and Episode 0 (Alphabet & Numbers), then practise vocabulary, grammar, listening, reading, writing and speaking with instant feedback and downloadable worksheet PDFs.',
+    description: 'Watch animated German A1 cartoon lessons in Frau Weber’s class starting with the Absolute Beginner Starter Pack and Episode 0 (Alphabet, Sounds & Numbers), then practise vocabulary, grammar, listening, reading, writing and speaking with instant feedback and downloadable worksheet PDFs.',
     url: absoluteUrl('/video-course'),
     image: absoluteUrl('/video-course/thumbs/e00.webp'),
     inLanguage: ['de', 'en'],
@@ -55,10 +55,11 @@ export default function VideoCoursePage() {
     name: 'LeseLaut A1 German Video Lessons',
     itemListElement: [
       { '@type': 'ListItem', position: 1, url: absoluteUrl('/video-course/first-week'), name: 'Your First Week of Learning German (Absolute Beginner Starter Pack)' },
-      { '@type': 'ListItem', position: 2, name: 'A1 Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
+      { '@type': 'ListItem', position: 2, url: absoluteUrl('/video-course/a1/episode-0'), name: 'A1 Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
       ...PUBLISHED_EPISODES.map((e, i) => ({
         '@type': 'ListItem',
         position: i + 3,
+        url: absoluteUrl(episodePath(e.n)),
         name: `A1 Episode ${e.n}: ${e.title} (${e.english})`,
       })),
     ],
@@ -109,7 +110,7 @@ export default function VideoCoursePage() {
                       <span className="vc-ep-num">00</span>
                       <span className="vc-ep-body">
                         <strong lang="de">Alphabet, 5 Tricky Sounds &amp; Zahlen 0–100</strong>
-                        <span>Start Here · 11 min foundation lesson &amp; printable cheat sheet</span>
+                        <span>Start Here · 10 min foundation lesson &amp; printable cheat sheet</span>
                       </span>
                       <span className="vc-ep-meta">
                         <span className="vc-tag">Cheat sheet</span>

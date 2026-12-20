@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/', has: wwwHost, destination: 'https://leselaut.com/', permanent: true },
       { source: '/:path*', has: wwwHost, destination: 'https://leselaut.com/:path*', permanent: true },
+      // Retired podcast companion URL; learner progress is merged through PODCAST_SLUG_ALIASES.
+      { source: '/podcasts/a1-first-24-hours-germany', destination: 'https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei', permanent: true },
+      { source: '/stories/a1-first-24-hours-germany', destination: 'https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei', permanent: true },
     ];
   },
   async headers() {

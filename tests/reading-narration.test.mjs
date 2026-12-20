@@ -11,7 +11,10 @@ const json = async path => JSON.parse(await readFile(new URL(path, import.meta.u
 test('narration renders an accessible custom player, available speeds and slower A1 playback', async () => {
   const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false } });
   try {
-    const { ReadingAudio, ReadingNarrationProvider } = await vite.ssrLoadModule('/app/components/reading-narration.tsx');
+    const { ReadingAudio, ReadingNarrationProvider, normalizeNarrationSpeed, narrationSpeedLabel } = await vite.ssrLoadModule('/app/components/reading-narration.tsx');
+    assert.equal(normalizeNarrationSpeed(0.8500000238418579), 0.85, 'float32 playback rates snap to the chosen speed');
+    assert.equal(normalizeNarrationSpeed(1.149999976158142), 1.15);
+    assert.equal(narrationSpeedLabel(0.8500000238418579), '0.85×');
     const { getReadingContent } = await vite.ssrLoadModule('/app/lib/reading-content.ts');
     const manifest = await json('../app/lib/reading-audio-manifest.json');
     for (const level of ['a1', 'a2', 'b1']) {
