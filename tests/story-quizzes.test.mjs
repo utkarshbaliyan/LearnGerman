@@ -39,6 +39,32 @@ test('every published story receives two additional, source-bound questions with
   assert.ok(Math.max(...positions) - Math.min(...positions) < total * .05, 'Answer positions must not give the answer away');
 });
 
+test('all published story quizzes are written in simple German', () => {
+  const english = /(?<!\p{L})(?:the|what|why|how|which|does|do|is|are|who|when|where|they|she|he|this|that|with|from|your|their|his|has|have|be|can|could|would|should|because|after|before|both|only|about|into|than)(?!\p{L})/iu;
+  const limits = {
+    A1: { prompt: 15, option: 17, explanation: 28, chars: 300 },
+    A2: { prompt: 17, option: 19, explanation: 32, chars: 340 },
+    B1: { prompt: 20, option: 23, explanation: 38, chars: 400 },
+    B2: { prompt: 22, option: 26, explanation: 42, chars: 440 },
+  };
+  const wordCount = text => (text.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length;
+  const levels = Object.fromEntries(stories.map(story => [story.id, story.level]));
+  for (const [id, questions] of Object.entries(published)) {
+    const limit = limits[levels[id]];
+    for (const question of questions) {
+      for (const text of [question.prompt, question.explanation, ...question.options]) {
+        assert.doesNotMatch(text, english, `${id}: English text remains in German quiz: ${text}`);
+        assert.doesNotMatch(text, /\*\*|```/, `${id}: markdown in quiz text`);
+      }
+      assert.ok(question.prompt.length >= 20, `${id}: prompt too short`);
+      assert.ok(wordCount(question.prompt) <= limit.prompt, `${id}: prompt too long: ${question.prompt}`);
+      for (const option of question.options) assert.ok(wordCount(option) <= limit.option, `${id}: option too long: ${option}`);
+      assert.ok(question.explanation.length <= limit.chars, `${id}: explanation too long`);
+      assert.ok(wordCount(question.explanation) <= limit.explanation, `${id}: explanation too wordy: ${question.explanation}`);
+    }
+  }
+});
+
 test('quiz gates reject missing questions, repeated prompts and fabricated source evidence', () => {
   const story = stories[0], questions = structuredClone(reviews[story.id].questions);
   assert.ok(quizIssues(story, questions.slice(0, -1)).length);
