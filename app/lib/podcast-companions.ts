@@ -1,4 +1,6 @@
-import a1P01 from '@/app/stories/podcast-data/a1-first-24-hours-germany.json';
+import a1Current from '@/app/stories/podcast-data/a1-karte-ab-10-euro-baeckerei.json';
+import a1Legacy from '@/app/stories/podcast-data/a1-first-24-hours-germany.json';
+import { resolvePodcastSlug } from '@/app/lib/podcast-aliases';
 
 export type PodcastLevel = 'A1' | 'A2' | 'B1';
 
@@ -78,15 +80,15 @@ export interface PodcastCompanion {
   storySpeed: number;
   dualSubtitles: boolean;
   chapters: { t: string; title: string }[];
-  spotTheMistake: { prompt: string; reveal: string };
+  spotTheMistake?: { prompt: string; reveal: string };
   evidenceCards: PodcastEvidenceCard[];
   vocab: PodcastVocabItem[];
   wordGlosses: Record<string, string>;
   storyText: string;
   transcript: PodcastTranscriptLine[];
   dilemma: PodcastDilemma | null;
-  breakdown: PodcastBreakdownItem[];
-  grammarTakeaway: PodcastGrammarTakeaway | null;
+  breakdown?: PodcastBreakdownItem[];
+  grammarTakeaway?: PodcastGrammarTakeaway | null;
   germanyFacts: PodcastFact[];
   quiz: PodcastQuizQuestion[];
   listenerQuestion: string;
@@ -95,12 +97,19 @@ export interface PodcastCompanion {
 
 // Add only confirmed public YouTube releases. Keep scheduled material out of the bundle.
 export type PublishedPodcast = PodcastCompanion & { youtubeId: string };
-export const PODCAST_COMPANIONS = ([a1P01] as PodcastCompanion[])
-  .filter((item): item is PublishedPodcast => !!item.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(item.youtubeId))
+// Kept for compatibility with existing learner progress and archived links; never published.
+export const LEGACY_PODCAST_COMPANIONS = ([a1Legacy] as PodcastCompanion[]);
+export const PODCAST_COMPANIONS = ([a1Current] as PodcastCompanion[])
+  .filter((item): item is PublishedPodcast => item.slug !== 'a1-first-24-hours-germany' && !!item.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(item.youtubeId))
   .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
 
 export function getPodcastCompanion(slug: string) {
   return PODCAST_COMPANIONS.find(item => item.slug === slug);
+}
+
+export function podcastRedirectTarget(slug: string): string | null {
+  const target = resolvePodcastSlug(slug);
+  return target !== slug && getPodcastCompanion(target) ? target : null;
 }
 
 export function podcastCompanionPaths(): string[] {

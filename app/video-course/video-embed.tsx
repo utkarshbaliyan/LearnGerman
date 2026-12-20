@@ -41,17 +41,15 @@ export function VideoEmbed({
       <div className="vc-video-soon-preview" role="note">
         <img src={posterSrc} alt={`Episode preview: ${title}`} width={1280} height={720} loading="eager" decoding="async" />
         <div className="vc-video-soon-overlay">
-          <PlayCircle aria-hidden="true" />
           <div>
-            <strong>Video coming soon on YouTube</strong>
+            <strong>Video not published yet</strong>
             <span>{fallbackNote}</span>
           </div>
         </div>
       </div>
     ) : (
       <div className="vc-video-soon-bar" role="note">
-        <PlayCircle aria-hidden="true" />
-        <span><strong>Video coming soon</strong> — {fallbackNote}</span>
+        <span><strong>Video not published yet</strong> — {fallbackNote}</span>
       </div>
     );
   } else if (start !== null) {

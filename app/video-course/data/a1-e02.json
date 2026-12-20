@@ -8,63 +8,6 @@
       "flashcards": true,
       "sections": [
         {
-          "id": "alphabet",
-          "title": "Das Alphabet",
-          "instructions": "How do you say the letter in German? You need it to spell your name.",
-          "at": "3:23",
-          "items": [
-            {
-              "type": "type",
-              "prompt": "J",
-              "answer": "Jott"
-            },
-            {
-              "type": "type",
-              "prompt": "V",
-              "answer": "Fau"
-            },
-            {
-              "type": "type",
-              "prompt": "W",
-              "answer": "Weh"
-            },
-            {
-              "type": "type",
-              "prompt": "Z",
-              "answer": "Tsett"
-            },
-            {
-              "type": "type",
-              "prompt": "Y",
-              "answer": "Üpsilon"
-            },
-            {
-              "type": "type",
-              "prompt": "ß",
-              "answer": "Eszett"
-            },
-            {
-              "type": "choice",
-              "prompt": "You spell your name. What does Frau Schulz hear for “W”?",
-              "options": [
-                "Weh",
-                "Doppel-U",
-                "Fau"
-              ],
-              "answer": "Weh"
-            },
-            {
-              "type": "type",
-              "prompt": "Spell the city WIEN in German letters (separate with commas).",
-              "answer": [
-                "Weh, Ih, Eh, Enn",
-                "Weh Ih Eh Enn",
-                "Weh, Ih, Eh, Enn."
-              ]
-            }
-          ]
-        },
-        {
           "id": "listen-pick",
           "title": "Listen and pick",
           "instructions": "Press play. Which word does Frau Weber say?",
@@ -115,14 +58,14 @@
               "type": "choice",
               "prompt": "",
               "options": [
-                "der Buchstabe",
-                "buchstabieren",
-                "das Alphabet"
+                "die Anmeldung",
+                "die Adresse",
+                "die Sprache"
               ],
-              "answer": "der Buchstabe",
+              "answer": "die Anmeldung",
               "audio": {
                 "who": "T",
-                "text": "der Buchstabe"
+                "text": "die Anmeldung"
               }
             },
             {
@@ -157,80 +100,32 @@
               "type": "choice",
               "prompt": "",
               "options": [
-                "sechs",
-                "sechzehn",
-                "sechzig"
+                "die Sprache",
+                "die Welt",
+                "die Stadt"
               ],
-              "answer": "sechzehn",
+              "answer": "die Sprache",
               "audio": {
                 "who": "T",
-                "text": "sechzehn"
+                "text": "die Sprache"
               }
             },
             {
               "type": "choice",
               "prompt": "",
               "options": [
-                "zwei",
-                "zwölf",
-                "zwanzig"
+                "die Welt",
+                "die Heimat",
+                "die Stadt"
               ],
-              "answer": "zwölf",
+              "answer": "die Welt",
               "audio": {
                 "who": "T",
-                "text": "zwölf"
+                "text": "die Welt"
               }
             }
           ],
-          "at": "0:46"
-        },
-        {
-          "id": "numbers",
-          "title": "Zahlen 0–20",
-          "instructions": "Write the number in digits, or the German word.",
-          "items": [
-            {
-              "type": "type",
-              "prompt": "dreizehn",
-              "answer": "13"
-            },
-            {
-              "type": "type",
-              "prompt": "sechzehn",
-              "answer": "16"
-            },
-            {
-              "type": "type",
-              "prompt": "zwanzig",
-              "answer": "20"
-            },
-            {
-              "type": "type",
-              "prompt": "elf",
-              "answer": "11"
-            },
-            {
-              "type": "type",
-              "prompt": "siebzehn",
-              "answer": "17"
-            },
-            {
-              "type": "type",
-              "prompt": "zwölf",
-              "answer": "12"
-            },
-            {
-              "type": "type",
-              "prompt": "14 in German",
-              "answer": "vierzehn"
-            },
-            {
-              "type": "type",
-              "prompt": "7 in German",
-              "answer": "sieben"
-            }
-          ],
-          "at": "0:46"
+          "at": "7:15"
         },
         {
           "id": "countries",
@@ -299,13 +194,13 @@
               "answer": "Sprachen"
             }
           ],
-          "at": "0:46"
+          "at": "1:20"
         },
         {
           "id": "help",
           "title": "When you don't understand",
           "instructions": "Real life: what do you say?",
-          "at": "3:23",
+          "at": "1:20",
           "items": [
             {
               "type": "choice",
@@ -455,17 +350,17 @@
             },
             {
               "type": "choice",
-              "prompt": "___ Buchstabe",
+              "prompt": "___ Wohnsitz",
               "options": [
                 "der",
                 "die",
                 "das"
               ],
               "answer": "der",
-              "note": "letter"
+              "note": "place of residence"
             }
           ],
-          "at": "7:16"
+          "at": "7:15"
         },
         {
           "id": "recall",
@@ -526,7 +421,7 @@
               "answer": "die Telefonnummer"
             }
           ],
-          "at": "7:16"
+          "at": "7:15"
         },
         {
           "id": "bonus",
@@ -695,7 +590,7 @@
               "hint": "wohnen"
             }
           ],
-          "at": "1:47"
+          "at": "1:55"
         },
         {
           "id": "question-words",
@@ -799,7 +694,7 @@
               "answer": "Woher"
             }
           ],
-          "at": "1:47"
+          "at": "1:55"
         },
         {
           "id": "talk",
@@ -890,7 +785,7 @@
               "answer": "Du sprichst Englisch."
             }
           ],
-          "at": "1:47"
+          "at": "1:55"
         },
         {
           "id": "order",
@@ -963,7 +858,7 @@
               "en": "Which languages do you speak?"
             }
           ],
-          "at": "1:47"
+          "at": "1:55"
         }
       ]
     },
@@ -1061,7 +956,8 @@
                 "text": "Ich spreche Hindi, Englisch und ein bisschen Deutsch."
               }
             }
-          ]
+          ],
+          "at": "4:38"
         },
         {
           "id": "diktat",
@@ -1353,7 +1249,8 @@
                 "text": "Null, eins, sieben, sechs ... drei, acht, neun ... zwei, eins, fünf."
               }
             }
-          ]
+          ],
+          "at": "3:57"
         }
       ]
     },
@@ -1416,8 +1313,8 @@
             },
             {
               "type": "type",
-              "prompt": "16 in German",
-              "answer": "sechzehn"
+              "prompt": "the language (with article)",
+              "answer": "die Sprache"
             },
             {
               "type": "choice",
@@ -1455,8 +1352,8 @@
             },
             {
               "type": "type",
-              "prompt": "How do you say the letter J in German?",
-              "answer": "Jott"
+              "prompt": "slowly",
+              "answer": "langsam"
             },
             {
               "type": "gap",

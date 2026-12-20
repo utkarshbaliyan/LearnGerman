@@ -3,7 +3,7 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Pause, Play, Plus, RotateCcw, Undo2, Volume2 } from 'lucide-react';
 import { createNarrationHighlighter, narrationTokens, spokenWordAt, validNarrationTiming, type NarrationAsset, type NarrationTiming } from '@/app/lib/reading-narration';
-import { readSavedNarrationSpeed, writeSavedNarrationSpeed } from '@/app/components/reading-narration';
+import { normalizeNarrationSpeed, readSavedNarrationSpeed, writeSavedNarrationSpeed } from '@/app/components/reading-narration';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useReaderWordStack } from './reader-word-stack';
@@ -177,7 +177,7 @@ function BookAudioPlayer({ audio, setActiveWord, registerSeeker, onTimingReady }
           onTimeUpdate={syncWord} onSeeking={syncWord} onSeeked={syncWord}
           onPause={() => { setPlaying(false); setBuffering(false); cancelAnimationFrame(frame.current); syncWord(); }}
           onEnded={stopFollowing}
-          onRateChange={() => setSpeed(player.current?.playbackRate ?? .85)}
+          onRateChange={() => setSpeed(normalizeNarrationSpeed(player.current?.playbackRate ?? .85))}
           onError={() => { stopFollowing(); setAudioError(true); }}>
           {audio.compatibleSrc && <source src={audio.compatibleSrc} type="audio/mp4" />}
           <source src={audio.src} type={audio.src.endsWith('.webm') ? 'audio/webm' : 'audio/mp4'} onError={() => { stopFollowing(); setAudioError(true); }} />

@@ -11,7 +11,7 @@
           "id": "listen-pick",
           "title": "Listen and pick",
           "instructions": "Press play. Which word does Frau Weber say?",
-          "at": "0:52",
+          "at": "0:48",
           "items": [
             {
               "type": "choice",
@@ -131,7 +131,7 @@
           "id": "jobs",
           "title": "Jobs and workplaces",
           "instructions": "Pick the right job or workplace for each situation.",
-          "at": "0:52",
+          "at": "0:48",
           "items": [
             {
               "type": "choice",
@@ -219,7 +219,7 @@
           "id": "form-words",
           "title": "On a German form",
           "instructions": "Words you see on every form in Germany.",
-          "at": "0:52",
+          "at": "0:48",
           "items": [
             {
               "type": "choice",
@@ -303,7 +303,7 @@
           "id": "numbers",
           "title": "Zahlen 21–100",
           "instructions": "Numbers up to 100. Remember: ones come before tens (einundzwanzig).",
-          "at": "0:52",
+          "at": "0:48",
           "items": [
             {
               "type": "type",
@@ -356,7 +356,7 @@
           "id": "articles",
           "title": "Sort · der, die or das?",
           "instructions": "Sort each work or form noun into its article bucket.",
-          "at": "6:56",
+          "at": "6:52",
           "items": [
             {
               "type": "sort",
@@ -432,7 +432,7 @@
           "id": "recall",
           "title": "Say it in German",
           "instructions": "Type the German. Use the ä ö ü ß buttons if you need them.",
-          "at": "6:56",
+          "at": "6:52",
           "items": [
             {
               "type": "type",
@@ -593,7 +593,7 @@
           "id": "haben-sein",
           "title": "haben & sein",
           "instructions": "Write the correct form of haben or sein.",
-          "at": "1:40",
+          "at": "1:36",
           "items": [
             {
               "type": "gap",
@@ -671,7 +671,7 @@
           "id": "articles-plural",
           "title": "der / die / das · Plural · -in",
           "instructions": "Pick the correct form. Plural always takes die; no article before a job with sein.",
-          "at": "1:40",
+          "at": "1:36",
           "items": [
             {
               "type": "choice",
@@ -794,7 +794,7 @@
           "id": "fix",
           "title": "Fix the sentence",
           "instructions": "Each sentence has one mistake. Write the correct sentence.",
-          "at": "1:40",
+          "at": "1:36",
           "items": [
             {
               "type": "fix",
@@ -841,7 +841,7 @@
           "id": "order",
           "title": "Build the sentence",
           "instructions": "Tap the words in the right order.",
-          "at": "1:40",
+          "at": "1:36",
           "items": [
             {
               "type": "order",
@@ -1007,7 +1007,8 @@
                 "text": "Und ich bin Lehrerin. Ich arbeite in einer Schule."
               }
             }
-          ]
+          ],
+          "at": "3:54"
         },
         {
           "id": "diktat",
@@ -1059,13 +1060,14 @@
                 "text": "Haben Sie Kinder?"
               }
             }
-          ]
+          ],
+          "at": "3:54"
         },
         {
           "id": "roleplay",
           "title": "Roleplay · At the Jobmesse stand",
           "instructions": "Frau Schulz interviews you at Stand 4. Play each question and pick the natural German answer.",
-          "at": "3:59",
+          "at": "3:54",
           "items": [
             {
               "type": "chat",
@@ -1422,7 +1424,8 @@
                 "text": "Acht, null, drei, drei, eins, München."
               }
             }
-          ]
+          ],
+          "at": "3:54"
         }
       ]
     },

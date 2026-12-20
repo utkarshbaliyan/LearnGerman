@@ -39,6 +39,21 @@ try {
   assert.equal(p.readPodcastProgress(JSON.parse(JSON.stringify(merged))).episodes[slug].firstCompletedAt, 1000);
   assert.deepEqual(p.readPodcastProgress({ episodes: { [slug]: { completed: true, updatedAt: 'later' } } }), { episodes: {} });
 
+  // Retired companion slugs keep learner progress through the alias helper.
+  const current = 'a1-karte-ab-10-euro-baeckerei';
+  assert.equal(p.podcastEpisodeProgress(first, current).completed, true);
+  assert.equal(p.podcastEpisodeProgress(first, current).firstCompletedAt, 1000);
+  assert.equal(p.podcastProgressSummary(first, [{ slug: current }], 2000).completed, 1);
+  assert.equal(p.podcastEpisodeProgress(empty, current), undefined);
+  const currentReopened = p.markPodcastEpisode(empty, current, false, 5000);
+  const mergedAlias = p.podcastEpisodeProgress(p.readPodcastProgress({ episodes: { ...first.episodes, ...currentReopened.episodes } }), current);
+  assert.equal(mergedAlias.completed, false);
+  assert.equal(mergedAlias.updatedAt, 5000);
+  assert.equal(mergedAlias.firstCompletedAt, 1000);
+  const currentReopenedAt = p.markPodcastEpisode(first, current, true, 1500);
+  assert.equal(p.podcastEpisodeProgress(p.readPodcastProgress({ episodes: { ...first.episodes, ...currentReopenedAt.episodes } }), current).completed, true);
+  assert.equal(p.podcastEpisodeProgress(p.readPodcastProgress({ episodes: currentReopenedAt.episodes }), current).firstCompletedAt, 1000, 'earliest completion survives across the retired alias');
+
   const values = new Map([[keys.PROGRESS_STORAGE_KEYS.podcasts, JSON.stringify(again)]]);
   const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key), key: index => [...values.keys()][index] ?? null, get length() { return values.size; } };
   clearAccountStorage(storage, 'account-a');

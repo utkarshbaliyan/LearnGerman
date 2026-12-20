@@ -11,7 +11,7 @@
           "id": "names",
           "title": "Names and titles",
           "instructions": "Herr / Frau + family name for Sie, first name for du.",
-          "at": "1:25",
+          "at": "1:03",
           "items": [
             {
               "type": "choice",
@@ -189,7 +189,7 @@
               "answer": "nicht so gut"
             }
           ],
-          "at": "1:25"
+          "at": "1:03"
         },
         {
           "id": "situations",
@@ -267,7 +267,7 @@
               "answer": "Guten Abend!"
             }
           ],
-          "at": "1:25"
+          "at": "1:03"
         },
         {
           "id": "articles",
@@ -385,7 +385,7 @@
               "note": "book – es"
             }
           ],
-          "at": "10:05"
+          "at": "9:01"
         },
         {
           "id": "recall",
@@ -461,7 +461,7 @@
               ]
             }
           ],
-          "at": "10:05"
+          "at": "9:01"
         },
         {
           "id": "bonus",
@@ -622,7 +622,7 @@
               "answer": "Sie"
             }
           ],
-          "at": "2:45"
+          "at": "2:05"
         },
         {
           "id": "verbs",
@@ -692,7 +692,7 @@
               "hint": "sein · Amara"
             }
           ],
-          "at": "2:45"
+          "at": "2:05"
         },
         {
           "id": "du-sie",
@@ -780,7 +780,7 @@
               "answer": "du"
             }
           ],
-          "at": "6:15"
+          "at": "4:53"
         },
         {
           "id": "greet",
@@ -884,7 +884,7 @@
               ]
             }
           ],
-          "at": "2:45"
+          "at": "3:17"
         },
         {
           "id": "order",
@@ -955,7 +955,7 @@
               "en": "I'm new here."
             }
           ],
-          "at": "2:45"
+          "at": "2:05"
         }
       ]
     },
@@ -1053,7 +1053,8 @@
               ],
               "answer": "Before bed"
             }
-          ]
+          ],
+          "at": "5:43"
         },
         {
           "id": "diktat",
@@ -1087,7 +1088,8 @@
               "prompt": "",
               "answer": "Ich heiße Yuki. Freut mich sehr."
             }
-          ]
+          ],
+          "at": "5:43"
         },
         {
           "id": "lesen",
@@ -1333,7 +1335,8 @@
                 "text": "Danke, gut. Und Ihnen?"
               }
             }
-          ]
+          ],
+          "at": "5:43"
         }
       ]
     },

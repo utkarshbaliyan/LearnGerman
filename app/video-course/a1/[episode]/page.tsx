@@ -38,6 +38,10 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
+const VIDEO_META: Record<number, { uploadDate: string; duration: string }> = {
+  2: { uploadDate: '2026-12-17T17:00:01+05:30', duration: 'PT9M5S' },
+};
+
 function GrammarCard({ e }: { e: Episode }) {
   return <div className="vc-grammar-card">
     <h3>{e.grammarTitle}</h3>
@@ -78,16 +82,19 @@ export default async function EpisodePage({ params }: Props) {
     ...(thumb ? { image: absoluteUrl(thumb) } : {}),
     inLanguage: ['de', 'en'],
     educationalLevel: 'CEFR A1',
-    learningResourceType: ['Video lesson', 'Interactive exercises', 'Worksheet'],
+    learningResourceType: ['Video lesson', 'Interactive exercises', ...(pdf ? ['Worksheet'] : [])],
     isAccessibleForFree: true,
     provider: { '@id': organization['@id'] },
   };
+  const videoMeta = VIDEO_META[e.n];
   const videoSchema = ytId ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: `LeseLaut German A1 Episode ${e.n}: ${e.title} (${e.english})`,
     description: `${e.goal} Includes dual German–English subtitles, vocabulary flashcards, and interactive practice.`,
     thumbnailUrl: [thumb ? absoluteUrl(thumb) : `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`],
+    uploadDate: videoMeta?.uploadDate,
+    duration: videoMeta?.duration,
     embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`,
     inLanguage: 'de',
     isAccessibleForFree: true,
@@ -115,12 +122,12 @@ export default async function EpisodePage({ params }: Props) {
       fallbackNote={pdf ? 'Interactive exercises, audio flashcards & PDF worksheet below are ready now.' : 'Interactive practice activities below are ready now.'}
     />
 
-    <EpisodeBlocks episode={e.n} blocks={blocks} extras={extras}
+    <EpisodeBlocks episode={e.n} blocks={blocks} extras={extras} playable={Boolean(ytId)}
       next={next ? { href: episodePath(next.n), title: `Episode ${next.n}: ${next.title}` } : undefined}
       story={matchingStory ? { href: `/stories/${matchingStory.id}`, title: matchingStory.title } : undefined} />
     {!hasFullPractice(e.n) && <p className="vc-note">Full practice for this episode (video questions, grammar, listening, reading, writing, speaking and the test) is coming soon.</p>}
 
-    <section id="review" className="vc-block vc-review" aria-label="Your mistakes"><h2>Review</h2><MistakesReview episode={e.n} /></section>
+    <section id="review" className="vc-block vc-review" aria-label="Your mistakes"><h2>Review</h2><MistakesReview episode={e.n} playable={Boolean(ytId)} /></section>
 
     <nav className="vc-pager">{prev ? <Link href={episodePath(prev.n)}>← {prev.n}. {prev.title}</Link> : <span />}{next && <Link href={episodePath(next.n)}>{next.n}. {next.title} →</Link>}</nav>
     </VideoCourseGate>

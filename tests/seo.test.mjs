@@ -18,7 +18,9 @@ test('sitemap covers the published catalog once and excludes private, filtered a
       assert.equal(requiresLearningAccount(path, new URLSearchParams()), false, `sitemap must exclude account-gated URL: ${row.url}`);
     }
     for (const path of ['/stories/practice', '/video-course', '/video-course/first-week']) assert.ok(urls.has(`https://leselaut.com${path}`), `public hub in sitemap: ${path}`);
-    for (const path of ['/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-8']) assert.ok(!urls.has(`https://leselaut.com${path}`), `account-gated URL must stay out of sitemap: ${path}`);
+    for (const path of ['/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2', '/video-course/a1/episode-8']) assert.ok(urls.has(`https://leselaut.com${path}`), `public video lesson in sitemap: ${path}`);
+    for (const path of ['/video-course/a1/episode-9', '/video-course/a1/episode-24', '/stories/practice/reception-a1-01-v1', '/podcasts/a1-first-24-hours-germany']) assert.ok(!urls.has(`https://leselaut.com${path}`), `private or unpublished URL must stay out of sitemap: ${path}`);
+    assert.ok(urls.has('https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei'), 'current podcast companion is in sitemap');
     const { ALL_GRAMMAR_LESSONS } = await vite.ssrLoadModule('/app/grammar/course.ts');
     const { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } = await vite.ssrLoadModule('/app/grammar/seo.ts');
     for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => item.released)) assert.ok(urls.has(`https://leselaut.com${grammarLessonPath(lesson.id)}`), lesson.id);
@@ -95,7 +97,10 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
       assert.ok(llmsTxt.includes(requiredUrl), `llms.txt includes ${requiredUrl}`);
       assert.ok(llmsFullTxt.includes(requiredUrl), `llms-full.txt includes ${requiredUrl}`);
     }
-    assert.ok(!llmsFullTxt.includes('/video-course/a1/episode-1'), 'llms-full.txt must not link to 307 account-gated episode URLs');
+    assert.ok(llmsFullTxt.includes('https://leselaut.com/video-course/a1/episode-1'), 'llms-full.txt links to public Episode 1 practice');
+    assert.ok(llmsFullTxt.includes('https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei'));
+    assert.ok(llmsTxt.includes('https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei'));
+    for (const text of [llmsTxt, llmsFullTxt]) assert.ok(!text.includes('a1-first-24-hours-germany'), 'retired podcast slug stays out of discovery files');
     const storyMod = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
     const [m8, m25] = await Promise.all([
       storyMod.generateMetadata({ params: Promise.resolve({ storyId: 'reading-a1-08-v1' }) }),
@@ -125,6 +130,11 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
     assert.deepEqual(matchRedirect('/', redirects, mkCtx('www.leselaut.com')), { destination: 'https://leselaut.com/', permanent: true });
     assert.deepEqual(matchRedirect('/stories/a1', redirects, mkCtx('www.leselaut.com')), { destination: 'https://leselaut.com/stories/a1', permanent: true });
     assert.equal(matchRedirect('/', redirects, mkCtx('leselaut.com')), null);
+    for (const source of ['/podcasts/a1-first-24-hours-germany', '/stories/a1-first-24-hours-germany']) {
+      assert.deepEqual(matchRedirect(source, redirects, mkCtx('leselaut.com')), {
+        destination: 'https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei', permanent: true,
+      });
+    }
   } finally { await vite.close(); }
 });
 

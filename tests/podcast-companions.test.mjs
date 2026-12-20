@@ -4,13 +4,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DATA_DIR = path.resolve('app/stories/podcast-data');
+const CURRENT_SLUG = 'a1-karte-ab-10-euro-baeckerei';
+const LEGACY_SLUG = 'a1-first-24-hours-germany';
 const EXPECTED_SLUGS = [
-  'a1-first-24-hours-germany',
+  CURRENT_SLUG,
+  LEGACY_SLUG,
   'a2-german-landlord-trap',
   'b1-brutto-vs-netto-2027',
 ];
+const DRAFT_SLUGS = ['a2-german-landlord-trap', 'b1-brutto-vs-netto-2027'];
 
-test('all 3 launch podcast companion JSONs exist and pass schema checks', () => {
+test('all podcast companion JSONs exist and pass schema checks', () => {
   for (const slug of EXPECTED_SLUGS) {
     const file = path.join(DATA_DIR, `${slug}.json`);
     assert.ok(fs.existsSync(file), `Missing companion JSON: ${file}`);
@@ -26,36 +30,66 @@ test('all 3 launch podcast companion JSONs exist and pass schema checks', () => 
     for (const q of data.quiz) {
       assert.ok(q.answerIndex >= 0 && q.answerIndex < q.options.length, `Invalid quiz answerIndex in ${slug}`);
     }
+    assert.ok(Array.isArray(data.chapters) && data.chapters.length >= 2, `${slug} needs chapters`);
+    let previous = -1;
+    for (const chapter of data.chapters) {
+      assert.match(chapter.t, /^\d+:\d\d$/, `${slug} chapter format: ${chapter.t}`);
+      const seconds = chapter.t.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+      assert.ok(seconds > previous, `${slug} chapters must be strictly increasing`);
+      assert.ok(seconds < data.durationSec, `${slug} chapter ${chapter.t} exceeds episode duration`);
+      previous = seconds;
+    }
+    assert.ok(data.wordGlosses && Object.keys(data.wordGlosses).length >= 5, `${slug} needs word glosses`);
     assert.notEqual(data.youtubeId, 'uWqdo0aLC38', `${slug} must not embed removed YouTube ID`);
   }
+  const current = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${CURRENT_SLUG}.json`), 'utf8'));
+  assert.equal(current.youtubeId, 'xXo-_69yJ78');
+  assert.equal(current.durationSec, 395);
+  assert.equal(current.publishDate, '2026-12-19');
+  assert.equal(current.title, 'Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)');
+  assert.equal(current.youtubeTitle, current.title);
+  for (const unsupported of ['introEn', 'sceneSetupsEn', 'breakdown', 'grammarTakeaway', 'spotTheMistake']) {
+    assert.equal(unsupported in current, false, `sanitized companion must not contain ${unsupported}`);
+  }
+  assert.equal(JSON.stringify(current.dilemma), JSON.stringify({ prompt_en: 'What would you do? Your pretzel costs €4.20, card only from €10, no cash on you. A, B, or C?', options: ['A) Einfach weglaufen', 'B) Nach einem Geldautomaten fragen', 'C) Mehr kaufen bis über zehn Euro'], best_index: 2 }));
 });
 
 test('podcast quiz answer positions are balanced across options 0, 1, and 2', () => {
-  const counts = [0, 0, 0];
   for (const slug of EXPECTED_SLUGS) {
     const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${slug}.json`), 'utf8'));
+    const counts = [0, 0, 0];
     for (const q of data.quiz) counts[q.answerIndex]++;
+    assert.deepEqual(counts, [1, 1, 1], `${slug}: expected balanced quiz answers, got ${JSON.stringify(counts)}`);
   }
-  assert.deepEqual(counts, [3, 3, 3], `Expected balanced quiz answers, got ${JSON.stringify(counts)}`);
 });
 
-test('only published podcasts appear in routes and the compact inline player', async () => {
+test('only the published podcast appears in routes and the compact inline player', async () => {
   const { createServer } = await import('vite');
   const { renderToStaticMarkup } = await import('react-dom/server');
   const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false } });
   try {
-    const { getPodcastCompanion, podcastCompanionPaths } = await vite.ssrLoadModule('/app/lib/podcast-companions.ts');
+    const { getPodcastCompanion, podcastCompanionPaths, LEGACY_PODCAST_COMPANIONS, PODCAST_COMPANIONS } = await vite.ssrLoadModule('/app/lib/podcast-companions.ts');
     const { default: Podcasts } = await vite.ssrLoadModule('/app/podcasts/page.tsx');
     const { default: Episode, generateMetadata } = await vite.ssrLoadModule('/app/podcasts/[slug]/page.tsx');
     const { default: Story } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
-    const [slug, ...drafts] = EXPECTED_SLUGS;
+    const slug = CURRENT_SLUG;
+    assert.equal(LEGACY_PODCAST_COMPANIONS.length, 1);
+    assert.equal(PODCAST_COMPANIONS.length, 1);
+    assert.equal(PODCAST_COMPANIONS[0].slug, slug);
+    assert.equal(getPodcastCompanion(slug).youtubeId, 'xXo-_69yJ78');
+    assert.equal(getPodcastCompanion(LEGACY_SLUG), undefined, 'retired companion URL is not published directly');
+    assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${slug}`]);
     await assert.rejects(Story({ params: Promise.resolve({ storyId: slug }) }),
       error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
+    await assert.rejects(Story({ params: Promise.resolve({ storyId: LEGACY_SLUG }) }),
+      error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
     const props = { params: Promise.resolve({ slug }) };
-    assert.equal(getPodcastCompanion(slug).youtubeId, '34jBaJ9-YaQ');
-    assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${slug}`]);
     assert.equal((await generateMetadata(props)).alternates.canonical, `https://leselaut.com/podcasts/${slug}`);
-    for (const draft of drafts) {
+    const legacyMeta = await generateMetadata({ params: Promise.resolve({ slug: LEGACY_SLUG }) });
+    assert.equal(legacyMeta.alternates.canonical, `https://leselaut.com/podcasts/${slug}`);
+    await assert.rejects(Episode({ params: Promise.resolve({ slug: LEGACY_SLUG }) }),
+      error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
+    for (const draft of DRAFT_SLUGS) {
       assert.equal(getPodcastCompanion(draft), undefined);
       await assert.rejects(Episode({ params: Promise.resolve({ slug: draft }) }), /404/);
     }
@@ -64,11 +98,13 @@ test('only published podcasts appear in routes and the compact inline player', a
     assert.ok(indexHtml.includes(`href="/podcasts/${slug}"`), 'podcasts index must link to its episode page');
     assert.match(episodeHtml, /"@type":"PodcastEpisode"/);
     for (const html of [indexHtml, episodeHtml]) {
-      assert.match(html, /aria-label="Play video: First 24 Hours/);
-      assert.doesNotMatch(html, /coming soon|\/stories\/a1-first|a2-german-landlord|b1-brutto|<iframe/i);
+      assert.match(html, /aria-label="Play video: Kann ich mit Karte zahlen\?/);
+      assert.doesNotMatch(html, /coming soon|\/stories\/a1-first|a1-first-24-hours-germany|a2-german-landlord|b1-brutto|<iframe|First 24 Hours/i);
       assert.match(html, /<details><summary>[^]*?Transcript <small>/);
       assert.match(html, /<details><summary>[^]*?Vocabulary <small>/);
       assert.doesNotMatch(html, /<details open/);
+      assert.doesNotMatch(html, /first-week-starter-pack/);
+      assert.match(html, /\/video-course\/thumbs\/a1-p01\.webp/);
     }
   } finally {
     await vite.close();

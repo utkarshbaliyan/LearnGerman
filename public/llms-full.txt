@@ -6,7 +6,7 @@
 
 - **Canonical URL:** https://leselaut.com
 - **Languages:** English interface teaching German (`en`, `de`)
-- **Pricing:** Free to browse. Sign in for story narration, book chapters, video lessons, worksheets and the personal review deck.
+- **Pricing:** Free to browse and learn. Video lessons, worksheet PDFs, podcasts, story texts and vocabulary lists are open without an account; sign in for story narration, book chapters, progress sync, practice exams and the personal review deck.
 - **Creator:** Utkarsh Baliyan (https://github.com/utkarshbaliyan)
 - **Source Repository:** https://github.com/utkarshbaliyan/LearnGerman
 - **Contact:** leselaut.team@gmail.com
@@ -17,13 +17,16 @@ Animated A1 beginner lessons following Frau Weber's class, pairing YouTube episo
 
 - [A1 German Video Course Hub](https://leselaut.com/video-course)
 - [Absolute Beginner Starter Course & Free PDF](https://leselaut.com/video-course/first-week)
+- [Episode 0: Alphabet, 5 Tricky Sounds & Numbers 0–100](https://leselaut.com/video-course/a1/episode-0)
+- [Episode 1: Hallo! Wie heißt du? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-1)
+- [Episode 2: Woher kommst du? (video, interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-2)
 
 ## LeseLaut Café German Podcasts
 
 Everyday German situational podcasts with bilingual transcripts, key vocabulary breakdowns, cultural notes, and listening comprehension quizzes.
 
 - [LeseLaut Café Podcasts](https://leselaut.com/podcasts)
-- [First 24 Hours in Germany (A1 Podcast Companion)](https://leselaut.com/podcasts/a1-first-24-hours-germany)
+- [Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)](https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei)
 
 ## Graded German Stories (A1–B2)
 
@@ -70,4 +73,4 @@ Free CEFR word lists with definite articles (`der`, `die`, `das`), English meani
 - [About LeseLaut & Editorial Process](https://leselaut.com/about)
 - [Help & Contact](https://leselaut.com/support)
 - [Privacy Policy](https://leselaut.com/privacy)
-- [XML Sitemap (826 canonical URLs)](https://leselaut.com/sitemap.xml)
+- [XML Sitemap](https://leselaut.com/sitemap.xml)

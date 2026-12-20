@@ -9,7 +9,7 @@ const BOOK_ROUTES = [
   { id: 'zwischen-hoersaal-und-arbeitswelt', level: 'B1', base: '/books/b1/zwischen-hoersaal-und-arbeitswelt', pages: [1, 100, 200] },
 ];
 
-const PUBLIC_PAGES = ['/', '/account', '/about', '/privacy', '/support', '/podcasts', '/stories', '/stories/a1', '/books', '/grammar', '/vocabulary', '/course', '/video-course'];
+const PUBLIC_PAGES = ['/', '/account', '/about', '/privacy', '/support', '/podcasts', '/stories', '/stories/a1', '/books', '/grammar', '/vocabulary', '/course', '/video-course', '/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2'];
 const WORKSHEET = '/video-course/pdf/a1-episode-1.pdf';
 const MEMBER_PAGES = [
   '/podcasts',
@@ -196,8 +196,8 @@ export async function runSiteHealthCheck(base, {
     return 'JS and CSS assets healthy';
   });
 
-  await check('Book chapters, video lessons, review and worksheets require an account', async () => {
-    const resources = ['/?view=review', '/video-course/a1/episode-1', ...BOOK_ROUTES.map(book => book.base + '/1'), WORKSHEET];
+  await check('Book chapters and review require an account; video lessons and worksheets stay public', async () => {
+    const resources = ['/?view=review', ...BOOK_ROUTES.map(book => book.base + '/1')];
     for (const path of resources) {
       const res = await get(path, { redirect: 'manual' });
       await res.body?.cancel();
@@ -208,7 +208,21 @@ export async function runSiteHealthCheck(base, {
       assert.equal(location.searchParams.get('next'), path, `${path} preserved for after sign-in`);
       assert.match(res.headers.get('cache-control') ?? '', /no-store/);
     }
-    return `${resources.length} redirects verified${member ? '' : ' (signed-in probes skipped)'}`;
+    for (const path of ['/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2']) {
+      const res = await get(path);
+      assert.equal(res.status, 200, `${path} must stay public`);
+      await res.body?.cancel();
+    }
+    const pdf = await get(WORKSHEET);
+    assert.equal(pdf.status, 200, `${WORKSHEET} must stay public`);
+    assert.match(pdf.headers.get('content-type') ?? '', /application\/pdf/, 'worksheet MIME type');
+    assert.match(pdf.headers.get('cache-control') ?? '', /public, max-age=3600/, 'worksheet public cache');
+    await pdf.body?.cancel();
+    const pdfHead = await get(WORKSHEET, { method: 'HEAD' });
+    assert.equal(pdfHead.status, 200, 'worksheet HEAD must stay public');
+    assert.match(pdfHead.headers.get('content-type') ?? '', /application\/pdf/, 'worksheet HEAD MIME type');
+    await pdfHead.body?.cancel();
+    return `${resources.length} redirects and 4 public lesson/PDF checks verified${member ? '' : ' (signed-in probes skipped)'}`;
   });
 
   await check('Core public routes render cleanly', async () => {
@@ -301,6 +315,8 @@ export async function runSiteHealthCheck(base, {
       for (const [from, to] of [
         ['/grammar/lessons/a1-4-1', '/grammar/lessons/dative-case-basics'],
         ['/course/a1/chapter-1', '/stories/reading-a1-01-v1'],
+        ['/podcasts/a1-first-24-hours-germany', '/podcasts/a1-karte-ab-10-euro-baeckerei'],
+        ['/stories/a1-first-24-hours-germany', '/podcasts/a1-karte-ab-10-euro-baeckerei'],
       ]) {
         const redir = await member(from, { redirect: 'manual' });
         assert.ok([301, 308].includes(redir.status), `${from} redirects permanently`);
@@ -328,7 +344,13 @@ export async function runSiteHealthCheck(base, {
     const locs = [...xml.matchAll(/<loc>/g)].length;
     assert.ok(locs > 700, `sitemap has >700 URLs (got ${locs})`);
     assert.doesNotMatch(xml, /<loc>[^<]*(?:account|auth\/|cloudfront|\?)/, 'no private URLs in sitemap');
-    assert.doesNotMatch(xml, /<loc>[^<]*(?:\/video-course\/a1\/|\/stories\/practice\/[^<])/, 'no account-gated lesson URLs in sitemap');
+    assert.doesNotMatch(xml, /<loc>[^<]*\/stories\/practice\/[^<]/, 'no account-gated practice URLs in sitemap');
+    for (const publicPath of ['/video-course/a1/episode-0', '/video-course/a1/episode-1', '/video-course/a1/episode-2', '/video-course/a1/episode-8', '/podcasts/a1-karte-ab-10-euro-baeckerei']) {
+      assert.ok(xml.includes(`<loc>https://leselaut.com${publicPath}</loc>`), `sitemap includes ${publicPath}`);
+    }
+    for (const hiddenPath of ['/video-course/a1/episode-9', '/podcasts/a1-first-24-hours-germany']) {
+      assert.ok(!xml.includes(`<loc>https://leselaut.com${hiddenPath}</loc>`), `sitemap excludes ${hiddenPath}`);
+    }
     for (const book of BOOK_ROUTES) {
       assert.ok(xml.includes(`<loc>https://leselaut.com${book.base}</loc>`), `sitemap includes ${book.base}`);
     }
@@ -338,10 +360,16 @@ export async function runSiteHealthCheck(base, {
     const llmsText = await llms.text();
     assert.match(llmsText, /LeseLaut/);
     assert.match(llmsText, /https:\/\/leselaut\.com\/video-course/);
+    assert.match(llmsText, /https:\/\/leselaut\.com\/podcasts\/a1-karte-ab-10-euro-baeckerei/);
+    assert.doesNotMatch(llmsText, /a1-first-24-hours-germany/);
 
     const llmsFull = await get('/llms-full.txt');
     assert.equal(llmsFull.status, 200, '/llms-full.txt');
-    assert.match(await llmsFull.text(), /LeseLaut/);
+    const llmsFullText = await llmsFull.text();
+    assert.match(llmsFullText, /LeseLaut/);
+    assert.match(llmsFullText, /https:\/\/leselaut\.com\/video-course\/a1\/episode-1/);
+    assert.match(llmsFullText, /a1-karte-ab-10-euro-baeckerei/);
+    assert.doesNotMatch(llmsFullText, /a1-first-24-hours-germany/);
 
     const aiCatalogRes = await get('/.well-known/ai-catalog.json');
     assert.equal(aiCatalogRes.status, 200, '/.well-known/ai-catalog.json');

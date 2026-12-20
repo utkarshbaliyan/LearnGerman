@@ -94,7 +94,11 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
   try {
     const course = await vite.ssrLoadModule('/app/video-course/course.ts');
     assert.deepEqual(course.videoCourseSitemapPaths(false), []);
-    assert.deepEqual(course.videoCourseSitemapPaths(true), ['/video-course', '/video-course/first-week'], 'account-gated episodes stay out of sitemap.xml');
+    assert.deepEqual(course.videoCourseSitemapPaths(true), [
+      '/video-course', '/video-course/first-week', '/video-course/a1/episode-0',
+      ...Array.from({ length: 8 }, (_, i) => `/video-course/a1/episode-${i + 1}`),
+    ], 'public hubs, Episode 0 and full-practice episodes are in sitemap.xml');
+    assert.equal(course.isEpisodeIndexable(0, true), true);
     assert.equal(course.isEpisodeIndexable(1, false), false);
     assert.equal(course.isEpisodeIndexable(1, true), true);
     assert.equal(course.isEpisodeIndexable(8, true), true);
@@ -104,7 +108,9 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const courseHtml = renderToStaticMarkup(React.createElement(VideoCoursePage));
     assert.match(courseHtml, /"@type":"Course"/);
     assert.match(courseHtml, /"educationalLevel":"CEFR A1"/);
-    assert.doesNotMatch(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-/);
+    assert.match(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-0"/);
+    assert.match(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-2"/);
+    assert.match(courseHtml, /10 min foundation lesson/);
 
     const epModule = await vite.ssrLoadModule('/app/video-course/a1/[episode]/page.tsx');
     const ep1Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-1' }) });
@@ -113,6 +119,25 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.equal(ep9Meta.robots?.index, false, 'coming-soon episode must stay noindex');
     const ep1Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-1' }) }));
     assert.match(ep1Html, /"@type":"LearningResource"/);
+    assert.match(ep1Html, /Video not published yet/);
+    assert.doesNotMatch(ep1Html, /"@type":"VideoObject"|Play video:|PlayCircle/);
+    const ep2Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-2' }) });
+    assert.equal(ep2Meta.alternates.canonical, 'https://leselaut.com/video-course/a1/episode-2');
+    const ep2Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-2' }) }));
+    assert.match(ep2Html, /"@type":"VideoObject"/);
+    assert.match(ep2Html, /"embedUrl":"https:\/\/www\.youtube-nocookie\.com\/embed\/Nc1h3R3MNV8"/);
+    assert.match(ep2Html, /"uploadDate":"2026-12-17T17:00:01\+05:30"/);
+    assert.match(ep2Html, /"duration":"PT9M5S"/);
+    assert.match(ep2Html, /aria-label="Play video: LeseLaut A1 Episode 2/);
+    assert.doesNotMatch(ep2Html, /<iframe/);
+
+    const { VideoEmbed } = await vite.ssrLoadModule('/app/video-course/video-embed.tsx');
+    const upcoming = renderToStaticMarkup(React.createElement(VideoEmbed, { youtubeId: '', title: 'Episode 1', chapters: [{ t: '0:00', title: 'Start' }], posterUrl: '/video-course/thumbs/e01.webp' }));
+    assert.match(upcoming, /Video not published yet/);
+    assert.doesNotMatch(upcoming, /PlayCircle|Play ·|Play video:|<button/);
+    const playable = renderToStaticMarkup(React.createElement(VideoEmbed, { youtubeId: 'Nc1h3R3MNV8', title: 'Episode 2', chapters: [{ t: '0:00', title: 'Start' }], posterUrl: '/video-course/thumbs/e02.webp' }));
+    assert.match(playable, /aria-label="Play video: Episode 2"/);
+    assert.doesNotMatch(playable, /<iframe/);
 
     const { HomeSections } = await vite.ssrLoadModule('/app/components/home-sections.tsx');
     const baseProps = {
@@ -127,10 +152,11 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.match(publicHome, /href="\/video-course"/);
 
     const e1State = course.episodeReleaseState(1, true);
-    assert.equal(e1State.hasVideo, true);
+    assert.equal(e1State.hasVideo, false);
     assert.equal(e1State.practice, 'full');
+    assert.equal(e1State.indexable, true);
     const e2State = course.episodeReleaseState(2, true);
-    assert.equal(e2State.hasVideo, false);
+    assert.equal(e2State.hasVideo, true);
     assert.equal(e2State.practice, 'full');
     const e9State = course.episodeReleaseState(9, true);
     assert.equal(e9State.practice, 'partial');
@@ -167,6 +193,22 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
   } finally { await vite.close(); }
 });
 
+test('A1 chapter lists and exercise content match the approved v2 sources', () => {
+  const chapters = Object.fromEntries(data.episodes.filter(e => e.n >= 1 && e.n <= 4).map(e => [e.n, e.chapters.map(c => `${c.t} ${c.title}`)]));
+  assert.deepEqual(chapters[1], ['0:00 Gute Nacht um 8 Uhr?', '0:22 Szene 1: Im Klassenzimmer', '1:03 Wörter aus Szene 1 + Aussprache', '2:05 Grammatik 1: Pronomen + heißen & sein', '3:17 Quick Check + Café Cliffhanger', '4:15 Szene 2: Im Café Özdemir', '4:53 Café-Phrasen + du oder Sie?', '5:43 Du bist dran! + Prüfungsvorbereitung', '7:15 Brain Check (Nur Deutsch!) + Shadowing', '9:01 Wortschatz-Blitz (All Core Words)', '11:00 Recap + Next Episode']);
+  assert.deepEqual(chapters[2], ['0:00 Scharma?! (Cold Open)', '0:23 Szene 1: Anmeldung im Bürgeramt', '1:20 5 Sätze aus dem Bürgeramt', '1:55 Grammatik: Verben + W-Fragen', '3:32 Remix: Im Klassenzimmer (du vs. Sie)', '3:57 Du bist dran! (Bürgeramt Roleplay)', '4:38 Prüfungsvorbereitung: Hören', '5:40 No-English Brain Check + Shadowing', '7:15 Wortschatz-Blitz (All Core Words)', '8:32 Recap + Next: Episode 3 (Im Park)']);
+  assert.deepEqual(chapters[3], ['0:00 Du tanzt gern? (Cold Open)', '0:16 Szene 1: Hobbys in der Klasse', '0:45 Wörter: Hobbys & Wochentage', '1:31 Grammatik: Vokalwechsel + Ja/Nein-Fragen', '2:41 Szene 2: Samstag im Park', '4:11 Du bist dran! (Park Interview + Exam)', '5:11 No-English Brain Check + Shadowing', '6:42 Wortschatz-Blitz (All Core Words)', '8:01 Recap + Next: Episode 4 (Jobmesse)']);
+  assert.deepEqual(chapters[4], ['0:00 Ich bin Ärztin! (Cold Open)', '0:18 Szene 1: Berufe in der Klasse', '0:48 Wörter: Berufe & Alter', '1:36 Grammatik: der/die/das + haben & sein', '2:44 Szene 2: Auf der Jobmesse', '3:54 Du bist dran! (Jobmesse Roleplay)', '5:01 No-English Brain Check + Shadowing', '6:52 Wortschatz-Blitz (All Core Words)', '8:19 Recap + Next: Episode 5 (Meine Stadt)']);
+  const e2 = JSON.parse(readFileSync('app/video-course/data/a1-e02.json', 'utf8'));
+  const wordSections = e2.blocks.find(b => b.id === 'words').sections;
+  assert.ok(!wordSections.some(s => s.id === 'alphabet' || s.id === 'numbers'), 'old Episode 2 alphabet/numbers sets are removed');
+  assert.ok(!JSON.stringify(e2).includes('Jott'), 'no stale alphabet pronunciation exercise remains');
+  const e2Meta = data.episodes.find(e => e.n === 2);
+  assert.ok(!e2Meta.vocab.some(v => ['der Buchstabe', 'das Alphabet', 'die Zahl', 'null … zwanzig'].includes(v.de)));
+  assert.equal(e2Meta.vocab.length >= 20, true);
+  assert.ok(e2Meta.vocab.some(v => v.de === 'die Anmeldung' && v.section === 'website'));
+});
+
 test('E1 writing checklist rejects unfinished intro and accepts polite contraction without warning', () => {
   const e01 = JSON.parse(readFileSync('app/video-course/data/a1-e01.json', 'utf8'));
   const skills = e01.blocks.find(b => b.id === 'skills');
@@ -183,41 +225,33 @@ test('E1 writing checklist rejects unfinished intro and accepts polite contracti
   assert.equal(informalWarnRe.test("Wie geht's?"), true, "bare Wie geht's? should still warn about formality");
 });
 
-test('worksheet URLs require access, return the original bytes and never use public files', async () => {
+test('worksheet URLs are public, return the original bytes and never use public files', async () => {
   const vite = await createServer({
     configFile: false,
     server: { middlewareMode: true, ws: false, watch: null },
-    plugins: [{
-      name: 'worksheet-access-fixture',
-      resolveId(id) {
-        if (id === '@/app/lib/learning-access') return '\0worksheet-access';
-        if (id === '@/app/lib/learning-path') return `${process.cwd()}/app/lib/learning-path.ts`;
-      },
-      load(id) { if (id === '\0worksheet-access') return 'export async function hasLearningAccess(headers) { return headers.has("x-fixture"); }'; },
-    }],
   });
   try {
     const route = await vite.ssrLoadModule('/app/video-course/pdf/[filename]/route.ts');
-    const request = (filename, allowed, method = 'GET') => route[method](
-      new Request(`https://example.org/video-course/pdf/${filename}`, { method, headers: allowed ? { 'x-fixture': '1' } : {} }),
+    const request = (filename, method = 'GET') => route[method](
+      new Request(`https://example.org/video-course/pdf/${filename}`, { method }),
       { params: Promise.resolve({ filename }) },
     );
-    assert.equal((await request('missing.pdf', true)).status, 404);
+    const missing = await request('missing.pdf');
+    assert.equal(missing.status, 404);
+    assert.equal(missing.headers.get('cache-control'), 'no-store');
     for (const file of readdirSync('content/video-course/pdf').filter(name => name.endsWith('.pdf'))) {
       assert.ok(!existsSync(`public/video-course/pdf/${file}`));
-      const isStarter = file === 'a1-first-week-starter-pack.pdf';
-      const guestResponse = await request(file, false);
-      assert.equal(guestResponse.status, isStarter ? 200 : 401, file);
-      if (isStarter) {
-        assert.equal(guestResponse.headers.get('content-type'), 'application/pdf');
-        assert.equal(guestResponse.headers.get('cache-control'), 'public, max-age=3600');
-      }
-      const response = await request(file, true);
-      assert.equal(response.headers.get('cache-control'), isStarter ? 'public, max-age=3600' : 'private, no-store');
+      const response = await request(file);
+      assert.equal(response.status, 200, file);
       assert.equal(response.headers.get('content-type'), 'application/pdf');
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=3600');
       const expected = readFileSync(`content/video-course/pdf/${file}`);
+      assert.equal(response.headers.get('content-length'), String(expected.length));
       assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
-      const head = await request(file, true, 'HEAD');
+      const head = await request(file, 'HEAD');
+      assert.equal(head.status, 200);
+      assert.equal(head.headers.get('content-type'), 'application/pdf');
+      assert.equal(head.headers.get('cache-control'), 'public, max-age=3600');
       assert.equal(head.headers.get('content-length'), String(expected.length));
       assert.equal(head.body, null);
     }

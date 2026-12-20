@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ['/', '/podcasts', '/stories', '/course', '/books', '/vocabulary', '/vocabulary/a1', '/vocabulary/a2', '/vocabulary/b1', '/vocabulary/sources', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/stories/practice', '/about', '/privacy', '/support',
     ...READING_LEVELS.map(storyLevelPath), ...READING_STORIES.map(story => `/stories/${story.id}`),
     ...podcastCompanionPaths(),
-    // Practice lessons and video episodes require an account; robots are sent to /account instead.
+    // Grammar lessons, video-course hubs and full-practice episodes are public.
     '/grammar/lessons',
     ...videoCourseSitemapPaths(VIDEO_COURSE_PUBLIC),
     ...ALL_GRAMMAR_LESSONS.filter(lesson => lesson.released).map(lesson => grammarLessonPath(lesson.id))];

@@ -15,7 +15,7 @@ import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-
 import { A1_EPISODES, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/course';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
-import { PODCAST_PROGRESS_STORAGE_KEY, readPodcastProgress } from '@/app/lib/podcast-progress';
+import { PODCAST_PROGRESS_STORAGE_KEY, podcastEpisodeProgress, readPodcastProgress } from '@/app/lib/podcast-progress';
 
 const number = (n: number) => n.toLocaleString('en');
 function Meter({ value, total, label }: { value: number; total: number; label: string }) {
@@ -58,8 +58,8 @@ export function HomeSections({ stories, completedIds, storiesReady, vocabulary, 
       } catch { setVideoCourse(null); }
       try {
         const stored = readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'));
-        const completed = PODCAST_COMPANIONS.filter(episode => stored.episodes[episode.slug]?.completed).length;
-        const next = PODCAST_COMPANIONS.find(episode => !stored.episodes[episode.slug]?.completed) ?? PODCAST_COMPANIONS[0];
+        const completed = PODCAST_COMPANIONS.filter(episode => podcastEpisodeProgress(stored, episode.slug)?.completed).length;
+        const next = PODCAST_COMPANIONS.find(episode => !podcastEpisodeProgress(stored, episode.slug)?.completed) ?? PODCAST_COMPANIONS[0];
         setPodcasts({ completed, next: next ? { slug: next.slug, title: next.title } : null });
       } catch { setPodcasts(null); }
     }

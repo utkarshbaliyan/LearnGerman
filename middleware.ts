@@ -11,6 +11,8 @@ export async function middleware(request: Request) {
     return new Response(null, { status: 400 });
   }
   if (path === '/index') path = '/';
+  // Public worksheet PDFs set their own Cache-Control in the route handler.
+  if (/^\/video-course\/pdf\/[^/]+$/.test(path)) return NextResponse.next();
   const home = path === '/';
   if (!home && !learningPath(path)) return NextResponse.next();
   const headers = { 'cache-control': 'private, no-store' };

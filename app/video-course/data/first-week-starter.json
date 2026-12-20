@@ -12,7 +12,7 @@
       "actionLabel": "Watch Episode 0",
       "actionHref": "/video-course/a1/episode-0",
       "checklist": [
-        "Watch Episode 0 (11 min) with dual subtitles",
+        "Watch Episode 0 (10 min) with dual subtitles",
         "Practice Ä, Ö, Ü, ß and ei vs. ie aloud"
       ]
     },
@@ -91,7 +91,7 @@
   ],
   "onSiteResources": [
     {
-      "tag": "Video · 11 min",
+      "tag": "Video · 10 min",
       "title": "Episode 0: Alphabet, Sounds & Numbers",
       "description": "Hear every tricky German sound and number pronounced clearly before starting Episode 1.",
       "href": "/video-course/a1/episode-0",

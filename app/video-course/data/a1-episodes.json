@@ -412,47 +412,47 @@
    "chapters": [
     {
      "t": "0:00",
-     "title": "Gute Nacht um 8 Uhr? (Cold Open)"
+     "title": "Gute Nacht um 8 Uhr?"
     },
     {
-     "t": "0:25",
-     "title": "Szene 1: First Day in Class (Arjun, Amara, Yuki & Mateo)"
+     "t": "0:22",
+     "title": "Szene 1: Im Klassenzimmer"
     },
     {
-     "t": "1:25",
-     "title": "Key Greetings & Introductions"
+     "t": "1:03",
+     "title": "Wörter aus Szene 1 + Aussprache"
     },
     {
-     "t": "2:45",
-     "title": "Grammar: heißen & sein (ich / du / er / sie / Sie)"
+     "t": "2:05",
+     "title": "Grammatik 1: Pronomen + heißen & sein"
     },
     {
-     "t": "4:05",
-     "title": "Quick Speaking Check"
+     "t": "3:17",
+     "title": "Quick Check + Café Cliffhanger"
     },
     {
-     "t": "4:50",
-     "title": "Szene 2: Café Özdemir — The \"du\" Mistake!"
+     "t": "4:15",
+     "title": "Szene 2: Im Café Özdemir"
     },
     {
-     "t": "6:15",
-     "title": "du vs Sie: The Golden Rule in Germany"
+     "t": "4:53",
+     "title": "Café-Phrasen + du oder Sie?"
     },
     {
-     "t": "7:40",
-     "title": "Du bist dran! (Active Speaking & Mini-Exam)"
+     "t": "5:43",
+     "title": "Du bist dran! + Prüfungsvorbereitung"
     },
     {
-     "t": "8:55",
-     "title": "No-English Brain Check + Shadowing"
+     "t": "7:15",
+     "title": "Brain Check (Nur Deutsch!) + Shadowing"
     },
     {
-     "t": "10:05",
+     "t": "9:01",
      "title": "Wortschatz-Blitz (All Core Words)"
     },
     {
-     "t": "10:55",
-     "title": "Recap + Next Episode (Bürgeramt)"
+     "t": "11:00",
+     "title": "Recap + Next Episode"
     }
    ],
    "exercises": {
@@ -599,7 +599,7 @@
    "english": "Where are you from?",
    "location": "Bürgeramt (registration office)",
    "chapter": "Kapitel 1 – Guten Tag!",
-   "goal": "Say where you come from, where you live and which languages you speak; numbers 0–20; spell your name.",
+   "goal": "Say where you come from, where you live and which languages you speak; spell your name and handle an Anmeldung appointment.",
    "grammarTitle": "Regular verbs in the present (ich/du/er/sie/es/wir/Sie) + W-questions with the verb in position 2",
    "board": [
     "ich komme · du kommst · er kommt · wir kommen · Sie kommen",
@@ -781,12 +781,6 @@
     },
     {
      "section": "core",
-     "de": "der Buchstabe",
-     "plural": "-n",
-     "en": "letter (of the alphabet)"
-    },
-    {
-     "section": "core",
      "de": "verstehen",
      "plural": "",
      "en": "to understand"
@@ -853,27 +847,9 @@
     },
     {
      "section": "topic",
-     "de": "das Alphabet",
-     "plural": "",
-     "en": "alphabet"
-    },
-    {
-     "section": "topic",
      "de": "die Telefonnummer",
      "plural": "",
      "en": "phone number"
-    },
-    {
-     "section": "topic",
-     "de": "die Zahl",
-     "plural": "",
-     "en": "number"
-    },
-    {
-     "section": "topic",
-     "de": "null … zwanzig",
-     "plural": "",
-     "en": "0 … 20"
     },
     {
      "section": "sentence",
@@ -996,48 +972,48 @@
      "title": "Scharma?! (Cold Open)"
     },
     {
-     "t": "0:18",
+     "t": "0:23",
      "title": "Szene 1: Anmeldung im Bürgeramt"
     },
     {
-     "t": "1:21",
+     "t": "1:20",
      "title": "5 Sätze aus dem Bürgeramt"
     },
     {
-     "t": "1:59",
+     "t": "1:55",
      "title": "Grammatik: Verben + W-Fragen"
     },
     {
-     "t": "3:19",
+     "t": "3:32",
      "title": "Remix: Im Klassenzimmer (du vs. Sie)"
     },
     {
-     "t": "3:45",
+     "t": "3:57",
      "title": "Du bist dran! (Bürgeramt Roleplay)"
     },
     {
-     "t": "4:15",
+     "t": "4:38",
      "title": "Prüfungsvorbereitung: Hören"
     },
     {
-     "t": "5:11",
+     "t": "5:40",
      "title": "No-English Brain Check + Shadowing"
     },
     {
-     "t": "6:52",
+     "t": "7:15",
      "title": "Wortschatz-Blitz (All Core Words)"
     },
     {
-     "t": "8:10",
+     "t": "8:32",
      "title": "Recap + Next: Episode 3 (Im Park)"
     }
    ],
    "exercises": {
     "articles": [
      {
-      "word": "Alphabet",
-      "answer": "das",
-      "en": "alphabet"
+      "word": "Ausländer",
+      "answer": "der",
+      "en": "foreigner"
      },
      {
       "word": "Telefon",
@@ -1070,9 +1046,9 @@
       "en": "registration"
      },
      {
-      "word": "Zahl",
-      "answer": "die",
-      "en": "number"
+      "word": "Wohnsitz",
+      "answer": "der",
+      "en": "place of residence"
      },
      {
       "word": "Sprache",
@@ -1090,7 +1066,7 @@
       "de": "verstehen",
       "options": [
        "foreigner",
-       "letter (of the alphabet)",
+       "to repeat",
        "to understand",
        "home country"
       ],
@@ -1131,7 +1107,7 @@
       "options": [
        "where",
        "from, out of",
-       "alphabet",
+       "what",
        "where from"
       ],
       "answer": "where from"
@@ -1141,7 +1117,7 @@
       "options": [
        "phone number",
        "India · Nigeria · Japan · Brazil",
-       "0 … 20",
+       "address",
        "home country"
       ],
       "answer": "phone number"
@@ -1569,15 +1545,15 @@
      "title": "Du tanzt gern? (Cold Open)"
     },
     {
-     "t": "0:17",
+     "t": "0:16",
      "title": "Szene 1: Hobbys in der Klasse"
     },
     {
-     "t": "0:47",
+     "t": "0:45",
      "title": "Wörter: Hobbys & Wochentage"
     },
     {
-     "t": "1:32",
+     "t": "1:31",
      "title": "Grammatik: Vokalwechsel + Ja/Nein-Fragen"
     },
     {
@@ -1585,19 +1561,19 @@
      "title": "Szene 2: Samstag im Park"
     },
     {
-     "t": "4:19",
+     "t": "4:11",
      "title": "Du bist dran! (Park Interview + Exam)"
     },
     {
-     "t": "5:19",
+     "t": "5:11",
      "title": "No-English Brain Check + Shadowing"
     },
     {
-     "t": "6:53",
+     "t": "6:42",
      "title": "Wortschatz-Blitz (All Core Words)"
     },
     {
-     "t": "8:11",
+     "t": "8:01",
      "title": "Recap + Next: Episode 4 (Jobmesse)"
     }
    ],
@@ -2132,35 +2108,35 @@
      "title": "Ich bin Ärztin! (Cold Open)"
     },
     {
-     "t": "0:17",
+     "t": "0:18",
      "title": "Szene 1: Berufe in der Klasse"
     },
     {
-     "t": "0:49",
+     "t": "0:48",
      "title": "Wörter: Berufe & Alter"
     },
     {
-     "t": "1:40",
+     "t": "1:36",
      "title": "Grammatik: der/die/das + haben & sein"
     },
     {
-     "t": "2:46",
+     "t": "2:44",
      "title": "Szene 2: Auf der Jobmesse"
     },
     {
-     "t": "4:05",
+     "t": "3:54",
      "title": "Du bist dran! (Jobmesse Roleplay)"
     },
     {
-     "t": "5:11",
+     "t": "5:01",
      "title": "No-English Brain Check + Shadowing"
     },
     {
-     "t": "7:10",
+     "t": "6:52",
      "title": "Wortschatz-Blitz (All Core Words)"
     },
     {
-     "t": "8:37",
+     "t": "8:19",
      "title": "Recap + Next: Episode 5 (Meine Stadt)"
     }
    ],

@@ -5,9 +5,12 @@
 ## Core Learning Paths
 
 - [Home](https://leselaut.com/): Interactive German story preview and study overview
-- [A1 German Video Course](https://leselaut.com/video-course): Animated A1 cartoon lessons with audio flashcards, exercises, and free PDF worksheets
+- [A1 German Video Course](https://leselaut.com/video-course): Free animated A1 cartoon lessons with audio flashcards, exercises, and printable PDF worksheets
 - [A1 Absolute Beginner Starter Course](https://leselaut.com/video-course/first-week): Free interactive alphabet, numbers, survival phrases, and printable starter PDF
-- [LeseLaut Café German Podcasts](https://leselaut.com/podcasts): Everyday German survival podcasts with bilingual transcripts, vocabulary, and listening quizzes
+- [A1 Episode 0: Start Here](https://leselaut.com/video-course/a1/episode-0): Free alphabet, tricky sounds and numbers 0–100 video lesson with cheat sheet
+- [A1 Episode 2: Woher kommst du?](https://leselaut.com/video-course/a1/episode-2): Free Bürgeramt video lesson with interactive practice and PDF worksheet
+- [LeseLaut Café German Podcasts](https://leselaut.com/podcasts): Free everyday German survival podcasts with bilingual transcripts, vocabulary, and listening quizzes
+- [Kann ich mit Karte zahlen? — Slow German A1 Podcast (Ep 1)](https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei): Free A1 podcast with bilingual transcript, vocabulary and listening quiz
 - [German Stories (A1–B2)](https://leselaut.com/stories): 654 free German stories with narration, English translations, and quizzes
 - [A1 German Stories](https://leselaut.com/stories/a1): Beginner German reading practice with audio
 - [A2 German Stories](https://leselaut.com/stories/a2): Elementary German reading practice with audio

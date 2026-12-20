@@ -7,11 +7,11 @@ import type { PodcastCompanion, PublishedPodcast } from '@/app/lib/podcast-compa
 import { VideoEmbed } from '@/app/video-course/video-embed';
 import { PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
 import { queueCloudProgress } from '@/app/lib/cloud-progress-save';
-import { PODCAST_PROGRESS_STORAGE_KEY, markPodcastEpisode, readPodcastProgress, type PodcastProgress } from '@/app/lib/podcast-progress';
+import { PODCAST_PROGRESS_STORAGE_KEY, markPodcastEpisode, podcastEpisodeProgress, readPodcastProgress, type PodcastProgress } from '@/app/lib/podcast-progress';
 import { recordLearningActivity } from '@/app/lib/learning-activity';
 
 const PODCAST_POSTERS: Record<string, string> = {
-  'a1-first-24-hours-germany': '/illustrations/podcast-cover.webp',
+  'a1-karte-ab-10-euro-baeckerei': '/video-course/thumbs/a1-p01.webp',
 };
 
 function formatMinutes(sec: number): number {
@@ -63,7 +63,7 @@ export function PodcastCompanionView({
     };
   }, []);
 
-  const listened = podcastProgress.episodes[companion.slug]?.completed === true;
+  const listened = podcastEpisodeProgress(podcastProgress, companion.slug)?.completed === true;
   function markListened(completed = true) {
     try {
       const latest = readPodcastProgress(JSON.parse(localStorage.getItem(PODCAST_PROGRESS_STORAGE_KEY) ?? '{}'));
@@ -304,7 +304,7 @@ export function PodcastCompanionView({
           </details>
           <details>
             <summary><NotebookText aria-hidden="true" />Episode notes</summary>
-            {companion.breakdown.length > 0 && (
+            {companion.breakdown && companion.breakdown.length > 0 && (
               <section className="pod-section" aria-labelledby="phrases-heading">
                 <h2 id="phrases-heading">Useful phrases</h2>
                 <ul className="pod-phrase-list">
