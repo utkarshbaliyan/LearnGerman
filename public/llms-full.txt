@@ -1,6 +1,6 @@
 # LeseLaut — Full Learning Catalog & Platform Overview
 
-> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, 144 A1–C1 grammar lessons, and 4,144+ CEFR vocabulary flashcards with spaced repetition (FSRS) — catalogs and story text are open to browse.
+> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, LeseLaut Café podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with pronunciation audio and spaced repetition (FSRS) — catalogs and story text are open to browse.
 
 ## Platform Summary
 
@@ -16,7 +16,14 @@
 Animated A1 beginner lessons following Frau Weber's class, pairing YouTube episodes with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets.
 
 - [A1 German Video Course Hub](https://leselaut.com/video-course)
-- [Episode 1: Hallo! Wie heißt du?](https://leselaut.com/video-course/a1/episode-1)
+- [Absolute Beginner Starter Course & Free PDF](https://leselaut.com/video-course/first-week)
+
+## LeseLaut Café German Podcasts
+
+Everyday German situational podcasts with bilingual transcripts, key vocabulary breakdowns, cultural notes, and listening comprehension quizzes.
+
+- [LeseLaut Café Podcasts](https://leselaut.com/podcasts)
+- [First 24 Hours in Germany (A1 Podcast Companion)](https://leselaut.com/podcasts/a1-first-24-hours-germany)
 
 ## Graded German Stories (A1–B2)
 
@@ -52,7 +59,7 @@ Three complete 200-page novels (~1 minute per page) with cross-browser synced au
 Free CEFR word lists with definite articles (`der`, `die`, `das`), English meanings, topic groupings, audio pronunciation, and spaced-repetition flashcards.
 
 - [Vocabulary Practice & Flashcards](https://leselaut.com/vocabulary)
-- [A1 German Vocabulary List (917 words)](https://leselaut.com/vocabulary/a1)
+- [A1 German Vocabulary List (930 words)](https://leselaut.com/vocabulary/a1)
 - [A2 German Vocabulary List (1,079 words)](https://leselaut.com/vocabulary/a2)
 - [B1 German Vocabulary List (2,148 words)](https://leselaut.com/vocabulary/b1)
 - [Vocabulary Sources & Level Guidance](https://leselaut.com/vocabulary/sources)
@@ -63,4 +70,4 @@ Free CEFR word lists with definite articles (`der`, `die`, `das`), English meani
 - [About LeseLaut & Editorial Process](https://leselaut.com/about)
 - [Help & Contact](https://leselaut.com/support)
 - [Privacy Policy](https://leselaut.com/privacy)
-- [XML Sitemap (828+ canonical URLs)](https://leselaut.com/sitemap.xml)
+- [XML Sitemap (826 canonical URLs)](https://leselaut.com/sitemap.xml)

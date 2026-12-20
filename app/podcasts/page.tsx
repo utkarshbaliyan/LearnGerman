@@ -6,7 +6,7 @@ import { PodcastCompanionView } from './podcast-companion-view';
 
 export const metadata = pageMetadata(
   'LeseLaut Café German Podcasts',
-  'Listen to everyday German and practise with a bilingual transcript, key vocabulary and a listening quiz.',
+  'Listen to everyday German in LeseLaut Café podcasts and practise with bilingual transcripts, key vocabulary, cultural notes and listening quizzes.',
   '/podcasts',
 );
 
@@ -30,6 +30,7 @@ export default function PodcastsPage() {
       }} />
       {latest ? (
         <PodcastCompanionView key={latest.slug} companion={latest}
+          episodePermalink={`/podcasts/${latest.slug}`}
           otherEpisodes={others.map(({ slug, title, level }) => ({ slug, title, level }))} />
       ) : (
         <main className="pod-companion"><h1>LeseLaut Café</h1><p>No episodes available.</p></main>

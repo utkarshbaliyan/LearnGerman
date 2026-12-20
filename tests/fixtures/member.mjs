@@ -52,6 +52,10 @@ export async function checkGuestAccess(get) {
   const book = await get('/books/a1/der-schluessel-im-blauen-korb');
   assert.equal(book.status, 200);
   assert.match(await book.text(), /class="book-chapters"/);
+  const starterPdf = await get('/video-course/pdf/a1-first-week-starter-pack.pdf');
+  assert.equal(starterPdf.status, 200, 'first-week starter PDF must stay publicly downloadable');
+  assert.equal(starterPdf.headers.get('content-type'), 'application/pdf');
+  await starterPdf.body?.cancel();
   for (const path of ['/books/a1/der-schluessel-im-blauen-korb/1', '/books/a1/der-schluessel-im-blauen-korb/1.rsc', '/stories/practice/reception-a1-01-v1', '/video-course/a1/episode-1', '/?view=review', '/video-course/pdf/a1-episode-1.pdf', '/practice', '/review']) {
     const response = await get(path);
     assert.equal(response.status, 307, path);

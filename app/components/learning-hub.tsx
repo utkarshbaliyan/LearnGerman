@@ -2,7 +2,7 @@
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { HomeGrammarLesson } from '@/app/lib/home-progress';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { A1_EPISODES, PUBLISHED_EPISODES } from '@/app/video-course/course';
+import { PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { TodayDashboard } from './today-dashboard';
 import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';
@@ -18,9 +18,18 @@ const HOME_LEVELS = [
   { level: 'B2', label: 'Upper intermediate', description: 'Nuanced arguments, implied meaning and richer vocabulary.' },
 ] as const;
 
-export type HomeCatalogCounts = { books: number; podcasts: number; vocabulary: number };
+export type HomeCatalogCounts = {
+  books: number;
+  podcasts: number;
+  vocabulary: number;
+  stories?: number;
+  grammar?: number;
+  storyLevels?: Record<'A1' | 'A2' | 'B1' | 'B2', number>;
+};
 
 export function LearningHub({ stories, initialView, grammarLessons, preview, member, showVideoCourse = VIDEO_COURSE_PUBLIC, catalogCounts, practiceWords }: { member: boolean; preview: StoryPreviewData; stories: HomeStorySummary[]; initialView: 'today' | 'review'; grammarLessons: HomeGrammarLesson[]; showVideoCourse?: boolean; catalogCounts: HomeCatalogCounts; practiceWords: VocabularyWord[] }) {
+  const storiesCount = catalogCounts.stories ?? stories.length;
+  const grammarCount = catalogCounts.grammar ?? grammarLessons.length;
   return <main className="learning-page learning-hub">
     <section className={`home-hero${member ? ' home-hero--member' : ''}`} aria-labelledby="home-title">
       <header className="home-welcome">
@@ -28,9 +37,9 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
         <h1 id="home-title">Learn German, one story at a time.</h1>
         <p className="home-lead">Read short German stories, listen along, tap words for instant meaning, and lock them in with quick practice.</p>
         <ul className="home-facts" aria-label="What LeseLaut includes">
-          {showVideoCourse && <li><strong>{A1_EPISODES.length}</strong> A1 video lessons</li>}
-          <li><strong>{stories.length}</strong> stories with audio</li>
-          <li><strong>{grammarLessons.length}</strong> grammar lessons</li>
+          {showVideoCourse && <li><strong>{PUBLISHED_EPISODES.length}</strong> A1 video lessons</li>}
+          <li><strong>{storiesCount}</strong> stories with audio</li>
+          <li><strong>{grammarCount}</strong> grammar lessons</li>
           <li><strong>Free</strong> to use</li>
         </ul>
         <div className="home-hero-actions">
@@ -45,8 +54,8 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
     ) : (
       <>
         <HomeWordPractice words={practiceWords} member={false} />
-        <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={stories.length} grammarCount={grammarLessons.length} catalogCounts={catalogCounts} />
-        <LevelPath stories={stories} />
+        <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={storiesCount} grammarCount={grammarCount} catalogCounts={catalogCounts} />
+        <LevelPath stories={stories} storyLevels={catalogCounts.storyLevels} />
         <HowItWorks />
         <DailyHabit />
         <SignInNote />
@@ -71,10 +80,10 @@ function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCo
       <p>Read, listen and practise at your level. All free to browse.</p>
     </header>
     <div className="home-format-grid">
-      {formats.filter(format => showVideoCourse || format.href !== '/video-course').map(format =>
+      {formats.filter(format => showVideoCourse || format.href !== '/video-course').map((format, index) =>
         <Link key={format.href} className="home-format-card" data-area={format.href.slice(1)} href={format.href}>
           <div className="home-format-art">
-            <img src={format.image} alt="" width={format.width} height={format.height} loading="lazy" decoding="async" />
+            <img src={format.image} alt="" width={format.width} height={format.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           </div>
           <div className="home-format-copy">
             <h3>{format.title}</h3>
@@ -88,7 +97,7 @@ function ExploreFormats({ showVideoCourse, storiesCount, grammarCount, catalogCo
   </section>;
 }
 
-function LevelPath({ stories }: { stories: HomeStorySummary[] }) {
+function LevelPath({ stories, storyLevels }: { stories: HomeStorySummary[]; storyLevels?: Record<'A1' | 'A2' | 'B1' | 'B2', number> }) {
   return <section className="home-block home-levels" aria-labelledby="home-levels-title">
     <header className="home-block-head">
       <span className="reading-eyebrow">Choose your starting point</span>
@@ -97,7 +106,7 @@ function LevelPath({ stories }: { stories: HomeStorySummary[] }) {
     </header>
     <div className="home-level-grid">
       {HOME_LEVELS.map(item => {
-        const count = stories.filter(story => story.level === item.level).length;
+        const count = storyLevels?.[item.level] ?? stories.filter(story => story.level === item.level).length;
         return <Link key={item.level} className="home-level-card" data-level={item.level.toLowerCase()} href={`/stories/${item.level.toLowerCase()}`}>
           <span className="home-level-top">
             <span className="home-level-tag">{item.level}</span>
