@@ -348,7 +348,9 @@ export function installTrafficRecorder(http, recorder = defaultRecorder()) {
           visitorId = recorder.browserToken
             ? recorder.browserToken(address, userAgent)
             : randomBytes(18).toString('base64url');
-          response.setHeader('Set-Cookie', visitorCookie(visitorId, Date.now()));
+          const cookie = visitorCookie(visitorId, Date.now());
+          if (typeof response.appendHeader === 'function') response.appendHeader('Set-Cookie', cookie);
+          else response.setHeader('Set-Cookie', cookie);
         }
         // Node may skip the header cache for writeHead(status, headers).
         let explicitType;

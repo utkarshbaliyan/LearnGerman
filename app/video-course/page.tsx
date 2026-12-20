@@ -13,7 +13,7 @@ import firstWeekStarter from '@/app/video-course/data/first-week-starter.json';
 export const metadata = {
   ...pageMetadata(
     'Free German A1 Video Course — Animated Lessons',
-    'Learn German A1 from zero with our Absolute Beginner Starter Pack, Episode 0 (Alphabet & Numbers), and 24 animated video lessons in Frau Weber’s class with interactive exercises, audio flashcards, and printable PDF worksheets.',
+    'Learn German A1 from zero with our interactive Starter Course, animated lessons in Frau Weber’s class, audio flashcards and printable PDF worksheets.',
     '/video-course',
     { url: '/video-course/thumbs/e00.webp', width: 1280, height: 720, alt: 'LeseLaut A1 German Cartoon Video Course — Episode 0 Start Here' },
   ),
@@ -55,11 +55,10 @@ export default function VideoCoursePage() {
     name: 'LeseLaut A1 German Video Lessons',
     itemListElement: [
       { '@type': 'ListItem', position: 1, url: absoluteUrl('/video-course/first-week'), name: 'Your First Week of Learning German (Absolute Beginner Starter Pack)' },
-      { '@type': 'ListItem', position: 2, url: absoluteUrl('/video-course/a1/episode-0'), name: 'A1 Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
+      { '@type': 'ListItem', position: 2, name: 'A1 Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
       ...PUBLISHED_EPISODES.map((e, i) => ({
         '@type': 'ListItem',
         position: i + 3,
-        url: absoluteUrl(episodePath(e.n)),
         name: `A1 Episode ${e.n}: ${e.title} (${e.english})`,
       })),
     ],
