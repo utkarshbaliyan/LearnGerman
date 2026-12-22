@@ -184,10 +184,6 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
                       </dd>
                     </div>
                   ))}
-                  <div>
-                    <dt>Sprechen</dt>
-                    <dd>{exam.sections.find((section) => section.id === "speaking")?.parts ?? 3} parts · {exam.speakingMinutes} min</dd>
-                  </div>
                 </dl>
                 <div className="exam-card-actions">
                   <button
