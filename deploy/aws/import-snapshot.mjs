@@ -4,9 +4,15 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
 const columns={users:['id','email','display_name','created_at','updated_at','username'],user_progress:['user_id','scope','data','updated_at'],
-  tutor_sessions:['user_id','task_id','data','version','updated_at'],tutor_quotas:['user_id','day','used','generated','checked']};
+  tutor_sessions:['user_id','task_id','data','version','updated_at'],tutor_quotas:['user_id','day','used','generated','checked'],
+  exam_attempts:['user_id','attempt_id','data','version','created_at','updated_at'],exam_quotas:['user_id','day','used']};
 export function importSnapshot(filename,snapshot,{replaceReadOnly=false}={}){
-  if(snapshot.version!==1||!snapshot.tables||Object.keys(snapshot.tables).sort().join()!==Object.keys(columns).sort().join())throw new Error('Invalid snapshot format.');
+  const legacyTables=['users','user_progress','tutor_sessions','tutor_quotas'];
+  const keys=snapshot.tables?Object.keys(snapshot.tables).sort().join():'';
+  const legacy=keys===legacyTables.slice().sort().join();
+  if(snapshot.version!==1||!snapshot.tables||(keys!==Object.keys(columns).sort().join()&&!legacy))throw new Error('Invalid snapshot format.');
+  if(legacy&&!replaceReadOnly)snapshot={...snapshot,tables:{...snapshot.tables,exam_attempts:[],exam_quotas:[]}};
+  else if(legacy)snapshot={...snapshot,tables:{exam_attempts:[],exam_quotas:[],...snapshot.tables}};
   const db=new DatabaseSync(filename);
   try {
     db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; BEGIN IMMEDIATE;');
@@ -14,7 +20,7 @@ export function importSnapshot(filename,snapshot,{replaceReadOnly=false}={}){
     if(current&&!replaceReadOnly)throw new Error('Refusing to overwrite a populated learner database.');
     if(replaceReadOnly){
       if(process.env.LESELAUT_READ_ONLY!=='1')throw new Error('Replacement is permitted only in read-only staging.');
-      for(const name of ['user_progress','users','tutor_sessions','tutor_quotas'])db.exec(`DELETE FROM ${name}`);
+      for(const name of ['user_progress','exam_attempts','exam_quotas','users','tutor_sessions','tutor_quotas'])db.exec(`DELETE FROM ${name}`);
     }
     const counts={};
     for(const [table,fields] of Object.entries(columns)){

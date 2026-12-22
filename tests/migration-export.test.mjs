@@ -9,7 +9,7 @@ test('migration export is disabled by default, time bounded and cannot run arbit
   for(const key of keys)delete process.env[key];
   let batches=0;
   globalThis.__migrationDb={prepare(sql){return sql;},async batch(statements){
-    batches++; assert.deepEqual(statements,['SELECT * FROM users','SELECT * FROM user_progress','SELECT * FROM tutor_sessions','SELECT * FROM tutor_quotas']);
+    batches++; assert.deepEqual(statements,['SELECT * FROM users','SELECT * FROM user_progress','SELECT * FROM tutor_sessions','SELECT * FROM tutor_quotas','SELECT * FROM exam_attempts','SELECT * FROM exam_quotas']);
     return statements.map((_,i)=>({results:i===1?[{data:'ä'.repeat(20000)}]:[]}));
   }};
   const vite=await createServer({configFile:false,resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,ws:false,watch:null},

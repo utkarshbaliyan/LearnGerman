@@ -10,7 +10,7 @@ import { VIDEO_COURSE_PUBLIC } from './lib/feature-availability';
 import { podcastCompanionPaths } from './lib/podcast-companions';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ['/', '/podcasts', '/stories', '/course', '/books', '/vocabulary', '/vocabulary/a1', '/vocabulary/a2', '/vocabulary/b1', '/vocabulary/sources', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/stories/practice', '/about', '/privacy', '/support',
+  const paths = ['/', '/podcasts', '/stories', '/course', '/books', '/vocabulary', '/vocabulary/a1', '/vocabulary/a2', '/vocabulary/b1', '/vocabulary/sources', '/grammar', '/exams', '/grammar/reference', '/grammar/cheat-sheets', '/stories/practice', '/about', '/privacy', '/support',
     ...READING_LEVELS.map(storyLevelPath), ...READING_STORIES.map(story => `/stories/${story.id}`),
     ...podcastCompanionPaths(),
     ...RECEPTION_CATALOG.map(lesson => `/stories/practice/${lesson.id}`), '/grammar/lessons',
