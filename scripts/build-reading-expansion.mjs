@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { b1DraftIssues } from './lib/b1-draft-quality.mjs';
+import { readStoryGoals } from './lib/story-goals.mjs';
 
 // Compiles authored scenes; never constructs story prose from recycled templates.
 const topics = {
@@ -72,6 +73,7 @@ try {
  Object.assign(extraGlosses, JSON.parse(readFileSync('content/reading/manual-glosses.json', 'utf8')));
  writeFileSync('content/reading/glosses.json', JSON.stringify(extraGlosses, null, 2) + '\n');
  const stories = [], sections = {}, counts = {}, missing = new Map();
+ const goals = readStoryGoals();
  const old = JSON.parse(readFileSync('app/lib/reading-path-data.json', 'utf8'));
  const long = JSON.parse(readFileSync('content/reading/long-stories.json', 'utf8'));
  // B1 drafts remain private to editorial review until explicitly included.
@@ -119,6 +121,7 @@ try {
    const text = long[id] && (includeB1Drafts || level !== 'B1')
     ? editedText(id, long[id].text) : marked.replace(/~([^~=]+)=[^~]+~/g, '$1').replaceAll(' // ', '\n\n');
    assert.ok(!text.includes('~'), title);
+   assert.ok(goals[`${level}-${number}`], `${title}: write its goal in content/reading/goals.txt`);
    const wordGlosses = {};
    for (const { form, english } of anchors) if (!/\s/.test(form)) wordGlosses[cleanWord(form)] = english;
    const words = anchors.filter(({ form }) => form.length > 2 && sentenceFor(text, form)).map(({ form, english }) => ({ german: form, english, form, example: sentenceFor(text, form), headword: form, headwordEnglish: english, contextOnly: true }));
@@ -133,7 +136,7 @@ try {
     }
    }
    return { id, level, number, section: topicOrder.indexOf(topic) + 5, title,
-    goal: `Read about ${topics[topic].toLowerCase()}: ${title}.`, text, english: `${beginning} ${ending}`, words,
+    goal: goals[`${level}-${number}`], text, english: `${beginning} ${ending}`, words,
     questions: [], grammar: grammar[focus], grammarFocus: focus, topics: storyTopics, courseChapter: null, revisit: [], wordGlosses,
     beginning, ending,
    };

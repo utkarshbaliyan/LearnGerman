@@ -1,0 +1,385 @@
+A1
+25 Say where you look for a lost key.
+26 Say where things stand in a room.
+27 Name plates, cups and glasses.
+28 Say that something is open or closed.
+29 Talk about cleaning a flat together.
+30 Say who sleeps in which room.
+31 Say who is in an old photo.
+32 Follow a birthday breakfast at home.
+33 Arrange the next phone call with family.
+34 Say who picks up a child, and when.
+35 Ask a neighbour to lend you something.
+36 Find your own exercise book by its colour.
+37 Get to know a new pupil in the break.
+38 Ask what a German word means.
+39 Say what you forgot and borrow it.
+40 Follow two people reading aloud in turns.
+41 Check the time of a school trip.
+42 Book an appointment for another day.
+43 Ask for a room number in a hospital.
+44 Tell your teacher that you are ill.
+45 Follow a short search for lost glasses.
+46 Ask someone to speak slowly.
+47 Give your name and details at a medical practice.
+48 Understand a change of platform.
+49 Say which seat you would like.
+50 Tell two similar suitcases apart.
+51 Book a hotel room with breakfast.
+52 Ask for directions and follow them.
+53 Show a ticket on your phone.
+54 Follow someone's first day in an office.
+55 Talk about a lunch break and its times.
+56 Say what a printer needs.
+57 Say where a jacket is hanging or lying.
+58 Check the day of a meeting.
+59 Order tea the way you like it.
+60 Ask whether a chair is free.
+61 Pay for two drinks in a café.
+62 Say what you want to buy at a bakery.
+63 Say why you want to sit inside.
+64 Buy fruit at a shop.
+65 Say that clothes are too big or too small.
+66 Ask for a coin for the trolley.
+67 Use a shopping list.
+68 Say what someone likes and choose a present.
+69 Describe an umbrella by colour and pattern.
+70 Say what is in a picture.
+71 Say what belongs to whom.
+72 Choose a colour together.
+73 Ask an owner about their dog.
+74 Say where a cat is sleeping.
+75 Say what a rabbit likes to eat.
+76 Describe birds by size and colour.
+77 Name animals on a farm.
+78 Follow a picnic in the park.
+79 Say how a plant is growing.
+80 Talk about a day at the beach.
+81 Read a sign and choose the right path.
+82 Talk about autumn leaves and their colours.
+83 Talk about snow and warm clothes.
+84 Say how the weather changes during a day.
+85 Lay the table for four people.
+86 Name things in the kitchen.
+87 Say what food is missing at home.
+88 Follow a simple salad recipe.
+89 Register at a library.
+90 Ask for help with a ball in a tree.
+91 Talk about music and a concert.
+92 Agree on a day for the cinema.
+93 Accept a parcel for a neighbour.
+94 Start a chat with someone on a bench.
+95 Buy a stamp and post a card.
+96 Ask for help with heavy bags.
+97 Say that you are too early.
+98 Tell the time on a free Sunday.
+99 Ask for something at a lost property office.
+100 Compare shoes and choose a pair.
+101 Plan a day trip with bus times.
+102 Answer an invitation.
+103 Say what you did yesterday.
+104 Follow a letter from a holiday.
+A2
+25 Compare two flats and give reasons for a choice.
+26 Report a problem in your flat in writing.
+27 Follow a mix-up on moving day.
+28 Apologise for using the washing machine on the wrong day.
+29 Ask about second-hand furniture before buying it.
+30 Agree on quiet hours with a neighbour.
+31 Solve a problem with a spare key.
+32 Discuss where furniture should go.
+33 Plan one party for two people.
+34 Explain a phone step by step.
+35 Share out jobs around the house.
+36 Explain a mix-up and put it right.
+37 Plan a family visit without a car.
+38 Plan a meal for people with different tastes.
+39 Find a compromise for a family holiday.
+40 Say why you want to change seats in class.
+41 Check a poster for missing information.
+42 Explain why you do not have your homework.
+43 Explain the rules of a simple game.
+44 Talk about preparing for an exam.
+45 Share the reading in a group project.
+46 Ask for language help at a parents' evening.
+47 Compare places to study.
+48 Move an appointment because of a delay.
+49 Visit someone in hospital.
+50 Report sick at work.
+51 Prepare questions for a doctor's appointment.
+52 Ask for the way after getting off at the wrong stop.
+53 Ask politely for less noise.
+54 Catch up on lessons you have missed.
+55 Say what is wrong with new glasses.
+56 Decide what to do after a missed connection.
+57 Solve a problem with a hotel booking.
+58 Change plans because of rain.
+59 Sort out a ticket with the wrong date.
+60 Ask for help with a flat tyre.
+61 Find a missing address for a postcard.
+62 Ask someone on a train to speak more quietly.
+63 Read a timetable and change your plan.
+64 Learn and use colleagues' names.
+65 Follow a change of meeting room.
+66 Ask a colleague to swap shifts.
+67 Ask for help with a login on your first day.
+68 Explain a small accident at work.
+69 Pass a customer's question to a colleague.
+70 Follow instructions in a kitchen.
+71 Ask for a day off and hand over your tasks.
+72 Send back the wrong drink politely.
+73 Ask for a bigger table.
+74 Choose and buy cake to take away.
+75 Point out a mistake on a bill.
+76 Plan your time between two trains.
+77 Find out what happened to an order.
+78 Ask about a language course.
+79 Exchange damaged clothes.
+80 Ask about an unclear price.
+81 Compare amounts and prices at a market.
+82 Shop for someone else and check a detail.
+83 Exchange a present that does not fit.
+84 Talk about shopping without plastic bags.
+85 Describe the part you need in a shop.
+86 Change a meal plan to suit what is on sale.
+87 Compare colours before painting a wall.
+88 Say which colours go together.
+89 Read a coloured map with its key.
+90 Find another way when something is missing.
+91 Tell two teams apart.
+92 Understand instructions for looking after a dog.
+93 Describe changes in an animal to a vet.
+94 Find out who a cat belongs to.
+95 Follow what to do for an injured bird.
+96 Weigh up whether a pet suits your life.
+97 Understand why a sign forbids something.
+98 Describe where you lost something.
+99 Organise a clean-up with others.
+100 Describe how plants grow over the weeks.
+101 Find a detour when a path is closed.
+102 Describe a flower in order to identify it.
+103 Decide quickly when the weather changes.
+104 Share out work in a community garden.
+105 Compare two drawings of the same thing.
+106 Say that you need a slower pace.
+107 Explain why you are taking the bus today.
+108 Suggest a better room on a hot day.
+109 Talk about clothes and changing weather.
+110 Follow a plan that the fog spoils.
+111 Deal with a surprise visit at mealtime.
+112 Adjust a recipe for more people.
+113 Find a recipe without a missing ingredient.
+114 Agree on who brings and does what.
+115 Ask how spicy a dish is.
+116 Use up food before it goes bad.
+117 Say exactly what you do not like about a meal.
+118 Describe what is wrong with a leaking flask.
+119 Say why you feel unsure in a new group.
+120 Follow a search for a missing puzzle piece.
+121 Talk about nerves before a performance.
+122 Find something else to do when a pool is closed.
+123 Compare two photos of the same place.
+124 Change a booking for the wrong day.
+125 Follow the rules of a board game.
+126 Return a book on time.
+127 Follow the steps at a citizens' office.
+128 Read a delivery message carefully.
+129 Ask which document you need.
+130 Find a new way to work.
+131 Report a broken street lamp.
+132 Suggest a solution to your neighbours.
+133 Correct a mistake on a form.
+134 Say what a song reminds you of.
+135 Follow a quick repair before an interview.
+136 Ask how to clean something you borrowed.
+137 Choose between comfortable and new shoes.
+138 Describe something you left on a train.
+139 Check a time that can be misunderstood.
+140 Decide whether you have time to wait.
+141 Plan a holiday for two different tastes.
+142 React to a new course date.
+143 Check the details of a group trip.
+144 Explain how to send a large photo.
+145 Put right a message sent to the wrong group.
+146 Follow someone's first training session.
+147 Point out that two numbers were swapped.
+148 Explain the haircut you want.
+149 Agree on a repair and its price.
+150 Book a course for two people.
+B1
+25 Weigh a low rent against extra costs.
+26 Understand why damage is recorded when moving in.
+27 Notice when instructions are too vague and ask for details.
+28 Discuss habits and rules with a new housemate.
+29 Describe a stain without guessing its cause.
+30 Negotiate how a shared balcony is used.
+31 Compare repairing something with replacing it.
+32 Follow how neighbours get to know each other.
+33 Ask for a fixed time for a repair.
+34 Follow how a wrong suspicion is cleared up.
+35 Discuss a fair way to share housework.
+36 Understand different interests when childcare changes.
+37 Follow how a family talks across two languages.
+38 Accept a wish for a shorter visit.
+39 Follow a dispute about inherited things and its solution.
+40 Say no honestly and offer something else.
+41 Compare two memories of the same journey.
+42 Clear up a misunderstanding in a group chat.
+43 Weigh a surprise against someone's own wishes.
+44 Negotiate independence and safety for a first trip alone.
+45 Turn vague cooking advice into a clear recipe.
+46 Find a way to include relatives in another time zone.
+47 Raise the problem of unequal work in a group.
+48 Ask for reasons behind a grade.
+49 Understand why some people need time before they speak.
+50 Follow rules for using phones in class research.
+51 Discuss the cost of a class trip fairly.
+52 Check where a quotation comes from.
+53 Adjust a study plan that is too full.
+54 Report an unexpected result honestly.
+55 Keep a presentation going when technology fails.
+56 Reflect on using a dictionary while writing.
+57 Arrange a course change because of new working hours.
+58 Ask a question after a medical appointment.
+59 Notice when a visit is long enough.
+60 Describe symptoms without naming an illness.
+61 Organise childcare around an appointment.
+62 Clear up an unknown word in an official letter.
+63 Discuss a gradual return after illness.
+64 Prepare questions about a medical report together.
+65 Ask for a quieter place to wait.
+66 Rebuild a forgotten list from memory.
+67 Turn a general offer into concrete help.
+68 Agree on a new date while respecting privacy.
+69 Weigh speed against a safe connection.
+70 Compare a holiday flat with its photos.
+71 Plan a trip that works for a wheelchair user.
+72 Give a precise description of lost luggage.
+73 Ask a guide to slow down and repeat.
+74 Discuss the advantages of an unplanned day.
+75 Find an arrangement for two travel styles.
+76 Tell a booking confirmation from a ticket.
+77 Judge a mountain route in uncertain weather.
+78 Ask about the story behind a handmade object.
+79 Agree on different return journeys and their costs.
+80 Clear up an unclear deadline.
+81 Understand how questions can improve a team's routines.
+82 Judge the tone of a short e-mail.
+83 Discuss a rule against interruptions.
+84 Explain a mistake in a report and correct it.
+85 Set limits when working from home.
+86 Deal with a customer who wants an answer at once.
+87 Support a job application with an example.
+88 Give reasons for a longer training period.
+89 Make hidden overtime visible.
+90 Discuss who deserves credit for a success.
+91 Consider the interests of guests and a café owner.
+92 Clear up a regional name for a drink.
+93 Clear up what extra money on a bill is for.
+94 Describe the atmosphere of a quiet café.
+95 Ask about ingredients because of an allergy.
+96 Arrange a table that everyone can reach.
+97 Complain about a meal without blaming anyone.
+98 Accept a polite refusal.
+99 Get firm answers for a reservation.
+100 Follow how an object starts a conversation.
+101 Adjust a plan after a tiring journey.
+102 Question whether a bargain is worth it.
+103 Check the facts before complaining.
+104 Compare unit prices and household needs.
+105 Agree on checks before buying a used bike.
+106 Understand why honest advice builds trust.
+107 Discuss a present instead of guessing.
+108 Find a mistake in shared accounts.
+109 Compare reviews by what matters to you.
+110 Weigh convenience against price.
+111 Explain why an online purchase disappointed you.
+112 Set priorities within a budget.
+113 Discuss responsibility before giving an animal.
+114 Understand why distance protects wild animals.
+115 Plan a move with an animal's needs in mind.
+116 Check whether an online appeal is up to date.
+117 Accept advice before taking on a task.
+118 Discuss a problem in the courtyard without blame.
+119 Give precise details about a sighting.
+120 Find out what looking after an animal involves.
+121 Separate what you see from what you assume.
+122 Find the quickest way to help a lost dog.
+123 Describe details in a familiar place.
+124 Follow reasons for and against felling a tree.
+125 Find the cause of a problem that keeps returning.
+126 Settle limits in a shared garden.
+127 Describe how less light changes an evening.
+128 Discuss why a shortcut is not allowed.
+129 React when a forecast turns out wrong.
+130 Describe changes over many years.
+131 Plan a project before buying equipment.
+132 Organise a party without disposable dishes.
+133 Compare online tips with current local information.
+134 Describe sounds and what they mean to you.
+135 Explain why you change only one thing at a time.
+136 Plan a menu for different dietary needs.
+137 Learn from the leftovers of a party.
+138 Follow how friends take pressure out of an evening.
+139 Match a regional word to a familiar product.
+140 Explain why the same recipe gives different results.
+141 Plan meals to avoid waste.
+142 Turn a vague review into useful feedback.
+143 Find a restaurant for different budgets.
+144 Decide whether a missing ingredient matters.
+145 Keep a friendly conversation about food going.
+146 Describe progress that has nothing to do with winning.
+147 Agree on rules for a mixed group of walkers.
+148 Describe how a bad seat became a good evening.
+149 Give reasons for not finishing a book.
+150 Describe a painting in your own words.
+151 Set limits to voluntary work.
+152 Analyse a defeat without excuses.
+153 Weigh a perfect photo against a shared moment.
+154 Agree on rules before a game.
+155 Say that corrections are making you nervous.
+156 Explain why a hobby should stay a hobby.
+157 Tell an application from an approval.
+158 Describe how a change affects different people.
+159 Return something you found and respect privacy.
+160 Compare different views on traffic.
+161 Find a way to inform everyone in a building.
+162 Compare an old map with the place today.
+163 Give reasons for making a festival smaller.
+164 Check a confirmation before booking again.
+165 Write a precise repair report.
+166 Follow how a neighbourhood project is tested.
+167 Research a name and say what remains uncertain.
+168 Recognise a suspicious message.
+169 Agree on one version of a shared document.
+170 Discuss permission to publish photos.
+171 Explain why a backup needs testing.
+172 Question what data an app asks for.
+173 Narrow down a computer problem step by step.
+174 Discuss how to handle notifications.
+175 Judge the limits of an automatic translation.
+176 Collect the story behind an old photo.
+177 Solve a sound problem in a video meeting.
+178 Update a review fairly.
+179 Describe a fault that comes and goes.
+180 Compare two estimates by what they include.
+181 Point out a stain and discuss the chances of removing it.
+182 Cancel an appointment in good time.
+183 Admit your own mistake in an order.
+184 Ask for plain language during advice.
+185 Weigh the risks before borrowing a tool.
+186 Give honest feedback at the hairdresser's.
+187 Agree on a clear time for a pick-up.
+188 Present a complaint in chronological order.
+189 Help someone without taking over.
+190 Ask respectfully about an unfamiliar celebration.
+191 Clear up whether an invitation is meant seriously.
+192 Correct the pronunciation of your name politely.
+193 Find out about a holiday you do not know.
+194 Ask whose view a museum leaves out.
+195 Compare memories linked to one song.
+196 Explain why a joke is hard to translate.
+197 Discuss how a tradition can change.
+198 Ask for help with a dialect.
+199 Check and correct a photo caption.
+200 Follow several personal stories about one area.
