@@ -42,7 +42,7 @@ function examServer() {
           if (id === "\0exam-test:auth") return "export const getAuthenticatedUser = async r => r.headers.get('x-test-user') ? { id: r.headers.get('x-test-user') } : null;";
         },
         transform(code, id) {
-          if (id.endsWith("/app/api/exams/attempts/route.ts") || id.endsWith("/app/api/exams/attempts/[attemptId]/route.ts") || id.endsWith("/app/lib/mock-exams/owner.ts")) {
+          if (id.endsWith("/app/api/exams/attempts/route.ts") || id.endsWith("/app/api/exams/attempts/[attemptId]/route.ts")) {
             return code.replaceAll('"@/db"', '"exam-test:db"').replaceAll('"@/app/lib/supabase-auth"', '"exam-test:auth"');
           }
         },
@@ -226,18 +226,18 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     const context = (attemptId) => ({ params: Promise.resolve({ attemptId }) });
     const call = (method, user, attemptId, body) => attemptRoute[method](new Request(`https://leselaut.com/api/exams/attempts/${attemptId}`, {
       method: method === "GET" ? "GET" : "POST",
-      headers: { ...(user ? { "x-test-user": user, authorization: `Bearer ${user}` } : {}), ...(body ? { "content-type": "application/json" } : {}) },
+      headers: { ...(user ? { "x-test-user": user } : {}), ...(body ? { "content-type": "application/json" } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
     }), context(attemptId));
     const create = (user, examId, mode, scope) => attemptsRoute.POST(new Request("https://leselaut.com/api/exams/attempts", {
-      method: "POST", headers: { ...(user ? { "x-test-user": user, authorization: `Bearer ${user}` } : {}), "content-type": "application/json" },
+      method: "POST", headers: { ...(user ? { "x-test-user": user } : {}), "content-type": "application/json" },
       body: JSON.stringify({ examId, mode, ...(scope === undefined ? {} : { scope }) }),
     }));
     const upload = (user, attemptId, version, turnId, requestId, extra = {}) => {
       const form = new FormData();
       form.set("audio", new File([new Uint8Array(extra.size ?? 200)], "answer.webm", { type: extra.type ?? "audio/webm" }));
       form.set("version", String(version)); form.set("turnId", turnId); form.set("requestId", requestId); form.set("consent", extra.consent ?? "true");
-      return attemptRoute.POST(new Request(`https://leselaut.com/api/exams/attempts/${attemptId}`, { method: "POST", headers: { "x-test-user": user, authorization: `Bearer ${user}` }, body: form }), context(attemptId));
+      return attemptRoute.POST(new Request(`https://leselaut.com/api/exams/attempts/${attemptId}`, { method: "POST", headers: { "x-test-user": user }, body: form }), context(attemptId));
     };
     const requestId = (() => { let n = 0; return () => `exam-request-${String(++n).padStart(8, "0")}`; })();
     const privateHeaders = (response) => {
@@ -418,16 +418,16 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.equal(transcriptions, turns.length + 1);
     const a1Quota = sqlite.prepare("SELECT used FROM exam_quotas WHERE user_id = ?").get("alice").used;
     assert.equal(a1Quota, turns.length + 4, "failed writing request, successful writing feedback, re-recorded transcriptions and speaking feedback each reserve one unit");
-    const list = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "alice", authorization: `Bearer ${"alice"}` } }))).json();
+    const list = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "alice" } }))).json();
     assert.equal(list.attempts.length, 1);
     assert.equal(list.attempts[0].attemptId, a1Attempt);
     assert.equal(list.quota.remaining, 12 - a1Quota);
     assert.equal((await attemptRoute.DELETE(new Request("https://leselaut.com/api/exams/attempts/x", { method: "DELETE" }), { params: Promise.resolve({ attemptId: a1Attempt }) })).status, 401);
-    assert.equal((await attemptRoute.DELETE(new Request("https://leselaut.com/api/exams/attempts/x", { method: "DELETE", headers: { "x-test-user": "bob", authorization: `Bearer ${"bob"}` } }), { params: Promise.resolve({ attemptId: a1Attempt }) })).status, 404);
-    const deletedAttempt = await attemptRoute.DELETE(new Request("https://leselaut.com/api/exams/attempts/x", { method: "DELETE", headers: { "x-test-user": "alice", authorization: `Bearer ${"alice"}` } }), { params: Promise.resolve({ attemptId: a1Attempt }) });
+    assert.equal((await attemptRoute.DELETE(new Request("https://leselaut.com/api/exams/attempts/x", { method: "DELETE", headers: { "x-test-user": "bob" } }), { params: Promise.resolve({ attemptId: a1Attempt }) })).status, 404);
+    const deletedAttempt = await attemptRoute.DELETE(new Request("https://leselaut.com/api/exams/attempts/x", { method: "DELETE", headers: { "x-test-user": "alice" } }), { params: Promise.resolve({ attemptId: a1Attempt }) });
     assert.equal(deletedAttempt.status, 200); privateHeaders(deletedAttempt);
     assert.equal((await call("GET", "alice", a1Attempt)).status, 404, "deleted attempts are gone");
-    const listAfterDelete = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "alice", authorization: `Bearer ${"alice"}` } }))).json();
+    const listAfterDelete = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "alice" } }))).json();
     assert.equal(listAfterDelete.attempts.length, 0);
 
     // A2 attempt: SMS below 50% length is zeroed, A2 pronunciation is withheld from totals.
@@ -482,40 +482,6 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.match(view.score.passNote, /Aussprache/);
     assert.equal((await call("GET", "bob", a1Attempt)).status, 404, "attempts are owner isolated in both directions");
 
-    // Signed-out browsers use an unguessable guest token scoped to their attempts.
-    const guestCreate = (token, examId, mode) => attemptsRoute.POST(new Request("https://leselaut.com/api/exams/attempts", {
-      method: "POST",
-      headers: { ...(token === undefined ? {} : { "x-exam-guest": token }), "content-type": "application/json" },
-      body: JSON.stringify({ examId, mode }),
-    }));
-    assert.equal((await guestCreate(undefined, "a1-test-1", "untimed")).status, 401);
-    assert.equal((await guestCreate("not-a-token", "a1-test-1", "untimed")).status, 401);
-    const guestTokenA = "0123456789abcdef0123456789abcdef";
-    const guestTokenB = "fedcba9876543210fedcba9876543210";
-    response = await guestCreate(guestTokenA, "a1-test-1", "untimed");
-    assert.equal(response.status, 201); privateHeaders(response);
-    view = await response.json();
-    const guestAttempt = view.attemptId;
-    assert.equal(view.written.status, "not_started");
-    response = await attemptRoute.POST(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, {
-      method: "POST", headers: { "x-exam-guest": guestTokenA, "content-type": "application/json" },
-      body: JSON.stringify({ action: "start-written", version: view.version }),
-    }), context(guestAttempt));
-    assert.equal(response.status, 200); privateHeaders(response);
-    view = await response.json();
-    assert.equal(view.written.status, "in_progress");
-    let guestList = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-exam-guest": guestTokenA } }))).json();
-    assert.equal(guestList.attempts.length, 1);
-    guestList = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-exam-guest": guestTokenB } }))).json();
-    assert.equal(guestList.attempts.length, 0);
-    assert.equal((await attemptRoute.GET(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, { headers: { "x-exam-guest": guestTokenB } }), context(guestAttempt))).status, 404);
-    assert.equal((await attemptRoute.GET(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`), context(guestAttempt))).status, 401);
-    assert.equal((await attemptRoute.GET(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, { headers: { authorization: "Bearer invalid", "x-exam-guest": guestTokenA } }), context(guestAttempt))).status, 401, "an invalid account token does not fall back to guest access");
-    assert.equal((await attemptRoute.DELETE(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, { method: "DELETE", headers: { "x-exam-guest": guestTokenB } }), context(guestAttempt))).status, 404);
-    const guestDelete = await attemptRoute.DELETE(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, { method: "DELETE", headers: { "x-exam-guest": guestTokenA } }), context(guestAttempt));
-    assert.equal(guestDelete.status, 200);
-    assert.equal((await attemptRoute.GET(new Request(`https://leselaut.com/api/exams/attempts/${guestAttempt}`, { headers: { "x-exam-guest": guestTokenA } }), context(guestAttempt))).status, 404);
-
     // Module-scoped practice: one section only, no cross-module answer leakage or AI actions.
     assert.equal((await create("module", "a1-test-1", "untimed", "invalid")).status, 400);
     response = await create("module", "a1-test-1", "untimed", "listening");
@@ -542,7 +508,7 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.equal(view.score, undefined, "module attempts do not show a full-exam score");
     assert.equal((await call("POST", "module", moduleAttempt, { action: "evaluate-writing", requestId: requestId(), version: view.version })).status, 409);
     assert.equal((await call("POST", "module", moduleAttempt, { action: "start-speaking", version: view.version })).status, 409);
-    const moduleList = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "module", authorization: `Bearer ${"module"}` } }))).json();
+    const moduleList = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "module" } }))).json();
     assert.equal(moduleList.attempts[0].scope, "listening");
 
     // Timed module practice uses only that module's official duration.

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { examFetch } from "@/app/lib/exam-request";
+import { browserSession } from "@/app/lib/browser-session";
+import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
 import type { ExamSummary } from "@/app/lib/mock-exams/types";
 
 type AttemptSummary = {
@@ -60,17 +61,23 @@ function testStatus(examId: string, attempts: AttemptSummary[]) {
 }
 
 export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [attempts, setAttempts] = useState<AttemptSummary[]>([]);
   const [deletingId, setDeletingId] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    void examFetch("/api/exams/attempts").then(async (response) => {
-      if (!response.ok) return;
-      const payload = await response.json() as { attempts?: AttemptSummary[] };
-      if (active) setAttempts(payload.attempts ?? []);
-    }).catch(() => {});
+    void browserSession(AbortSignal.timeout(8_000)).then((session) => {
+      if (!active) return;
+      setSignedIn(Boolean(session));
+      if (!session) return;
+      return authenticatedFetch("/api/exams/attempts").then(async (response) => {
+        if (!response.ok) return;
+        const payload = await response.json() as { attempts?: AttemptSummary[] };
+        if (active) setAttempts(payload.attempts ?? []);
+      }).catch(() => {});
+    }, () => { if (active) setSignedIn(false); });
     return () => { active = false; };
   }, []);
 
@@ -80,8 +87,13 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
     setDeletingId(attemptId);
     setError("");
     try {
-      const response = await examFetch(`/api/exams/attempts/${attemptId}`, { method: "DELETE" });
+      const response = await authenticatedFetch(`/api/exams/attempts/${attemptId}`, { method: "DELETE" });
       const payload = await response.json() as { error?: string };
+      if (response.status === 401) {
+        setSignedIn(false);
+        setError("Sign in to manage your mock exams.");
+        return;
+      }
       if (!response.ok) throw new Error(payload.error ?? "Could not delete the attempt.");
       setAttempts((previous) => previous.filter((attempt) => attempt.attemptId !== attemptId));
     } catch (cause) {
@@ -105,8 +117,13 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
         </p>
         <p className="exam-disclaimer">
           Practice estimates only: LeseLaut is not affiliated with the Goethe-Institut. Scores are not official Goethe
-          results. Attempts are saved in this browser, or to your account when signed in.
+          results. Sign in is required to start or resume an attempt.
         </p>
+        {signedIn === false && (
+          <p className="exam-signin-note">
+            <Link href="/account">Sign in</Link> to start a mock exam and save your progress.
+          </p>
+        )}
       </section>
 
       {error && <p className="exam-error" role="alert">{error}</p>}
