@@ -47,7 +47,7 @@ function assertStoryAudio(html) {
 }
 
 test('public pages expose one canonical, crawlable topic guides and private-page noindex in server HTML', async () => {
-  for (const path of ['/course', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/c1-1-1']) {
+  for (const path of ['/course', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/genitive-verbs-and-double-accusative', '/exams', '/exams/a1', '/exams/a2']) {
     const response = await renderRoute(path); assert.equal(response.status, 200, path);
     const html = await response.text();
     const canonicals = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(match => match[1]);
@@ -108,6 +108,29 @@ test("Home previews a story for new visitors, highlights word practice and keeps
   assert.doesNotMatch(html, /href="\/active-learning"/);
   assert.match(html, /<span>Video course<\/span>/);
   assert.match(html, /<span>Podcasts<\/span>/);
+});
+
+test('story pages carry their vocabulary and translation in server HTML', async () => {
+  const story = await (await renderRoute('/stories/reading-a1-55-v1')).text(), body = story.replace(/<script[\s\S]*?<\/script>/g, '');
+  assert.match(body, /<h2>Useful words from this story<\/h2>/);
+  assert.match(body, /<dt lang="de">Mittagspause<\/dt><dd>[^<]+<\/dd>/);
+  assert.match(body, /Full English translation/);
+  assert.match(body, /<p lang="en">[^<]*Ali/);
+});
+
+test('exam level guides are indexable with sample tasks, and the ten start screens are not', async () => {
+  for (const level of ['a1', 'a2']) {
+    const html = await (await renderRoute(`/exams/${level}`)).text(), body = html.replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, level);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(body, /Show the answers/);
+    assert.equal((body.match(/class="exam-test-row"/g) ?? []).length, 5);
+    assert.match(body, /not affiliated with the Goethe-Institut/);
+    assert.match(await (await renderRoute(`/exams/${level}-test-1`)).text(), /<meta name="robots" content="noindex, follow"/);
+  }
+  const moved = await renderRoute('/grammar/lessons/b2-6-4');
+  assert.ok([301, 308].includes(moved.status));
+  assert.match(moved.headers.get('location') ?? '', /\/grammar\/lessons\/modal-particles$/);
 });
 
 test('all story levels offer one toggle for all sentence translations', async () => {
@@ -361,8 +384,8 @@ test('grammar reference exposes a complete linked reference', async () => {
   assert.equal(reference.status,200);
   const content=await reference.text();
   assert.match(content,/href="\/grammar\/lessons\/personal-pronouns-and-sein"/);
-  assert.match(content,/href="\/grammar\/lessons\/c1-6-6"/);
-  assert.match(content,/href="\/grammar\/lessons\/b2-6-6"/);
+  assert.match(content,/href="\/grammar\/lessons\/c1-grammar-review"/);
+  assert.match(content,/href="\/grammar\/lessons\/b2-grammar-review"/);
   assert.doesNotMatch(content,/href="\/grammar\?lesson=/);
   assert.match(content,/lexical exceptions/);
   assert.match(content,/grammis.ids-mannheim.de/);

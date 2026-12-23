@@ -25,6 +25,8 @@
 - [A1 German Vocabulary List](https://leselaut.com/vocabulary/a1): 930 A1 German words with der/die/das and English meanings
 - [A2 German Vocabulary List](https://leselaut.com/vocabulary/a2): 1,079 A2 German words with der/die/das and English meanings
 - [B1 German Vocabulary List](https://leselaut.com/vocabulary/b1): 2,148 B1 German words with der/die/das and English meanings
+- [Goethe A1 Mock Exam](https://leselaut.com/exams/a1): Exam format, sample tasks with answers and 5 free A1 mock tests
+- [Goethe A2 Mock Exam](https://leselaut.com/exams/a2): Exam format, sample tasks with answers and 5 free A2 mock tests
 - [Self-Study German Course](https://leselaut.com/course): Structured daily path combining stories, grammar, and review
 
 ## Optional

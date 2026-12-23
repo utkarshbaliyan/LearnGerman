@@ -164,3 +164,13 @@
 @media (max-width:700px){.reading-gallery.reading-gallery-list{grid-template-columns:1fr}.stories-level-cards{gap:1rem}}
 @media (max-width:560px){.stories-level-cards{grid-template-columns:1fr}.stories-level-body{padding:.95rem 1rem 1.1rem}.reading-level-banner{max-width:none}}
 @media (prefers-reduced-motion:reduce){.stories-level-card,.stories-level-art img,.stories-level-cta span,.reading-gallery-list .reading-story-card{transition:none}.stories-level-card:hover,.reading-gallery-list .reading-story-card:hover{transform:none}.stories-level-card:hover .stories-level-art img{transform:none}}
+
+/* Story vocabulary and translation */
+.story-study-notes{max-width:760px;margin:2.5rem 0 0}
+.story-study-notes h2{margin:0 0 1rem;font-size:1.4rem}
+.story-study-notes dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 1.75rem;margin:0 0 1.5rem}
+.story-study-notes dl > div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.story-study-notes dt{font-weight:650;overflow-wrap:anywhere}
+.story-study-notes dd{margin:0;color:var(--ink-soft);text-align:right}
+.story-study-notes summary{min-height:44px;padding:.6rem 0;font-weight:650;cursor:pointer}
+.story-study-notes details p{line-height:1.75}

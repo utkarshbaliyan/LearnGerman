@@ -194,3 +194,12 @@ body:has(.topbar[data-section="exams"]) { --section-soft: var(--tone-sky); --sec
 .exam-signin-note a, .exam-workspace-message a { color: var(--section-ink); font-weight: 700; text-decoration: underline; }
 /* Outranks the shared theme rule that gives every plain button the body ink. */
 html[data-theme] .exam-page :is(.exam-button-primary, .exam-part-tab.is-active) { color: var(--section-on); }
+
+/* Level guides: /exams/a1 and /exams/a2 */
+.exam-guide .discovery-intro { margin-top: 1rem; }
+.exam-guide > .exam-disclaimer { margin-top: 1rem; }
+.exam-catalog-intro .exam-guide-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0; }
+.exam-guide-links a { color: var(--section-ink); font-weight: 650; text-decoration: underline; }
+.exam-sample { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+.exam-sample p { margin: .4rem 0; }
+.exam-guide summary { min-height: 44px; padding: .6rem 0; font-weight: 650; cursor: pointer; }

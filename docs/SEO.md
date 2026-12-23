@@ -35,6 +35,32 @@ the application. Search optimization does not change DNS or hosting.
 - Retired course, book and story content redirects permanently to an explicit
   HTTPS URL, avoiding the old application server's HTTP redirect origin.
 
+## Index recovery, 24 December 2026
+
+**The problem:** Google crawled the site without errors but dropped many pages
+as "Crawled – currently not indexed", including the main story and grammar
+pages. There was no manual action or security issue. This is a judgement about
+value and trust, not a crawling fault. A fix on the page can help; links and
+mentions from other sites are the missing half. Exact figures stay in Search
+Console because this repository is public.
+
+**What changed on the site**
+
+- Story pages now have a word list and the full English translation in the
+  server HTML. Before, the translation their titles promise existed only after a
+  click in JavaScript, so Google saw a short German text and a quiz.
+- `/exams/a1` and `/exams/a2` are new search pages with the exam format, sample
+  tasks with answers, and questions. The sample tasks come from Test 5. The ten
+  test start screens are nearly identical and use `noindex,follow`.
+- All 144 grammar lessons have a readable URL and title. The 72 B2 and C1
+  lessons used addresses such as `/grammar/lessons/b2-6-4`; those redirect
+  permanently.
+
+**After a deploy:** resubmit the sitemap, then use URL inspection to request
+indexing for `/stories`, the four level pages, `/exams/a1`, `/exams/a2`,
+`/grammar/lessons` and `/grammar/cheat-sheets`. Compare the Pages report after
+four to eight weeks. If stories are still rejected then, index fewer of them.
+
 ## Search Console
 
 The owner verified the `leselaut.com` domain property in Google Search Console
@@ -69,6 +95,7 @@ test or claim a ranking from a single personalized search.
 | German books with audio | `/books` and each reader's contents |
 | Specific German grammar rules | `/grammar/lessons` and individual lessons |
 | German cases and article endings | `/grammar/cheat-sheets` |
+| Goethe A1 or A2 mock exam, practice test | `/exams/a1`, `/exams/a2` |
 | German vocabulary practice | `/vocabulary` |
 
 First-place rankings for broad competitive terms such as “learn German” cannot

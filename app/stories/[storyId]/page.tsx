@@ -15,6 +15,8 @@ import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, clampDes
 import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
+import { StoryStudyNotes } from '@/app/components/story-study-notes';
+import { storyKeyWords } from '@/app/lib/story-key-words';
 import { getPodcastCompanion } from '@/app/lib/podcast-companions';
 import { resolvePodcastSlug } from '@/app/lib/podcast-aliases';
 
@@ -88,6 +90,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     <ReadingText story={story} glosses={glosses} sentenceTranslations={sentenceTranslations} />
     </ReadingNarrationProvider>
     <ReadingCheck key={`check-${story.id}`} story={story} nextStory={nextHint} />
+    <StoryStudyNotes title={story.title} words={storyKeyWords(story.text, glosses)} translations={sentenceTranslations} english={story.english} />
     {companion && <section className="reception-teaser"><h2>Use this in everyday life</h2><Link href={`/stories/practice/${companion.id}`}>Try a practical reading and listening task →</Link></section>}
     {related.length > 0 && <section className="reception-teaser" aria-labelledby="related-stories">
       <h2 id="related-stories">More from {READING_SECTIONS[story.level][story.section - 1]}</h2>
