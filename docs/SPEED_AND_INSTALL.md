@@ -11,6 +11,8 @@
 - `app/video-course/episode-index.ts` is for browser components. `course.ts` holds full
   lessons. After changing an episode title or releasing full practice, update
   `data/episode-index.json`.
+- `build/initial-data-vite-plugin.ts` stops Vinext 0.0.50 from downloading a long page's data
+  twice when its script starts before the HTML has finished. Review it when upgrading Vinext.
 - `tests/page-weight.test.mjs` fails if any of these drift.
 
 ## Install and offline
