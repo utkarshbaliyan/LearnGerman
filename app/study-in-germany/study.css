@@ -30,3 +30,4 @@
 .study-progress-levels progress::-webkit-progress-bar{background:var(--section-soft)}
 .study-progress-levels progress::-webkit-progress-value{background:var(--section-ink)}
 .study-progress-levels progress::-moz-progress-bar{background:var(--section-ink)}
+.study-exam dd{flex-shrink:0;max-width:62%}

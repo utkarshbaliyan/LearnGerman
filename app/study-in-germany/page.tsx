@@ -79,7 +79,7 @@ export default function StudyInGermanyPage() {
     </section>
     <section className="discovery-guide">
       <h2>What LeseLaut does not cover</h2>
-      <p>There are no LeseLaut mock exams for B2, C1, telc or TestDaF, and nobody marks your writing or speaking here. Use the official practice tests above, and get feedback from a teacher or a fluent speaker.</p>
+      <p>There are no LeseLaut mock exams for B1, B2, C1, telc or TestDaF, and nobody marks your writing or speaking here. Use the official practice tests above, and get feedback from a teacher or a fluent speaker.</p>
       <h2>Courses taught in English</h2>
       <p>Some courses are taught in English, but the university may still ask for proof of German. Check the course page.</p>
       <h2>Sources</h2>
