@@ -5,7 +5,7 @@ import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs, creator, organization, absoluteUrl } from '@/app/lib/seo';
 import { READING_STORIES } from '@/app/lib/reading-path';
 import { ALL_GRAMMAR_LESSONS } from '@/app/grammar/course';
-import { A1_EPISODES, PUBLISHED_EPISODES } from '@/app/video-course/course';
+import { A1_EPISODES, LIVE_VIDEO_COUNT, PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 
 export const metadata = pageMetadata(
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <span className="reading-eyebrow">About LeseLaut · Free German · A1 to C1</span>
             <h1 id="about-heading">Learn real German through stories, video, and audio.</h1>
             <p className="vc-showcase-lead">
-              LeseLaut turns everyday German into a daily habit you actually enjoy — combining animated A1 video lessons, real-life survival podcasts, leveled stories, and smart spaced repetition with zero paywall.
+              LeseLaut turns everyday German into a daily habit you actually enjoy — combining interactive A1 lessons, real-life survival podcasts, leveled stories, and smart spaced repetition with zero paywall.
             </p>
             <ul className="vc-showcase-pills" aria-label="LeseLaut highlights">
               <li><PlayCircle size={16} aria-hidden="true" /> {episodeCount}-episode A1 video course</li>
@@ -90,7 +90,7 @@ export default function AboutPage() {
           <div className="discovery-levels">
             <article className="discovery-level">
               <h3><Link href="/video-course"><PlayCircle size={18} aria-hidden="true" className="ll-inline-icon" /> A1 Animated Video Course</Link></h3>
-              <p>Start from zero with Episode 0 (Alphabet, Sounds &amp; Numbers) and {episodeCount} story-driven animated episodes in Frau Weber&apos;s class ({readyEpisodeCount} ready now with full interactive practice, native audio flashcards, and printable PDF worksheets).</p>
+              <p>Start from zero with Episode 0 (Alphabet, Sounds &amp; Numbers) and a plan of {episodeCount} story-driven episodes in Frau Weber&apos;s class. {readyEpisodeCount} are ready now with full interactive practice, audio flashcards and printable PDF worksheets; {LIVE_VIDEO_COUNT} cartoon {LIVE_VIDEO_COUNT === 1 ? 'video is' : 'videos are'} live so far.</p>
               <Link className="discovery-more" href="/video-course">Watch A1 Video Course →</Link>
             </article>
             <article className="discovery-level">
@@ -139,6 +139,10 @@ export default function AboutPage() {
           </p>
           <p>
             Level labels are designed as practical self-study guides rather than official exam certification. You can inspect our dictionary attributions in the <Link href="/vocabulary/sources">vocabulary source notes</Link> and explore linguistic references in the <Link href="/grammar/reference">grammar reference guide</Link>.
+          </p>
+          <h3 id="content-review">Not yet reviewed by a German teacher</h3>
+          <p>
+            Our stories, quizzes and translations were written with AI assistance and checked by software. No qualified German teacher has reviewed them yet, so some sentences may be unnatural or wrong. If you find a mistake, please <Link href="/support">tell us</Link>.
           </p>
           <div className="discovery-actions">
             <Link className="discovery-action-primary" href="/course"><GraduationCap size={16} aria-hidden="true" className="ll-inline-icon" /> View self-study roadmap</Link>

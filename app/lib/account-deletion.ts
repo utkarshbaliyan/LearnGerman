@@ -9,6 +9,8 @@ export async function deleteAccount(db: D1Database, userId: string, secret: stri
     db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM tutor_sessions WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM tutor_quotas WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM exam_attempts WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM exam_quotas WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM users WHERE id = ?').bind(userId),
   ]);
   try {

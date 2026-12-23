@@ -46,9 +46,19 @@ export async function checkGuestAccess(get) {
   assert.equal(story.status, 200);
   assert.match(story.headers.get('cache-control') ?? '', /no-store/);
   const storyHtml = await story.text();
-  assert.match(storyHtml, /Sign in to listen/);
+  assert.match(storyHtml, /<audio/, 'the first stories play for guests');
+  assert.doesNotMatch(storyHtml, /Sign in to listen|data-guest-audio=|data-member-content=/);
   assert.match(storyHtml, /reading-prose-a1/);
-  assert.doesNotMatch(storyHtml, /<audio|\/audio\/reading\//);
+  const lastFree = await get('/stories/reading-b2-03-v1');
+  assert.match(await lastFree.text(), /<audio/, 'story 3 plays for guests');
+  for (const path of ['/stories/reading-a1-04-v1', '/stories/reading-b2-04-v1']) {
+    const locked = await get(path);
+    assert.equal(locked.status, 200, path);
+    const lockedHtml = await locked.text();
+    assert.match(lockedHtml, /Sign in to listen/, path);
+    assert.match(lockedHtml, /data-guest-audio=""/, path);
+    assert.doesNotMatch(lockedHtml, /<audio|\/audio\/reading\/|\/media\/stories\//, path);
+  }
   const book = await get('/books/a1/der-schluessel-im-blauen-korb');
   assert.equal(book.status, 200);
   assert.match(await book.text(), /class="book-chapters"/);

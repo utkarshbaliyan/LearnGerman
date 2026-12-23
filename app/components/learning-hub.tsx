@@ -37,7 +37,7 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
         <h1 id="home-title">Learn German, one story at a time.</h1>
         <p className="home-lead">Read short German stories, listen along, tap words for instant meaning, and lock them in with quick practice.</p>
         <ul className="home-facts" aria-label="What LeseLaut includes">
-          {showVideoCourse && <li><strong>{PUBLISHED_EPISODES.length}</strong> A1 video lessons</li>}
+          {showVideoCourse && <li><strong>{PUBLISHED_EPISODES.length}</strong> A1 interactive lessons</li>}
           <li><strong>{storiesCount}</strong> stories with audio</li>
           <li><strong>{grammarCount}</strong> grammar lessons</li>
           <li><strong>Free</strong> to use</li>
@@ -154,7 +154,7 @@ function DailyHabit() {
     <div className="home-habit-grid">
       <article className="home-habit-card">
         <span className="home-habit-icon"><Flame aria-hidden="true" /></span>
-        <div><h3>One small daily goal</h3><p>Finish one new story or make five words familiar. Either task keeps your streak going.</p></div>
+        <div><h3>One small daily goal</h3><p>Finish one new story or practise five new words. Either task keeps your streak going.</p></div>
       </article>
       <article className="home-habit-card">
         <span className="home-habit-icon"><CalendarDays aria-hidden="true" /></span>

@@ -16,6 +16,8 @@ test("account export authenticates, isolates all tables, preserves data and fail
     sqlite.prepare("INSERT INTO user_progress(user_id,scope,data) VALUES(?,?,?)").run(id, "stories", JSON.stringify({ owner: id, completed: ["äöü"] }));
     sqlite.prepare("INSERT INTO tutor_sessions(user_id,task_id,data,version,updated_at) VALUES(?,?,?,3,?)").run(id, "writing:a2", JSON.stringify({ draft: `${id}: Grüße`, attempts: [{ feedback: "private" }] }), "2026-09-17");
     sqlite.prepare("INSERT INTO tutor_quotas(user_id,day,used) VALUES(?,?,7)").run(id, "2026-09-17");
+    sqlite.prepare("INSERT INTO exam_attempts(user_id,attempt_id,data,version,created_at,updated_at) VALUES(?,?,?,2,?,?)").run(id, `${id}-attempt`, JSON.stringify({ examId: "a1-test-1", owner: id, secretAnswer: `${id}-answer` }), "2026-09-17", "2026-09-18");
+    sqlite.prepare("INSERT INTO exam_quotas(user_id,day,used) VALUES(?,?,3)").run(id, "2026-09-18");
   }
   let batches = 0, fail = false;
   globalThis.__exportDb = {
@@ -55,9 +57,13 @@ test("account export authenticates, isolates all tables, preserves data and fail
     assert.equal(JSON.parse(data.tutorSessions[0].data).draft, "alice: Grüße");
     assert.equal(data.tutorSessions[0].version, 3);
     assert.equal(data.tutorQuotas[0].used, 7);
+    assert.equal(JSON.parse(data.examAttempts[0].data).secretAnswer, "alice-answer");
+    assert.equal(data.examAttempts[0].version, 2);
+    assert.equal(data.examQuotas[0].used, 3);
+    assert.equal(raw.includes("bob-answer"), false);
     const empty = await (await GET(request("empty"))).json();
     assert.equal(empty.account, null);
-    assert.deepEqual([empty.progress, empty.tutorSessions, empty.tutorQuotas], [[], [], []]);
+    assert.deepEqual([empty.progress, empty.tutorSessions, empty.tutorQuotas, empty.examAttempts, empty.examQuotas], [[], [], [], [], []]);
     const logs = [];
     console.error = (message) => logs.push(message);
     fail = true;
