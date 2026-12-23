@@ -7,19 +7,22 @@ import { isVocabularyReview, vocabularyCardKey, vocabularyReviewDueAt, type Voca
 import { FLASHCARD_RATINGS, flashcardOptions, flashcardInterval, type FlashcardRating } from "@/app/lib/flashcard-scheduler";
 import type { VocabularyWord } from "@/app/vocabulary/data";
 import {
+  ambiguousVocabularyIds,
   buildVocabularyQuiz,
   startVocabularyQuiz,
   advanceVocabularyQuiz,
   vocabularyQuizPrompt,
   type VocabularyQuizCursor,
 } from "@/app/vocabulary/quiz";
-import { filterVocabularyByLevel, vocabularyCombinedQueue, type PracticeLevelFilter } from "@/app/vocabulary/review-queue";
+import { filterVocabularyByLevel, nextPracticeWord, type PracticeLevelFilter } from "@/app/vocabulary/review-queue";
 
 type Props = {
   words: VocabularyWord[];
+  /** Full word list used to spot prompts with several right answers. Defaults to `words`. */
+  catalogue?: VocabularyWord[];
   progress: VocabularyProgress;
   hydrated: boolean;
-  recordGuess: (word: VocabularyWord, correct: boolean) => void;
+  recordGuess: (word: VocabularyWord, correct: boolean) => void | Promise<void>;
   rateFlashcard: (word: VocabularyWord, rating: FlashcardRating) => void | Promise<void>;
   pronounce: (word: VocabularyWord) => void;
   compact?: boolean;
@@ -36,7 +39,7 @@ export function VocabularyPractice(props: Props) {
   return <PracticeCard {...props} />;
 }
 
-function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, pronounce, compact = false }: Props) {
+function PracticeCard({ words, catalogue = words, progress, hydrated, recordGuess, rateFlashcard, pronounce, compact = false }: Props) {
   const [now, setNow] = useState(0);
   const [cursor, setCursor] = useState<VocabularyQuizCursor | null>(null);
   const [question, setQuestion] = useState<PracticeQuestion | null>(null);
@@ -45,7 +48,8 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
   const [ratingPending, setRatingPending] = useState(false);
   const [ratingError, setRatingError] = useState(false);
   const [lastId, setLastId] = useState<string>();
-  const [seenIds, setSeenIds] = useState<string[]>([]);
+  const [guessPending, setGuessPending] = useState(false);
+  const [guessError, setGuessError] = useState(false);
   const [levelFilter, setLevelFilter] = useState<PracticeLevelFilter>("all");
 
   const practiceLevels = useMemo(
@@ -68,17 +72,16 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
 
   useEffect(() => {
     if (!hydrated || !cursor || !now || question) return;
-    const queue = vocabularyCombinedQueue(activeWords, progress, now, lastId);
-    if (!queue.length) return;
-    const unseen = queue.filter((word) => !seenIds.includes(word.id));
-    const pool = unseen.length ? unseen : queue;
-    const target = pool[(cursor.seed + cursor.round) % pool.length];
+    const target = nextPracticeWord(activeWords, progress, now, cursor.seed + cursor.round, lastId);
+    if (!target) return;
     const frame = requestAnimationFrame(() => {
       const built = buildVocabularyQuiz(activeWords, cursor, target);
-      setQuestion(built ? { ...built, reviewing: isVocabularyReview(progress, target) } : null);
+      const reviewing = isVocabularyReview(progress, target);
+      // A review card has no choices to rule out other valid answers.
+      setQuestion(built ? { ...built, reviewing, ...(reviewing ? { direction: ambiguousVocabularyIds(catalogue).has(target.id) ? "de-en" : "en-de" } : {}) } : null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [activeWords, cursor, hydrated, lastId, now, progress, question, seenIds]);
+  }, [activeWords, catalogue, cursor, hydrated, lastId, now, progress, question]);
 
   const reviews = activeWords.filter((word) => isVocabularyReview(progress, word));
   const due = reviews.filter((word) => vocabularyReviewDueAt(progress, word) <= now);
@@ -100,26 +103,30 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
 
   function next() {
     setLastId(question?.word.id);
-    if (question) setSeenIds((current) => current.includes(question.word.id) ? current : [...current, question.word.id]);
     setQuestion(null);
     setAnswer(null);
     setRevealed(false);
     setRatingError(false);
+    setGuessError(false);
     setCursor((current) => current ? advanceVocabularyQuiz(localStorage, current) : current);
   }
 
-  function guess(choice: VocabularyWord) {
+  async function guess(choice: VocabularyWord) {
     if (!question || answer) return;
     setAnswer(choice.id);
     const correct = question.direction === "en-de"
       ? choice.german === question.word.german
       : vocabularyQuizPrompt(choice) === vocabularyQuizPrompt(question.word);
-    recordGuess(question.word, correct);
+    setGuessPending(true);
+    try { await recordGuess(question.word, correct); }
+    catch { setGuessError(true); }
+    finally { setGuessPending(false); }
   }
 
   function chooseLevel(level: PracticeLevelFilter) {
-    if (level === levelFilter) return;
+    if (level === levelFilter || guessPending) return;
     setLevelFilter(level);
+    setGuessError(false);
     setQuestion(null);
     setAnswer(null);
     setRevealed(false);
@@ -143,8 +150,8 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
         <span className="reading-eyebrow">{compact ? "Vocabulary · Quick practice" : "Vocabulary · One practice flow"}</span>
         <h2>{compact ? "Practise a word" : "Quick quiz & review"}</h2>
         <p className="practice-description">{compact
-          ? "Pick a level and answer one quick question. Due review cards come first, then new words; every answer updates your progress."
-          : "Quiz new words and revisit due cards in the same flow. Correct quiz answers become familiar; missed words join spaced review."}</p>
+          ? "Pick a level and answer one quick question. Due review cards come first, then new words; every word you answer comes back for review."
+          : "Quiz new words and revisit due cards in the same flow. Every word you answer joins spaced review; missed words come back sooner."}</p>
         {compact && practiceLevels.length > 1 && <div className="practice-level-filter" role="group" aria-label="Practice level">
           <button type="button" className={levelFilter === "all" ? "is-active" : ""} aria-pressed={levelFilter === "all"} onClick={() => chooseLevel("all")}>All</button>
           {practiceLevels.map((level) => <button key={level} type="button" className={levelFilter === level ? "is-active" : ""} aria-pressed={levelFilter === level} onClick={() => chooseLevel(level)}>{level}</button>)}
@@ -162,42 +169,43 @@ function PracticeCard({ words, progress, hydrated, recordGuess, rateFlashcard, p
       <strong>{reviews.length ? "You’re all caught up." : "You’ve practised every word in this selection."}</strong>
       {Number.isFinite(nextDue) && <p>Next review: {new Date(nextDue).toLocaleString()}.</p>}
       <p>{reviews.length
-        ? "Words you mark familiar and have reviewed stay here until they come due again."
+        ? "Words you have practised come back here when they are due."
         : "Change the level or topic filters, or add words to Review from the word library."}</p>
     </div> : <div className="vocabulary-quiz">
       <div className="vocabulary-quiz-heading">
         <span>{reviewing ? "Review" : "Practice"} · {question.word.level}{reviewing ? " · Recall before revealing" : ""}</span>
-        <h2>{question.direction === "en-de" || reviewing
+        <h2>{question.direction === "en-de"
           ? <>What is <strong lang="en">{vocabularyQuizPrompt(question.word)}</strong> in German?</>
           : <>What does <strong lang="de">{question.word.german}</strong> mean in English?</>}</h2>
       </div>
 
       {reviewing ? <div className="practice-flashcard">
-        {revealed ? <strong lang="de">{question.word.german}</strong> : <Button onClick={() => setRevealed(true)}>Show answer</Button>}
+        {revealed ? <strong lang={question.direction === "en-de" ? "de" : "en"}>{correctAnswer}</strong> : <Button onClick={() => setRevealed(true)}>Show answer</Button>}
       </div> : <div className="vocabulary-quiz-answers" role="group" aria-label="Choose the answer">
         {question.choices.map((choice) => <button key={choice.id} lang={question.direction === "en-de" ? "de" : "en"} disabled={Boolean(answer)}
           className={answer ? choice.id === answer
             ? answeredCorrectly ? "is-correct" : "is-wrong"
             : choice.id !== answer && (question.direction === "en-de" ? choice.german === correctAnswer : vocabularyQuizPrompt(choice) === correctAnswer) ? "is-correct" : ""
             : ""}
-          onClick={() => guess(choice)}>{question.direction === "en-de" ? choice.german : vocabularyQuizPrompt(choice)}</button>)}
+          onClick={() => void guess(choice)}>{question.direction === "en-de" ? choice.german : vocabularyQuizPrompt(choice)}</button>)}
       </div>}
 
       {finished && <div className="practice-feedback">
         <p role="status">{reviewing
           ? "The answer is shown. Rate how well you remembered it."
           : answeredCorrectly
-            ? "Correct. Marked as familiar."
-            : `The answer is ${correctAnswer}. Added to Review.`}</p>
+            ? "Correct. You’ll see it again soon to check it stuck."
+            : `The answer is ${correctAnswer}. It will come back in a minute.`}</p>
         <div className="practice-actions">
           <Button variant="outline" onClick={() => pronounce(question.word)}><Volume2 /> Listen</Button>
-          {!reviewing && <Button onClick={next}>Next word</Button>}
+          {!reviewing && <Button disabled={guessPending} onClick={next}>Next word</Button>}
         </div>
         {options && <div className="practice-ratings" role="group" aria-label="Rate your recall">
           {FLASHCARD_RATINGS.map(({ rating, label, hint }) => <Button variant="outline" key={rating} title={hint} disabled={ratingPending} onClick={() => void rate(rating)}>
             <span>{label}</span><small>{flashcardInterval(options[rating].card.due.getTime(), now)}</small>
           </Button>)}
         </div>}
+        {guessError && <p role="alert">This answer could not be saved. Check that browser storage is enabled.</p>}
         {ratingError && <p role="alert">Could not update this card. Please try again.</p>}
       </div>}
     </div>}

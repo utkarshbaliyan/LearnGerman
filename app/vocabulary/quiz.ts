@@ -66,6 +66,18 @@ export function advanceVocabularyQuiz(storage: QuizStorage, cursor: VocabularyQu
   return saveCursor(storage, { ...cursor, round: cursor.round + 1 });
 }
 
+const ambiguousIdsByCatalogue = new WeakMap<object, Set<string>>();
+
+/** Words whose English prompt also fits another word, e.g. "at" for an, um and bei. */
+export function ambiguousVocabularyIds(catalogue: VocabularyWord[]): Set<string> {
+  let ids = ambiguousIdsByCatalogue.get(catalogue);
+  if (!ids) {
+    ids = new Set(vocabularyQuizPromptDuplicates(catalogue).flat().map((word) => word.id));
+    ambiguousIdsByCatalogue.set(catalogue, ids);
+  }
+  return ids;
+}
+
 export type VocabularyQuizDirection = "en-de" | "de-en";
 
 export function buildVocabularyQuiz(words: VocabularyWord[], cursor: VocabularyQuizCursor, target?: VocabularyWord) {

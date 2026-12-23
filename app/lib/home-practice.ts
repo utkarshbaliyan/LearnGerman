@@ -1,5 +1,5 @@
 import { ALL_VOCABULARY, vocabularyWordClass, type VocabularyWord } from "@/app/vocabulary/data";
-import { vocabularyQuizPrompt } from "@/app/vocabulary/quiz";
+import { ambiguousVocabularyIds, vocabularyQuizPrompt } from "@/app/vocabulary/quiz";
 
 const PRACTICE_LEVELS = ["A1", "A2", "B1"] as const;
 const PRACTICE_CLASSES = new Set(["noun", "verb", "adjective", "adverb"]);
@@ -12,10 +12,13 @@ const PER_LEVEL = { A1: 20, A2: 16, B1: 12 } as const;
  */
 export function homePracticeWords(): VocabularyWord[] {
   const seen = new Set<string>();
+  // Review cards have no answer choices, so a prompt must fit one word only.
+  const ambiguous = ambiguousVocabularyIds(ALL_VOCABULARY);
   const byLevel = new Map<string, VocabularyWord[]>();
   for (const word of ALL_VOCABULARY) {
     if (!(PRACTICE_LEVELS as readonly string[]).includes(word.level)) continue;
     if (!PRACTICE_CLASSES.has(vocabularyWordClass(word))) continue;
+    if (ambiguous.has(word.id)) continue;
     const prompt = vocabularyQuizPrompt(word);
     if (prompt.length < 2 || prompt.length > 26) continue;
     if (/[;/,()]/u.test(prompt)) continue;

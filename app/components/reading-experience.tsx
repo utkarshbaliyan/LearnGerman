@@ -63,12 +63,19 @@ export function ReadingText({ story, glosses, sentenceTranslations }: { story: R
 
 export type NextStoryHint = { id: string; title: string; level: string; wordCount: number };
 
+// Names and numbers are the same in both languages, so they need no help.
+function QuizEnglish({ german, english }: { german: string; english?: string }) {
+  return english && english !== german ? <span className="reading-check-english" lang="en">{english}</span> : null;
+}
+
 export function ReadingCheck({ story, onScore, nextStory }: { story: ReadingStory; onScore?: (score: number) => void; nextStory?: NextStoryHint }) {
   const { progress: storyProgress, completedIds, hydrated, setStoryCompleted, storageError } = useStoryProgress();
   const { progress: vocabulary } = useVocabularyProgress();
   const { progress: learning } = useLearningProgress();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
+  const [showEnglish, setShowEnglish] = useState(false);
+  const hasEnglish = story.questions.some(question => question.english);
   const correct = story.questions.filter((question, i) => answers[i] === question.answer).length;
   const allCorrect = correct === story.questions.length;
   const daily = checked && allCorrect ? dailyLearningSummary(storyProgress, vocabulary, learning.daily) : null;
@@ -93,13 +100,15 @@ export function ReadingCheck({ story, onScore, nextStory }: { story: ReadingStor
   return <section className="reading-check" aria-label="Reading practice">
     {storageError && <p role="alert">{storageError}</p>}
     <h2>Comprehension quiz</h2>
-    {story.questions.map((question, i) => <fieldset key={question.prompt} lang="de"><legend>{question.prompt}</legend>{question.options.map((option, j) => {
+    {hasEnglish && <button type="button" className="reading-quiz-help" aria-pressed={showEnglish} onClick={() => setShowEnglish(value => !value)}>{showEnglish ? 'Hide English help' : 'Show English help'}</button>}
+    {story.questions.map((question, i) => <fieldset key={question.prompt} lang="de"><legend>{question.prompt}{showEnglish && <QuizEnglish german={question.prompt} english={question.english?.prompt} />}</legend>{question.options.map((option, j) => {
       const selected = answers[i] === j;
       const isCorrectChoice = checked && j === question.answer;
       const isWrongChoice = checked && selected && j !== question.answer;
       const optionState = isWrongChoice ? 'is-wrong' : isCorrectChoice ? 'is-correct' : undefined;
-      return <label key={option} className={optionState}><input type="radio" name={`${story.id}-q${i}`} checked={selected} disabled={checked} onChange={() => setAnswers(current => ({ ...current, [i]: j }))} />{option}</label>;
+      return <label key={option} className={optionState}><input type="radio" name={`${story.id}-q${i}`} checked={selected} disabled={checked} onChange={() => setAnswers(current => ({ ...current, [i]: j }))} /><span>{option}{showEnglish && <QuizEnglish german={option} english={question.english?.options[j]} />}</span></label>;
     })}{checked && <p className={answers[i] === question.answer ? 'reading-correct' : 'reading-retry'}>{answers[i] === question.answer ? 'Richtig. ' : 'Lies diesen Abschnitt noch einmal. '}{question.explanation}</p>}</fieldset>)}
+    <p className="reading-check-note">Not yet reviewed by a German teacher. <Link href="/about#content-review">How we check our content</Link></p>
     <div aria-live="polite">{checked && allCorrect ? <div className="reading-finished"><CheckCircle2 /><div><strong>Story complete.</strong><p>You followed a German story and checked its meaning.</p>{daily && <p className="reading-streak-note"><Flame size={15} aria-hidden="true" /> {daily.todayComplete ? `Daily goal complete · ${daily.streak}-day streak.` : 'Progress saved.'}</p>}{nextStory && <p className="reading-next-inline"><Link href={`/stories/${nextStory.id}`}>Up next ({nextStory.level}, ~{readingMinutes(nextStory.wordCount)} min): <span lang="de">{nextStory.title}</span> <ArrowRight size={15} aria-hidden="true" /></Link></p>}</div></div> : checked ? <p>You found {correct} of {story.questions.length}. Your right answers are kept—fix the missed ones and check again.</p> : hydrated && completedIds.has(story.id) ? <p>You completed this story before. You can practise it again.</p> : null}</div>
     {checked ? <Button variant="outline" onClick={retryMissed}>{allCorrect ? 'Try the questions again' : 'Try missed questions again'}</Button> : <Button onClick={check} disabled={!hydrated || Object.keys(answers).length !== story.questions.length}>Check my answers</Button>}
   </section>;

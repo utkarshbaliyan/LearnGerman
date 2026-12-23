@@ -3,7 +3,7 @@ import {getD1} from '@/db';
 
 export const dynamic = 'force-dynamic';
 const headers = {'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff'};
-const tables = ['users', 'user_progress', 'tutor_sessions', 'tutor_quotas'];
+const tables = ['users', 'user_progress', 'tutor_sessions', 'tutor_quotas', 'exam_attempts', 'exam_quotas'];
 
 function hexToBytes(hex: string) {
   const bytes = new Uint8Array(hex.length / 2);

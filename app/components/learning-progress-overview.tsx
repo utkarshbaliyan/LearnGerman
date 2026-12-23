@@ -47,7 +47,7 @@ export function LearningProgressOverview({ completedChapters, chapterTotal, gram
         return <article key={item.label} className={item.ready ? "is-ready" : ""}>
           <div><span>{item.label}</span><strong>{percent}%</strong></div>
           <Progress value={percent} aria-label={`${item.label}: ${percent}% complete`} />
-          <p>{item.value.toLocaleString("en")} of {item.total.toLocaleString("en")} {item.suffix} {item.label === 'Vocabulary' ? 'marked familiar' : 'completed'}</p>
+          <p>{item.value.toLocaleString("en")} of {item.total.toLocaleString("en")} {item.suffix} {item.label === 'Vocabulary' ? 'learned' : 'completed'}</p>
         </article>;
       })}
     </div>

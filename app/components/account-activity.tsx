@@ -12,7 +12,7 @@ import { useLearningProgress } from '@/app/hooks/use-learning-progress';
 import { useLearningClock } from '@/app/hooks/use-review-words';
 import { calendarMonth, dailyLearningSummary } from '@/app/lib/daily-learning';
 import { learningPracticeTimes, videoPracticeTimes } from '@/app/lib/activity-sources';
-import { readGrammarProgress } from '@/app/lib/progress-sync';
+import { isRememberedCard, readGrammarProgress } from '@/app/lib/progress-sync';
 import { readAllEpisodes } from '@/app/video-course/progress';
 import { PUBLISHED_EPISODES } from '@/app/video-course/course';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
@@ -104,10 +104,10 @@ export function AccountActivity() {
     setMonthCursor({ year: next.getUTCFullYear(), month: next.getUTCMonth() + 1 });
   }
   const familiar = Object.keys(vocabulary.cards ?? {}).length
-    ? Object.values(vocabulary.cards ?? {}).filter(card => card.status === 'learned').length
+    ? Object.values(vocabulary.cards ?? {}).filter(card => card.status === 'learned' || isRememberedCard(card)).length
     : vocabulary.learnedKeys.length;
   const review = Object.keys(vocabulary.cards ?? {}).length
-    ? Object.values(vocabulary.cards ?? {}).filter(card => card.status === 'review').length
+    ? Object.values(vocabulary.cards ?? {}).filter(card => card.status === 'review' && !isRememberedCard(card)).length
     : vocabulary.reviewKeys.length;
   const streakMessage = summary.todayComplete
     ? 'Today’s daily goal is complete. Your streak is safe until tomorrow.'
@@ -120,7 +120,7 @@ export function AccountActivity() {
       <div>
         <span className="reading-eyebrow">Your progress</span>
         <h2 id="account-activity-title">Your learning activity</h2>
-        <p>Streaks follow your daily goal: finish <strong>one new story</strong> or make <strong>5 new words familiar</strong>. Other practice keeps the calendar active without changing the streak rule.</p>
+        <p>Streaks follow your daily goal: finish <strong>one new story</strong> or practise <strong>5 new words</strong>. Other practice keeps the calendar active without changing the streak rule.</p>
       </div>
     </div>
 

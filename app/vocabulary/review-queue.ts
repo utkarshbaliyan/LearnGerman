@@ -5,14 +5,17 @@ export function vocabularyGuessQueue(words: VocabularyWord[], progress: Vocabula
   return words.filter((word) => !isVocabularyLearned(progress, word) && !isVocabularyReview(progress, word));
 }
 
-/** One queue for the combined flow: due review cards first, then new words. */
-export function vocabularyCombinedQueue(words: VocabularyWord[], progress: VocabularyProgress, now: number, lastId?: string) {
-  const due = words.filter((word) => vocabularyReviewDueAt(progress, word) <= now)
-    .sort((a, b) => vocabularyReviewDueAt(progress, a) - vocabularyReviewDueAt(progress, b));
+/**
+ * Pick the next word for the combined flow. Any due card is shown before a new
+ * word, longest overdue first. `offset` only varies which new word comes up.
+ */
+export function nextPracticeWord(words: VocabularyWord[], progress: VocabularyProgress, now: number, offset: number, lastId?: string): VocabularyWord | undefined {
+  const due = vocabularyPracticeQueue(words, progress, now, true);
   const fresh = vocabularyGuessQueue(words, progress);
-  const queue = [...due, ...fresh];
-  const others = queue.filter((word) => word.id !== lastId);
-  return others.length ? others : queue;
+  const freshOthers = fresh.filter((word) => word.id !== lastId);
+  return due.find((word) => word.id !== lastId)
+    ?? (freshOthers.length ? freshOthers[offset % freshOthers.length] : undefined)
+    ?? due[0] ?? fresh[0];
 }
 
 export function vocabularyPracticeQueue(words: VocabularyWord[], progress: VocabularyProgress, now: number, reviewOnly: boolean, lastId?: string) {
