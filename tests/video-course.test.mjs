@@ -98,6 +98,7 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
       '/video-course', '/video-course/first-week', '/video-course/a1/episode-0',
       ...Array.from({ length: 8 }, (_, i) => `/video-course/a1/episode-${i + 1}`),
     ], 'public hubs, Episode 0 and full-practice episodes are in sitemap.xml');
+    assert.equal(course.LIVE_VIDEO_COUNT, Object.values(ids).filter(Boolean).length);
     assert.equal(course.isEpisodeIndexable(0, true), true);
     assert.equal(course.isEpisodeIndexable(1, false), false);
     assert.equal(course.isEpisodeIndexable(1, true), true);
@@ -115,6 +116,8 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     const epModule = await vite.ssrLoadModule('/app/video-course/a1/[episode]/page.tsx');
     const ep1Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-1' }) });
     assert.equal(ep1Meta.alternates.canonical, 'https://leselaut.com/video-course/a1/episode-1');
+    assert.match(ep1Meta.title.absolute ?? ep1Meta.title, /German Interactive Lesson/);
+    assert.doesNotMatch(ep1Meta.description, /Watch/, 'no video is promised before one is published');
     const ep9Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-9' }) });
     assert.equal(ep9Meta.robots?.index, false, 'coming-soon episode must stay noindex');
     const ep1Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-1' }) }));
@@ -123,6 +126,8 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.doesNotMatch(ep1Html, /"@type":"VideoObject"|Play video:|PlayCircle/);
     const ep2Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-2' }) });
     assert.equal(ep2Meta.alternates.canonical, 'https://leselaut.com/video-course/a1/episode-2');
+    assert.match(ep2Meta.title.absolute ?? ep2Meta.title, /German Video Lesson/);
+    assert.doesNotMatch(ep1Html, /"Video lesson"/);
     const ep2Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-2' }) }));
     assert.match(ep2Html, /"@type":"VideoObject"/);
     assert.match(ep2Html, /"embedUrl":"https:\/\/www\.youtube-nocookie\.com\/embed\/Nc1h3R3MNV8"/);
