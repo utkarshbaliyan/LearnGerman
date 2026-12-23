@@ -3,6 +3,7 @@
 import { Activity, CircleUserRound, Menu, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { InstallApp } from "@/app/components/install-app";
 import { ThemeToggle } from "@/app/components/theme-toggle";
 import { browserSession } from "@/app/lib/browser-session";
 import { VIDEO_COURSE_PUBLIC } from "@/app/lib/feature-availability";
@@ -69,6 +70,7 @@ export function SiteMenu({ accountActive, links = [] }: { accountActive: boolean
       {owner && <Link href="/admin/live" prefetch={false} onClick={() => setOpen(false)}>
         <Activity aria-hidden="true" /><span>Live traffic</span>
       </Link>}
+      <InstallApp />
       <ThemeToggle />
     </div>}
   </div>;

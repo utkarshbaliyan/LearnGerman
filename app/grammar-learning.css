@@ -389,3 +389,4 @@
   .choice-grid { grid-template-columns: minmax(0, 1fr); }
   .practice-heading > div:last-child { min-width: 120px; }
 }
+.grammar-lesson-loading { min-height: 60vh; padding: 32px 0; color: var(--ink-soft); }

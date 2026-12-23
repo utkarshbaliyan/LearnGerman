@@ -24,7 +24,7 @@ const booksCollectionSchema = {
 };
 
 export default function BooksPage() {
-  return <div className="site-shell"><SiteHeader active="books" /><main className="book-library">
+  return <div className="site-shell"><link rel="preload" as="image" href="/illustrations/topic-atlas.webp" fetchPriority="high" /><SiteHeader active="books" /><main className="book-library">
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'German books', path: '/books' }])} />
     <StructuredData data={booksCollectionSchema} />
     <header className="illustrated-intro"><div><h1>German books.<br /><em>Your next chapter.</em></h1><p>Three German readers. 200 pages each — about one minute per page. Read, listen, tap any word, and pick up where you left off.</p></div><TopicArt kind="learn" className="topic-art--intro" /></header>
