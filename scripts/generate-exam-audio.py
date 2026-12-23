@@ -99,6 +99,25 @@ def lines_of(part):
 def say(line): return line.get('say', line['text'])
 def line_file(line): return args.cache / 'lines' / f"{line['voice']}-{digest(voice_file(line['voice']).name, say(line))}.wav"
 
+SPELLINGS = {'meier': 'meyer', 'maier': 'meyer', 'sarah': 'sara', 'marc': 'mark', 'marck': 'mark'}
+_references = {}
+def flaws(line, path, heard):
+    """0 means fine. Wrong words count most, then a voice that drifts from its reference, then hurry."""
+    issue, _ = problem(say(line), heard)
+    score, notes = (10, [issue]) if issue else (0, [])
+    said = ''.join(SPELLINGS.get(word, word) for word in spoken(heard))
+    lost = [word for word in spoken(say(line)) if SPELLINGS.get(word, word) not in said]
+    if lost: score += len(lost); notes.append(f'words {lost}')
+    audio, rate = sf.read(path, dtype='float32')
+    name = line['voice']
+    if name not in _references: _references[name] = pitch(*sf.read(voice_file(name), dtype='float32'))
+    if len(say(line)) > 12:
+        drift = 12 * np.log2(pitch(audio, rate) / _references[name])
+        if abs(drift) > 4.5: score += (abs(drift) - 4.5) / 4; notes.append(f'drift {drift:+.1f}')
+        pace = len(say(line)) / (len(audio) / rate)
+        if not 8 < pace < 20.5: score += abs(pace - 14) / 14; notes.append(f'pace {pace:.1f}')
+    return float(score), ', '.join(notes)
+
 if args.stage == 'voices':
     (args.cache / 'voices').mkdir(exist_ok=True)
     torch, model = load('Qwen3-TTS-12Hz-1.7B-VoiceDesign')
@@ -123,43 +142,51 @@ if args.stage == 'lines':
     (args.cache / 'lines').mkdir(exist_ok=True)
     reports_path = args.cache / 'reports.json'
     reports = json.loads(reports_path.read_text()) if reports_path.exists() else {}
-    todo = {line_file(line): line for part in parts.values() for line in lines_of(part)}
-    todo = {path: line for path, line in todo.items() if not path.exists()}
+    lines = {line_file(line): line for part in parts.values() for line in lines_of(part)}
+    # Lines from an earlier run are measured again, and only the flawed ones are redone.
+    best, todo = {}, {}
+    for path, line in lines.items():
+        if not path.exists(): todo[path] = line; continue
+        known = reports.setdefault(path.stem, {'say': say(line)})
+        if 'score' not in known:
+            known['heard'] = known.get('heard') or transcribe(path)
+            known['score'], known['issue'] = flaws(line, path, known['heard'])
+        if known['score'] and not known.get('final'): todo[path] = line; best[path] = known['score']
     print(len(todo), 'lines to generate', flush=True)
     torch, model = load('Qwen3-TTS-12Hz-1.7B-Base')
     prompts = {}
     def prompt(name):
         if name not in prompts: prompts[name] = model.create_voice_clone_prompt(ref_audio=str(voice_file(name)), ref_text=plan['voices'][name]['sample'])[0]
         return prompts[name]
-    best = {}
-    for attempt in range(4):
-        pending = sorted((item for item in todo.items() if not item[0].exists()), key=lambda item: len(say(item[1])))
+    for attempt, temperature in enumerate([.7, .8, .6, .5, .9, .65]):
+        pending = sorted((item for item in todo.items() if best.get(item[0], 1) > 0), key=lambda item: len(say(item[1])))
         for start in range(0, len(pending), args.batch):
             batch = pending[start:start + args.batch]
-            started = time.time(); torch.manual_seed(100 * attempt + 11)
+            started = time.time(); torch.manual_seed(100 * attempt + start + 11)
             longest = max(len(say(line)) for _, line in batch)
             wavs, rate = model.generate_voice_clone(text=[say(line) for _, line in batch], language=['German'] * len(batch),
-                voice_clone_prompt=[prompt(line['voice']) for _, line in batch], max_new_tokens=60 + longest * 2,
-                temperature=[.7, .8, .6, .9][attempt])
-            seconds = 0
+                voice_clone_prompt=[prompt(line['voice']) for _, line in batch], max_new_tokens=60 + longest * 2, temperature=temperature)
             for (path, line), wav in zip(batch, wavs):
-                audio = trim(np.asarray(wav, dtype=np.float32)); seconds += len(audio) / rate
-                temporary = path.with_suffix('.try.wav'); sf.write(temporary, audio, rate)
-                heard = transcribe(temporary); issue, ratio = problem(say(line), heard)
-                pace = len(audio) / rate / max(len(say(line)), 1)
-                if not issue and len(say(line)) > 12 and not .035 < pace < .13: issue = f'pace {pace:.3f}'
-                if ratio > best.get(path, (-1,))[0]:
-                    best[path] = (ratio, issue, heard); temporary.replace(path.with_suffix('.best.wav'))
-                    if not issue: path.with_suffix('.best.wav').replace(path)
-                elif not issue: temporary.replace(path)
+                temporary = path.with_suffix('.try.wav'); sf.write(temporary, trim(np.asarray(wav, dtype=np.float32)), rate)
+                heard = transcribe(temporary); score, issue = flaws(line, temporary, heard)
+                if score < best.get(path, 1000):
+                    best[path] = score; temporary.replace(path)
+                    reports[path.stem] = {'say': say(line), 'heard': heard, 'score': score, 'issue': issue}
                 else: temporary.unlink()
-                reports[path.stem] = {'say': say(line), 'heard': heard, 'issue': issue, 'attempt': attempt + 1}
-                if issue: print('  retry', line['voice'], issue, '|', say(line)[:90], '|', heard[:90], flush=True)
+                if issue: print('  retry', line['voice'], issue, '|', say(line)[:80], flush=True)
             reports_path.write_text(json.dumps(reports, ensure_ascii=False, indent=1))
-            print(f'{attempt + 1}: {start + len(batch)}/{len(pending)} {seconds:.0f}s audio in {time.time() - started:.0f}s', flush=True)
-    left = [line for path, line in todo.items() if not path.exists()]
+            print(f'{attempt + 1}: {min(start + args.batch, len(pending))}/{len(pending)} in {time.time() - started:.0f}s', flush=True)
+    for path in todo: reports[path.stem]['final'] = True
+    reports_path.write_text(json.dumps(reports, ensure_ascii=False, indent=1))
+    left = [reports[path.stem] for path in lines if reports[path.stem]['score']]
     print('UNRESOLVED', len(left))
-    for line in left: print('  ', line_file(line).name, say(line), '|', best.get(line_file(line)))
+    for report in left: print('  ', f"{report['score']:.2f}", report['issue'], '|', report['say'], '|', report['heard'])
+
+def tempo(line, audio):
+    """Slow a hurried line down a little; more than this would be audible."""
+    pace = len(say(line)) / (len(audio) / RATE)
+    if pace <= 17.5 or len(say(line)) <= 20: return audio
+    return ffmpeg_filter(audio, f'atempo={max(17.5 / pace, .87):.3f}')
 
 def silence(seconds): return np.zeros(int(seconds * RATE), dtype=np.float32)
 
@@ -178,14 +205,15 @@ FILTERS = {
     'announcement': 'highpass=f=180,lowpass=f=7000,aecho=0.9:0.6:45|80:0.10|0.06',
     'radio': 'highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80',
 }
-def effect(audio, setting):
-    if setting not in FILTERS: return audio
-    result = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FILTERS[setting], '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-'], input=audio.astype('<f4').tobytes(), capture_output=True, check=True)
+def effect(audio, setting): return ffmpeg_filter(audio, FILTERS[setting]) if setting in FILTERS else audio
+
+def ffmpeg_filter(audio, chain):
+    result = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', chain, '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-'], input=audio.astype('<f4').tobytes(), capture_output=True, check=True)
     return np.frombuffer(result.stdout, dtype='<f4')
 
 if args.stage == 'mix':
     for key, part in parts.items():
-        read = lambda line: level(sf.read(line_file(line), dtype='float32')[0])
+        read = lambda line: level(tempo(line, sf.read(line_file(line), dtype='float32')[0]))
         track = [silence(.4)]
         for index, segment in enumerate(part['segments']):
             if index: track.append(silence(5))  # time to choose an answer
