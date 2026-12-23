@@ -1,5 +1,6 @@
 import { getD1 } from "@/db";
 import { getAuthenticatedUser } from "@/app/lib/supabase-auth";
+import { EXAM_AI_ENABLED } from "@/app/lib/feature-availability";
 import { boundedBody } from "@/app/lib/request-body";
 import { createExamAttempt, ExamError, getExamAttemptView, isExamScope } from "@/app/lib/mock-exams/service";
 import { listExamAttempts, readExamQuota } from "@/app/lib/mock-exams/store";
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
   const user = await getAuthenticatedUser(request);
   if (!user) return fail("Sign in to see your mock-exam attempts.", 401);
   const db = await getD1();
-  const [attempts, quota] = await Promise.all([listExamAttempts(db, user.id), readExamQuota(db, user.id)]);
+  const [attempts, quota] = await Promise.all([listExamAttempts(db, user.id), EXAM_AI_ENABLED ? readExamQuota(db, user.id) : undefined]);
   return Response.json({ attempts, quota }, { headers });
 }
 

@@ -179,7 +179,7 @@ export const a2Test2: ExamDefinition = {
       },
       {
         id: "a2-t2-r4",
-        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person?",
         passage: [
           "a) Fahrradwerkstatt Rundlauf – Reparatur in 24 Stunden. Wir verleihen auch Elektroräder für Ausflüge in die Berge.",
           "b) Kochkurs Kleine Küche – Dienstags 18 Uhr: vegetarische Gerichte für Anfänger. Schürze wird gestellt.",

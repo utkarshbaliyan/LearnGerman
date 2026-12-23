@@ -175,7 +175,7 @@ export const a2Test3: ExamDefinition = {
       },
       {
         id: "a2-t3-r4",
-        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person?",
         passage: [
           "a) Stadtbad Wellenbad – Schwimmkurse für Erwachsene am Abend, donnerstags 19 Uhr. Anfänger sind willkommen.",
           "b) Musikschule Tonart – Gitarrenunterricht für Jugendliche und Erwachsene, auch am Wochenende.",

@@ -1,5 +1,6 @@
 import { getD1 } from "@/db";
 import { getAuthenticatedUser } from "@/app/lib/supabase-auth";
+import { EXAM_AI_ENABLED } from "@/app/lib/feature-availability";
 import { boundedBody } from "@/app/lib/request-body";
 import { speakingAudioFile, speakingAudioProblem } from "@/app/lib/speaking-audio";
 import { applyExamAction, buildAttemptView, ExamError, getExamAttemptView } from "@/app/lib/mock-exams/service";
@@ -53,6 +54,8 @@ export async function POST(request: Request, context: RouteContext) {
   try {
     const type = request.headers.get("content-type") ?? "";
     const multipart = type.startsWith("multipart/form-data;");
+    // Refuse audio before reading it: with exam AI off, recordings stay in the browser.
+    if (multipart && !EXAM_AI_ENABLED) return fail("AI feedback is switched off for mock exams.", 403);
     const bytes = await boundedBody(request, multipart ? 5_260_000 : 64_000);
     if (!bytes) return fail("This mock-exam request is too large.", 413);
     if (multipart) {
@@ -84,7 +87,7 @@ export async function POST(request: Request, context: RouteContext) {
     const result = await applyExamAction(db, user.id, stored, body, audio);
     const definition = getExamDefinition(result.stored.record.examId);
     if (!definition) throw new ExamError("Unknown mock exam.", 404);
-    const quota = await readExamQuota(db, user.id);
+    const quota = EXAM_AI_ENABLED ? await readExamQuota(db, user.id) : undefined;
     const view = buildAttemptView(definition, result.stored, quota);
     if (result.warning) return Response.json({ error: result.warning.message, ...view }, { status: result.warning.status, headers });
     return Response.json(view, { headers });

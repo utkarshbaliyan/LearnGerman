@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { browserSession } from "@/app/lib/browser-session";
 import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
+import { learningSignIn } from "@/app/lib/learning-path";
+import { EXAM_AI_ENABLED } from "@/app/lib/feature-availability";
 import type { ExamSummary } from "@/app/lib/mock-exams/types";
 
 type AttemptSummary = {
@@ -83,7 +85,7 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
 
   async function removeAttempt(attemptId: string) {
     if (deletingId) return;
-    if (!window.confirm("Delete this saved attempt and its feedback? This cannot be undone.")) return;
+    if (!window.confirm("Delete this saved attempt? This cannot be undone.")) return;
     setDeletingId(attemptId);
     setError("");
     try {
@@ -113,15 +115,18 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
         <p>
           Five complete original mock tests for each level. Open a test to practise a single module with or without a
           timer, or take the full exam in official order. Reading, Listening and the A1 form task are scored
-          automatically. Writing and Speaking receive AI-tutor corrections and practice rubric scores.
+          automatically.{" "}
+          {EXAM_AI_ENABLED
+            ? "Writing and Speaking receive AI-tutor corrections and practice rubric scores."
+            : "Writing and Speaking are not marked: you compare your answers with examples and a checklist, so there is no total or pass/fail."}
         </p>
         <p className="exam-disclaimer">
-          Practice estimates only: LeseLaut is not affiliated with the Goethe-Institut. Scores are not official Goethe
-          results. Sign in is required to start or resume an attempt.
+          LeseLaut is not affiliated with the Goethe-Institut. Scores are for practice only. You need a free account to
+          start or resume an attempt.
         </p>
         {signedIn === false && (
           <p className="exam-signin-note">
-            <Link href="/account">Sign in</Link> to start a mock exam and save your progress.
+            <Link href={learningSignIn("/exams")}>Sign in</Link> to start a mock exam and save your progress.
           </p>
         )}
       </section>

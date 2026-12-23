@@ -177,7 +177,7 @@ export const a2Test1: ExamDefinition = {
       },
       {
         id: "a2-t1-r4",
-        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person?",
         passage: [
           "a) Kochstudio Mahlzeit – Samstag, 19 Uhr: Italienischer Abend. Kochen und gemeinsam essen. Gutscheine erhältlich.",
           "b) Café Sonnengarten – Frühstück bis 14 Uhr, großer Garten mit Spielplatz. Sonntags Familienbrunch mit Buffet.",

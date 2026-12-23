@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { browserSession } from "@/app/lib/browser-session";
 import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
+import { learningSignIn } from "@/app/lib/learning-path";
 import { MAX_SPEAKING_AUDIO_BYTES, speakingAudioFile, speakingAudioProblem } from "@/app/lib/speaking-audio";
 import type {
   ExamAttemptView,
@@ -451,6 +452,87 @@ function SpeakingFeedbackPanel({
   );
 }
 
+const WRITING_CHECKS = [
+  "The greeting and the closing match the person, and I used only “du” or only “Sie”.",
+  "In main clauses the verb is in position 2; after “weil” and “dass” it is at the end.",
+  "All nouns start with a capital letter.",
+  "Verb endings match the person: ich komme, du kommst, wir kommen.",
+];
+
+const SPEAKING_CHECKS = [
+  "I answered every question or used every keyword on the card.",
+  "I spoke in full sentences, not single words.",
+  "My questions started with a W-word or the verb.",
+  "I was polite: bitte, danke, Entschuldigung, möchte, können Sie …",
+  "Someone who doesn’t know me could understand every word.",
+];
+
+function Checklist({ items, german = [] }: { items: string[]; german?: string[] }) {
+  return (
+    <fieldset className="exam-checklist">
+      <legend>Check it yourself</legend>
+      {german.map((item) => <label key={item}><input type="checkbox" /><span lang="de">{item}</span></label>)}
+      {items.map((item) => <label key={item}><input type="checkbox" /><span>{item}</span></label>)}
+    </fieldset>
+  );
+}
+
+function WritingSelfReview({ view }: { view: ExamAttemptView }) {
+  const answers = view.modelAnswers.writing;
+  if (!answers) return null;
+  return (
+    <section className="exam-feedback-section" aria-labelledby="writing-review-title">
+      <h2 id="writing-review-title">Schreiben · compare and check</h2>
+      <p>Your texts are not marked. Compare them with an example answer, then go through the list. Other answers can be just as good.</p>
+      {view.content.writing.parts.map((part) => {
+        if (part.kind !== "text") return null;
+        const text = view.written.responses.writing.texts[part.id] ?? "";
+        return (
+          <article key={part.id} className="exam-feedback-card">
+            <header>
+              <h3>{writingTaskLabel(part.id)}</h3>
+              <span>{countWords(text)} words · target {part.targetWords}</span>
+            </header>
+            <p lang="de">{part.prompt}</p>
+            <div className="exam-compare">
+              <div><h4>Your text</h4><p lang="de" className="exam-submitted-text">{text.trim() || "—"}</p></div>
+              <div><h4>Example answer</h4><p lang="de" className="exam-submitted-text">{answers[part.id]}</p></div>
+            </div>
+            <Checklist german={part.points} items={WRITING_CHECKS} />
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+function SpeakingSelfReview({ view, recordings }: { view: ExamAttemptView; recordings: Record<string, string> }) {
+  const answers = view.modelAnswers.speaking;
+  if (!answers) return null;
+  const statuses = Object.fromEntries(view.speaking.turns.map((turn) => [turn.turnId, turn.status]));
+  return (
+    <section className="exam-feedback-section" aria-labelledby="speaking-review-title">
+      <h2 id="speaking-review-title">Sprechen · compare and check</h2>
+      <p>Your answers are not marked. Listen to yourself, then read the example aloud. Recordings stay on this page only and are gone when you leave or reload it.</p>
+      <Checklist items={SPEAKING_CHECKS} />
+      {view.content.speaking.parts.flatMap((part) => part.turns).map((turn) => (
+        <article key={turn.id} className="exam-feedback-card">
+          <header>
+            <h3 lang="de">{turn.title}</h3>
+            <span>{statuses[turn.id] === "empty" ? "Skipped" : "Answered"}</span>
+          </header>
+          <p lang="de">{turn.prompt}</p>
+          {recordings[turn.id] && <audio controls src={recordings[turn.id]} aria-label={`Your recording: ${turn.title}`} />}
+          <details className="exam-corrected-text">
+            <summary>Example answer</summary>
+            <p lang="de">{answers[turn.id]}</p>
+          </details>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 function ScorePanel({ view }: { view: ExamAttemptView }) {
   const score = view.score;
   if (!score) return null;
@@ -495,10 +577,15 @@ function WrittenReview({ view }: { view: ExamAttemptView }) {
         {showListening && <li>Hören: {result.listening.raw} / {result.listening.maxRaw}</li>}
         {showReading && <li>Lesen: {result.reading.raw} / {result.reading.maxRaw}</li>}
         {showWriting && result.writingForm && <li>Formular: {result.writingForm.raw} / {result.writingForm.maxRaw}</li>}
-        {scope === "full" && <li>Auto-scored total: {result.objectiveRaw} raw points</li>}
-        {scope === "writing" && !result.writingForm && <li>Your short texts were submitted for AI-tutor feedback.</li>}
+        {scope === "full" && view.aiFeedback && <li>Auto-scored total: {result.objectiveRaw} raw points</li>}
+        {scope === "writing" && !result.writingForm && view.aiFeedback && <li>Your short texts were submitted for AI-tutor feedback.</li>}
       </ul>
-      {hasWriting && (
+      {!view.aiFeedback && showWriting && (
+        <p>{scope === "full"
+          ? "There is no total and no pass or fail: Schreiben and Sprechen are not marked, so a total would be a guess."
+          : "Your texts are not marked. Use the example answers and the checklist below."}</p>
+      )}
+      {hasWriting && view.aiFeedback && (
         <details className="exam-review-details">
           <summary>Your submitted writing</summary>
           {Object.entries(view.written.responses.writing.texts).map(([taskId, text]) => (
@@ -565,7 +652,11 @@ function StartPanel({ view, onStart }: { view: ExamAttemptView; onStart: () => v
           ? "Written sections appear in official order. You can move forward to the next section, but not return to an earlier section. Listening audio can only be played the allowed number of times. After submitting the written block you cannot change your answers."
           : "This is a single-module practice attempt. Listening audio can only be played the allowed number of times. After submitting, you cannot change your answers."}
       </p>
-      <p>AI writing and speaking feedback require LeseLaut AI to be active. Your answers are saved even if AI feedback is paused.</p>
+      {view.aiFeedback
+        ? <p>AI writing and speaking feedback require LeseLaut AI to be active. Your answers are saved even if AI feedback is paused.</p>
+        : isFull
+          ? <p>Hören, Lesen{view.level === "A1" ? " and the form" : ""} are scored. Free writing and speaking are not marked; you get example answers and a checklist instead.</p>
+          : view.scope === "writing" && <p>{view.level === "A1" ? "The form is scored. " : ""}Free writing is not marked; you get example answers and a checklist instead.</p>}
       <button type="button" className="exam-button exam-button-primary" onClick={onStart}>Start {label}</button>
     </section>
   );
@@ -587,6 +678,9 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
   const [recordElapsed, setRecordElapsed] = useState(0);
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
   const [recordedUrl, setRecordedUrl] = useState("");
+  /** Finished answers by turn id, kept as in-memory object URLs for self-review only. */
+  const [keptRecordings, setKeptRecordings] = useState<Record<string, string>>({});
+  const keptRef = useRef<string[]>([]);
   const [expiredHandled, setExpiredHandled] = useState("");
   const [activePart, setActivePart] = useState({ key: "", index: 0 });
 
@@ -644,6 +738,12 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     recordingRequestRef.current = "";
   }, []);
 
+  const dropKeptRecordings = useCallback(() => {
+    keptRef.current.forEach((url) => URL.revokeObjectURL(url));
+    keptRef.current = [];
+    setKeptRecordings({});
+  }, []);
+
   const applyView = useCallback((next: ExamAttemptView) => {
     viewRef.current = next;
     setView(next);
@@ -659,6 +759,8 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
       setFormDrafts(next.written.responses.writing.forms);
       setTextDrafts(next.written.responses.writing.texts);
     }
+    // Time can run out mid-answer: release the microphone.
+    if (next.speaking.status === "submitted") discardMediaRef.current();
     if (next.speaking.status === "in_progress") {
       const current = next.speaking.turns.find((turn) => turn.turnId === next.speaking.currentTurnId);
       if (current?.status === "transcribed" && current.transcript !== undefined) setTranscriptDraft(current.transcript);
@@ -718,6 +820,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
         epochRef.current++;
         discardMediaRef.current();
         resetLocalRecording();
+        dropKeptRecordings();
         draftsInitializedRef.current = "";
         setFormDrafts({});
         setTextDrafts({});
@@ -742,8 +845,10 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
       unsubscribe?.();
       discardMediaRef.current();
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      keptRef.current.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [attemptId, load, resetLocalRecording]);
+  }, [attemptId, dropKeptRecordings, load, resetLocalRecording]);
 
   const act = useCallback((body: Record<string, unknown>, audio?: Blob): Promise<ExamAttemptView | null> => {
     const expectedGeneration = epochRef.current;
@@ -936,6 +1041,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
           const blobUrl = URL.createObjectURL(blob);
           urlRef.current = blobUrl;
           setRecordedUrl(blobUrl);
+          if (!viewRef.current?.aiFeedback) return;
           recordingRequestRef.current = crypto.randomUUID();
           const turnId = viewRef.current?.speaking.currentTurnId;
           if (!turnId) return;
@@ -971,6 +1077,13 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     if (!turnId) return;
     const result = await act({ action: "confirm-turn", turnId, transcript: skip ? "" : transcriptDraft, skip });
     if (result) {
+      const saved = result.speaking.turns.find((turn) => turn.turnId === turnId)?.status === "recorded";
+      if (saved && urlRef.current) {
+        const url = urlRef.current;
+        urlRef.current = "";
+        keptRef.current.push(url);
+        setKeptRecordings((previous) => ({ ...previous, [turnId]: url }));
+      }
       resetLocalRecording();
       setRecordElapsed(0);
     }
@@ -983,7 +1096,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     return (
       <div className="exam-workspace exam-workspace-message">
         <h1>Sign in required</h1>
-        <p><Link href="/account">Sign in or create an account</Link> to open this mock exam.</p>
+        <p><Link href={learningSignIn(`/exams/attempts/${attemptId}`)}>Sign in or create an account</Link> to open this mock exam.</p>
         <p><Link href="/exams">Back to mock exams</Link></p>
       </div>
     );
@@ -1138,7 +1251,8 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
       {showWrittenResult && (
         <>
           <WrittenReview view={view} />
-          {showWritingFeedback && (
+          {showWritingFeedback && !view.aiFeedback && <WritingSelfReview view={view} />}
+          {showWritingFeedback && view.aiFeedback && (
             <WritingFeedbackPanel
               view={view}
               busy={busy === "evaluate-writing"}
@@ -1152,7 +1266,9 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
         <section className="exam-start-panel">
           <h2>Sprechen</h2>
           <p lang="de">{view.content.speaking.instruction}</p>
-          <p>{view.mode === "timed" ? `Timed speaking: ${view.exam.speakingMinutes} minutes start when you begin.` : "Untimed speaking: record one answer per turn at your own pace."} Each recording is transcribed once, then you can correct the transcript before confirming. Raw audio is not stored on the server.</p>
+          <p>{view.mode === "timed" ? `Timed speaking: ${view.exam.speakingMinutes} minutes start when you begin.` : "Untimed speaking: record one answer per turn at your own pace."} {view.aiFeedback
+            ? "Each recording is transcribed once, then you can correct the transcript before confirming. Raw audio is not stored on the server."
+            : "Your recordings stay in this browser tab and are never uploaded. At the end you can replay them next to example answers."}</p>
           <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => void act({ action: "start-speaking" })}>
             Start speaking
           </button>
@@ -1195,6 +1311,16 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
                 </button>
               </div>
             </div>
+          ) : recordedBlob && !view.aiFeedback ? (
+            <div className="exam-recording-box">
+              <audio controls src={recordedUrl} aria-label="Your recording" />
+              <div className="exam-actions-row">
+                <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => void confirmTurn(false)}>
+                  {busy === "confirm-turn" ? "Saving…" : isLastTurn ? "Finish speaking" : "Next turn"}
+                </button>
+                <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => { resetLocalRecording(); setRecordElapsed(0); }}>Record again</button>
+              </div>
+            </div>
           ) : recordedBlob ? (
             <div className="exam-recording-box">
               {recordedUrl && <audio controls src={recordedUrl}>Your recording</audio>}
@@ -1222,11 +1348,14 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
               </button>
             </div>
           )}
-          <p className="exam-privacy-note">Audio is sent only for transcription and is not stored on the server. Only your confirmed transcript is evaluated. Transcribing and feedback each use exam AI allowance units.</p>
+          <p className="exam-privacy-note">{view.aiFeedback
+            ? "Audio is sent only for transcription and is not stored on the server. Only your confirmed transcript is evaluated. Transcribing and feedback each use exam AI allowance units."
+            : "Your recording is never uploaded. No microphone? Say your answer aloud and skip the turn."}</p>
         </section>
       )}
 
-      {showSpeaking && view.speaking.status === "submitted" && (
+      {view.speaking.status === "submitted" && !view.aiFeedback && <SpeakingSelfReview view={view} recordings={keptRecordings} />}
+      {showSpeaking && view.speaking.status === "submitted" && view.aiFeedback && (
         <SpeakingFeedbackPanel
           view={view}
           busy={busy === "evaluate-speaking"}

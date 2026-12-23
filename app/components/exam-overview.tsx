@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { browserSession } from "@/app/lib/browser-session";
 import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
+import { learningSignIn } from "@/app/lib/learning-path";
+import { EXAM_AI_ENABLED } from "@/app/lib/feature-availability";
 import type { ExamMode, ExamScope, ExamSectionId, ExamSummary } from "@/app/lib/mock-exams/types";
 
 const ENGLISH_LABELS: Record<ExamSectionId, string> = {
@@ -65,14 +67,14 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
       <h1>{exam.title}</h1>
       <p className="exam-overview-intro">
         A complete original mock test with the same parts and number of tasks as the real Goethe-Zertifikat {exam.level}.
-        Practise one module on its own, or take the full exam in official order.
+        Practise one module on its own, or take the full exam in official order.{EXAM_AI_ENABLED ? "" : ` ${exam.level === "A1" ? "Hören, Lesen and the form" : "Hören and Lesen"} are scored. For writing and speaking you get example answers and a checklist, not a mark.`}
       </p>
       <p className="exam-disclaimer">
-        Practice estimate only: LeseLaut is not affiliated with the Goethe-Institut. Scores are not official Goethe results.
+        LeseLaut is not affiliated with the Goethe-Institut. Scores are for practice only.
       </p>
       {signedIn === false && (
         <p className="exam-signin-note">
-          <Link href="/account">Sign in</Link> to start a mock exam and save your progress.
+          <Link href={learningSignIn(`/exams/${exam.id}`)}>Sign in</Link> to start a mock exam and save your progress.
         </p>
       )}
       {error && <p className="exam-error" role="alert">{error}</p>}
@@ -117,7 +119,7 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
         <section className="exam-module-card exam-module-full" aria-labelledby="exam-module-full">
           <div className="exam-module-info">
             <h2 id="exam-module-full">Full exam</h2>
-            <p>All 4 parts in official order, timed · {totalMinutes} min · one result at the end</p>
+            <p>All 4 parts in official order, timed · {totalMinutes} min</p>
           </div>
           <div className="exam-module-actions">
             <button

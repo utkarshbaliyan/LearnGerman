@@ -427,6 +427,17 @@ particular, align Node types with the intended runtime and preserve the locked
 Vinext compatibility fixes until replacement behavior has been verified.
 This handoff itself is [PR #37](https://github.com/utkarshbaliyan/LearnGerman/pull/37).
 
+## Mock exams (December 2026)
+
+- `/exams` needs an account; the API returns 401 without one. Attempts are in
+  the `exam_attempts` table (migration `0006_mock_exams.sql`, additive).
+- `EXAM_AI_ENABLED` in `app/lib/feature-availability.ts` is off. The server then
+  rejects marking and transcription before any quota or provider use, and returns
+  no total, threshold or pass/fail. Before switching it on, get the owner's
+  approval and correct the mock-exam sentence on the privacy page.
+- Example answers are in `app/lib/mock-exams/content/model-answers.ts`. They are
+  server-only until the section is submitted, and no teacher has reviewed them.
+
 Official Claude Code references:
 [project instructions](https://code.claude.com/docs/en/memory) and
 [starting a session](https://code.claude.com/docs/en/quickstart).

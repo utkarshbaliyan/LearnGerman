@@ -178,7 +178,7 @@ export const a2Test5: ExamDefinition = {
       },
       {
         id: "a2-t5-r4",
-        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person?",
         passage: [
           "a) Möbelhaus Wohnwelt – gebrauchte Sofas und Tische, Lieferung am selben Tag möglich.",
           "b) Fotoschule Blickfang – Grundkurs Fotografie für Anfänger, Samstag 10–13 Uhr, Kamera kann geliehen werden.",

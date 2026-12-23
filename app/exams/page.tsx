@@ -7,7 +7,7 @@ import { listExamSummaries } from "@/app/lib/mock-exams/registry";
 
 export const metadata: Metadata = pageMetadata(
   "Goethe A1 & A2 mock exams",
-  "Five complete Goethe A1 and A2 mock tests each, with official timers, automatic Reading/Listening scoring and AI writing and speaking practice feedback.",
+  "Five complete Goethe A1 and A2 mock tests each, with official timers, automatic Reading and Listening scores, and example answers for Writing and Speaking.",
   "/exams",
 );
 

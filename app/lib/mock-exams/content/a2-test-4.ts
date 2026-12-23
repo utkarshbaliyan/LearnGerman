@@ -182,7 +182,7 @@ export const a2Test4: ExamDefinition = {
       },
       {
         id: "a2-t4-r4",
-        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+        instruction: "Teil 4: Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person?",
         passage: [
           "a) Skischule Alpenblick – Anfängerkurse am Wochenende, Ausrüstung inklusive.",
           "b) Computerhilfe Huber – Reparatur von Laptops und Handys, Hausbesuche möglich.",

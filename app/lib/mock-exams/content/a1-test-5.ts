@@ -110,7 +110,7 @@ export const a1Test5: ExamDefinition = {
           "",
           "Text B – Aushang im Treppenhaus",
           "Liebe Hausbewohner,",
-          "am Dienstag wird der Aufzug von 9 bis 13 Uhr gewartet. In dieser Zeit können Sie bitte die Treppe benutzen. Wir bitten um Ihr Verständnis.",
+          "am Dienstag wird der Aufzug von 9 bis 13 Uhr gewartet. Bitte benutzen Sie in dieser Zeit die Treppe. Wir bitten um Ihr Verständnis.",
           "Die Hausverwaltung",
         ].join("\n"),
         items: [
@@ -252,8 +252,8 @@ export const a1Test5: ExamDefinition = {
           {
             id: "a1-t5-s4", part: 2, title: "Thema: Freizeit",
             instruction: "Antworten Sie auf die Fragen Ihres Partners.",
-            prompt: "Was machen Sie gern in Ihrer Freizeit? Spielen Sie Sport?",
-            partnerText: "Was machen Sie gern in Ihrer Freizeit? Spielen Sie Sport?",
+            prompt: "Was machen Sie gern in Ihrer Freizeit? Machen Sie Sport?",
+            partnerText: "Was machen Sie gern in Ihrer Freizeit? Machen Sie Sport?",
             maxSeconds: 30,
           },
           {

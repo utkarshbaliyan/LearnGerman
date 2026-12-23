@@ -317,6 +317,10 @@ export interface ExamAttemptView {
     }[];
     result?: SpeakingEvaluation;
   };
+  /** False while exam AI is switched off: no marking, transcription, totals or pass/fail. */
+  aiFeedback: boolean;
+  /** Example answers by task/turn id. Present only after the matching section is submitted. */
+  modelAnswers: { writing?: Record<string, string>; speaking?: Record<string, string> };
   writingEvaluation?: WritingEvaluation;
   score?: ScoreSummary;
   quota?: ExamQuotaView;

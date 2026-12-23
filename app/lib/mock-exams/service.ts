@@ -1,5 +1,7 @@
 import { ProviderRequestError } from "@/app/api/tutor/_errors";
 import { transcribeGerman } from "@/app/api/tutor/_shared";
+import { EXAM_AI_ENABLED } from "@/app/lib/feature-availability";
+import { getExamModelAnswers } from "./content/model-answers";
 import { getExamDefinition, getExamSummary, summarizeExam } from "./registry";
 import { evaluateSpeaking, evaluateWriting } from "./evaluator";
 import {
@@ -41,6 +43,8 @@ export class ExamError extends Error {
 
 export type ExamWarning = { message: string; status: number };
 export type ExamActionResult = { stored: StoredExamAttempt; warning?: ExamWarning };
+
+const AI_ACTIONS = ["evaluate-writing", "transcribe-turn", "evaluate-speaking"];
 
 const REQUEST_ID = /^[a-zA-Z0-9-]{16,80}$/;
 
@@ -196,9 +200,13 @@ export function buildAttemptView(definition: ExamDefinition, stored: StoredExamA
   const writtenOrder = writtenOrderFor(definition, record);
   const written = record.written;
   const speaking = record.speaking;
-  const writingEvaluation = written.status === "submitted" ? record.writingEvaluation : undefined;
-  const speakingResult = speaking.status === "submitted" ? speaking.result : undefined;
-  const score = scope === "full" && written.status === "submitted"
+  const writingEvaluation = EXAM_AI_ENABLED && written.status === "submitted" ? record.writingEvaluation : undefined;
+  const speakingResult = EXAM_AI_ENABLED && speaking.status === "submitted" ? speaking.result : undefined;
+  const answers = getExamModelAnswers(definition.id);
+  const showWritingAnswers = written.status === "submitted" && (scope === "full" || scope === "writing");
+  const showSpeakingAnswers = speaking.status === "submitted";
+  // Totals and pass/fail need marked writing and speaking.
+  const score = EXAM_AI_ENABLED && scope === "full" && written.status === "submitted"
     ? buildScoreSummary(definition, { responses: written.responses, result: written.result }, writingEvaluation, speakingResult)
     : undefined;
   const currentTurn = speaking.status === "in_progress" ? allSpeakingTurns(definition)[speaking.currentTurnIndex] : undefined;
@@ -238,9 +246,14 @@ export function buildAttemptView(definition: ExamDefinition, stored: StoredExamA
       })),
       result: speakingResult,
     },
+    aiFeedback: EXAM_AI_ENABLED,
+    modelAnswers: {
+      ...(showWritingAnswers ? { writing: answers.writing } : {}),
+      ...(showSpeakingAnswers ? { speaking: answers.speaking } : {}),
+    },
     writingEvaluation,
     score,
-    quota,
+    quota: EXAM_AI_ENABLED ? quota : undefined,
     content: publicContent(definition, record),
   };
 }
@@ -251,7 +264,7 @@ export async function getExamAttemptView(db: D1Database, userId: string, attempt
   const synced = await syncExamDeadlines(db, userId, stored);
   stored = synced.stored;
   const definition = definitionFor(stored.record);
-  const quota = await readExamQuota(db, userId);
+  const quota = EXAM_AI_ENABLED ? await readExamQuota(db, userId) : undefined;
   const view = buildAttemptView(definition, stored, quota);
   return { stored, definition, view, expiredWritten: synced.expiredWritten, expiredSpeaking: synced.expiredSpeaking };
 }
@@ -323,6 +336,7 @@ export async function applyExamAction(
   const scope = recordScope(record);
   const writtenOrder = writtenOrderFor(definition, record);
   const action = typeof body.action === "string" ? body.action : "";
+  if (!EXAM_AI_ENABLED && AI_ACTIONS.includes(action)) throw new ExamError("AI feedback is switched off for mock exams.", 403);
   const now = nowIso();
   const written = record.written;
   const speaking = record.speaking;
@@ -556,11 +570,27 @@ export async function applyExamAction(
     const turnId = typeof body.turnId === "string" ? body.turnId : "";
     const expectedTurn = allSpeakingTurns(definition)[speaking.currentTurnIndex];
     if (!expectedTurn || expectedTurn.id !== turnId) throw new ExamError("This speaking turn is not current. Reload the attempt.", 409);
+    const turn = speaking.turns[speaking.currentTurnIndex];
+    const finishTurn = async () => {
+      turn.confirmed = true;
+      speaking.currentTurnIndex += 1;
+      if (speaking.currentTurnIndex >= speaking.turns.length) {
+        speaking.status = "submitted";
+        speaking.submittedAt = now;
+      }
+      await save();
+      return { stored };
+    };
+    if (!EXAM_AI_ENABLED) {
+      // The recording never leaves the browser, so only "answered or skipped" is saved.
+      turn.status = body.skip === true ? "empty" : "recorded";
+      turn.transcript = undefined;
+      return finishTurn();
+    }
     if (typeof body.transcript !== "string" || body.transcript.length > 2000) throw new ExamError("Check the transcript before confirming.");
     const skip = body.skip === true;
     const transcript = body.transcript.trim();
     if (!skip && !transcript) throw new ExamError("Record a spoken answer or skip this turn.");
-    const turn = speaking.turns[speaking.currentTurnIndex];
     if (!skip && turn.status !== "transcribed") throw new ExamError("Record and transcribe this turn before confirming.", 409);
     if (skip) {
       turn.status = "empty";
@@ -569,14 +599,7 @@ export async function applyExamAction(
       turn.status = "transcribed";
       turn.transcript = transcript;
     }
-    turn.confirmed = true;
-    speaking.currentTurnIndex += 1;
-    if (speaking.currentTurnIndex >= speaking.turns.length) {
-      speaking.status = "submitted";
-      speaking.submittedAt = now;
-    }
-    await save();
-    return { stored };
+    return finishTurn();
   }
   if (action === "discard-turn") {
     expectVersion();

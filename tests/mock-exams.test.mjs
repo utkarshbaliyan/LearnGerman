@@ -28,7 +28,7 @@ function sqliteAdapter(sqlite) {
   };
 }
 
-function examServer() {
+function examServer({ ai = false } = {}) {
   return createServer({
     root, configFile: false, appType: "custom", resolve: { alias: { "@": root } },
     server: { middlewareMode: true, ws: false, watch: null },
@@ -42,6 +42,11 @@ function examServer() {
           if (id === "\0exam-test:auth") return "export const getAuthenticatedUser = async r => r.headers.get('x-test-user') ? { id: r.headers.get('x-test-user') } : null;";
         },
         transform(code, id) {
+          if (ai && id.endsWith("/app/lib/feature-availability.ts")) {
+            const on = code.replace(/(EXAM_AI_ENABLED[^=]*= )false/, "$1true");
+            assert.notEqual(on, code, "exam AI ships switched off");
+            return on;
+          }
           if (id.endsWith("/app/api/exams/attempts/route.ts") || id.endsWith("/app/api/exams/attempts/[attemptId]/route.ts")) {
             return code.replaceAll('"@/db"', '"exam-test:db"').replaceAll('"@/app/lib/supabase-auth"', '"exam-test:auth"');
           }
@@ -175,7 +180,7 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     sqlite.exec(readFileSync(`${root}/drizzle/${file}`, "utf8"));
   }
   globalThis.__examDb = sqliteAdapter(sqlite);
-  const vite = await examServer();
+  const vite = await examServer({ ai: true });
   const oldFetch = globalThis.fetch, oldKey = process.env.GROQ_API_KEY;
   process.env.GROQ_API_KEY = "test-key";
   let transcriptions = 0, writingCalls = 0, speakingCalls = 0, failWriting = false;
@@ -592,6 +597,121 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.ok(timedSpeaking.speaking.submittedAt);
     assert.equal((await call("POST", "timer", timedSpeakingAttempt, { action: "evaluate-speaking", requestId: requestId(), version: timingVersion(timedSpeaking.version) })).status, 200);
     function timingVersion(version) { return version; }
+  } finally {
+    globalThis.fetch = oldFetch;
+    if (oldKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = oldKey;
+    delete globalThis.__examDb;
+    await vite.close();
+    sqlite.close();
+  }
+});
+
+const words = (text) => text.trim().split(/\s+/u).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
+
+test("every free writing task and speaking turn has an example answer of the right length", async () => {
+  const vite = await examServer();
+  try {
+    const registry = await vite.ssrLoadModule("/app/lib/mock-exams/registry.ts");
+    const { getExamModelAnswers } = await vite.ssrLoadModule("/app/lib/mock-exams/content/model-answers.ts");
+    for (const id of registry.EXAM_IDS) {
+      const definition = registry.getExamDefinition(id);
+      const answers = getExamModelAnswers(id);
+      const tasks = definition.writing.parts.filter((part) => part.kind === "text");
+      assert.deepEqual(Object.keys(answers.writing), tasks.map((part) => part.id), id);
+      assert.deepEqual(Object.keys(answers.speaking), definition.speaking.parts.flatMap((part) => part.turns.map((turn) => turn.id)), id);
+      for (const task of tasks) {
+        const count = words(answers.writing[task.id]);
+        const [low, high] = definition.level === "A1" ? [25, 40] : task.id === "sms" ? [20, 30] : [30, 40];
+        assert.ok(count >= low && count <= high, `${id} ${task.id}: ${count} words`);
+      }
+      const spelling = definition.speaking.parts.flatMap((part) => part.turns).find((turn) => turn.title === "Buchstabieren und Nummer");
+      if (spelling) {
+        const [, name, number] = /Name: (\S+) · Nummer: ([\d ]+)/.exec(spelling.prompt);
+        const answer = answers.speaking[spelling.id];
+        const digits = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
+        assert.equal(answer.match(/\p{L}(?: – \p{L})+/u)[0].replaceAll(" – ", ""), name.toUpperCase());
+        assert.equal(answer.split("Die Nummer ist ")[1].replace(/[.,]/g, "").split(" ").map((word) => digits.indexOf(word)).join(""), number.replaceAll(" ", ""));
+      }
+    }
+  } finally {
+    await vite.close();
+  }
+});
+
+test("with exam AI off nothing reaches a provider, answers stay hidden until submission and there is no total", async () => {
+  const sqlite = new DatabaseSync(":memory:");
+  for (const file of readdirSync(`${root}/drizzle`).filter((file) => file.endsWith(".sql")).sort()) {
+    sqlite.exec(readFileSync(`${root}/drizzle/${file}`, "utf8"));
+  }
+  globalThis.__examDb = sqliteAdapter(sqlite);
+  const vite = await examServer();
+  const oldFetch = globalThis.fetch, oldKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "test-key";
+  let providerCalls = 0;
+  globalThis.fetch = async () => { providerCalls++; return Response.json({}, { status: 500 }); };
+  try {
+    const attempts = await vite.ssrLoadModule("/app/api/exams/attempts/route.ts");
+    const attempt = await vite.ssrLoadModule("/app/api/exams/attempts/[attemptId]/route.ts");
+    const url = "https://leselaut.com/api/exams/attempts";
+    const context = (attemptId) => ({ params: Promise.resolve({ attemptId }) });
+    const create = async (scope, examId = "a1-test-1", headers = { "x-test-user": "alice" }) =>
+      attempts.POST(new Request(url, { method: "POST", headers, body: JSON.stringify({ examId, mode: "untimed", scope }) }));
+    let view;
+    const send = (action, extra = {}) => attempt.POST(new Request(`${url}/${view.attemptId}`, {
+      method: "POST", headers: { "x-test-user": "alice" }, body: JSON.stringify({ action, version: view.version, ...extra }),
+    }), context(view.attemptId));
+    const act = async (action, extra) => {
+      const response = await send(action, extra);
+      view = await response.json();
+      assert.equal(response.status, 200, `${action}: ${view.error}`);
+    };
+
+    assert.equal((await create("full", "a1-test-1", {})).status, 401);
+    assert.equal((await create("full", "a1-test-1", { "x-exam-guest": "c0ffee00000040008000000000000000" })).status, 401, "a self-made guest token is not an account");
+    assert.equal(sqlite.prepare("SELECT count(*) AS n FROM exam_attempts").get().n, 0);
+
+    view = await (await create("full")).json();
+    assert.equal(view.aiFeedback, false);
+    assert.equal(view.quota, undefined);
+    await act("start-written");
+    await act("next-section");
+    await act("next-section");
+    assert.deepEqual(view.modelAnswers, {}, "no example answer while writing");
+    await act("save-text", { taskId: "message", value: "Liebe Anna, ich komme gern." });
+    await act("submit-written");
+    assert.match(view.modelAnswers.writing.message, /Einladung/);
+    assert.equal(view.modelAnswers.speaking, undefined, "speaking examples wait for speaking");
+    assert.equal(view.score, undefined, "no total, threshold or pass/fail");
+    assert.equal(view.written.result.listening.maxRaw, 15);
+    assert.equal(view.written.result.writingForm.maxRaw, 5);
+    for (const action of ["evaluate-writing", "evaluate-speaking", "transcribe-turn"]) {
+      assert.equal((await send(action, { requestId: "exam-request-00000001" })).status, 403, action);
+    }
+
+    await act("start-speaking");
+    const form = new FormData();
+    form.set("audio", new File([new Uint8Array(200)], "answer.webm", { type: "audio/webm" }));
+    form.set("version", String(view.version)); form.set("turnId", view.speaking.currentTurnId);
+    form.set("requestId", "exam-request-00000002"); form.set("consent", "true");
+    const upload = await attempt.POST(new Request(`${url}/${view.attemptId}`, { method: "POST", headers: { "x-test-user": "alice" }, body: form }), context(view.attemptId));
+    assert.equal(upload.status, 403, "audio is refused");
+    await act("confirm-turn", { turnId: view.speaking.currentTurnId, skip: true });
+    while (view.speaking.status === "in_progress") {
+      assert.equal(view.modelAnswers.speaking, undefined);
+      await act("confirm-turn", { turnId: view.speaking.currentTurnId, transcript: "ignored" });
+    }
+    assert.deepEqual(view.speaking.turns.map((turn) => turn.status), ["empty", ...Array(7).fill("recorded")]);
+    assert.ok(view.speaking.turns.every((turn) => turn.transcript === undefined));
+    assert.equal(Object.keys(view.modelAnswers.speaking).length, 8);
+    assert.equal(view.score, undefined);
+
+    view = await (await create("reading")).json();
+    await act("start-written");
+    await act("submit-written");
+    assert.deepEqual(view.modelAnswers, {}, "reading practice does not reveal writing or speaking examples");
+
+    assert.equal(providerCalls, 0);
+    assert.equal(sqlite.prepare("SELECT count(*) AS n FROM exam_quotas").get().n, 0);
   } finally {
     globalThis.fetch = oldFetch;
     if (oldKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = oldKey;
