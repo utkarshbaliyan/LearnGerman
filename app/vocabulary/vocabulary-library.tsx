@@ -5,7 +5,7 @@ import {
   RotateCcw, Search, SlidersHorizontal, X,
 } from "lucide-react";
 import Link from "next/link";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import { SiteHeader } from "@/app/components/site-header";
 import { StructuredData } from "@/app/components/structured-data";
@@ -69,11 +69,14 @@ export function VocabularyLibrary({ starterWords, levelCounts }: { starterWords:
   const catalogue = fullCatalogue ?? starterWords;
   useEffect(() => {
     let active = true;
-    import("@/app/vocabulary/data").then(
-      ({ ALL_VOCABULARY }) => { if (active) { setFullCatalogue(ALL_VOCABULARY); setLoadFailed(false); } },
+    const load = () => import("@/app/vocabulary/data").then(
+      ({ ALL_VOCABULARY }) => { if (active) startTransition(() => setFullCatalogue(ALL_VOCABULARY)); },
       () => { if (active) setLoadFailed(true); },
     );
-    return () => { active = false; };
+    // Let the page's own images and fonts finish first; they share the connection.
+    if (document.readyState === "complete") void load();
+    else window.addEventListener("load", load, { once: true });
+    return () => { active = false; window.removeEventListener("load", load); };
   }, []);
   const [view, setView] = useState("library");
   const [query, setQuery] = useState("");
