@@ -78,6 +78,8 @@ test('account deletion requires a recent verified identity and confirmation, iso
     db.sqlite.prepare('INSERT INTO user_progress(user_id,scope,data) VALUES(?,?,?)').run(id, 'grammar', '{}');
     db.sqlite.prepare('INSERT INTO tutor_sessions VALUES(?,?,?,?,?)').run(id, 'task', '{"draft":"private"}', 1, '2026-10-23');
     db.sqlite.prepare('INSERT INTO tutor_quotas(user_id,day,used,generated,checked) VALUES(?,?,?,?,?)').run(id, '2026-10-23', 7, 4, 3);
+    db.sqlite.prepare('INSERT INTO exam_attempts(user_id,attempt_id,data,version,created_at,updated_at) VALUES(?,?,?,?,?,?)').run(id, `${id}-attempt`, '{"examId":"a1-test-1"}', 1, '2026-10-23', '2026-10-23');
+    db.sqlite.prepare('INSERT INTO exam_quotas(user_id,day,used) VALUES(?,?,?)').run(id, '2026-10-23', 2);
   }
   for (const id of ['alice', 'bob', 'charlie']) seed(id);
   try {
@@ -104,13 +106,15 @@ test('account deletion requires a recent verified identity and confirmation, iso
     assert.equal(providerCalls, 0);
     const deleted = await POST(request('alice'));
     assert.equal(deleted.status, 200); assert.equal((await deleted.json()).status, 'complete');
-    for (const [table, column] of [['users','id'],['user_progress','user_id'],['tutor_sessions','user_id'],['tutor_quotas','user_id']]) {
+    for (const [table, column] of [['users','id'],['user_progress','user_id'],['tutor_sessions','user_id'],['tutor_quotas','user_id'],['exam_attempts','user_id'],['exam_quotas','user_id']]) {
       assert.equal(db.sqlite.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${column} = ?`).get('alice').n, 0);
       assert.equal(db.sqlite.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${column} = ?`).get('bob').n, 1, 'a client-supplied ID cannot delete another learner');
     }
     assert.throws(() => seed('alice'), /account_deleted/);
     assert.throws(() => db.sqlite.prepare('INSERT INTO tutor_sessions VALUES(?,?,?,?,?)').run('alice','late','{}',1,'now'), /account_deleted/);
     assert.throws(() => db.sqlite.prepare('INSERT INTO tutor_quotas(user_id,day,used) VALUES(?,?,1)').run('alice','2026-10-24'), /account_deleted/);
+    assert.throws(() => db.sqlite.prepare('INSERT INTO exam_attempts(user_id,attempt_id,data,version,created_at,updated_at) VALUES(?,?,?,1,?,?)').run('alice','late-attempt','{}','now','now'), /account_deleted/);
+    assert.throws(() => db.sqlite.prepare('INSERT INTO exam_quotas(user_id,day,used) VALUES(?,?,1)').run('alice','2026-10-24'), /account_deleted/);
     fail = true;
     const pending = await POST(request('charlie'));
     assert.equal(pending.status, 202); assert.equal((await pending.json()).status, 'pending');
