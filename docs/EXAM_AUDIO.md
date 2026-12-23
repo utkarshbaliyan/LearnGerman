@@ -34,6 +34,8 @@ changed recording, use a new file version (`-v3`), so no one hears an old cached
 
 Speech recognition writes down every line, and the script compares it with the text.
 Every number has to match, because the answers depend on times, prices and platforms.
-A line that fails is generated again, up to four times, and then listed as `UNRESOLVED`.
+It also measures pitch and pace, so a voice does not drift or hurry. A line that fails is
+generated again, up to six times. The best take is kept, and what is left is listed as
+`UNRESOLVED`. Lines that are still a little fast are slowed down by at most 13 %.
 
 These checks do not prove that the audio sounds natural. A person has to listen to it.
