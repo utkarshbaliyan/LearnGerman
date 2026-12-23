@@ -13,6 +13,7 @@ import './grammar-learning.css';
 import './grammar-guide.css';
 import './launch-readiness.css';
 import './discovery.css';
+import './study-in-germany/study.css';
 import './site-menu.css';
 import './account/account-simple.css';
 import './vocabulary/word-list.css';
