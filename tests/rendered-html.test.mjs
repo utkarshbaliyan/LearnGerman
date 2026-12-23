@@ -47,7 +47,7 @@ function assertStoryAudio(html) {
 }
 
 test('public pages expose one canonical, crawlable topic guides and private-page noindex in server HTML', async () => {
-  for (const path of ['/course', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/c1-1-1']) {
+  for (const path of ['/course', '/study-in-germany', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/c1-1-1']) {
     const response = await renderRoute(path); assert.equal(response.status, 200, path);
     const html = await response.text();
     const canonicals = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(match => match[1]);
