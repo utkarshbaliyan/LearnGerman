@@ -43,6 +43,13 @@
       "when": 1792772370095,
       "tag": "0005_launch_readiness",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797936000000,
+      "tag": "0006_mock_exams",
+      "breakpoints": true
     }
   ]
 }

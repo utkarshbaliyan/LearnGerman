@@ -196,6 +196,19 @@ export async function runSiteHealthCheck(base, {
     return 'JS and CSS assets healthy';
   });
 
+  await check('Guests hear the first stories of a level; later ones ask for sign-in', async () => {
+    const free = await get('/stories/reading-a1-01-v1');
+    assert.equal(free.status, 200);
+    const sources = extractAudioSources(await free.text());
+    assert.equal(sources[0]?.type, 'audio/mp4', 'free story: MP4 first');
+    if (!skipObjectMedia) await probeRangeAudio(get, sources[0].src, 'audio/mp4', { require206: true, magic: 'mp4' });
+    const locked = await get('/stories/reading-a1-04-v1');
+    assert.equal(locked.status, 200);
+    const html = await locked.text();
+    assert.match(html, /Sign in to listen/);
+    assert.equal(extractAudioSources(html).length, 0, 'locked story has no player');
+  });
+
   await check('Book chapters and review require an account; video lessons and worksheets stay public', async () => {
     const resources = ['/?view=review', ...BOOK_ROUTES.map(book => book.base + '/1')];
     for (const path of resources) {

@@ -32,7 +32,7 @@ import { VocabularyPractice } from "@/app/vocabulary/practice";
 import { VocabularyProgressChart } from "@/app/vocabulary/progress-chart";
 import { VocabularyRow, VocabularyTable, sortVocabularyWords, type VocabularySortDirection } from "@/app/vocabulary/word-list";
 import { connectedVocabulary } from '@/app/lib/saved-vocabulary';
-import { vocabularyCardKey, vocabularyReviewDueAt } from "@/app/lib/progress-sync";
+import { isVocabularyRemembered, vocabularyCardKey, vocabularyReviewDueAt } from "@/app/lib/progress-sync";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -78,6 +78,7 @@ export default function VocabularyPage() {
   const [pronunciationUnavailable, setPronunciationUnavailable] = useState(false);
   const { progress: vocabularyProgress, hydrated, isLearned, isReview, setLearned, setReview, rateFlashcard, recordGuess, storageError } = useVocabularyProgress(ALL_VOCABULARY);
   const deferredQuery = useDeferredValue(query);
+  const [openedAt] = useState(() => Date.now());
 
   const catalog = useMemo(() => connectedVocabulary(ALL_VOCABULARY, vocabularyProgress), [vocabularyProgress]);
   const levelWords = useMemo(() => catalog.filter(word => level === "all" || word.level === level), [catalog, level]);
@@ -96,6 +97,7 @@ export default function VocabularyPage() {
     } catch { /* Keep the A1 default when storage is unavailable. */ }
   }, []);
   const selectedCompleted = useMemo(() => levelWords.filter(isLearned).length, [isLearned, levelWords]);
+  const selectedRemembered = useMemo(() => levelWords.filter(word => isVocabularyRemembered(vocabularyProgress, word)).length, [levelWords, vocabularyProgress]);
   const selectedReview = useMemo(() => levelWords.filter(isReview).length, [isReview, levelWords]);
   const selectedUnlearned = useMemo(() => levelWords.filter((word) => !isLearned(word) && !isReview(word)).length, [isLearned, isReview, levelWords]);
   const wordClassCounts = useMemo(() => Object.fromEntries(
@@ -121,7 +123,11 @@ export default function VocabularyPage() {
   }, [category, deferredQuery, isLearned, isReview, sourceWords, progressFilter, wordClassFilter, sortDirection]);
 
   const renderedWords = visibleWords.slice(0, visibleLimit);
-  const practiceWords = useMemo(() => sourceWords.filter((word) => category === "all" || word.category === category), [category, sourceWords]);
+  const practiceWords = useMemo(() => {
+    // Words answered during this visit leave the "new" list but still need their first repeats.
+    const answeredNow = progressFilter === "new" ? levelWords.filter((word) => isReview(word) && (vocabularyProgress.cards?.[vocabularyCardKey(word)]?.firstLearned?.at ?? 0) >= openedAt) : [];
+    return [...sourceWords, ...answeredNow].filter((word) => category === "all" || word.category === category);
+  }, [category, isReview, levelWords, openedAt, progressFilter, sourceWords, vocabularyProgress.cards]);
 
   useEffect(() => () => stopVocabularyAudio(), []);
 
@@ -205,7 +211,7 @@ export default function VocabularyPage() {
           </label>
         </header>
         {level === "C1" && <p className="vocabulary-scope-note">C1 adds advanced and specialist vocabulary alongside useful gaps from earlier levels. <Link href="/vocabulary/sources">How levels and sources work →</Link></p>}
-        <VocabularyProgressChart learned={selectedCompleted} review={selectedReview} unlearned={selectedUnlearned}
+        <VocabularyProgressChart learned={selectedCompleted + selectedRemembered} review={selectedReview - selectedRemembered} unlearned={selectedUnlearned}
           hydrated={hydrated} scope={`${levelLabel} · all vocabulary`} />
 
         {storageError && <p role="alert">{storageError}</p>}
@@ -289,7 +295,7 @@ export default function VocabularyPage() {
               <div><h2>Practice & review</h2><p>{practiceWords.length.toLocaleString("en")} words · {levelLabel}{category !== "all" ? ` · ${category}` : ""}</p></div>
               {category !== "all" && <Button variant="outline" onClick={clearFilters}>Use all {levelLabel} words</Button>}
             </div>
-            <VocabularyPractice key={`${level}:${category}`} words={practiceWords} progress={vocabularyProgress} hydrated={hydrated}
+            <VocabularyPractice key={`${level}:${category}`} words={practiceWords} catalogue={ALL_VOCABULARY} progress={vocabularyProgress} hydrated={hydrated}
               recordGuess={recordGuess} rateFlashcard={rateFlashcard} pronounce={pronounceWord} />
             {pronunciationUnavailable && <p role="alert">Pronunciation is not available in this browser.</p>}
           </TabsContent>

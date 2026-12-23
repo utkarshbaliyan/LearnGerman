@@ -48,6 +48,16 @@ test('graded stories have complete vocabulary support, meaningful questions and 
  } finally {await vite.close();}
 });
 
+test('guests can hear exactly the first three stories of each level', async () => {
+  const vite = await createServer({configFile:false,resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,ws:false}});
+  try {
+    const { READING_STORIES, isFreeAudioStory } = await vite.ssrLoadModule('/app/lib/reading-path.ts');
+    const free = READING_STORIES.filter(isFreeAudioStory);
+    assert.deepEqual(free.map(story => `${story.level}-${story.number}`),
+      ['A1', 'A2', 'B1', 'B2'].flatMap(level => [1, 2, 3].map(number => `${level}-${number}`)));
+  } finally { await vite.close(); }
+});
+
 test('new story editions retain old progress without inheriting old results', async()=>{
  const vite=await createServer({configFile:false,resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,ws:false}});
  try{
