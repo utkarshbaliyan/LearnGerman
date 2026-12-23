@@ -21,6 +21,8 @@ export function migrateReadingVocabulary(progress: VocabularyProgress, legacy: u
 
 export function connectedVocabulary(catalog: VocabularyWord[], progress: VocabularyProgress): VocabularyWord[] {
   const saved = readCollectedWords(progress.words), seen = new Set<string>();
+  // Nothing personal to add: skip building 17,000 keys, which froze slower phones.
+  if (!Object.keys(saved).length) return catalog;
   const result = catalog.map(word => {
     const key = vocabularyCardKey(word); seen.add(key);
     const personal = saved[key];

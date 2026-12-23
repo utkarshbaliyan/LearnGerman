@@ -2,7 +2,7 @@
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { HomeGrammarLesson } from '@/app/lib/home-progress';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { PUBLISHED_EPISODES } from '@/app/video-course/course';
+import { PUBLISHED_EPISODES } from '@/app/video-course/episode-index';
 import { TodayDashboard } from './today-dashboard';
 import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';
@@ -50,12 +50,16 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
       {member ? <HomeTodayPanel stories={stories} grammarLessons={grammarLessons} /> : <div className="home-hero-demo"><StoryPreview preview={preview} /></div>}
     </section>
     {member ? (
-      <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} practiceWords={practiceWords} />
+      <>
+        <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} practiceWords={practiceWords} />
+        <StudyNote />
+      </>
     ) : (
       <>
         <HomeWordPractice words={practiceWords} member={false} />
         <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={storiesCount} grammarCount={grammarCount} catalogCounts={catalogCounts} />
         <LevelPath stories={stories} storyLevels={catalogCounts.storyLevels} />
+        <StudyNote />
         <HowItWorks />
         <DailyHabit />
         <SignInNote />
@@ -118,6 +122,16 @@ function LevelPath({ stories, storyLevels }: { stories: HomeStorySummary[]; stor
         </Link>;
       })}
     </div>
+  </section>;
+}
+
+function StudyNote() {
+  return <section className="home-signin" aria-labelledby="home-study-title">
+    <div className="home-signin-copy">
+      <h2 id="home-study-title">Planning to study in Germany?</h2>
+      <p>Follow the path from A1 to B2, then see which German exams universities accept.</p>
+    </div>
+    <Link className="home-signin-cta" href="/study-in-germany">See the study path <ArrowRight aria-hidden="true" /></Link>
   </section>;
 }
 

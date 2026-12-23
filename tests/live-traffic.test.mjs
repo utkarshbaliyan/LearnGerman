@@ -125,6 +125,7 @@ test('path helpers normalise, classify, detect probes/prefetches and group secti
   assert.equal(sectionForPath('/stories/reading-a1-01-v1.rsc'), 'Stories');
   assert.equal(sectionForPath('/books/a1/der-schluessel-im-blauen-korb'), 'Books');
   assert.equal(sectionForPath('/grammar/lessons/dative-case-basics'), 'Grammar');
+  assert.equal(sectionForPath('/maps'), 'Grammar');
   assert.equal(sectionForPath('/vocabulary/a1'), 'Vocabulary');
   assert.equal(sectionForPath('/review'), 'Practice & review');
 });
