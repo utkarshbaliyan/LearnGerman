@@ -230,6 +230,19 @@ test("grammar exposes complete, accessible case recall tables without loading ex
   assert.match(await grammar.text(), /href="\/grammar\/cheat-sheets"/);
 });
 
+test("free grammar maps are public, indexable and link to files that exist", async () => {
+  const response = await renderRoute("/maps");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<h1>Free German grammar maps<\/h1>/);
+  assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
+  const files = new Set([...html.matchAll(/(?:href|src)="(\/maps\/[^"]+)"/g)].map(match => match[1]));
+  assert.equal(files.size, 2, "one PDF and its preview");
+  for (const file of files) assert.ok(readFileSync(new URL(`../public${file}`, import.meta.url)).byteLength > 10_000, file);
+  assert.match(html, /href="\/grammar\/lessons\/two-way-prepositions-wechselpraepositionen"/);
+  assert.match(await (await renderRoute("/grammar/cheat-sheets")).text(), /href="\/maps"/);
+});
+
 
 test("shows paused Active Learning without practice controls and redirects retired task links", async () => {
   const home = await renderRoute("/active-learning"); assert.equal(home.status, 200);
@@ -393,7 +406,7 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   const wwwSub = await worker.fetch(new Request('https://www.leselaut.com/stories/a1', { headers: { accept: 'text/html', cookie: member.cookie } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
   assert.ok([301, 308].includes(wwwSub.status), `www subpath should permanently redirect, got ${wwwSub.status}`);
   assert.equal(wwwSub.headers.get('location'), 'https://leselaut.com/stories/a1');
-  for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
+  for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/maps', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
     const res = await renderRoute(path);
     assert.equal(res.status, 200, path);
     assert.match(await res.text(), /"@type":"BreadcrumbList"/, `missing BreadcrumbList on ${path}`);
