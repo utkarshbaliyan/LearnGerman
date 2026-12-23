@@ -4,7 +4,7 @@ import { SiteMenu, type SiteMenuLink } from "@/app/components/site-menu";
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 
 type SiteHeaderProps = {
-  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "account" | "info";
+  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "exams" | "account" | "info";
 };
 
 export function SiteHeader({ active }: SiteHeaderProps) {
@@ -16,6 +16,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
     ...(ACTIVE_LEARNING_ENABLED ? [{ href: "/active-learning", label: "Active Learning", active: active === "active-learning" }] : []),
     { href: "/vocabulary", label: "Vocabulary", active: active === "vocabulary" },
     { href: "/grammar", label: "Grammar", active: active === "grammar" },
+    { href: "/exams", label: "Mock exams", active: active === "exams" },
   ];
   return (
     <header className="topbar" data-section={active}>
@@ -31,6 +32,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         {ACTIVE_LEARNING_ENABLED && <Link href="/active-learning" prefetch={false} aria-current={active === "active-learning" ? "page" : undefined}><span>Active Learning</span></Link>}
         <Link href="/vocabulary" prefetch={false} aria-current={active === "vocabulary" ? "page" : undefined}><span>Vocabulary</span></Link>
         <Link href="/grammar" prefetch={false} aria-current={active === "grammar" ? "page" : undefined}><span>Grammar</span></Link>
+        <Link href="/exams" prefetch={false} aria-current={active === "exams" ? "page" : undefined}><span>Exams</span></Link>
       </nav>
       <SiteMenu accountActive={active === "account"} links={mobileLinks} />
     </header>
