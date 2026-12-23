@@ -140,6 +140,10 @@ export default function AboutPage() {
           <p>
             Level labels are designed as practical self-study guides rather than official exam certification. You can inspect our dictionary attributions in the <Link href="/vocabulary/sources">vocabulary source notes</Link> and explore linguistic references in the <Link href="/grammar/reference">grammar reference guide</Link>.
           </p>
+          <h3 id="content-review">Not yet reviewed by a German teacher</h3>
+          <p>
+            Our stories, quizzes and translations were written with AI assistance and checked by software. No qualified German teacher has reviewed them yet, so some sentences may be unnatural or wrong. If you find a mistake, please <Link href="/support">tell us</Link>.
+          </p>
           <div className="discovery-actions">
             <Link className="discovery-action-primary" href="/course"><GraduationCap size={16} aria-hidden="true" className="ll-inline-icon" /> View self-study roadmap</Link>
             <Link href="/support">Help &amp; contact</Link>

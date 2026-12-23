@@ -99,3 +99,6 @@ The [Council of Europe CEFR descriptors](https://www.coe.int/en/web/common-europ
 were checked for communicative reading scope on 2026-09-18. CEFR is used as an
 editorial framework, not as a prescribed word-count list or a validation badge.
 Teacher review and learner pilots are still outstanding.
+
+Story goals are written by hand in `content/reading/goals.txt`; the build script
+fails when a library story has no goal.
