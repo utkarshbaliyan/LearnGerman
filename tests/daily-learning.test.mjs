@@ -7,7 +7,7 @@ const vite = await createServer({ configFile: false, resolve: { alias: { '@': pr
 after(() => vite.close());
 const d = await vite.ssrLoadModule('/app/lib/daily-learning.ts');
 const s = await vite.ssrLoadModule('/app/lib/story-progress.ts');
-const v = await vite.ssrLoadModule('/app/lib/progress-sync.ts');
+const v = { ...await vite.ssrLoadModule('/app/lib/progress-sync.ts'), ...await vite.ssrLoadModule('/app/lib/flashcard-progress.ts') };
 const learning = await vite.ssrLoadModule('/app/lib/learning-state.ts');
 const sync = await vite.ssrLoadModule('/app/lib/cloud-progress.ts');
 const activities = await vite.ssrLoadModule('/app/lib/activity-sources.ts');
@@ -66,15 +66,18 @@ test('existing learned marks and story completions remain intact without inventi
   assert.equal(learning.recommendStory(catalog, { level: 'A1', goal: 'everyday' }, completedBefore, []).id, 'new-story');
 });
 
-test('correct guesses count once; saving or scheduling a review does not earn new-word credit', () => {
+test('a quiz answer counts a new word once, right or wrong; saving or rating a review does not earn credit', () => {
   const now = at('2026-10-29T11:00:00Z'), w = word('Haus');
   let words = v.setVocabularyStatus(v.emptyVocabularyProgress(), w, 'review', now);
+  assert.equal(summary(undefined, v.rateVocabularyFlashcard(words, w, 3, now)).words, 0);
   words = v.recordVocabularyGuess(words, w, false, now + 1);
-  assert.equal(summary(undefined, words).words, 0);
+  assert.equal(summary(undefined, words).words, 1);
   words = v.recordVocabularyGuess(words, w, true, now + 2);
   assert.equal(summary(undefined, words).words, 1);
   words = v.scheduleVocabularyReview(words, w, 60, now + 3);
   assert.equal(summary(undefined, words).words, 1);
+  const known = v.recordVocabularyGuess({ learnedKeys: ['de:haus'], reviewKeys: [], legacyMigrated: true }, w, false, now);
+  assert.equal(summary(undefined, known).words, 0, 'a word learned before tracking began is not new again');
 });
 
 test('different goals sustain consecutive days, allow today to remain pending, and reset after a missed day', () => {
