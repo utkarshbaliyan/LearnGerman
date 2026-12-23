@@ -40,6 +40,23 @@ export const aiProviderUsage = sqliteTable('ai_provider_usage', {
   calls: integer('calls').notNull().default(0),
 });
 
+// Server-owned mock exam attempts. No client scores are persisted.
+export const examAttempts = sqliteTable("exam_attempts", {
+  userId: text("user_id").notNull(),
+  attemptId: text("attempt_id").notNull(),
+  data: text("data").notNull(),
+  version: integer("version").notNull().default(1),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.userId, table.attemptId] }), index("exam_attempts_user_updated_at").on(table.userId, table.updatedAt)]);
+
+// Separate daily provider allowance for mock-exam transcription and evaluation.
+export const examQuotas = sqliteTable("exam_quotas", {
+  userId: text("user_id").notNull(),
+  day: text("day").notNull(),
+  used: integer("used").notNull().default(0),
+}, (table) => [primaryKey({ columns: [table.userId, table.day] })]);
+
 // Retained through restores; contains no email, name, writing or recordings.
 export const accountDeletions = sqliteTable('account_deletions', {
   userId: text('user_id').primaryKey(),

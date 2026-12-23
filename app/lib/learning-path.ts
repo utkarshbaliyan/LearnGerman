@@ -1,5 +1,5 @@
 export function learningPath(path: string) {
-  return /^\/(?:stories|podcasts|video-course|course|books|vocabulary|grammar|active-learning|practice|review)(?:\/|$)/i.test(path);
+  return /^\/(?:stories|podcasts|video-course|course|books|vocabulary|grammar|active-learning|practice|review|exams)(?:\/|$)/i.test(path);
 }
 
 export function learningDestination(value: string | null) {
