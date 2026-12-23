@@ -52,6 +52,9 @@ try{
   const guard=await fetch(base+'/analytics-boundary.js');
   assert.equal(guard.status,200,'privacy guard asset');
   assert.match(guard.headers.get('content-type')??'',/javascript/,'privacy guard MIME type');
+  const map=await fetch(base+'/maps/den-tisch-dem-tisch-v1.pdf');
+  assert.equal(map.status,200,'free grammar map PDF');
+  assert.match(map.headers.get('content-type')??'',/application\/pdf/,'grammar map MIME type');
   for(const path of ['/', '/stories', '/stories/a1', '/stories/a2', '/stories/b1', '/stories/b2', '/course', '/grammar/reference', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/c1-1-1', '/books/a1/der-schluessel-im-blauen-korb']) {
     const response=await memberPage(path), html=await response.text();
     assert.equal(response.status,200,path);
