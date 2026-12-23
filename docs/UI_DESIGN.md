@@ -69,7 +69,8 @@ Word progress and review schedules stay shared across sections. Flashcards revea
 answers on demand; the daily session retains its existing behavior.
 
 The current refinement uses warm paper and dark green surfaces, compact navigation,
-condensed uppercase headings and a flat four-column story gallery. It takes visual
+headings in normal case (capitals would hide German noun capitalisation)
+and a flat four-column story gallery. It takes visual
 direction from [Sloeful's German stories](https://www.sloeful.com/german/stories),
 with original assets and LeseLaut's existing navigation and learning tools.
 
@@ -123,7 +124,7 @@ Exact atlas prompt:
 
 ## Typography
 
-Fonts are self-hosted under `public/fonts`, with their SIL Open Font License files. Headings use Bebas Neue. Body copy, reading passages and controls use Noto Sans. The first redesign’s Bricolage Grotesque and DM Sans files are retained.
+Fonts are self-hosted under `public/fonts`, with their SIL Open Font License files. Headings, body copy, reading passages and controls use Noto Sans. Bebas Neue is retained but unused: it has no lowercase letters, so it must not be used for German text. The first redesign’s Bricolage Grotesque and DM Sans files are retained.
 
 Official sources:
 

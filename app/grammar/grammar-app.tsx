@@ -147,9 +147,9 @@ export function GrammarHub({ initialLessonId = null, outline }: { initialLessonI
   function finishSet(setName: string, score: number) {
     const previousSets = progress.sets[selectedLessonId] ?? {};
     const lessonSets = { ...previousSets, [setName]: Math.max(previousSets[setName] ?? 0, score) };
-    const requiredSets = requiredSets[selectedLessonId] ?? [];
+    const lessonRequiredSets = requiredSets[selectedLessonId] ?? [];
     const average = Math.round(Object.values(lessonSets).reduce((sum, value) => sum + value, 0) / Object.values(lessonSets).length);
-    const chapterComplete = requiredSets.every((name) => lessonSets[name] !== undefined) && average >= COMPLETE_THRESHOLD;
+    const chapterComplete = lessonRequiredSets.every((name) => lessonSets[name] !== undefined) && average >= COMPLETE_THRESHOLD;
     const next = {
       completed: chapterComplete && !progress.completed.includes(selectedLessonId) ? [...progress.completed, selectedLessonId] : progress.completed,
       scores: { ...progress.scores, [selectedLessonId]: average },

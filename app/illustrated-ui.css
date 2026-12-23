@@ -1,19 +1,4 @@
 @font-face {
-  font-family: "Bebas Neue";
-  src: url("/fonts/bebas-neue.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Bebas Neue Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Impact");
-  size-adjust: 78%;
-  ascent-override: 90%;
-  descent-override: 30%;
-  line-gap-override: 0%;
-}
-@font-face {
   font-family: "Noto Sans";
   src: url("/fonts/noto-sans.woff2") format("woff2"), url("/fonts/noto-sans.ttf") format("truetype");
   font-weight: 400 800;
@@ -42,7 +27,7 @@
 :root {
   --font-ui: "Noto Sans", "Noto Sans Fallback", Arial, sans-serif;
   --font-sans: var(--font-ui);
-  --font-display: "Bebas Neue", "Bebas Neue Fallback", Impact, sans-serif;
+  --font-display: var(--font-ui);
   --font-book: var(--font-ui);
 }
 
@@ -265,7 +250,7 @@ html[data-theme="dark"] .reading-hero-art { border-color: var(--line); box-shado
 }
 
 /* Reference typography and an open, square-image story gallery. */
-h1, h2, h3, h4 { font-weight: 400; letter-spacing: .015em; text-transform: uppercase; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: .015em; }
 .topbar { min-height: 72px; padding: 10px clamp(20px, 3vw, 48px); gap: 24px; }
 .brand-mark, .brand small { display: none; }
 .brand strong { font-family: Georgia, serif !important; font-size: 29px; font-weight: 700; letter-spacing: -.045em; }

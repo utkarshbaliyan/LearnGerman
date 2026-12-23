@@ -43,6 +43,7 @@ test('the light episode index matches the full video course', async () => {
   const light = await vite.ssrLoadModule('/app/video-course/episode-index.ts');
   assert.deepEqual(light.A1_EPISODES, full.A1_EPISODES.map(({ n, slug, title, english }) => ({ n, slug, title, english, practice: full.hasFullPractice(n) })));
   for (const list of ['PUBLISHED_EPISODES', 'VIDEO_READY_EPISODES']) assert.deepEqual(light[list].map(e => e.n), full[list].map(e => e.n), list);
+  assert.equal(light.LIVE_VIDEO_COUNT, full.LIVE_VIDEO_COUNT);
   for (const { n } of full.A1_EPISODES) assert.equal(light.episodePath(n), full.episodePath(n));
 });
 

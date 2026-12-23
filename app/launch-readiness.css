@@ -18,3 +18,4 @@ html[data-theme] .account-page .account-panel button.account-submit { color: var
 .analytics-consent-actions button { padding: .6rem .9rem; border: 1px solid currentColor; border-radius: .5rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .analytics-consent-actions button:disabled { opacity: .5; cursor: default; }
 html[data-theme="dark"] .analytics-consent { background: #20392f; color: #fffdf9; }
+#story-audio [data-guest-audio] p { margin: .6rem 0 1.25rem; color: var(--ink-soft); font-size: .9rem; }

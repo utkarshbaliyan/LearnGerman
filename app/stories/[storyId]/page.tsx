@@ -10,7 +10,7 @@ import { SiteHeader } from '@/app/components/site-header';
 import { ReadingText, ReadingCheck } from '@/app/components/reading-experience';
 import { ReadingAudio, ReadingNarrationProvider } from '@/app/components/reading-narration';
 import { getReadingContent } from '@/app/lib/reading-content';
-import { READING_STORIES, READING_SECTIONS, readingWordCount } from '@/app/lib/reading-path';
+import { FREE_AUDIO_STORIES_PER_LEVEL, READING_STORIES, READING_SECTIONS, isFreeAudioStory, readingWordCount } from '@/app/lib/reading-path';
 import { pageMetadata, PRIVATE_PAGE_METADATA, absoluteUrl, breadcrumbs, clampDescription, organization } from '@/app/lib/seo';
 import { storyLevelPath } from '@/app/lib/story-levels';
 import { readingMinutes } from '@/app/lib/book-catalog';
@@ -79,10 +79,10 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     <header><span className="reading-eyebrow">{story.level} · {READING_SECTIONS[story.level][story.section - 1]} · {story.number}/{total}</span><h1 lang="de">{story.title}</h1><p>{story.goal} <span className="reading-length">~{readingMinutes(words)} min · {words} words</span></p></header>
     <ReadingNarrationProvider key={`narration-${story.id}`}>
     <div id="story-audio" data-member-content={member ? "" : undefined}>
-      {member ? <ReadingAudio storyId={story.id} asset={content.audio} /> : content.audio && (
-        <div className="discovery-actions" data-guest-audio="">
+      {member || isFreeAudioStory(story) ? <ReadingAudio storyId={story.id} asset={content.audio} /> : content.audio && (
+        <div data-guest-audio=""><div className="discovery-actions">
           <a className="discovery-action-primary" href={learningSignIn(`/stories/${story.id}#story-audio`)}>Sign in to listen</a>
-        </div>
+        </div><p>Free account. The first {FREE_AUDIO_STORIES_PER_LEVEL} stories of each level play without one.</p></div>
       )}
     </div>
     <ReadingText story={story} glosses={glosses} sentenceTranslations={sentenceTranslations} />
