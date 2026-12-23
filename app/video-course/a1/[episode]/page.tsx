@@ -5,7 +5,7 @@ import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs, clampDescription, absoluteUrl, organization } from '@/app/lib/seo';
 import { getReadingStory } from '@/app/lib/reading-path';
-import { A1_EPISODES, blocksFor, episodePath, episodeThumbnail, getEpisode, hasFullPractice, isEpisodeIndexable, youtubeIdFor } from '@/app/video-course/course';
+import { A1_EPISODES, blocksFor, episodePath, episodeThumbnail, getEpisode, hasFullPractice, hasPlayableVideo, isEpisodeIndexable, youtubeIdFor } from '@/app/video-course/course';
 import { courseWords } from '@/app/video-course/course-vocab';
 import { LessonWords } from '@/app/video-course/lesson-words';
 import { VideoEmbed } from '@/app/video-course/video-embed';
@@ -27,10 +27,11 @@ export async function generateMetadata({ params }: Props) {
       ? undefined
       : { index: false, follow: true };
   const thumb = episodeThumbnail(e.n);
+  const video = hasPlayableVideo(e.n);
   return {
     ...pageMetadata(
-      `A1 Episode ${e.n}: ${e.title} — German Video Lesson`,
-      clampDescription(`${e.goal} Watch the A1 German video lesson, then practise vocabulary and grammar (${e.grammarTitle}).`, 155),
+      `A1 Episode ${e.n}: ${e.title} — German ${video ? 'Video' : 'Interactive'} Lesson`,
+      clampDescription(`${e.goal} ${video ? 'Watch the A1 German video lesson, then practise' : 'Practise A1 German'} vocabulary and grammar (${e.grammarTitle}).`, 155),
       episodePath(e.n),
       thumb ? { url: thumb, width: 1280, height: 720, alt: `LeseLaut A1 Episode ${e.n}: ${e.title}` } : undefined,
     ),
@@ -82,7 +83,7 @@ export default async function EpisodePage({ params }: Props) {
     ...(thumb ? { image: absoluteUrl(thumb) } : {}),
     inLanguage: ['de', 'en'],
     educationalLevel: 'CEFR A1',
-    learningResourceType: ['Video lesson', 'Interactive exercises', ...(pdf ? ['Worksheet'] : [])],
+    learningResourceType: [...(ytId ? ['Video lesson'] : []), 'Interactive exercises', ...(pdf ? ['Worksheet'] : [])],
     isAccessibleForFree: true,
     provider: { '@id': organization['@id'] },
   };

@@ -37,6 +37,8 @@ export const episodeThumbnail = (n: number) =>
   (hasFullPractice(n) || hasPlayableVideo(n)) ? `/video-course/thumbs/e${String(n).padStart(2, '0')}.webp` : null;
 export const PUBLISHED_EPISODES = A1_EPISODES.filter(e => hasFullPractice(e.n));
 export const VIDEO_READY_EPISODES = A1_EPISODES.filter(e => hasPlayableVideo(e.n));
+/** Every published video, including the Episode 0 prerequisite, which is not in A1_EPISODES. */
+export const LIVE_VIDEO_COUNT = VIDEO_READY_EPISODES.length + (hasPlayableVideo(0) ? 1 : 0);
 export const isEpisodeIndexable = (n: number, isPublic: boolean) => episodeReleaseState(n, isPublic).indexable;
 // Public hubs, the prerequisite episode and every episode with full practice.
 export const videoCourseSitemapPaths = (isPublic: boolean) =>

@@ -286,17 +286,6 @@ export function vocabularyReviewDueAt(progress: VocabularyProgress, word: Vocabu
   return isVocabularyReview(progress, word) ? progress.cards?.[vocabularyCardKey(word)]?.dueAt ?? 0 : Infinity;
 }
 
-
-export function recordVocabularyGuess(current: VocabularyProgress, word: VocabularyIdentity, correct: boolean, now = Date.now()) {
-  const next = setVocabularyStatus(current, word, correct ? "learned" : "review", now);
-  const previous = readGuessStreak(current.guessStreak) ?? { current: 0, best: 0, updatedAt: 0 };
-  const streak = correct ? previous.current + 1 : 0;
-  next.guessStreak = { current: streak, best: Math.max(previous.best, streak), updatedAt: Math.max(now, previous.updatedAt + 1) };
-  const key = vocabularyCardKey(word);
-  if (!correct && current.cards?.[key]?.memory) next.cards![key].memory = current.cards[key].memory;
-  return next;
-}
-
 export function isVocabularyLearned(progress: VocabularyProgress, word: VocabularyIdentity) {
   const card = progress.cards?.[vocabularyCardKey(word)];
   if (card) return card.status === "learned";
@@ -308,6 +297,15 @@ export function isVocabularyReview(progress: VocabularyProgress, word: Vocabular
   if (card) return card.status === "review";
   const keys = vocabularyProgressKeys(word);
   return !keys.some((key) => progress.learnedKeys.includes(key)) && keys.some((key) => progress.reviewKeys.includes(key));
+}
+
+/** Recalled well enough for FSRS to graduate the card. It stays scheduled in Review. */
+export function isVocabularyRemembered(progress: VocabularyProgress, word: VocabularyIdentity) {
+  return isRememberedCard(progress.cards?.[vocabularyCardKey(word)]);
+}
+
+export function isRememberedCard(card: VocabularyReviewCard | undefined) {
+  return card?.status === "review" && card.memory?.state === 2;
 }
 
 export function readVocabularyProgress(storage: StorageLike, catalog: VocabularyIdentity[] = []) {

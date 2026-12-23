@@ -11,7 +11,6 @@ import {
   readVocabularyProgress,
   setVocabularyStatus,
   markVocabularyRead,
-  recordVocabularyGuess,
   collectVocabularyWord,
   collectVocabularyWords,
   type CollectWordInput,
@@ -95,10 +94,12 @@ export function useVocabularyProgress(catalog: VocabularyIdentity[] = EMPTY_CATA
       trackInsight('practice');
     });
   }, [update]);
-  const recordGuess = useCallback((word: VocabularyIdentity, correct: boolean) => {
-    const saved = update(current => recordVocabularyGuess(current, word, correct));
-    if (saved) trackInsight('practice');
-    return saved;
+  const recordGuess = useCallback(async (word: VocabularyIdentity, correct: boolean) => {
+    const owner = localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY);
+    const { recordVocabularyGuess } = await import("@/app/lib/flashcard-progress");
+    if (owner !== localStorage.getItem(CLOUD_PROGRESS_OWNER_STORAGE_KEY)) throw new Error('Account changed. Reload your progress.');
+    if (!update(current => recordVocabularyGuess(current, word, correct))) throw new Error('Your answer could not be saved.');
+    trackInsight('practice');
   }, [update]);
   const saveWord = useCallback((word: CollectWordInput) => update(current => collectVocabularyWord(current, word)), [update]);
   const saveWords = useCallback((words: CollectWordInput[]) => update(current => collectVocabularyWords(current, words)), [update]);

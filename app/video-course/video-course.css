@@ -535,7 +535,7 @@ a.vc-episode-card:hover{border-color:currentColor}
 .vc-vocab-toolbar .vc-seg button{display:inline-flex;align-items:center;gap:.35rem}
 
 .vc-sentence-box{padding:1rem 1.15rem;border:1px solid var(--section-line);border-radius:16px;background:var(--section-soft);display:grid;gap:.55rem}
-.vc-sentence-box h4{margin:0;font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--section-ink)}
+.vc-sentence-box h4{margin:0;font-size:.86rem;color:var(--section-ink)}
 .vc-sentence-box ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .vc-sentence-box li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .85rem;border-radius:12px;background:var(--white);border:1px solid var(--line)}
 .vc-sentence-box li>div{display:grid;gap:.1rem}

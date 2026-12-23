@@ -58,7 +58,7 @@ even where visible text has been replaced by icons.
 
 ### Daily goals and shared progress
 
-One newly completed story **or** five newly learned words completes the day.
+One newly completed story **or** five newly practised words completes the day.
 Doing both earns one completed day, not two. Opening the site, saving a word for
 Review, or rating an existing flashcard does not earn a streak day.
 

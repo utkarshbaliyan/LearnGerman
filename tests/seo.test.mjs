@@ -151,3 +151,9 @@ test('public illustrations are optimized WebP, web fonts stay compact and CloudF
   const behaviors = awsStack.Resources.Distribution.Properties.DistributionConfig.CacheBehaviors;
   assert.ok(behaviors.some(b => b.PathPattern === '/illustrations/*'), 'CloudFront must cache /illustrations/*');
 });
+
+test('page titles keep German noun capitals visible', () => {
+  const css = ['illustrated-ui', 'typography', 'globals'].map(name => readFileSync(new URL(`../app/${name}.css`, import.meta.url), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /Bebas/, 'a capitals-only font would hide noun capitals');
+  assert.doesNotMatch(css, /(?:^|[}\s,])h[1-4]\s*(?:,[^{}]*)?\{[^}]*text-transform:\s*uppercase/, 'headings stay in normal case');
+});
