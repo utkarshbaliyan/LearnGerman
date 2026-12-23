@@ -2,7 +2,7 @@
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { HomeGrammarLesson } from '@/app/lib/home-progress';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { PUBLISHED_EPISODES } from '@/app/video-course/course';
+import { PUBLISHED_EPISODES } from '@/app/video-course/episode-index';
 import { TodayDashboard } from './today-dashboard';
 import { HomeTodayPanel } from './home-today-panel';
 import Link from 'next/link';

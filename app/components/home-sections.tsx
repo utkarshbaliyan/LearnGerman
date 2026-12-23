@@ -12,7 +12,7 @@ import { grammarOverview, type HomeGrammarLesson, type VocabularyOverview } from
 import type { HomeStorySummary } from '@/app/lib/reading-path';
 import type { TranslationMemory } from '@/app/lib/translation-memory';
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { A1_EPISODES, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/course';
+import { A1_EPISODES, PUBLISHED_EPISODES, VIDEO_READY_EPISODES, episodePath, hasFullPractice } from '@/app/video-course/episode-index';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 import { PODCAST_PROGRESS_STORAGE_KEY, podcastEpisodeProgress, readPodcastProgress } from '@/app/lib/podcast-progress';
