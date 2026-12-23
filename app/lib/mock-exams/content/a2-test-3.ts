@@ -37,7 +37,7 @@ export const a2Test3: ExamDefinition = {
       {
         id: "a2-t3-l1",
         instruction: "Teil 1: Sie hören fünf kurze Texte zweimal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-3/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a2-test-3/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 1. Hallo Lisa, hier ist Mark. Ich muss heute länger arbeiten und komme etwa dreißig Minuten später. Unsere Reservierung im Restaurant ist um 19 Uhr. Kannst du schon hingehen und etwas bestellen?",
@@ -57,7 +57,7 @@ export const a2Test3: ExamDefinition = {
       {
         id: "a2-t3-l2",
         instruction: "Teil 2: Sie hören ein Gespräch einmal. Was macht die Gruppe im Ferienprogramm? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal.",
-        audioSrc: "/audio/exams/a2-test-3/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a2-test-3/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Frau: Tom, was macht deine Gruppe diese Woche im Ferienprogramm?",
@@ -75,7 +75,7 @@ export const a2Test3: ExamDefinition = {
       {
         id: "a2-t3-l3",
         instruction: "Teil 3: Sie hören fünf kurze Gespräche einmal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-3/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a2-test-3/hoeren-teil3-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 11. Fahrgast: Guten Tag, fährt dieser Bus zum Flughafen? Fahrerin: Nein, der Bus 42 fährt zum Bahnhof. Zum Flughafen müssen Sie die S-Bahn nehmen.",
@@ -95,7 +95,7 @@ export const a2Test3: ExamDefinition = {
       {
         id: "a2-t3-l4",
         instruction: "Teil 4: Sie hören ein Interview zweimal. Kreuzen Sie an: Richtig oder Falsch.",
-        audioSrc: "/audio/exams/a2-test-3/hoeren-teil4.mp3",
+        audioSrc: "/audio/exams/a2-test-3/hoeren-teil4-v2.mp3",
         playLimit: 2,
         transcript: [
           "Moderator: Herr Sommer, Sie leiten eine Musikschule. Wie viele Schüler haben Sie?",

@@ -1,0 +1,2386 @@
+{
+ "version": 2,
+ "voices": {
+  "narrator": {
+   "instruct": "Female examiner, about 40, neutral, calm, friendly and very clear. Reads short exam announcements at an unhurried pace. Native standard High German, clean studio recording.",
+   "sample": "Guten Tag. Sie hören jetzt mehrere kurze Texte. Lesen Sie zuerst die Aufgabe, und hören Sie dann gut zu."
+  },
+  "pa_w": {
+   "instruct": "Female professional station announcer, about 35, bright, polite, clear and well articulated, with the typical even melody of a public announcement. Native standard High German, clean studio recording.",
+   "sample": "Sehr geehrte Damen und Herren, wir begrüßen Sie herzlich. Bitte beachten Sie auch die Hinweise auf den Anzeigetafeln."
+  },
+  "pa_m": {
+   "instruct": "Male professional public announcer, about 45, deep, clear, polite and well articulated, with the even melody of a public announcement. Native standard High German, clean studio recording.",
+   "sample": "Sehr geehrte Damen und Herren, wir bitten um Ihre Aufmerksamkeit. Vielen Dank für Ihr Verständnis und noch einen schönen Tag."
+  },
+  "anna": {
+   "instruct": "Woman, about 35, warm, friendly mid-range voice, relaxed conversational tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Ach, das ist ja schön, dass du anrufst! Ich wollte dich gerade fragen, ob du morgen schon etwas vorhast."
+  },
+  "clara": {
+   "instruct": "Woman, about 45, professional and helpful like a receptionist, slightly lower clear voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Guten Tag, was kann ich für Sie tun? Einen Moment bitte, ich schaue kurz für Sie im Computer nach."
+  },
+  "lena": {
+   "instruct": "Young woman, about 22, bright, cheerful, light voice, spontaneous and friendly, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Hey, stell dir vor, ich habe die Wohnung wirklich bekommen! Willst du sie dir am Wochenende mal ansehen?"
+  },
+  "ingrid": {
+   "instruct": "Older woman, about 62, warm, slightly husky, kind and calm voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Guten Morgen! Na, das ist aber nett von Ihnen. Kommen Sie doch herein, der Kaffee ist gerade fertig."
+  },
+  "jonas": {
+   "instruct": "Man, about 32, friendly, relaxed mid-range voice, conversational tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Ja, das klingt gut. Ich bin noch kurz unterwegs, aber danach können wir gern zusammen etwas essen."
+  },
+  "markus": {
+   "instruct": "Man, about 48, deep, calm, confident and friendly voice, like a radio host in conversation, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Schön, dass Sie heute bei uns sind. Erzählen Sie doch mal, wie hat das alles eigentlich angefangen?"
+  },
+  "felix": {
+   "instruct": "Young man, about 23, light, energetic and friendly voice, casual tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Alles klar, kein Problem! Ich bringe einfach noch jemanden mit, dann wird das bestimmt richtig lustig."
+  },
+  "heinrich": {
+   "instruct": "Older man, about 65, calm, slightly rough, kind voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Guten Tag. Ja, das habe ich mir schon gedacht. Machen Sie sich keine Sorgen, das bekommen wir wieder hin."
+  },
+  "teen": {
+   "instruct": "Teenage boy, 15 years old, youthful voice, friendly and a little enthusiastic, casual, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Also in der Schule läuft es ganz gut. Aber am liebsten bin ich draußen mit meinen Freunden unterwegs."
+  },
+  "kind": {
+   "instruct": "Little girl, 7 years old, high, curious, sweet child voice, natural. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
+   "sample": "Guck mal, da ist ein kleiner Hund! Darf ich den bitte streicheln?"
+  }
+ },
+ "parts": {
+  "a1-test-1/hoeren-teil1": {
+   "transcriptHash": "b3249de131dc5bc88d942b39ea6a0fdcefb96ca2f1692f2ded196bb92a7b7e43",
+   "segments": [
+    {
+     "label": "Beispiel",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Entschuldigung, wo ist Herr Schneider?"
+      },
+      {
+       "voice": "markus",
+       "text": "Er ist in Zimmer 254 im zweiten Stock.",
+       "say": "Er ist in Zimmer zweihundertvierundfünfzig im zweiten Stock."
+      },
+      {
+       "voice": "narrator",
+       "text": "Wo ist Herr Schneider?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Antwort b."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 1",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Entschuldigung, wann fährt der nächste Zug nach Köln?"
+      },
+      {
+       "voice": "felix",
+       "text": "Um 14 Uhr 20, von Gleis 4.",
+       "say": "Um vierzehn Uhr zwanzig, von Gleis vier."
+      },
+      {
+       "voice": "lena",
+       "text": "Und wie lange dauert die Fahrt?"
+      },
+      {
+       "voice": "felix",
+       "text": "Etwa eine Stunde."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Guten Tag. Was kostet ein Kaffee?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "2 Euro 80.",
+       "say": "Zwei Euro achtzig."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Und ein Stück Kuchen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "3 Euro 50.",
+       "say": "Drei Euro fünfzig."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Dann nehme ich beides."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Tag, ich habe seit gestern Kopfschmerzen."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Nehmen Sie diese Tabletten zweimal am Tag."
+      },
+      {
+       "voice": "anna",
+       "text": "Vielen Dank."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Sie ist 55 Quadratmeter groß.",
+       "say": "Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Sie ist fünfundfünfzig Quadratmeter groß."
+      },
+      {
+       "voice": "clara",
+       "text": "Gibt es auch einen Balkon?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Nein, leider nicht."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Herr Braun, Ihr Termin mit Frau Meyer ist morgen um 10 Uhr.",
+       "say": "Herr Braun, Ihr Termin mit Frau Meyer ist morgen um zehn Uhr."
+      },
+      {
+       "voice": "markus",
+       "text": "Ach, ich dachte um 11 Uhr. Danke.",
+       "say": "Ach, ich dachte um elf Uhr. Danke."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 6",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Kann ich Ihnen helfen?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ich suche ein Geschenk für meine Schwester."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Wie wäre es mit diesem Schal? Er ist warm und nicht teuer."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ja, den nehme ich."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-1/hoeren-teil2": {
+   "transcriptHash": "52f7cfb4b078a0132f5d54dbd5ced69a60d9f5176ebc8035f96ad95a99e8f151",
+   "segments": [
+    {
+     "label": "Nummer 7",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Liebe Fahrgäste, der Zug nach Hamburg hat heute 15 Minuten Verspätung. Er fährt von Gleis 7 ab.",
+       "say": "Liebe Fahrgäste, der Zug nach Hamburg hat heute fünfzehn Minuten Verspätung. Er fährt von Gleis sieben ab."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 8",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Achtung, eine Durchsage: Der Supermarkt schließt heute wegen einer Inventur schon um 18 Uhr.",
+       "say": "Achtung, eine Durchsage: Der Supermarkt schließt heute wegen einer Inventur schon um achtzehn Uhr."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 9",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Abend, hier ist die Praxis Doktor König. Wir haben morgen wegen einer Fortbildung geschlossen. In Notfällen rufen Sie bitte die 112 an.",
+       "say": "Guten Abend, hier ist die Praxis Doktor König. Wir haben morgen wegen einer Fortbildung geschlossen. In Notfällen rufen Sie bitte die eins eins zwei an."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 10",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Hallo Lisa, ich bin heute Abend im Kino. Der Film beginnt um 20 Uhr. Treffen wir uns vorher um 19 Uhr 30 am Eingang?",
+       "say": "Hallo Lisa, ich bin heute Abend im Kino. Der Film beginnt um zwanzig Uhr. Treffen wir uns vorher um neunzehn Uhr dreißig am Eingang?"
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-1/hoeren-teil3": {
+   "transcriptHash": "6c5a5ba9f12a874b3d8711a942229aa0ee4341e47de7ccaa75550c64797deed8",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Tag, hier ist die Bäckerei Sonne. Leider sind wir heute krank. Wir öffnen morgen wieder wie gewohnt."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Tom, hier ist Nina. Kannst du mir bitte den Schlüssel für die Wohnung mitbringen? Ich habe meinen zu Hause vergessen."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Liebe Kunden, unsere Öffnungszeiten am Samstag sind von 9 bis 14 Uhr. Am Sonntag bleibt das Geschäft geschlossen.",
+       "say": "Liebe Kunden, unsere Öffnungszeiten am Samstag sind von neun bis vierzehn Uhr. Am Sonntag bleibt das Geschäft geschlossen."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Entschuldigung, ich suche den Bahnhof. Ist er weit von hier?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Nein, gehen Sie geradeaus und dann die zweite Straße links. Der Bahnhof ist auf der rechten Seite."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Papa, ich komme heute etwas später. Mein Zug hat 20 Minuten Verspätung. Bitte warte nicht am Bahnhof.",
+       "say": "Hallo Papa, ich komme heute etwas später. Mein Zug hat zwanzig Minuten Verspätung. Bitte warte nicht am Bahnhof."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-2/hoeren-teil1": {
+   "transcriptHash": "3a035b03837b40208b4cad86e1a48a07f4fe25d670cceeae298713ebdfb38d5b",
+   "segments": [
+    {
+     "label": "Beispiel",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Entschuldigung, wann öffnet die Apotheke?"
+      },
+      {
+       "voice": "lena",
+       "text": "Um 8 Uhr 30.",
+       "say": "Um acht Uhr dreißig."
+      },
+      {
+       "voice": "narrator",
+       "text": "Wann öffnet die Apotheke?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Antwort a."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 1",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Entschuldigung, wann fährt der nächste Bus zum Flughafen?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Um 9 Uhr 15, von Bussteig 2.",
+       "say": "Um neun Uhr fünfzehn, von Bussteig zwei."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Danke, dann nehme ich diesen Bus."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Abend. Ich möchte zwei Karten für den Film am Samstag."
+      },
+      {
+       "voice": "anna",
+       "text": "Das macht 18 Euro. Der Film beginnt um 20 Uhr.",
+       "say": "Das macht achtzehn Euro. Der Film beginnt um zwanzig Uhr."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Ihren Termin am Dienstag können wir leider nicht machen. Passt Ihnen Donnerstag um 15 Uhr?",
+       "say": "Ihren Termin am Dienstag können wir leider nicht machen. Passt Ihnen Donnerstag um fünfzehn Uhr?"
+      },
+      {
+       "voice": "clara",
+       "text": "Ja, das passt gut."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Ihr Zimmer hat WLAN und das Frühstück ist inklusive. Einen Parkplatz haben wir leider nicht.",
+       "say": "Ihr Zimmer hat W-Lan und das Frühstück ist inklusive. Einen Parkplatz haben wir leider nicht."
+      },
+      {
+       "voice": "felix",
+       "text": "Das ist in Ordnung."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Kann ich Ihnen helfen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ich suche einen Rucksack für meinen Sohn."
+      },
+      {
+       "voice": "markus",
+       "text": "Der blaue hier kostet 25 Euro.",
+       "say": "Der blaue hier kostet fünfundzwanzig Euro."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ja, den nehme ich."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 6",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Tag, ich habe ein Paket für Sie. Sind Sie Frau Vogel?"
+      },
+      {
+       "voice": "anna",
+       "text": "Ja, genau."
+      },
+      {
+       "voice": "jonas",
+       "text": "Ich bringe das Paket morgen zwischen 8 und 12 Uhr.",
+       "say": "Ich bringe das Paket morgen zwischen acht und zwölf Uhr."
+      },
+      {
+       "voice": "anna",
+       "text": "Super, dann bin ich zu Hause."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-2/hoeren-teil2": {
+   "transcriptHash": "c9c267bf92111b6d0bc25c8df15c4aaad3eb7e6d3e1c4668bdfdfc06860c7e9f",
+   "segments": [
+    {
+     "label": "Nummer 7",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Kunden, unsere Bäckerei bleibt am Montag geschlossen. Am Dienstag sind wir ab 6 Uhr wieder für Sie da.",
+       "say": "Liebe Kunden, unsere Bäckerei bleibt am Montag geschlossen. Am Dienstag sind wir ab sechs Uhr wieder für Sie da."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 8",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Durchsage: Der Zug nach München fährt heute von Gleis 3 ab, nicht von Gleis 5.",
+       "say": "Achtung, eine Durchsage: Der Zug nach München fährt heute von Gleis drei ab, nicht von Gleis fünf."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 9",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Tag, hier ist die Praxis Doktor Berger. Ihren Termin am Freitag müssen wir leider absagen. Bitte rufen Sie uns für einen neuen Termin an."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 10",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Hallo Ben, ich bin am Samstag auf einem Geburtstag. Wir können uns gern am Sonntag im Park treffen. Kommst du um 15 Uhr?",
+       "say": "Hallo Ben, ich bin am Samstag auf einem Geburtstag. Wir können uns gern am Sonntag im Park treffen. Kommst du um fünfzehn Uhr?"
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-2/hoeren-teil3": {
+   "transcriptHash": "25e48e31ff20afc5f868499bf905cbbbc0e5e753e44880909558d873665b0cf4",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Guten Abend, hier ist das Restaurant Lindenhof. Leider sind wir heute wegen einer Feier geschlossen. Morgen öffnen wir wieder um 17 Uhr.",
+       "say": "Guten Abend, hier ist das Restaurant Lindenhof. Leider sind wir heute wegen einer Feier geschlossen. Morgen öffnen wir wieder um siebzehn Uhr."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Hallo Lea, hier ist Paul. Ich komme heute um 18 Uhr mit dem Zug an. Kannst du mich bitte am Bahnhof abholen?",
+       "say": "Hallo Lea, hier ist Paul. Ich komme heute um achtzehn Uhr mit dem Zug an. Kannst du mich bitte am Bahnhof abholen?"
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Information: Das Schwimmbad ist montags geschlossen. Von Dienstag bis Sonntag ist es täglich von 7 bis 21 Uhr geöffnet.",
+       "say": "Achtung, eine Information: Das Schwimmbad ist montags geschlossen. Von Dienstag bis Sonntag ist es täglich von sieben bis einundzwanzig Uhr geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Entschuldigung, wo ist die Apotheke?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Gehen Sie geradeaus über die Brücke und dann links. Die Apotheke ist auf der rechten Seite."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Mama, ich muss heute länger im Büro bleiben. Ich komme erst um 19 Uhr nach Hause. Bitte koch schon ohne mich.",
+       "say": "Hallo Mama, ich muss heute länger im Büro bleiben. Ich komme erst um neunzehn Uhr nach Hause. Bitte koch schon ohne mich."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-3/hoeren-teil1": {
+   "transcriptHash": "22afd72141fc7372edee6fa94b4cbedb36bf2038740beb20af8433b20e650c7e",
+   "segments": [
+    {
+     "label": "Beispiel",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Tag, ich möchte eine Fahrkarte nach Bonn."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Einfach oder hin und zurück?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Was möchte die Frau kaufen?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Antwort a."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 1",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Tag, ich habe einen Termin bei Frau Wolf."
+      },
+      {
+       "voice": "clara",
+       "text": "Um 16 Uhr 30, im ersten Stock.",
+       "say": "Um sechzehn Uhr dreißig, im ersten Stock."
+      },
+      {
+       "voice": "jonas",
+       "text": "Danke schön."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Die Hose kostet 39 Euro und das T-Shirt 12 Euro.",
+       "say": "Die Hose kostet neununddreißig Euro und das T-Shirt zwölf Euro."
+      },
+      {
+       "voice": "lena",
+       "text": "Das T-Shirt ist schön. Ich nehme nur das T-Shirt."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Ihr Hals ist entzündet. Trinken Sie viel Tee und bleiben Sie zwei Tage zu Hause."
+      },
+      {
+       "voice": "lena",
+       "text": "Vielen Dank, Doktor."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Die Wohnung hat ein Schlafzimmer, ein Wohnzimmer und einen großen Balkon. Die Küche ist klein, aber schön."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Der Balkon ist toll."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Entschuldigung, ich habe meinen Rucksack im Zug vergessen."
+      },
+      {
+       "voice": "anna",
+       "text": "Kein Problem, wir fragen beim Fundbüro nach."
+      },
+      {
+       "voice": "jonas",
+       "text": "Danke."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 6",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Hallo Peter, wir grillen am Sonntag im Garten. Hast du Zeit?"
+      },
+      {
+       "voice": "markus",
+       "text": "Ja, gern. Ich komme um 14 Uhr.",
+       "say": "Ja, gern. Ich komme um vierzehn Uhr."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-3/hoeren-teil2": {
+   "transcriptHash": "7af5a2e693c0a0528f0dac3b7a75e4aa8aed617f588388c0e0867cf1f35a80ec",
+   "segments": [
+    {
+     "label": "Nummer 7",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Durchsage: Der Zug nach Frankfurt fährt heute von Gleis 9 ab. Er hat keine Verspätung.",
+       "say": "Achtung, eine Durchsage: Der Zug nach Frankfurt fährt heute von Gleis neun ab. Er hat keine Verspätung."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 8",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Tag, hier ist die Bäckerei Kornblume. Am Sonntag sind wir geschlossen, aber am Montag ab 7 Uhr wieder geöffnet.",
+       "say": "Guten Tag, hier ist die Bäckerei Kornblume. Am Sonntag sind wir geschlossen, aber am Montag ab sieben Uhr wieder geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 9",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Fahrgäste, der Aufzug ist leider kaputt. Bitte benutzen Sie die Treppe."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 10",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Hallo Julia, ich bin heute Abend beim Sport. Lass uns morgen um 18 Uhr telefonieren. Ich rufe dich an.",
+       "say": "Hallo Julia, ich bin heute Abend beim Sport. Lass uns morgen um achtzehn Uhr telefonieren. Ich rufe dich an."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-3/hoeren-teil3": {
+   "transcriptHash": "1605676c1a300999c8c62dc241f73cf0353fa3675670595d6e9fd403eae170ee",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Liebe Besucher, das Stadtmuseum ist heute wegen einer Renovierung geschlossen. Ab morgen sind wir wieder von 10 bis 18 Uhr geöffnet.",
+       "say": "Liebe Besucher, das Stadtmuseum ist heute wegen einer Renovierung geschlossen. Ab morgen sind wir wieder von zehn bis achtzehn Uhr geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "teen",
+       "text": "Hallo Tina, hier ist Max. Ich habe meine Fahrkarte zu Hause vergessen. Kannst du mir bitte 5 Euro leihen? Ich gebe sie dir morgen zurück.",
+       "say": "Hallo Tina, hier ist Max. Ich habe meine Fahrkarte zu Hause vergessen. Kannst du mir bitte fünf Euro leihen? Ich gebe sie dir morgen zurück."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Das Kaufhaus am Markt ist am Samstag von 9 bis 18 Uhr geöffnet. Am Sonntag bleibt es geschlossen.",
+       "say": "Das Kaufhaus am Markt ist am Samstag von neun bis achtzehn Uhr geöffnet. Am Sonntag bleibt es geschlossen."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Entschuldigung, wie komme ich zum Hauptbahnhof?"
+      },
+      {
+       "voice": "markus",
+       "text": "Nehmen Sie die U-Bahn Linie 2 und steigen Sie am Dom aus. Der Bahnhof ist direkt am Dom.",
+       "say": "Nehmen Sie die U-Bahn Linie zwei und steigen Sie am Dom aus. Der Bahnhof ist direkt am Dom."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Oma, hier ist Lena. Ich komme am Freitag etwas später, weil ich noch einen Arzttermin habe. Bitte warte nicht mit dem Abendessen."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-4/hoeren-teil1": {
+   "transcriptHash": "1af56035f4877b3b9880355274f2e3323321608911815175bfe20dd13814810a",
+   "segments": [
+    {
+     "label": "Beispiel",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Entschuldigung, wo ist der Supermarkt?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Er ist direkt neben der Post."
+      },
+      {
+       "voice": "narrator",
+       "text": "Wo ist der Supermarkt?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Antwort b."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 1",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Morgen, ich brauche dringend Medikamente. Wann öffnet die Apotheke am Markt?"
+      },
+      {
+       "voice": "markus",
+       "text": "Normalerweise um 8 Uhr, aber heute erst um halb neun, weil eine Lieferung kommt.",
+       "say": "Normalerweise um acht Uhr, aber heute erst um halb neun, weil eine Lieferung kommt."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Guten Tag. Was kostet eine Fahrkarte nach Bonn?"
+      },
+      {
+       "voice": "lena",
+       "text": "Einfach kostet sie 18 Euro. Hin und zurück 32 Euro.",
+       "say": "Einfach kostet sie achtzehn Euro. Hin und zurück zweiunddreißig Euro."
+      },
+      {
+       "voice": "felix",
+       "text": "Ich brauche nur eine einfache Fahrt."
+      },
+      {
+       "voice": "lena",
+       "text": "Bitte schön."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Guten Tag, was möchten Sie bestellen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Was ist die Tagessuppe?"
+      },
+      {
+       "voice": "felix",
+       "text": "Tomatensuppe."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Die nehme ich, dazu ein Glas Wasser."
+      },
+      {
+       "voice": "felix",
+       "text": "Sehr gern."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Hallo Lisa, wie ist deine neue Wohnung?"
+      },
+      {
+       "voice": "lena",
+       "text": "Sehr schön! Ich wohne jetzt im dritten Stock. Vorher habe ich im ersten Stock gewohnt. Der Aufzug ist leider kaputt."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Praxis Doktor Berg, guten Tag."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Guten Tag, ich habe einen Termin am Montag um 15:30 Uhr. Ich muss aber arbeiten. Geht es auch am Dienstag?",
+       "say": "Guten Tag, ich habe einen Termin am Montag um fünfzehn Uhr dreißig. Ich muss aber arbeiten. Geht es auch am Dienstag?"
+      },
+      {
+       "voice": "clara",
+       "text": "Ja, am Dienstag um 15:30 Uhr ist noch frei.",
+       "say": "Ja, am Dienstag um fünfzehn Uhr dreißig ist noch frei."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Das passt, danke."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 6",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Ich suche ein blaues Hemd in Größe L."
+      },
+      {
+       "voice": "lena",
+       "text": "In Blau haben wir nur Größe M. Aber in Weiß ist Größe L da."
+      },
+      {
+       "voice": "felix",
+       "text": "Gut, dann nehme ich das weiße Hemd."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-4/hoeren-teil2": {
+   "transcriptHash": "b4ddf16edd67ee771ff953dea2796332895395d6d453d48aaea5eaeb90d2b5c9",
+   "segments": [
+    {
+     "label": "Nummer 7",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Durchsage des Stadtmuseums: Wir sind heute bis 17 Uhr geöffnet. Ab 16:30 Uhr ist kein Einlass mehr möglich.",
+       "say": "Achtung, eine Durchsage des Stadtmuseums: Wir sind heute bis siebzehn Uhr geöffnet. Ab sechzehn Uhr dreißig ist kein Einlass mehr möglich."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 8",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Kundinnen und Kunden, heute im Angebot: Tomaten aus Italien, ein Kilo für 1 Euro 99. Der normale Preis ist 2 Euro 49.",
+       "say": "Liebe Kundinnen und Kunden, heute im Angebot: Tomaten aus Italien, ein Kilo für ein Euro neunundneunzig. Der normale Preis ist zwei Euro neunundvierzig."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 9",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Hallo Sara, hier ist Mert. Die Fahrradtour morgen fällt leider aus, weil es regnen soll. Wollen wir stattdessen um 10 Uhr ins Schwimmbad gehen?",
+       "say": "Hallo Sara, hier ist Mert. Die Fahrradtour morgen fällt leider aus, weil es regnen soll. Wollen wir stattdessen um zehn Uhr ins Schwimmbad gehen?"
+      }
+     ]
+    },
+    {
+     "label": "Nummer 10",
+     "setting": "plain",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Aushang der Sprachschule: Der neue Deutschkurs beginnt am Montag um 18 Uhr in Raum 12. Bitte beachten Sie: nicht in Raum 21 wie im letzten Monat.",
+       "say": "Aushang der Sprachschule: Der neue Deutschkurs beginnt am Montag um achtzehn Uhr in Raum zwölf. Bitte beachten Sie: nicht in Raum einundzwanzig wie im letzten Monat."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-4/hoeren-teil3": {
+   "transcriptHash": "087a91eff8e64a96e076589b304c4d7a8e3f923d73a463d4817b3470d7258de1",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, hier ist die Stadtbibliothek. Ihre bestellten Bücher sind ab morgen für Sie abholbar. Bitte bringen Sie Ihren Ausweis mit."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Tag, Frau Klein, hier ist der Friseursalon Schere. Leider müssen wir Ihren Termin am Donnerstag um 14 Uhr absagen. Wir können Ihnen am Freitag um 10 Uhr einen neuen Termin anbieten.",
+       "say": "Guten Tag, Frau Klein, hier ist der Friseursalon Schere. Leider müssen wir Ihren Termin am Donnerstag um vierzehn Uhr absagen. Wir können Ihnen am Freitag um zehn Uhr einen neuen Termin anbieten."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Fahrgäste, der Regionalzug nach Leipzig fährt heute von Gleis 9 ab. Der Zug hat außerdem zehn Minuten Verspätung. Bitte beachten Sie die Gleisänderung.",
+       "say": "Liebe Fahrgäste, der Regionalzug nach Leipzig fährt heute von Gleis neun ab. Der Zug hat außerdem zehn Minuten Verspätung. Bitte beachten Sie die Gleisänderung."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Hallo, hier ist Herr Öztürk. Ich bin am Samstag nicht zu Hause. Kannst du bitte meine Blumen gießen? Der Schlüssel liegt bei Frau Berg."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Guten Tag, hier spricht Familie Lindner. Wir haben einen Tisch für vier Personen um 19:30 Uhr reserviert. Wir kommen leider mit zwei Gästen mehr, also mit sechs Personen. Ist das möglich?",
+       "say": "Guten Tag, hier spricht Familie Lindner. Wir haben einen Tisch für vier Personen um neunzehn Uhr dreißig reserviert. Wir kommen leider mit zwei Gästen mehr, also mit sechs Personen. Ist das möglich?"
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-5/hoeren-teil1": {
+   "transcriptHash": "382b3bada5f8cde486205e670a6ca0ce5df704a00319875cacc22813290c6dfe",
+   "segments": [
+    {
+     "label": "Beispiel",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, ich suche den Stadtpark."
+      },
+      {
+       "voice": "markus",
+       "text": "Gehen Sie hier geradeaus, der Park ist dann links."
+      },
+      {
+       "voice": "narrator",
+       "text": "Wohin möchte die Frau?"
+      },
+      {
+       "voice": "narrator",
+       "text": "Antwort b."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 1",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Guten Tag, hier ist Krause. Ich bin im Hotel Sonne. Bitte schicken Sie ein Taxi, ich möchte zum Hauptbahnhof fahren."
+      },
+      {
+       "voice": "lena",
+       "text": "In zehn Minuten ist das Taxi am Hotel."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Was kosten die Äpfel?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ein Kilo kostet 2 Euro 20. Heute haben wir aber ein Angebot: zwei Kilo für 3 Euro 80.",
+       "say": "Ein Kilo kostet zwei Euro zwanzig. Heute haben wir aber ein Angebot: zwei Kilo für drei Euro achtzig."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Dann nehme ich zwei Kilo."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "kind",
+       "text": "Mama, wann kommt Oma?"
+      },
+      {
+       "voice": "anna",
+       "text": "Heute Nachmittag. Ihr Zug kommt um 16 Uhr an. Wir holen sie vom Bahnhof ab.",
+       "say": "Heute Nachmittag. Ihr Zug kommt um sechzehn Uhr an. Wir holen sie vom Bahnhof ab."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Herr Jung, Ihr Meeting mit dem Kunden ist am Mittwoch um 9 Uhr im Raum 3, nicht im Raum 5.",
+       "say": "Herr Jung, Ihr Meeting mit dem Kunden ist am Mittwoch um neun Uhr im Raum drei, nicht im Raum fünf."
+      },
+      {
+       "voice": "jonas",
+       "text": "Danke, ich habe es notiert."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "teen",
+       "text": "Hallo Tim, wir spielen heute Fußball, aber der Platz ist leider nass. Wir treffen uns in der Turnhalle."
+      },
+      {
+       "voice": "felix",
+       "text": "Alles klar, bis später."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 6",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Ich möchte diese Medizin kaufen."
+      },
+      {
+       "voice": "markus",
+       "text": "Ohne Rezept kann ich sie Ihnen leider nicht geben. Bitte fragen Sie Ihren Arzt."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-5/hoeren-teil2": {
+   "transcriptHash": "a5551ebfdb3d11103e59d275e02996488927436aecfa582fe612a7527657819d",
+   "segments": [
+    {
+     "label": "Nummer 7",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Achtung, liebe Fahrgäste des Busses 42: Wegen einer Umleitung fährt der Bus heute nicht über den Marktplatz. Die Haltestelle am Markt wird heute nicht bedient.",
+       "say": "Achtung, liebe Fahrgäste des Busses zweiundvierzig: Wegen einer Umleitung fährt der Bus heute nicht über den Marktplatz. Die Haltestelle am Markt wird heute nicht bedient."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 8",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "teen",
+       "text": "Hallo Anna, hier ist Jan. Ich habe dein Buch noch. Ich bringe es dir morgen in die Schule. Danke fürs Leihen!"
+      }
+     ]
+    },
+    {
+     "label": "Nummer 9",
+     "setting": "radio",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Und nun das Wetter für morgen: Am Morgen regnet es. Am Nachmittag wird es dann sonnig und warm."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 10",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, Praxis Doktor Weiß. Am Freitag ist die Praxis nur am Vormittag von 8 bis 12 Uhr geöffnet. Nachmittags sind wir geschlossen.",
+       "say": "Guten Tag, Praxis Doktor Weiß. Am Freitag ist die Praxis nur am Vormittag von acht bis zwölf Uhr geöffnet. Nachmittags sind wir geschlossen."
+      }
+     ]
+    }
+   ]
+  },
+  "a1-test-5/hoeren-teil3": {
+   "transcriptHash": "122ecb3144e8e36520e337d7b9d5ffe013db2ba4122fa29ea51bb613b777bd7d",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Tag, Frau Sommer, hier ist Frau Richter von der Musikschule. Der Klavierunterricht von Lea findet ab jetzt immer dienstags um 16 Uhr statt, nicht mehr montags.",
+       "say": "Guten Tag, Frau Sommer, hier ist Frau Richter von der Musikschule. Der Klavierunterricht von Lea findet ab jetzt immer dienstags um sechzehn Uhr statt, nicht mehr montags."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "radio",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Achtung, Verkehrsmeldung: Auf der Autobahn 1 zwischen Bremen und Hamburg gibt es einen langen Stau. Bitte fahren Sie über die Landstraße.",
+       "say": "Achtung, Verkehrsmeldung: Auf der Autobahn eins zwischen Bremen und Hamburg gibt es einen langen Stau. Bitte fahren Sie über die Landstraße."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Guten Abend, ich möchte einen Tisch für zwei Personen reservieren. Heute um 19 Uhr?",
+       "say": "Guten Abend, ich möchte einen Tisch für zwei Personen reservieren. Heute um neunzehn Uhr?"
+      },
+      {
+       "voice": "clara",
+       "text": "Tut mir leid, um 19 Uhr ist alles voll. Wir haben noch einen Tisch um 20 Uhr.",
+       "say": "Tut mir leid, um neunzehn Uhr ist alles voll. Wir haben noch einen Tisch um zwanzig Uhr."
+      },
+      {
+       "voice": "felix",
+       "text": "Ja, dann bitte um 20 Uhr.",
+       "say": "Ja, dann bitte um zwanzig Uhr."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Tag, ich habe im Zug meine Tasche vergessen. Sie hat einen Laptop."
+      },
+      {
+       "voice": "jonas",
+       "text": "Wie sieht die Tasche aus?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Sie ist schwarz und hat einen roten Aufkleber."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Mama, ich schlafe heute bei Julia. Wir schreiben morgen eine Prüfung und lernen zusammen. Ich komme morgen Abend nach Hause."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-1/hoeren-teil1": {
+   "transcriptHash": "b6acc9b5e553ecdd0d0b6cb4547f6ffe42d730ed604ce17643f0b51afb4405cb",
+   "segments": [
+    {
+     "label": "Nummer 1",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Hallo Frau Meier, hier ist Dr. Lang vom Zahnarzt. Ihr Termin am Dienstag um 15 Uhr muss leider verschoben werden. Wir hätten am Mittwoch um 16 Uhr noch einen Termin frei. Bitte rufen Sie uns zurück.",
+       "say": "Hallo Frau Meier, hier ist Doktor Lang vom Zahnarzt. Ihr Termin am Dienstag um fünfzehn Uhr muss leider verschoben werden. Wir hätten am Mittwoch um sechzehn Uhr noch einen Termin frei. Bitte rufen Sie uns zurück."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Durchsage am Bahnhof: Der Regionalzug nach Regensburg fährt heute nicht von Gleis 3, sondern von Gleis 5. Er hat außerdem zehn Minuten Verspätung.",
+       "say": "Achtung, eine Durchsage am Bahnhof: Der Regionalzug nach Regensburg fährt heute nicht von Gleis drei, sondern von Gleis fünf. Er hat außerdem zehn Minuten Verspätung."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Ben, ich bin es, Lea. Ich habe deine Jacke noch. Wollen wir uns heute nach der Arbeit beim Italiener treffen? Ich habe erst um 18 Uhr Feierabend. Sag mir kurz Bescheid.",
+       "say": "Hallo Ben, ich bin es, Lea. Ich habe deine Jacke noch. Wollen wir uns heute nach der Arbeit beim Italiener treffen? Ich habe erst um achtzehn Uhr Feierabend. Sag mir kurz Bescheid."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Tag, hier ist das Fitnessstudio Aktiv. Wegen einer Wartung ist der Saunabereich am Donnerstag geschlossen. Das Schwimmbad und die Kurse sind wie gewohnt geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Liebe Kundinnen und Kunden, ab Montag finden Sie unsere Bäckerei in der Hauptstraße 42. Unser altes Geschäft am Marktplatz schließt am Samstag. Zur Eröffnung gibt es einen Kaffee gratis.",
+       "say": "Liebe Kundinnen und Kunden, ab Montag finden Sie unsere Bäckerei in der Hauptstraße zweiundvierzig. Unser altes Geschäft am Marktplatz schließt am Samstag. Zur Eröffnung gibt es einen Kaffee gratis."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-1/hoeren-teil2": {
+   "transcriptHash": "22395470f01c685fd090647f427cb618551b6f9c65577cd8d1d191342ac04ff0",
+   "segments": [
+    {
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Wir haben nächste Woche viel vor. Am Montag gehe ich nach der Arbeit schwimmen. Und du?"
+      },
+      {
+       "voice": "clara",
+       "text": "Am Dienstag treffe ich meine Freundin im Café. Am Mittwoch muss ich länger arbeiten."
+      },
+      {
+       "voice": "markus",
+       "text": "Ich koche am Donnerstag für meine Familie. Am Freitag gehen wir ins Kino."
+      },
+      {
+       "voice": "clara",
+       "text": "Und am Samstag machen wir zusammen einen Ausflug in die Berge."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-1/hoeren-teil3": {
+   "transcriptHash": "710ef546eee14d47c4c3a7a68b5245bcb59ecde76d8a356613161bdf3df7fe37",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Hast du am Samstag Zeit? Wir wollten doch den Flohmarkt besuchen."
+      },
+      {
+       "voice": "anna",
+       "text": "Oh, das habe ich ganz vergessen. Am Samstag habe ich leider einen Termin beim Arzt. Können wir am Sonntag gehen?"
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Entschuldigung, ich suche den Ausgang zur City."
+      },
+      {
+       "voice": "markus",
+       "text": "Gehen Sie hier geradeaus, dann die Rolltreppe hoch. Der Ausgang ist links neben der Bäckerei."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Möchten Sie noch einen Nachtisch?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Nein danke, ich bin satt. Aber ich hätte gern die Rechnung."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Schau mal, das Fahrrad ist ja viel günstiger als das andere."
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ja, aber es hat nur drei Gänge. Für die Stadt reicht das vielleicht."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Tag, ich habe ein Paket für Frau Schulz. Ist sie zu Hause?"
+      },
+      {
+       "voice": "anna",
+       "text": "Nein, Frau Schulz ist bis Freitag in Berlin. Können Sie das Paket beim Nachbarn abgeben?"
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-1/hoeren-teil4": {
+   "transcriptHash": "b9b3fb51ff1790354c49c4279a040b340339fa4ca4ceac4a639cace8c150a82c",
+   "segments": [
+    {
+     "setting": "interview",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Herr Vogel, Sie arbeiten seit zehn Jahren als Koch in einem kleinen Restaurant. Wie beginnen Sie Ihren Arbeitstag?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Ich stehe um halb sechs auf und bin um sieben im Restaurant. Zuerst kontrolliere ich die Lieferungen."
+      },
+      {
+       "voice": "markus",
+       "text": "Kochen Sie auch zu Hause?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Nur am Wochenende. Unter der Woche bin ich abends zu müde."
+      },
+      {
+       "voice": "markus",
+       "text": "Was machen Sie in Ihrer Freizeit?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Ich fahre gern Fahrrad, aber nur bei gutem Wetter. Bei Regen bleibe ich zu Hause und lese."
+      },
+      {
+       "voice": "markus",
+       "text": "Und was ist Ihr nächstes Projekt?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Im Herbst eröffne ich mit meiner Schwester ein kleines Café am Hafen. Wir suchen noch Personal."
+      },
+      {
+       "voice": "markus",
+       "text": "Dann viel Erfolg!"
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-2/hoeren-teil1": {
+   "transcriptHash": "3285ef918e80a87b7bc0a518e0a88272350627dd87359a353565c2a12068e5fe",
+   "segments": [
+    {
+     "label": "Nummer 1",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Tim, hier ist Anna. Ich stehe seit zwanzig Minuten vor dem Kino und warte auf dich. Der Film beginnt gleich. Hast du deine Fahrkarte gefunden? Ruf mich bitte kurz an."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Achtung, eine Durchsage der Verkehrsbetriebe: Wegen einer Baustelle fährt der Bus der Linie 14 heute nicht über den Marktplatz. Bitte steigen Sie an der Haltestelle Rathaus in die Linie 8 um.",
+       "say": "Achtung, eine Durchsage der Verkehrsbetriebe: Wegen einer Baustelle fährt der Bus der Linie vierzehn heute nicht über den Marktplatz. Bitte steigen Sie an der Haltestelle Rathaus in die Linie acht um."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, hier ist die Stadtbücherei. Das Buch, das Sie bestellt haben, ist angekommen. Sie können es bis Samstag abholen. Bringen Sie bitte Ihren Ausweis mit."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, liebe Mitglieder des Schwimmvereins: Am Freitag bleibt das Schwimmbecken wegen einer Reinigung geschlossen. Die Sauna ist aber ab 16 Uhr geöffnet.",
+       "say": "Achtung, liebe Mitglieder des Schwimmvereins: Am Freitag bleibt das Schwimmbecken wegen einer Reinigung geschlossen. Die Sauna ist aber ab sechzehn Uhr geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Morgen Herr Krause, hier ist Frau Sommer. Die Besprechung um 10 Uhr muss leider auf 11 Uhr verschoben werden. Sie findet nicht im Büro statt, sondern im Konferenzraum im zweiten Stock.",
+       "say": "Guten Morgen Herr Krause, hier ist Frau Sommer. Die Besprechung um zehn Uhr muss leider auf elf Uhr verschoben werden. Sie findet nicht im Büro statt, sondern im Konferenzraum im zweiten Stock."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-2/hoeren-teil2": {
+   "transcriptHash": "461fd19f8728ec74f76a8cdddded8e9a69e17eec33b633a0e28dbd19e27bd186",
+   "segments": [
+    {
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Paul, was macht deine Familie dieses Wochenende?"
+      },
+      {
+       "voice": "felix",
+       "text": "Meine Schwester geht am Samstag mit ihrer Klasse ins Museum. Am Sonntag besucht sie ein Konzert mit ihrer Freundin."
+      },
+      {
+       "voice": "lena",
+       "text": "Und deine Eltern?"
+      },
+      {
+       "voice": "felix",
+       "text": "Meine Mutter backt am Samstag einen Kuchen. Mein Vater muss am Samstag das Fahrrad meiner Schwester reparieren. Am Sonntag kochen meine Eltern für ihre Freunde."
+      },
+      {
+       "voice": "lena",
+       "text": "Und du?"
+      },
+      {
+       "voice": "felix",
+       "text": "Ich arbeite am Samstag im Garten. Am Sonntag mache ich mit Freunden einen Ausflug an den See."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-2/hoeren-teil3": {
+   "transcriptHash": "20ce70fd502b781a548e73e90abf9ad37285b9d97bd38d028fed3c0acd71edbf",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Guten Tag, ich möchte ein Zimmer für zwei Nächte reservieren."
+      },
+      {
+       "voice": "clara",
+       "text": "Tut mir leid, wir sind bis Freitag ausgebucht. Aber im Hotel am Bahnhof sind noch Zimmer frei."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hast du den Zug um acht verpasst?"
+      },
+      {
+       "voice": "felix",
+       "text": "Nein, er hat heute zehn Minuten Verspätung. Wir können noch einen Kaffee trinken."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Kann ich das Hemd umtauschen? Es ist zu klein."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ja, natürlich. Sie können es gegen ein größeres wechseln."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Schau, der Bus kommt nicht. Wollen wir ein Taxi nehmen?"
+      },
+      {
+       "voice": "anna",
+       "text": "Das ist mir zu teuer. Der nächste Bus kommt in zehn Minuten, wir warten."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, ich hätte gern zwei Karten für das Theaterstück am Freitagabend."
+      },
+      {
+       "voice": "lena",
+       "text": "Am Freitag sind wir leider ausverkauft. Am Samstag hätten wir noch Plätze."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-2/hoeren-teil4": {
+   "transcriptHash": "88cad8d26d35a6f1fbc1483839bac2717aec06a285f1d535583a18bb47de1435",
+   "segments": [
+    {
+     "setting": "interview",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Frau Bauer, Sie sind seit fünf Jahren Bäckerin in Hamburg. Wie beginnt Ihr Tag?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ich stehe um drei Uhr morgens auf. Um vier Uhr bin ich in der Bäckerei und backe Brot."
+      },
+      {
+       "voice": "markus",
+       "text": "Arbeiten Sie auch am Sonntag?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Nein, sonntags ist die Bäckerei geschlossen. Aber ich backe am Sonntag zu Hause Kuchen für meine Familie."
+      },
+      {
+       "voice": "markus",
+       "text": "Was machen Sie in Ihrer Freizeit?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ich gehe gern schwimmen. Im Winter fahre ich lieber Ski, aber nur einmal im Jahr."
+      },
+      {
+       "voice": "markus",
+       "text": "Und was ist Ihr Traum für die Zukunft?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ich möchte in zwei Jahren eine zweite Filiale in der Innenstadt eröffnen. Mein Bruder wird mir dabei helfen."
+      },
+      {
+       "voice": "markus",
+       "text": "Dann viel Erfolg!"
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-3/hoeren-teil1": {
+   "transcriptHash": "07936d44ebd80366453a6639db1c29486cbfa5506e2f64282880f5b576f9248c",
+   "segments": [
+    {
+     "label": "Nummer 1",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Hallo Lisa, hier ist Mark. Ich muss heute länger arbeiten und komme etwa dreißig Minuten später. Unsere Reservierung im Restaurant ist um 19 Uhr. Kannst du schon hingehen und etwas bestellen?",
+       "say": "Hallo Lisa, hier ist Mark. Ich muss heute länger arbeiten und komme etwa dreißig Minuten später. Unsere Reservierung im Restaurant ist um neunzehn Uhr. Kannst du schon hingehen und etwas bestellen?"
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, liebe Besucher: Wegen einer Sonderausstellung schließt das Museum heute bereits um 16 Uhr. Der Museumsshop bleibt aber bis 17 Uhr geöffnet.",
+       "say": "Achtung, liebe Besucher: Wegen einer Sonderausstellung schließt das Museum heute bereits um sechzehn Uhr. Der Museumsshop bleibt aber bis siebzehn Uhr geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "radio",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Guten Morgen, hier ist Radio Donau. Morgen regnet es am Vormittag, am Nachmittag wird es sonnig und warm. Packen Sie also Regenschirm und Sonnenbrille ein."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, hier ist die Praxis Doktor Weiß. Ihr Termin am Donnerstag um 9 Uhr fällt leider aus. Wir hätten am Freitag um 10 Uhr oder am Montag um 14 Uhr einen neuen Termin. Bitte rufen Sie uns zurück.",
+       "say": "Guten Tag, hier ist die Praxis Doktor Weiß. Ihr Termin am Donnerstag um neun Uhr fällt leider aus. Wir hätten am Freitag um zehn Uhr oder am Montag um vierzehn Uhr einen neuen Termin. Bitte rufen Sie uns zurück."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Fahrgäste, wegen eines technischen Problems hat der ICE nach Frankfurt heute etwa zwanzig Minuten Verspätung. Er fährt von Gleis 7 ab.",
+       "say": "Liebe Fahrgäste, wegen eines technischen Problems hat der I-C-E nach Frankfurt heute etwa zwanzig Minuten Verspätung. Er fährt von Gleis sieben ab."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-3/hoeren-teil2": {
+   "transcriptHash": "6bae069bebb87cc213ca236d588dff3d2c4daec69e5291fe85484ba144654229",
+   "segments": [
+    {
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Tom, was macht deine Gruppe diese Woche im Ferienprogramm?"
+      },
+      {
+       "voice": "teen",
+       "text": "Am Montag gehen wir schwimmen. Am Dienstag kochen wir in der Schulküche. Am Mittwoch gehen wir ins Kino. Am Donnerstag basteln wir für das Sommerfest. Am Freitag machen wir Musik. Am Samstag lesen wir nur, und am Sonntag ist frei."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-3/hoeren-teil3": {
+   "transcriptHash": "f432dd62e0d8594b0e3c4b4939f689ca307f6693c979fbb737a34b30f8341ff8",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Guten Tag, fährt dieser Bus zum Flughafen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Nein, der Bus 42 fährt zum Bahnhof. Zum Flughafen müssen Sie die S-Bahn nehmen.",
+       "say": "Nein, der Bus zweiundvierzig fährt zum Bahnhof. Zum Flughafen müssen Sie die S-Bahn nehmen."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "ingrid",
+       "text": "Guten Morgen, ich suche eine Jacke für den Winter. Sie sollte warm sein."
+      },
+      {
+       "voice": "anna",
+       "text": "Diese graue Jacke ist sehr warm und gerade reduziert."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Kannst du mir heute Abend beim Kochen helfen? Ich habe Freunde eingeladen."
+      },
+      {
+       "voice": "jonas",
+       "text": "Ja gern, aber ich komme erst um 18 Uhr. Ist das zu spät?",
+       "say": "Ja gern, aber ich komme erst um achtzehn Uhr. Ist das zu spät?"
+      },
+      {
+       "voice": "anna",
+       "text": "Nein, wir essen um 19:30 Uhr.",
+       "say": "Nein, wir essen um neunzehn Uhr dreißig."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Entschuldigung, ich möchte mich für den Yogakurs am Dienstag anmelden."
+      },
+      {
+       "voice": "markus",
+       "text": "Der Dienstagskurs ist leider voll. Am Donnerstag um 18 Uhr gibt es aber einen neuen Kurs.",
+       "say": "Der Dienstagskurs ist leider voll. Am Donnerstag um achtzehn Uhr gibt es aber einen neuen Kurs."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Entschuldigung, wo kann ich mein Gepäck aufbewahren?"
+      },
+      {
+       "voice": "lena",
+       "text": "Die Schließfächer sind im Erdgeschoss neben dem Kiosk. Sie brauchen eine Münze."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-3/hoeren-teil4": {
+   "transcriptHash": "b17229be20d9e90edbbe99c7f2cd377cc307cb90c28d51890daa785dd1b2db4d",
+   "segments": [
+    {
+     "setting": "interview",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Herr Sommer, Sie leiten eine Musikschule. Wie viele Schüler haben Sie?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Wir haben 120 Schüler, Kinder und Erwachsene. Die meisten lernen Klavier oder Gitarre.",
+       "say": "Wir haben einhundertzwanzig Schüler, Kinder und Erwachsene. Die meisten lernen Klavier oder Gitarre."
+      },
+      {
+       "voice": "markus",
+       "text": "Unterrichten Sie auch selbst?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ja, jeden Dienstag und Donnerstag gebe ich Klavierunterricht. Am Freitag mache ich nur die Verwaltung."
+      },
+      {
+       "voice": "markus",
+       "text": "Was war Ihr erstes Instrument?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Ich habe im Alter von sechs Jahren mit der Violine begonnen. Klavier kam später, mit zehn."
+      },
+      {
+       "voice": "markus",
+       "text": "Was planen Sie für den Sommer?"
+      },
+      {
+       "voice": "heinrich",
+       "text": "Im Juli veranstalten wir ein großes Konzert im Stadtpark. Der Eintritt ist frei, Spenden sind willkommen."
+      },
+      {
+       "voice": "markus",
+       "text": "Vielen Dank!"
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-4/hoeren-teil1": {
+   "transcriptHash": "4392154c72c81ffe1ad5491138cdf24b1e3de0a691945571592aae3bc488852e",
+   "segments": [
+    {
+     "label": "Nummer 1",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Guten Tag, hier ist das Restaurant Lindenhof. Ihre Tischreservierung für Samstag um 19 Uhr ist bestätigt. Wir haben Ihnen einen Tisch am Fenster reserviert. Falls Sie sich verspäten, rufen Sie uns bitte kurz an.",
+       "say": "Guten Tag, hier ist das Restaurant Lindenhof. Ihre Tischreservierung für Samstag um neunzehn Uhr ist bestätigt. Wir haben Ihnen einen Tisch am Fenster reserviert. Falls Sie sich verspäten, rufen Sie uns bitte kurz an."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Achtung, eine Durchsage am Hauptbahnhof: Der ICE nach Hamburg fährt heute wegen einer technischen Störung von Gleis 7 statt von Gleis 9. Die Abfahrt verspätet sich außerdem um etwa 20 Minuten.",
+       "say": "Achtung, eine Durchsage am Hauptbahnhof: Der I-C-E nach Hamburg fährt heute wegen einer technischen Störung von Gleis sieben statt von Gleis neun. Die Abfahrt verspätet sich außerdem um etwa zwanzig Minuten."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "lena",
+       "text": "Hallo Tom, hier ist Emma. Ich habe zwei Karten für das Konzert am Freitagabend bekommen. Hast du Lust mitzukommen? Wir treffen uns um 18:30 Uhr vor der Halle. Sag mir bitte bis morgen Bescheid.",
+       "say": "Hallo Tom, hier ist Emma. Ich habe zwei Karten für das Konzert am Freitagabend bekommen. Hast du Lust mitzukommen? Wir treffen uns um achtzehn Uhr dreißig vor der Halle. Sag mir bitte bis morgen Bescheid."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Tag, hier ist die Apotheke am Markt. Wegen einer Fortbildung schließen wir heute bereits um 16 Uhr. Morgen sind wir wieder wie gewöhnlich von 8 bis 18:30 Uhr geöffnet.",
+       "say": "Guten Tag, hier ist die Apotheke am Markt. Wegen einer Fortbildung schließen wir heute bereits um sechzehn Uhr. Morgen sind wir wieder wie gewöhnlich von acht bis achtzehn Uhr dreißig geöffnet."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Liebe Kundinnen und Kunden, unsere Stadtbibliothek bleibt am Montag wegen eines Umzugs geschlossen. Ab Dienstag finden Sie uns in der neuen Filiale in der Bahnhofstraße 8. Die Rückgabe von Büchern ist weiterhin rund um die Uhr möglich.",
+       "say": "Liebe Kundinnen und Kunden, unsere Stadtbibliothek bleibt am Montag wegen eines Umzugs geschlossen. Ab Dienstag finden Sie uns in der neuen Filiale in der Bahnhofstraße acht. Die Rückgabe von Büchern ist weiterhin rund um die Uhr möglich."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-4/hoeren-teil2": {
+   "transcriptHash": "391f985f70849e4284bcca6332aa8cb445c7064cade60ed52247bafc54b697f1",
+   "segments": [
+    {
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Lukas, wir wollen diese Woche etwas unternehmen. Am Montag gehe ich nach der Arbeit in die Bibliothek."
+      },
+      {
+       "voice": "jonas",
+       "text": "Ich habe am Montag keine Zeit. Ich muss meine Schwester vom Flughafen abholen."
+      },
+      {
+       "voice": "anna",
+       "text": "Okay. Und am Dienstag? Da möchte ich schwimmen gehen."
+      },
+      {
+       "voice": "jonas",
+       "text": "Am Dienstag koche ich für meine Freunde. Aber am Mittwoch können wir zusammen ins Kino gehen."
+      },
+      {
+       "voice": "anna",
+       "text": "Gut. Am Donnerstag habe ich einen Termin beim Arzt. Am Freitag besuche ich meine Großeltern."
+      },
+      {
+       "voice": "jonas",
+       "text": "Und am Samstag machen wir eine Fahrradtour an den See, wie geplant."
+      },
+      {
+       "voice": "anna",
+       "text": "Ja, und am Sonntag ruhen wir uns aus."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-4/hoeren-teil3": {
+   "transcriptHash": "e41a619d9556e0f3cca656ee0217c24bcb4f7d724d1e7cacc9ac68b8eb484b4b",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Möchten Sie zusammen oder getrennt bezahlen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Bitte getrennt. Und ich möchte den Kuchen mitnehmen, danke."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Entschuldigung, wann fährt der nächste Bus zum Flughafen?"
+      },
+      {
+       "voice": "anna",
+       "text": "In zehn Minuten von Bussteig B. Die Fahrt dauert etwa 35 Minuten.",
+       "say": "In zehn Minuten von Bussteig B. Die Fahrt dauert etwa fünfunddreißig Minuten."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Guten Tag, ich möchte einen Termin beim Arzt machen, am besten noch diese Woche."
+      },
+      {
+       "voice": "markus",
+       "text": "Diese Woche ist leider alles ausgebucht. Ich könnte Ihnen nächsten Montag um 9 Uhr anbieten.",
+       "say": "Diese Woche ist leider alles ausgebucht. Ich könnte Ihnen nächsten Montag um neun Uhr anbieten."
+      },
+      {
+       "voice": "clara",
+       "text": "Ja, das passt gut."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Das Hemd ist zu lang. Können Sie es kürzer machen?"
+      },
+      {
+       "voice": "lena",
+       "text": "Ja, das kostet 12 Euro und dauert drei Tage.",
+       "say": "Ja, das kostet zwölf Euro und dauert drei Tage."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Frau Weber, ich fahre morgen für eine Woche nach Italien. Würden Sie ab und zu nach meiner Wohnung sehen und die Blumen gießen?"
+      },
+      {
+       "voice": "ingrid",
+       "text": "Ja, gern. Den Schlüssel können Sie mir heute Abend vorbeibringen."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-4/hoeren-teil4": {
+   "transcriptHash": "76beac52d991dd12dcc61ab4f47adda54b9aaed77f05f520b051d2b2bc6a05dc",
+   "segments": [
+    {
+     "setting": "interview",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Frau Neumann, Sie haben vor zwei Jahren eine Fahrradwerkstatt in Leipzig eröffnet. Wie sind Sie dazu gekommen?"
+      },
+      {
+       "voice": "anna",
+       "text": "Ich habe früher in einem Büro gearbeitet. Fahrräder waren schon immer mein Hobby, deshalb habe ich eine Ausbildung zur Mechanikerin gemacht."
+      },
+      {
+       "voice": "markus",
+       "text": "Wie viele Kunden kommen pro Tag?"
+      },
+      {
+       "voice": "anna",
+       "text": "Im Sommer etwa dreißig, im Winter nur zehn. Reparieren ist das Wichtigste, aber wir verkaufen auch Helme und Schlösser."
+      },
+      {
+       "voice": "markus",
+       "text": "Bieten Sie auch Kurse an?"
+      },
+      {
+       "voice": "anna",
+       "text": "Ja, jeden Samstagmorgen zeigen wir Kindern, wie man ein Fahrrad repariert. Erwachsene kommen meistens abends."
+      },
+      {
+       "voice": "markus",
+       "text": "Was macht Ihnen am meisten Spaß?"
+      },
+      {
+       "voice": "anna",
+       "text": "Wenn jemand mit einem alten Fahrrad kommt und wir es wieder zum Fahren bringen. Neue Fahrräder zu verkaufen ist einfacher, aber langweiliger."
+      },
+      {
+       "voice": "markus",
+       "text": "Und was planen Sie für die Zukunft?"
+      },
+      {
+       "voice": "anna",
+       "text": "Im Frühling öffnen wir ein zweites Geschäft in Halle. Meine Schwester wird es leiten."
+      },
+      {
+       "voice": "markus",
+       "text": "Dann viel Erfolg!"
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-5/hoeren-teil1": {
+   "transcriptHash": "c35eb657a9807b5342e21e27678c866189759c6b024f25796f201fe12fdaaa25",
+   "segments": [
+    {
+     "label": "Nummer 1",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "jonas",
+       "text": "Guten Tag, hier ist der Paketdienst. Wir wollten Ihnen heute ein Paket zustellen, aber leider war niemand zu Hause. Sie können es ab morgen in unserer Filiale in der Gartenstraße abholen. Bitte bringen Sie einen Ausweis mit."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 2",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_w",
+       "text": "Liebe Besucher, wir müssen Ihnen leider mitteilen, dass die Filmvorstellung um 20 Uhr im Saal 2 ausverkauft ist. Für die Vorstellung um 22 Uhr gibt es an der Kasse noch Karten.",
+       "say": "Liebe Besucher, wir müssen Ihnen leider mitteilen, dass die Filmvorstellung um zwanzig Uhr im Saal zwei ausverkauft ist. Für die Vorstellung um zweiundzwanzig Uhr gibt es an der Kasse noch Karten."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 3",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Hallo Frau König, hier ist Herr Albrecht aus der Personalabteilung. Das Teammeeting am Donnerstag findet nicht im Konferenzraum statt, sondern in der Kantine im ersten Stock. Wir beginnen wie geplant um 14 Uhr.",
+       "say": "Hallo Frau König, hier ist Herr Albrecht aus der Personalabteilung. Das Teammeeting am Donnerstag findet nicht im Konferenzraum statt, sondern in der Kantine im ersten Stock. Wir beginnen wie geplant um vierzehn Uhr."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 4",
+     "setting": "announcement",
+     "lines": [
+      {
+       "voice": "pa_m",
+       "text": "Achtung, eine wichtige Information für unsere Fahrgäste: Wegen Bauarbeiten fahren die Busse der Linie 4 heute nur bis zum Bahnhof. Zwischen Bahnhof und Klinikum können Sie die Straßenbahn nutzen. Ihre Fahrkarten gelten weiterhin.",
+       "say": "Achtung, eine wichtige Information für unsere Fahrgäste: Wegen Bauarbeiten fahren die Busse der Linie vier heute nur bis zum Bahnhof. Zwischen Bahnhof und Klinikum können Sie die Straßenbahn nutzen. Ihre Fahrkarten gelten weiterhin."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 5",
+     "setting": "voicemail",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Guten Abend, hier ist Trainerin Sabine vom Lauftreff. Wegen des starken Regens fällt das Training heute Abend aus. Wir treffen uns nächsten Mittwoch um 18 Uhr wie gewohnt am Parkeingang.",
+       "say": "Guten Abend, hier ist Trainerin Sabine vom Lauftreff. Wegen des starken Regens fällt das Training heute Abend aus. Wir treffen uns nächsten Mittwoch um achtzehn Uhr wie gewohnt am Parkeingang."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-5/hoeren-teil2": {
+   "transcriptHash": "56acce7c39d45df94220408c784899af6a6b80b7d36b3492153f0273d79fa31a",
+   "segments": [
+    {
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "clara",
+       "text": "Wir möchten am Samstag ein Fest für unsere Nachbarn im Garten machen. Am Montag schreibe ich die Einladungen."
+      },
+      {
+       "voice": "markus",
+       "text": "Gut. Am Dienstag kaufe ich die Getränke ein."
+      },
+      {
+       "voice": "clara",
+       "text": "Am Mittwoch räume ich den Garten auf und mähe den Rasen."
+      },
+      {
+       "voice": "markus",
+       "text": "Am Donnerstag backe ich zwei Kuchen."
+      },
+      {
+       "voice": "clara",
+       "text": "Und am Freitag hole ich die Tische und Stühle von meinem Bruder ab."
+      },
+      {
+       "voice": "markus",
+       "text": "Am Samstag kümmern wir uns dann gemeinsam um das Grillen."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-5/hoeren-teil3": {
+   "transcriptHash": "5657dee83849041178c8f600a30566b12e6a1af832133c1d2aeb83235d8db66b",
+   "segments": [
+    {
+     "label": "Nummer 11",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Was möchten Sie trinken?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Ein Mineralwasser, bitte. Und ich nehme die Suppe als Vorspeise."
+      },
+      {
+       "voice": "felix",
+       "text": "Und danach?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Den Fisch mit Reis."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 12",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Guten Tag, ich möchte eine Fahrkarte nach Köln, einfach bitte."
+      },
+      {
+       "voice": "clara",
+       "text": "Hin und zurück wäre nur zehn Euro teurer."
+      },
+      {
+       "voice": "markus",
+       "text": "Nein danke, ich bleibe nur eine Nacht."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 13",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "felix",
+       "text": "Ich habe seit gestern starke Kopfschmerzen."
+      },
+      {
+       "voice": "clara",
+       "text": "Nehmen Sie diese Tabletten dreimal täglich nach dem Essen. Wenn es morgen nicht besser ist, kommen Sie wieder."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 14",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "heinrich",
+       "text": "Entschuldigung, ich habe meinen Schlüssel verloren. Ich war in der Leseecke am Fenster."
+      },
+      {
+       "voice": "ingrid",
+       "text": "Schauen Sie mal unter dem Sofa in der Leseecke, da lag vorhin ein Schlüssel."
+      }
+     ]
+    },
+    {
+     "label": "Nummer 15",
+     "setting": "dialogue",
+     "lines": [
+      {
+       "voice": "anna",
+       "text": "Mein Fahrrad hat eine kaputte Bremse. Wann können Sie es reparieren?"
+      },
+      {
+       "voice": "jonas",
+       "text": "Bringen Sie es heute Nachmittag. Dann können Sie es morgen früh abholen."
+      }
+     ]
+    }
+   ]
+  },
+  "a2-test-5/hoeren-teil4": {
+   "transcriptHash": "4b4d4aedfc18987de5cf0a3aa75f3a1496cf3d57e3fc3119df22813b6e64c368",
+   "segments": [
+    {
+     "setting": "interview",
+     "lines": [
+      {
+       "voice": "markus",
+       "text": "Max, du arbeitest in deinen Sommerferien im Tierpark. Wie gefällt dir die Arbeit?"
+      },
+      {
+       "voice": "teen",
+       "text": "Sehr gut! Ich stehe jeden Tag um sechs Uhr auf und füttere zuerst die Tiere. Am meisten kümmere ich mich um die Elefanten."
+      },
+      {
+       "voice": "markus",
+       "text": "Musst du auch am Wochenende arbeiten?"
+      },
+      {
+       "voice": "teen",
+       "text": "Nein. Am Wochenende ist der Park besonders voll, aber dann helfen andere. Ich arbeite immer von Montag bis Freitag."
+      },
+      {
+       "voice": "markus",
+       "text": "Verdienst du mit der Arbeit Geld?"
+      },
+      {
+       "voice": "teen",
+       "text": "Nein, ich bekomme kein Geld. Aber ich darf kostenlos im Park essen, und am Ende der Ferien erhalte ich ein Fahrrad."
+      },
+      {
+       "voice": "markus",
+       "text": "Was möchtest du später werden?"
+      },
+      {
+       "voice": "teen",
+       "text": "Tierarzt. Deshalb arbeite ich hier, denn ich möchte viel über Tiere lernen. Am liebsten würde ich später in einer großen Tierklinik arbeiten."
+      },
+      {
+       "voice": "markus",
+       "text": "Dann viel Glück!"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

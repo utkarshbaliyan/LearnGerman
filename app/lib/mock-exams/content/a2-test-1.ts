@@ -37,7 +37,7 @@ export const a2Test1: ExamDefinition = {
       {
         id: "a2-t1-l1",
         instruction: "Teil 1: Sie hören fünf kurze Texte zweimal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-1/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a2-test-1/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 1. Hallo Frau Meier, hier ist Dr. Lang vom Zahnarzt. Ihr Termin am Dienstag um 15 Uhr muss leider verschoben werden. Wir hätten am Mittwoch um 16 Uhr noch einen Termin frei. Bitte rufen Sie uns zurück.",
@@ -57,7 +57,7 @@ export const a2Test1: ExamDefinition = {
       {
         id: "a2-t1-l2",
         instruction: "Teil 2: Sie hören ein Gespräch einmal. Was machen der Mann und die Frau in der Woche? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal.",
-        audioSrc: "/audio/exams/a2-test-1/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a2-test-1/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Mann: Wir haben nächste Woche viel vor. Am Montag gehe ich nach der Arbeit schwimmen. Und du?",
@@ -77,7 +77,7 @@ export const a2Test1: ExamDefinition = {
       {
         id: "a2-t1-l3",
         instruction: "Teil 3: Sie hören fünf kurze Gespräche einmal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-1/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a2-test-1/hoeren-teil3-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 11. Mann: Hast du am Samstag Zeit? Wir wollten doch den Flohmarkt besuchen. Frau: Oh, das habe ich ganz vergessen. Am Samstag habe ich leider einen Termin beim Arzt. Können wir am Sonntag gehen?",
@@ -97,7 +97,7 @@ export const a2Test1: ExamDefinition = {
       {
         id: "a2-t1-l4",
         instruction: "Teil 4: Sie hören ein Interview zweimal. Kreuzen Sie an: Richtig oder Falsch.",
-        audioSrc: "/audio/exams/a2-test-1/hoeren-teil4.mp3",
+        audioSrc: "/audio/exams/a2-test-1/hoeren-teil4-v2.mp3",
         playLimit: 2,
         transcript: [
           "Moderator: Herr Vogel, Sie arbeiten seit zehn Jahren als Koch in einem kleinen Restaurant. Wie beginnen Sie Ihren Arbeitstag?",

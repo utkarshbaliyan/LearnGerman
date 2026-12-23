@@ -33,7 +33,7 @@ export const a1Test2: ExamDefinition = {
       {
         id: "a1-t2-l1",
         instruction: "Teil 1: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-2/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a1-test-2/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Beispiel: Mann: Entschuldigung, wann öffnet die Apotheke? Frau: Um 8 Uhr 30. Frage: Wann öffnet die Apotheke? Antwort a.",
@@ -57,7 +57,7 @@ export const a1Test2: ExamDefinition = {
       {
         id: "a1-t2-l2",
         instruction: "Teil 2: Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
-        audioSrc: "/audio/exams/a1-test-2/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a1-test-2/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 7. Liebe Kunden, unsere Bäckerei bleibt am Montag geschlossen. Am Dienstag sind wir ab 6 Uhr wieder für Sie da.",
@@ -75,7 +75,7 @@ export const a1Test2: ExamDefinition = {
       {
         id: "a1-t2-l3",
         instruction: "Teil 3: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-2/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a1-test-2/hoeren-teil3-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 11. Guten Abend, hier ist das Restaurant Lindenhof. Leider sind wir heute wegen einer Feier geschlossen. Morgen öffnen wir wieder um 17 Uhr.",
