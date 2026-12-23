@@ -33,7 +33,7 @@ export const a1Test1: ExamDefinition = {
       {
         id: "a1-t1-l1",
         instruction: "Teil 1: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-1/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a1-test-1/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Beispiel: Frau: Entschuldigung, wo ist Herr Schneider? Mann: Er ist in Zimmer 254 im zweiten Stock. Frage: Wo ist Herr Schneider? Antwort b.",
@@ -57,7 +57,7 @@ export const a1Test1: ExamDefinition = {
       {
         id: "a1-t1-l2",
         instruction: "Teil 2: Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
-        audioSrc: "/audio/exams/a1-test-1/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a1-test-1/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 7. Liebe Fahrgäste, der Zug nach Hamburg hat heute 15 Minuten Verspätung. Er fährt von Gleis 7 ab.",
@@ -75,7 +75,7 @@ export const a1Test1: ExamDefinition = {
       {
         id: "a1-t1-l3",
         instruction: "Teil 3: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-1/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a1-test-1/hoeren-teil3-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 11. Guten Tag, hier ist die Bäckerei Sonne. Leider sind wir heute krank. Wir öffnen morgen wieder wie gewohnt.",

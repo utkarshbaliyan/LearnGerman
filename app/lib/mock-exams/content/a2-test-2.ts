@@ -37,7 +37,7 @@ export const a2Test2: ExamDefinition = {
       {
         id: "a2-t2-l1",
         instruction: "Teil 1: Sie hören fünf kurze Texte zweimal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-2/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a2-test-2/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 1. Hallo Tim, hier ist Anna. Ich stehe seit zwanzig Minuten vor dem Kino und warte auf dich. Der Film beginnt gleich. Hast du deine Fahrkarte gefunden? Ruf mich bitte kurz an.",
@@ -57,7 +57,7 @@ export const a2Test2: ExamDefinition = {
       {
         id: "a2-t2-l2",
         instruction: "Teil 2: Sie hören ein Gespräch einmal. Was macht die Familie am Wochenende? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal.",
-        audioSrc: "/audio/exams/a2-test-2/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a2-test-2/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Frau: Hallo Paul, was macht deine Familie dieses Wochenende?",
@@ -79,7 +79,7 @@ export const a2Test2: ExamDefinition = {
       {
         id: "a2-t2-l3",
         instruction: "Teil 3: Sie hören fünf kurze Gespräche einmal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-2/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a2-test-2/hoeren-teil3-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 11. Mann: Guten Tag, ich möchte ein Zimmer für zwei Nächte reservieren. Frau: Tut mir leid, wir sind bis Freitag ausgebucht. Aber im Hotel am Bahnhof sind noch Zimmer frei.",
@@ -99,7 +99,7 @@ export const a2Test2: ExamDefinition = {
       {
         id: "a2-t2-l4",
         instruction: "Teil 4: Sie hören ein Interview zweimal. Kreuzen Sie an: Richtig oder Falsch.",
-        audioSrc: "/audio/exams/a2-test-2/hoeren-teil4.mp3",
+        audioSrc: "/audio/exams/a2-test-2/hoeren-teil4-v2.mp3",
         playLimit: 2,
         transcript: [
           "Moderator: Frau Bauer, Sie sind seit fünf Jahren Bäckerin in Hamburg. Wie beginnt Ihr Tag?",

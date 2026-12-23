@@ -33,7 +33,7 @@ export const a1Test3: ExamDefinition = {
       {
         id: "a1-t3-l1",
         instruction: "Teil 1: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-3/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a1-test-3/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Beispiel: Frau: Guten Tag, ich möchte eine Fahrkarte nach Bonn. Mann: Einfach oder hin und zurück? Frage: Was möchte die Frau kaufen? Antwort a.",
@@ -57,7 +57,7 @@ export const a1Test3: ExamDefinition = {
       {
         id: "a1-t3-l2",
         instruction: "Teil 2: Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
-        audioSrc: "/audio/exams/a1-test-3/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a1-test-3/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 7. Achtung, eine Durchsage: Der Zug nach Frankfurt fährt heute von Gleis 9 ab. Er hat keine Verspätung.",
@@ -75,7 +75,7 @@ export const a1Test3: ExamDefinition = {
       {
         id: "a1-t3-l3",
         instruction: "Teil 3: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-3/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a1-test-3/hoeren-teil3-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 11. Liebe Besucher, das Stadtmuseum ist heute wegen einer Renovierung geschlossen. Ab morgen sind wir wieder von 10 bis 18 Uhr geöffnet.",

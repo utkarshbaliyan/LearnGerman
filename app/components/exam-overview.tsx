@@ -70,7 +70,7 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
         Practise one module on its own, or take the full exam in official order.{EXAM_AI_ENABLED ? "" : ` ${exam.level === "A1" ? "Hören, Lesen and the form" : "Hören and Lesen"} are scored. For writing and speaking you get example answers and a checklist, not a mark.`}
       </p>
       <p className="exam-disclaimer">
-        LeseLaut is not affiliated with the Goethe-Institut. Scores are for practice only.
+        LeseLaut is not affiliated with the Goethe-Institut. Scores are for practice only. The listening recordings use AI voices.
       </p>
       {signedIn === false && (
         <p className="exam-signin-note">
