@@ -1,7 +1,7 @@
 import {
   vocabularyWordClass,
   type VocabularyWord,
-} from "@/app/vocabulary/data";
+} from "@/app/vocabulary/model";
 
 export const VOCABULARY_QUIZ_STORAGE_KEY = "leselaut:vocabulary-quiz:v1";
 

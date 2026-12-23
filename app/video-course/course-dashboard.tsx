@@ -9,16 +9,18 @@ const BLOCK_LABELS: Record<string, string> = { words: 'Words', grammar: 'Grammar
 const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 
 export function CourseDashboard({ episodes }: { episodes: EpisodeLite[] }) {
-  const [store, setStore] = useState<Record<string, EpisodeProgress> | null>(null);
+  const [saved, setStore] = useState<Record<string, EpisodeProgress> | null>(null);
+  const [today, setToday] = useState<Date | null>(null);
   const [meta, setMeta] = useState<CourseMeta>({ activeDays: [] });
 
   useEffect(() => {
-    const sync = () => { setStore(readAllEpisodes()); setMeta(readCourseMeta()); };
+    const sync = () => { setToday(new Date()); setStore(readAllEpisodes()); setMeta(readCourseMeta()); };
     sync();
     return onProgressChange(sync);
   }, []);
 
-  if (!store) return null;
+  // The server sends the same layout, hidden, so the lessons below do not jump when saved progress loads.
+  const store = saved ?? {};
 
   const releasedEps = episodes.filter(e => e.hasFull);
   const denominator = Math.max(1, releasedEps.length);
@@ -40,18 +42,18 @@ export function CourseDashboard({ episodes }: { episodes: EpisodeLite[] }) {
   const nextBlock = !lastPassed && lastEp && meta.last?.block ? meta.last.block : 'words';
 
   // Spaced review nudge: oldest passed episode whose last review (or first pass) was >= 2 days ago.
-  const reviewDue = selectReviewDue(passedEps, store, Date.now(), TWO_DAYS_MS);
+  const reviewDue = selectReviewDue(passedEps, store, today?.getTime() ?? 0, TWO_DAYS_MS);
 
   // 14-day consistency dots (quiet, never punishes missed days).
   const days = Array.from({ length: 14 }, (_, idx) => {
-    const d = new Date();
+    const d = today ? new Date(today) : new Date(0);
     d.setDate(d.getDate() - (13 - idx));
     const key = localDay(d);
     return { key, label: d.toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric' }), active: meta.activeDays.includes(key) };
   });
   const activeIn14 = days.filter(d => d.active).length;
 
-  return <section className="vc-dash" aria-label="Your A1 progress">
+  return <section className="vc-dash" aria-label="Your A1 progress" aria-busy={!saved} style={saved ? undefined : { visibility: 'hidden' }}>
     <div className="vc-dash-main">
       <div className="vc-dash-resume">
         {!hasStarted ? (

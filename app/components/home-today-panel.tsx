@@ -13,7 +13,7 @@ import { BOOK_CATALOG, type BookCatalogEntry } from '@/app/lib/book-catalog';
 import { BOOK_PAGE_COUNT, readBookBookmark } from '@/app/lib/book-bookmark';
 import { readCourseProgress, readGrammarProgress, type GrammarProgress, type StoredCourseProgress } from '@/app/lib/progress-sync';
 import { PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
-import { PUBLISHED_EPISODES, episodePath } from '@/app/video-course/course';
+import { PUBLISHED_EPISODES, episodePath } from '@/app/video-course/episode-index';
 import { onProgressChange, readAllEpisodes, readCourseMeta } from '@/app/video-course/progress';
 import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
 import { PODCAST_PROGRESS_STORAGE_KEY, podcastEpisodeProgress, readPodcastProgress } from '@/app/lib/podcast-progress';

@@ -52,6 +52,7 @@ export default function GrammarCheatSheets() {
               <li><Link href="/grammar/lessons/two-way-prepositions-wechselpraepositionen">Two-way prepositions: accusative or dative?</Link></li>
               <li><Link href="/grammar/lessons/adjective-endings">German adjective endings: complete table</Link></li>
             </ul>
+            <p>Prefer pictures? Get the <Link href="/maps">free one-page <span lang="de">den Tisch</span> or <span lang="de">dem Tisch</span> map (PDF)</Link>.</p>
           </section>
           <footer className="recall-sources"><h2>Reference sources</h2><p>For more detail, consult <a href="https://grammis.ids-mannheim.de/systematische-grammatik/373">IDS grammis on possessives</a>, <a href="https://deutsch.lingolia.com/en/grammar/declension">Lingolia on cases</a>, and <a href="https://deutsch.lingolia.com/en/grammar/adjectives/declension">Lingolia on adjective declension</a>. These sheets summarize common patterns; individual verbs, nouns and prepositions can have additional uses.</p><Link href="/grammar">Return to grammar practice →</Link></footer>
         </div>

@@ -476,7 +476,7 @@ test("preserves duplicate vocabulary IDs and the latest FSRS history during cons
 });
 
 test("configures vocabulary pronunciation for German speech", async () => {
-  const pageSource = await readFile(path.join(root, "app/vocabulary/page.tsx"), "utf8");
+  const pageSource = await readFile(path.join(root, "app/vocabulary/vocabulary-library.tsx"), "utf8");
   const audioSource = await readFile(path.join(root, "app/lib/vocabulary-audio.ts"), "utf8");
 
   assert.match(pageSource, /playVocabularyWord\(word\)/);
