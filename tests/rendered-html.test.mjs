@@ -63,6 +63,9 @@ test('public pages expose one canonical, crawlable topic guides and private-page
   const xml = await sitemap.text(); assert.match(xml, /<loc>https:\/\/leselaut.com\/grammar\/lessons\/dative-case-basics<\/loc>/); assert.doesNotMatch(xml, /\/grammar\/lessons\/a1-4-1</); assert.doesNotMatch(xml, /der-schluessel-im-blauen-korb\/\d+</); assert.match(xml, /\/video-course\/a1\/episode-0</); assert.match(xml, /\/video-course\/a1\/episode-1</); assert.match(xml, /\/video-course\/a1\/episode-8</); assert.doesNotMatch(xml, /\/video-course\/a1\/episode-(?:9|1\d|2\d)</); assert.doesNotMatch(xml, /\/stories\/practice\/reception-/); assert.doesNotMatch(xml, /<loc>[^<]*(?:\/auth\/|\/account|cloudfront|chatgpt)/);
   const robots = await renderRoute('/robots.txt'); assert.equal(robots.status, 200); assert.match(await robots.text(), /Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
   assert.equal((await renderRoute('/grammar/lessons/not-a-lesson')).status, 404);
+  const study = await (await renderRoute('/study-in-germany')).text();
+  assert.match(study, /href="\/exams#exam-level-a1"/); assert.match(study, /href="\/exams#exam-level-a2"/);
+  assert.doesNotMatch(study, /href="\/exams#exam-level-b/, 'link only to mock exams that exist');
   const vocab = await renderRoute('/vocabulary/a1'); assert.equal(vocab.status, 200); const vocabHtml = await vocab.text();
   assert.match(vocabHtml, /<h1>A1 German vocabulary list<\/h1>/); assert.match(vocabHtml, /<td lang="de">der Abend<\/td><td>evening<\/td>/); assert.match(vocabHtml, /rel="canonical" href="https:\/\/leselaut.com\/vocabulary\/a1"/);
   assert.equal((await renderRoute('/vocabulary/c9')).status, 404); assert.equal((await renderRoute('/vocabulary/sources')).status, 200);

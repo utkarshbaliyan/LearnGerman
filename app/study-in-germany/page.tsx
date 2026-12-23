@@ -5,6 +5,7 @@ import { StudyPathProgress } from '@/app/components/study-path-progress';
 import { GRAMMAR_MODULES, LIVE_GRAMMAR_LESSONS } from '@/app/grammar/course';
 import { bookForLevel } from '@/app/lib/book-catalog';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
+import { listExamSummaries } from '@/app/lib/mock-exams/registry';
 import { READING_STORIES } from '@/app/lib/reading-path';
 import { breadcrumbs, pageMetadata } from '@/app/lib/seo';
 import { storyLevelPath } from '@/app/lib/story-levels';
@@ -21,6 +22,8 @@ const stages: StudyStage[] = STUDY_LEVELS.map(level => ({
   grammar: GRAMMAR_MODULES.filter(module => module.level === level).flatMap(module => module.lessons).filter(lesson => lesson.released)
     .map(lesson => ({ id: lesson.id, title: lesson.title, requiredSets: [...new Set(LIVE_GRAMMAR_LESSONS[lesson.id].exercises.map(e => e.group ?? 'Core practice'))] })),
 }));
+
+const mockExams = listExamSummaries();
 
 function ExamCard({ exam }: { exam: ExamGuide }) {
   return <article className="discovery-level study-exam" id={exam.id}>
@@ -45,7 +48,7 @@ export default function StudyInGermanyPage() {
     <section aria-labelledby="stages-title">
       <h2 id="stages-title">The four stages</h2>
       <ol className="study-stages">{stages.map(({ level, storyIds, grammar }) => {
-        const book = bookForLevel(level), copy = STUDY_STAGE_COPY[level];
+        const book = bookForLevel(level), copy = STUDY_STAGE_COPY[level], mocks = mockExams.filter(exam => exam.level === level).length;
         return <li className="discovery-level" id={level.toLowerCase()} key={level}>
           <h3>{level}: {copy.title}</h3>
           <p>{copy.goal}</p>
@@ -56,6 +59,7 @@ export default function StudyInGermanyPage() {
             <li><Link href={`/vocabulary?level=${level}`}>{level} vocabulary</Link><span>{VOCABULARY_LEVEL_COUNTS[level].toLocaleString('en')} words to practise</span></li>
             {book ? <li><Link href={book.path}>{book.title}</Link><span>{book.pages}-page {level} book: {book.englishTitle}</span></li>
               : <li>No {level} book yet<span>Use the stories for longer reading.</span></li>}
+            {mocks > 0 && <li><Link href={`/exams#exam-level-${level.toLowerCase()}`}>{level} mock exams</Link><span>{mocks} Goethe-style tests to check your level (free account needed)</span></li>}
           </ul>
         </li>;
       })}</ol>
@@ -79,7 +83,7 @@ export default function StudyInGermanyPage() {
     </section>
     <section className="discovery-guide">
       <h2>What LeseLaut does not cover</h2>
-      <p>There are no LeseLaut mock exams for B1, B2, C1, telc or TestDaF, and nobody marks your writing or speaking here. Use the official practice tests above, and get feedback from a teacher or a fluent speaker.</p>
+      <p>LeseLaut <Link href="/exams">mock exams</Link> cover Goethe A1 and A2 only. There are none for B1, B2, C1, telc or TestDaF, and nobody marks your writing or speaking here. Use the official practice tests above, and get feedback from a teacher or a fluent speaker.</p>
       <h2>Courses taught in English</h2>
       <p>Some courses are taught in English, but the university may still ask for proof of German. Check the course page.</p>
       <h2>Sources</h2>
