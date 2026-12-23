@@ -62,7 +62,7 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
   return (
     <div className="exam-overview">
       <p className="exam-eyebrow">
-        <Link href={`/exams#exam-level-${exam.level.toLowerCase()}`}>{exam.level} · Goethe-Zertifikat {exam.level}</Link>
+        <Link href={`/exams/${exam.level.toLowerCase()}`}>{exam.level} · Goethe-Zertifikat {exam.level}</Link>
       </p>
       <h1>{exam.title}</h1>
       <p className="exam-overview-intro">
