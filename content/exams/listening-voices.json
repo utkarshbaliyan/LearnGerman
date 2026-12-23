@@ -3,55 +3,68 @@
  "voices": {
   "narrator": {
    "instruct": "Female examiner, about 40, neutral, calm, friendly and very clear. Reads short exam announcements at an unhurried pace. Native standard High German, clean studio recording.",
-   "sample": "Guten Tag. Sie hören jetzt mehrere kurze Texte. Lesen Sie zuerst die Aufgabe, und hören Sie dann gut zu."
+   "sample": "Guten Tag. Sie hören jetzt mehrere kurze Texte. Lesen Sie zuerst die Aufgabe, und hören Sie dann gut zu.",
+   "pitch": [180, 235]
   },
   "pa_w": {
-   "instruct": "Female professional station announcer, about 35, bright, polite, clear and well articulated, with the typical even melody of a public announcement. Native standard High German, clean studio recording.",
-   "sample": "Sehr geehrte Damen und Herren, wir begrüßen Sie herzlich. Bitte beachten Sie auch die Hinweise auf den Anzeigetafeln."
+   "instruct": "Adult woman, about 40, medium-low, warm and professional voice. Reads a public announcement slowly, clearly and politely. Native standard High German, clean studio recording.",
+   "sample": "Sehr geehrte Damen und Herren, wir begrüßen Sie herzlich. Bitte beachten Sie auch die Hinweise auf den Anzeigetafeln.",
+   "pitch": [170, 230]
   },
   "pa_m": {
-   "instruct": "Male professional public announcer, about 45, deep, clear, polite and well articulated, with the even melody of a public announcement. Native standard High German, clean studio recording.",
-   "sample": "Sehr geehrte Damen und Herren, wir bitten um Ihre Aufmerksamkeit. Vielen Dank für Ihr Verständnis und noch einen schönen Tag."
+   "instruct": "Adult man, about 50, low, deep and professional voice. Reads a public announcement slowly, clearly and politely. Native standard High German, clean studio recording.",
+   "sample": "Sehr geehrte Damen und Herren, wir bitten um Ihre Aufmerksamkeit. Vielen Dank für Ihr Verständnis und noch einen schönen Tag.",
+   "pitch": [80, 128]
   },
   "anna": {
-   "instruct": "Woman, about 35, warm, friendly mid-range voice, relaxed conversational tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Ach, das ist ja schön, dass du anrufst! Ich wollte dich gerade fragen, ob du morgen schon etwas vorhast."
+   "instruct": "Adult woman, about 35, warm medium-pitched female voice, relaxed. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Ach, das ist ja schön, dass du anrufst! Ich wollte dich gerade fragen, ob du morgen schon etwas vorhast.",
+   "pitch": [180, 225]
   },
   "clara": {
-   "instruct": "Woman, about 45, professional and helpful like a receptionist, slightly lower clear voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Guten Tag, was kann ich für Sie tun? Einen Moment bitte, ich schaue kurz für Sie im Computer nach."
+   "instruct": "Adult woman, about 48, low-pitched, mature, calm female voice, helpful like a receptionist. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Guten Tag, was kann ich für Sie tun? Einen Moment bitte, ich schaue kurz für Sie im Computer nach.",
+   "pitch": [150, 200]
   },
   "lena": {
-   "instruct": "Young woman, about 22, bright, cheerful, light voice, spontaneous and friendly, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Hey, stell dir vor, ich habe die Wohnung wirklich bekommen! Willst du sie dir am Wochenende mal ansehen?"
+   "instruct": "Young adult woman, about 23, light, friendly, medium-pitched female voice, not squeaky. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Hey, stell dir vor, ich habe die Wohnung wirklich bekommen! Willst du sie dir am Wochenende mal ansehen?",
+   "pitch": [200, 265]
   },
   "ingrid": {
-   "instruct": "Older woman, about 62, warm, slightly husky, kind and calm voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Guten Morgen! Na, das ist aber nett von Ihnen. Kommen Sie doch herein, der Kaffee ist gerade fertig."
+   "instruct": "Elderly woman, about 68, low-pitched, slightly husky, kind female voice. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Guten Morgen! Na, das ist aber nett von Ihnen. Kommen Sie doch herein, der Kaffee ist gerade fertig.",
+   "pitch": [140, 205]
   },
   "jonas": {
-   "instruct": "Man, about 32, friendly, relaxed mid-range voice, conversational tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Ja, das klingt gut. Ich bin noch kurz unterwegs, aber danach können wir gern zusammen etwas essen."
+   "instruct": "Adult man, about 33, friendly medium-low male voice, relaxed. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Ja, das klingt gut. Ich bin noch kurz unterwegs, aber danach können wir gern zusammen etwas essen.",
+   "pitch": [105, 150]
   },
   "markus": {
-   "instruct": "Man, about 48, deep, calm, confident and friendly voice, like a radio host in conversation, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Schön, dass Sie heute bei uns sind. Erzählen Sie doch mal, wie hat das alles eigentlich angefangen?"
+   "instruct": "Adult man, about 50, very low, deep, sonorous, calm male voice. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Schön, dass Sie heute bei uns sind. Erzählen Sie doch mal, wie hat das alles eigentlich angefangen?",
+   "pitch": [75, 115]
   },
   "felix": {
-   "instruct": "Young man, about 23, light, energetic and friendly voice, casual tone, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Alles klar, kein Problem! Ich bringe einfach noch jemanden mit, dann wird das bestimmt richtig lustig."
+   "instruct": "Young adult man, about 24, clearly male voice, light baritone, casual and friendly. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Alles klar, kein Problem! Ich bringe einfach noch jemanden mit, dann wird das bestimmt richtig lustig.",
+   "pitch": [115, 170]
   },
   "heinrich": {
-   "instruct": "Older man, about 65, calm, slightly rough, kind voice, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Guten Tag. Ja, das habe ich mir schon gedacht. Machen Sie sich keine Sorgen, das bekommen wir wieder hin."
+   "instruct": "Elderly man, about 68, low, slightly rough, kind male voice. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Guten Tag. Ja, das habe ich mir schon gedacht. Machen Sie sich keine Sorgen, das bekommen wir wieder hin.",
+   "pitch": [85, 130]
   },
   "teen": {
-   "instruct": "Teenage boy, 15 years old, youthful voice, friendly and a little enthusiastic, casual, moderate pace. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Also in der Schule läuft es ganz gut. Aber am liebsten bin ich draußen mit meinen Freunden unterwegs."
+   "instruct": "Teenage boy, 15 years old, youthful male voice after voice change, casual and friendly. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Also in der Schule läuft es ganz gut. Aber am liebsten bin ich draußen mit meinen Freunden unterwegs.",
+   "pitch": [130, 205]
   },
   "kind": {
-   "instruct": "Little girl, 7 years old, high, curious, sweet child voice, natural. Native speaker of standard High German without accent. Natural, lively, realistic everyday speech, not a narrator. Clean studio recording.",
-   "sample": "Guck mal, da ist ein kleiner Hund! Darf ich den bitte streicheln?"
+   "instruct": "Little girl, 7 years old, natural child voice, curious, not shouting. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Guck mal, da ist ein kleiner Hund! Darf ich den bitte streicheln?",
+   "pitch": [255, 370]
   }
  },
  "parts": {

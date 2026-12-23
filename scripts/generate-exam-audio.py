@@ -83,6 +83,10 @@ def trim(audio):
     if not len(loud): return audio
     return audio[max(loud[0] * frame - 1200, 0):(loud[-1] + 1) * frame + 2400]
 
+def pitch(audio, rate):
+    import librosa
+    return float(np.nanmedian(librosa.pyin(audio, fmin=65, fmax=500, sr=rate, hop_length=480)[0]))
+
 def voice_file(name):
     voice = plan['voices'][name]
     return args.cache / 'voices' / f"{name}-{digest(voice['instruct'], voice['sample'])}.wav"
@@ -101,10 +105,19 @@ if args.stage == 'voices':
     for name, voice in plan['voices'].items():
         path = voice_file(name)
         if path.exists(): continue
-        started = time.time(); torch.manual_seed(7)
-        wavs, rate = model.generate_voice_design(text=voice['sample'], language='German', instruct=voice['instruct'])
-        sf.write(path, trim(np.asarray(wavs[0], dtype=np.float32)), rate)
-        print(name, f'{len(wavs[0]) / rate:.1f}s audio in {time.time() - started:.0f}s', problem(voice['sample'], transcribe(path)), flush=True)
+        low, high = voice['pitch']; best = None
+        for seed in range(7, 15):
+            started = time.time(); torch.manual_seed(seed)
+            wavs, rate = model.generate_voice_design(text=voice['sample'], language='German', instruct=voice['instruct'])
+            audio = trim(np.asarray(wavs[0], dtype=np.float32))
+            hz, pace = pitch(audio, rate), len(voice['sample']) / (len(audio) / rate)
+            # How far the voice is outside the wanted pitch and a pace learners can follow.
+            miss = max(low - hz, hz - high, 0) / low + max(pace - 15.5, 10 - pace, 0) / 10
+            print(name, seed, f'{hz:.0f} Hz {pace:.1f} chars/s, {time.time() - started:.0f}s', flush=True)
+            if best is None or miss < best[0]: best = (miss, audio, rate)
+            if miss == 0: break
+        sf.write(path, best[1], best[2])
+        print(name, 'OK' if best[0] == 0 else f'OUTSIDE TARGET {best[0]:.2f}', problem(voice['sample'], transcribe(path)), flush=True)
 
 if args.stage == 'lines':
     (args.cache / 'lines').mkdir(exist_ok=True)
