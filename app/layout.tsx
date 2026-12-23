@@ -100,7 +100,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="alternate" type="text/markdown" href="/llms.txt" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
-        <link rel="preload" as="font" type="font/woff2" href="/fonts/noto-sans.woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
         <script suppressHydrationWarning id="leselaut-analytics-boundary" src="/analytics-boundary.js" data-analytics-hosts={analytics.enabled && !isStaging() ? analytics.hosts.join(',') : ''} data-analytics-public-pattern={PUBLIC_ANALYTICS_PATH.source} data-analytics-stop-policy={analyticsStopPolicy} />
