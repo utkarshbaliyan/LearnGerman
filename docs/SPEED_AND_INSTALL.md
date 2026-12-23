@@ -4,8 +4,8 @@
 
 - `app/vocabulary/model.ts` holds vocabulary types, labels and classification. Browser
   components import it, never `data.ts`. The Vocabulary page is sent with the A1 words;
-  the full catalogue loads after the page. Progress buttons stay disabled until then,
-  because migrating saved progress needs every word.
+  the full catalogue loads after the page. Plain A1 words can be marked straight away.
+  Everything else waits, because merging older progress needs every word.
 - `app/grammar/outline.ts` is server-only and gives the course overview its titles and
   practice-set names. `lesson-player.tsx` brings lesson text and exercises when a lesson opens.
 - `app/video-course/episode-index.ts` is for browser components. `course.ts` holds full

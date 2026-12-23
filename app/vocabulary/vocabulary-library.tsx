@@ -30,7 +30,7 @@ import { VocabularyPractice } from "@/app/vocabulary/practice";
 import { VocabularyProgressChart } from "@/app/vocabulary/progress-chart";
 import { VocabularyRow, VocabularyTable, sortVocabularyWords, type VocabularySortDirection } from "@/app/vocabulary/word-list";
 import { connectedVocabulary } from '@/app/lib/saved-vocabulary';
-import { isVocabularyRemembered, vocabularyCardKey, vocabularyReviewDueAt } from "@/app/lib/progress-sync";
+import { VOCABULARY_LEGACY_STORAGE_KEYS, isVocabularyRemembered, vocabularyCardKey, vocabularyReviewDueAt } from "@/app/lib/progress-sync";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -62,7 +62,9 @@ function vocabularyFilterLabel(filter: WordClassFilter): string {
 }
 
 /** Renders from the A1 words in the page, then loads the full catalogue as a separate, cached file.
- *  Saved progress stays read-only until then: its migration needs every word, not a subset. */
+ *  Until then only plain A1 words can be marked. Words with older duplicate cards or a personal
+ *  meaning wait, and so does everything on a browser whose old progress still needs migrating,
+ *  because those steps need every word. */
 export function VocabularyLibrary({ starterWords, levelCounts }: { starterWords: VocabularyWord[]; levelCounts: Record<VocabularyWord["level"] | "all", number> }) {
   const [fullCatalogue, setFullCatalogue] = useState<VocabularyWord[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -92,10 +94,12 @@ export function VocabularyLibrary({ starterWords, levelCounts }: { starterWords:
   const [pronunciationUnavailable, setPronunciationUnavailable] = useState(false);
   const { progress: vocabularyProgress, hydrated: progressReady, isLearned, isReview, setLearned, setReview, rateFlashcard, recordGuess, storageError } = useVocabularyProgress(fullCatalogue ?? undefined);
   const hydrated = progressReady && fullCatalogue !== null;
+  const starterReady = useMemo(() => progressReady && (vocabularyProgress.legacyMigrated || !VOCABULARY_LEGACY_STORAGE_KEYS.some(key => localStorage.getItem(key))), [progressReady, vocabularyProgress.legacyMigrated]);
+  const rowReady = (word: VocabularyWord) => hydrated || (starterReady && !word.progressAliases?.length && !vocabularyProgress.words?.[vocabularyCardKey(word)]);
   const deferredQuery = useDeferredValue(query);
   const [openedAt] = useState(() => Date.now());
 
-  const catalog = useMemo(() => connectedVocabulary(catalogue, vocabularyProgress), [catalogue, vocabularyProgress]);
+  const catalog = useMemo(() => fullCatalogue ? connectedVocabulary(fullCatalogue, vocabularyProgress) : starterWords, [fullCatalogue, starterWords, vocabularyProgress]);
   const loadingLevel = !fullCatalogue && level !== "A1";
   const levelWords = useMemo(() => catalog.filter(word => level === "all" || word.level === level), [catalog, level]);
   useEffect(() => {
@@ -296,7 +300,7 @@ export function VocabularyLibrary({ starterWords, levelCounts }: { starterWords:
               onToggleTranslations={() => { setTranslationsVisible(current => !current); setTranslationOverrides(new Set()); }}>
               {renderedWords.map((word) => <VocabularyRow key={word.id} word={word} saved={vocabularyProgress.words?.[vocabularyCardKey(word)]}
                 translationVisible={translationsVisible !== translationOverrides.has(word.id)} completed={isLearned(word)} review={isReview(word)}
-                dueAt={vocabularyReviewDueAt(vocabularyProgress, word)} speaking={speakingWordId === word.id} hydrated={hydrated}
+                dueAt={vocabularyReviewDueAt(vocabularyProgress, word)} speaking={speakingWordId === word.id} hydrated={rowReady(word)}
                 onReveal={() => toggleTranslation(word.id)} onComplete={() => markCompleted(word)} onReview={() => markReview(word)} onPronounce={() => pronounceWord(word)} />)}
             </VocabularyTable>
             {renderedWords.length < visibleWords.length && <Button className="show-more-vocabulary" variant="outline" onClick={() => setVisibleLimit((current) => current + VISIBLE_BATCH)}>Show {Math.min(VISIBLE_BATCH, visibleWords.length - renderedWords.length)} more words</Button>}
