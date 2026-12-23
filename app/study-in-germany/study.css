@@ -19,3 +19,14 @@
 .study-exam dd{margin:0;text-align:right;color:var(--muted-foreground)}
 .study-page .discovery-level a,.study-page .discovery-guide a{overflow-wrap:anywhere}
 @media(max-width:650px){.study-stages{grid-template-columns:1fr}.study-progress{padding:1.2rem}.study-progress-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.study-page p+p,.study-exam dl+p{margin-top:.75rem}
+.study-page :is(p,li) a:not(.discovery-actions a),.study-stages li a{color:var(--section-ink);text-decoration:underline;text-underline-offset:3px}
+.study-stages li a{font-weight:650}
+.study-page .discovery-guide h2:not(:first-child){margin-top:2.25rem}
+.study-exams>h2{margin-bottom:1rem}
+.study-page .study-steps{list-style:decimal}
+.study-page .study-steps li{padding:.2rem 0}
+.study-progress-levels progress{appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--section-soft)}
+.study-progress-levels progress::-webkit-progress-bar{background:var(--section-soft)}
+.study-progress-levels progress::-webkit-progress-value{background:var(--section-ink)}
+.study-progress-levels progress::-moz-progress-bar{background:var(--section-ink)}
