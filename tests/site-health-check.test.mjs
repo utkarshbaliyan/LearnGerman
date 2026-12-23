@@ -148,6 +148,10 @@ test('runSiteHealthCheck verifies all groups and flags missing Safari MP4 book a
         'cache-control': 'private, no-store',
       } });
     }
+    if (url.pathname === '/stories/reading-a1-04-v1') {
+      const page = await signedIn(url, init);
+      return new Response('<html><body>LeseLaut<a>Sign in to listen</a></body></html>', { status: 200, headers: page.headers });
+    }
     return signedIn(url, init);
   };
 

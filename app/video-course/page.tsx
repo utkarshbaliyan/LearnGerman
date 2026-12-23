@@ -52,7 +52,7 @@ export default function VideoCoursePage() {
   const episodeListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'LeseLaut A1 German Video Lessons',
+    name: 'LeseLaut A1 German Lessons',
     itemListElement: [
       { '@type': 'ListItem', position: 1, url: absoluteUrl('/video-course/first-week'), name: 'Your First Week of Learning German (Absolute Beginner Starter Pack)' },
       { '@type': 'ListItem', position: 2, url: absoluteUrl('/video-course/a1/episode-0'), name: 'A1 Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
@@ -78,7 +78,7 @@ export default function VideoCoursePage() {
           <section id="vc-curriculum" className="vc-curriculum-section" aria-labelledby="vc-curriculum-heading">
             <div className="vc-head">
               <h1 id="vc-curriculum-heading">A1 German course ({PUBLISHED_EPISODES.length} interactive lessons)</h1>
-              <p>Follow the story-driven lessons in order from your first greeting to everyday life in Germany. Each full-practice lesson includes video, interactive exercises and a printable PDF, with new lessons added regularly.</p>
+              <p>Follow the story-driven lessons in order from your first greeting to everyday life in Germany. Each full-practice lesson includes interactive exercises and a printable PDF. Lessons marked ▶ Video also have a cartoon video, and more videos are on the way.</p>
             </div>
 
             <div className="vc-modules">
