@@ -56,7 +56,7 @@ export async function saveExamAttempt(db: D1Database, userId: string, stored: St
 export async function listExamAttempts(db: D1Database, userId: string) {
   const rows = await db.prepare("SELECT attempt_id, data, version, created_at, updated_at FROM exam_attempts WHERE user_id = ? ORDER BY updated_at DESC LIMIT 30")
     .bind(userId).all<{ attempt_id: string; data: string; version: number; created_at: string; updated_at: string }>();
-  const attempts: { attemptId: string; examId: string; level: string; mode: string; writtenStatus: string; speakingStatus: string; createdAt: string; updatedAt: string; writtenPoints?: number; totalPoints?: number; pass?: boolean }[] = [];
+  const attempts: { attemptId: string; examId: string; level: string; mode: string; scope: string; writtenStatus: string; speakingStatus: string; createdAt: string; updatedAt: string; writtenPoints?: number; totalPoints?: number; pass?: boolean }[] = [];
   for (const row of rows.results ?? []) {
     try {
       const record = JSON.parse(row.data) as ExamAttemptRecord;
@@ -65,6 +65,7 @@ export async function listExamAttempts(db: D1Database, userId: string) {
         examId: record.examId,
         level: record.examId.startsWith("a1") ? "A1" : "A2",
         mode: record.mode,
+        scope: record.scope ?? "full",
         writtenStatus: record.written.status,
         speakingStatus: record.speaking.status,
         createdAt: row.created_at,

@@ -2,6 +2,8 @@ export type ExamLevel = "A1" | "A2";
 export type ExamMode = "timed" | "untimed";
 export type WrittenSectionId = "listening" | "reading" | "writing";
 export type ExamSectionId = WrittenSectionId | "speaking";
+/** Full exam follows the official written order and then Speaking; module scopes practise one section on its own. */
+export type ExamScope = "full" | ExamSectionId;
 
 export interface ExamOption {
   id: string;
@@ -280,6 +282,7 @@ export interface ExamAttemptView {
   examId: string;
   level: ExamLevel;
   mode: ExamMode;
+  scope: ExamScope;
   exam: ExamSummary;
   serverNow: string;
   version: number;
@@ -325,6 +328,8 @@ export interface ExamAttemptRecord {
   examId: string;
   contentVersion: number;
   mode: ExamMode;
+  /** Missing on older saved attempts, which are full exams. */
+  scope?: ExamScope;
   createdAt: string;
   updatedAt: string;
   written: {

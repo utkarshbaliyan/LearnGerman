@@ -7,6 +7,7 @@ import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
 import { MAX_SPEAKING_AUDIO_BYTES, speakingAudioFile, speakingAudioProblem } from "@/app/lib/speaking-audio";
 import type {
   ExamAttemptView,
+  ExamScope,
   PublicExamContent,
   PublicPart,
   PublicWritingPart,
@@ -21,6 +22,16 @@ const SECTION_LABELS: Record<WrittenSectionId | "speaking", string> = {
   writing: "Schreiben",
   speaking: "Sprechen",
 };
+
+function scopeLabel(scope: ExamScope) {
+  return scope === "full" ? "Full exam" : SECTION_LABELS[scope];
+}
+
+function writtenOrderForView(view: ExamAttemptView): WrittenSectionId[] {
+  if (view.scope === "full") return view.exam.writtenOrder;
+  if (view.scope === "speaking") return [];
+  return [view.scope];
+}
 
 function formatTime(totalSeconds: number) {
   const safe = Math.max(0, totalSeconds);
@@ -47,23 +58,60 @@ function Timer({ label, deadline, offset }: { label: string; deadline?: string; 
 }
 
 function ExamHeader({ view, offset }: { view: ExamAttemptView; offset: number }) {
-  const writtenTimer = view.mode === "timed" && view.written.status === "in_progress" ? view.written.writtenDeadlineAt : undefined;
-  const sectionTimer = view.mode === "timed" && view.written.status === "in_progress" ? view.written.sectionDeadlineAt : undefined;
+  const isFull = view.scope === "full";
+  const writtenTimer = isFull && view.mode === "timed" && view.written.status === "in_progress" ? view.written.writtenDeadlineAt : undefined;
+  const sectionTimer = view.mode === "timed" && view.written.status === "in_progress" && view.written.currentSection
+    ? view.written.sectionDeadlineAt
+    : undefined;
   const speakingTimer = view.mode === "timed" && view.speaking.status === "in_progress" ? view.speaking.deadlineAt : undefined;
+  const moduleLabel = scopeLabel(view.scope);
+  const minutes = isFull
+    ? `${view.exam.writtenMinutes} min written · ${view.exam.speakingMinutes} min speaking`
+    : `${view.exam.sections.find((section) => section.id === view.scope)?.minutes ?? 0} min`;
   return (
     <div className="exam-workspace-top">
       <div>
-        <p className="exam-eyebrow"><Link href="/exams">Mock exams</Link> / {view.level}</p>
-        <h1>{view.exam.title}</h1>
+        <p className="exam-eyebrow">
+          <Link href="/exams">Mock exams</Link> / <Link href={`/exams/${view.examId}`}>{view.exam.title}</Link>
+        </p>
+        <h1>{isFull ? view.exam.title : `${view.exam.title}: ${moduleLabel}`}</h1>
         <p className="exam-mode-line">
-          {view.mode === "timed" ? "Timed mode" : "Untimed mode"} · {view.exam.writtenMinutes} min written · {view.exam.speakingMinutes} min speaking
+          {view.mode === "timed" ? "With timer" : "Without timer"} · {isFull ? "All four parts in official order" : "Single module practice"} · {minutes}
         </p>
       </div>
       <div className="exam-timers" aria-live="off">
         {writtenTimer && <Timer label="Written block" deadline={writtenTimer} offset={offset} />}
-        {sectionTimer && <Timer label={`${SECTION_LABELS[view.written.currentSection ?? "listening"]} target`} deadline={sectionTimer} offset={offset} />}
+        {sectionTimer && <Timer label={isFull ? `${SECTION_LABELS[view.written.currentSection ?? "listening"]} target` : moduleLabel} deadline={sectionTimer} offset={offset} />}
         {speakingTimer && <Timer label="Speaking" deadline={speakingTimer} offset={offset} />}
       </div>
+    </div>
+  );
+}
+
+function PartTabs({
+  labels,
+  active,
+  onSelect,
+}: {
+  labels: string[];
+  active: number;
+  onSelect: (index: number) => void;
+}) {
+  if (labels.length <= 1) return null;
+  return (
+    <div className="exam-part-tabs" role="tablist" aria-label="Exam parts">
+      {labels.map((label, index) => (
+        <button
+          key={`${index}-${label}`}
+          type="button"
+          role="tab"
+          aria-selected={active === index}
+          className={`exam-part-tab ${active === index ? "is-active" : ""}`}
+          onClick={() => onSelect(index)}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
@@ -153,6 +201,7 @@ function ListeningOrReading({
   playingPart,
   onPlay,
   onAudioEnded,
+  activePart,
 }: {
   section: "listening" | "reading";
   content: PublicExamContent;
@@ -163,13 +212,15 @@ function ListeningOrReading({
   playingPart?: string;
   onPlay?: (part: PublicPart) => void;
   onAudioEnded?: () => void;
+  activePart?: PublicPart;
 }) {
   const block = content[section];
+  const parts = activePart ? [activePart] : block.parts;
   return (
     <div className="exam-section">
       <div className="exam-instruction" lang="de">{block.instruction}</div>
       {section === "listening" && <audio ref={audioRef} preload="none" onEnded={onAudioEnded} className="exam-hidden-audio" />}
-      {block.parts.map((part) => (
+      {parts.map((part) => (
         <ObjectivePart key={part.id} part={part} answers={answers} onAnswer={onAnswer} disabled={disabled} audio={section === "listening"} playingPart={playingPart} onPlay={onPlay} />
       ))}
     </div>
@@ -183,6 +234,7 @@ function WritingEditor({
   onFormChange,
   onTextChange,
   disabled,
+  activePart,
 }: {
   parts: PublicWritingPart[];
   forms: Record<string, Record<string, string>>;
@@ -190,10 +242,12 @@ function WritingEditor({
   onFormChange: (formId: string, fieldId: string, value: string) => void;
   onTextChange: (taskId: string, value: string) => void;
   disabled: boolean;
+  activePart?: PublicWritingPart;
 }) {
+  const visibleParts = activePart ? [activePart] : parts;
   return (
     <div className="exam-writing">
-      {parts.map((part) => part.kind === "form" ? (
+      {visibleParts.map((part) => part.kind === "form" ? (
         <section key={part.id} className="exam-part">
           <h2>{part.title}</h2>
           <p className="exam-part-instruction" lang="de">{part.instruction}</p>
@@ -422,18 +476,29 @@ function ScorePanel({ view }: { view: ExamAttemptView }) {
 function WrittenReview({ view }: { view: ExamAttemptView }) {
   const result = view.written.result;
   if (!result) return null;
-  const itemRows = [...result.listening.results, ...result.reading.results];
+  const scope = view.scope;
+  const showListening = scope === "full" || scope === "listening";
+  const showReading = scope === "full" || scope === "reading";
+  const showWriting = scope === "full" || scope === "writing";
+  const itemRows = [
+    ...(showListening ? result.listening.results : []),
+    ...(showReading ? result.reading.results : []),
+  ];
+  const hasForm = showWriting && Boolean(result.writingForm);
+  const hasWriting = showWriting && Object.values(view.written.responses.writing.texts).some((text) => text.trim());
+  const title = scope === "full" ? "Written exam result" : `${SECTION_LABELS[scope]} result`;
   return (
     <section className="exam-written-result" aria-labelledby="written-result-title">
-      <h2 id="written-result-title">Written exam result</h2>
+      <h2 id="written-result-title">{title}</h2>
       <p>{result.note}</p>
       <ul className="exam-result-summary">
-        <li>Hören: {result.listening.raw} / {result.listening.maxRaw}</li>
-        <li>Lesen: {result.reading.raw} / {result.reading.maxRaw}</li>
-        {result.writingForm && <li>Formular: {result.writingForm.raw} / {result.writingForm.maxRaw}</li>}
-        <li>Auto-scored total: {result.objectiveRaw} raw points</li>
+        {showListening && <li>Hören: {result.listening.raw} / {result.listening.maxRaw}</li>}
+        {showReading && <li>Lesen: {result.reading.raw} / {result.reading.maxRaw}</li>}
+        {showWriting && result.writingForm && <li>Formular: {result.writingForm.raw} / {result.writingForm.maxRaw}</li>}
+        {scope === "full" && <li>Auto-scored total: {result.objectiveRaw} raw points</li>}
+        {scope === "writing" && !result.writingForm && <li>Your short texts were submitted for AI-tutor feedback.</li>}
       </ul>
-      {Object.values(view.written.responses.writing.texts).some((text) => text.trim()) && (
+      {hasWriting && (
         <details className="exam-review-details">
           <summary>Your submitted writing</summary>
           {Object.entries(view.written.responses.writing.texts).map(([taskId, text]) => (
@@ -444,49 +509,64 @@ function WrittenReview({ view }: { view: ExamAttemptView }) {
           ))}
         </details>
       )}
-      <details className="exam-review-details">
-        <summary>Review correct answers</summary>
-        {result.writingForm && (
-          <ul className="exam-form-review">
-            {result.writingForm.results.map((field) => (
-              <li key={field.fieldId} className={field.correct ? "is-correct" : "is-wrong"}>
-                <span>{field.label}: </span>
-                <strong lang="de">{field.answer || "—"}</strong>
-                <span>{field.correct ? "✓" : "✗"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ol className="exam-item-review">
-          {itemRows.map((item, index) => (
-            <li key={`${index}-${item.itemId}`} className={item.correct ? "is-correct" : "is-wrong"}>
-              <span className="exam-item-number">{item.number}</span>
-              <span>{item.correct ? "Correct" : `Your answer: ${item.answer ?? "—"} · Correct: ${item.correctAnswer}`}</span>
-              {item.explanation && <small>{item.explanation}</small>}
-            </li>
-          ))}
-        </ol>
-      </details>
+      {(hasForm || itemRows.length > 0) && (
+        <details className="exam-review-details">
+          <summary>Review correct answers</summary>
+          {hasForm && result.writingForm && (
+            <ul className="exam-form-review">
+              {result.writingForm.results.map((field) => (
+                <li key={field.fieldId} className={field.correct ? "is-correct" : "is-wrong"}>
+                  <span>{field.label}: </span>
+                  <strong lang="de">{field.answer || "—"}</strong>
+                  <span>{field.correct ? "✓" : "✗"}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {itemRows.length > 0 && (
+            <ol className="exam-item-review">
+              {itemRows.map((item, index) => (
+                <li key={`${index}-${item.itemId}`} className={item.correct ? "is-correct" : "is-wrong"}>
+                  <span className="exam-item-number">{item.number}</span>
+                  <span>{item.correct ? "Correct" : `Your answer: ${item.answer ?? "—"} · Correct: ${item.correctAnswer}`}</span>
+                  {item.explanation && <small>{item.explanation}</small>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </details>
+      )}
     </section>
   );
 }
 
 function StartPanel({ view, onStart }: { view: ExamAttemptView; onStart: () => void }) {
+  const isFull = view.scope === "full";
+  const sections = isFull ? view.exam.sections : view.exam.sections.filter((section) => section.id === view.scope);
+  const label = view.scope === "full" ? "written exam" : SECTION_LABELS[view.scope];
   return (
     <section className="exam-start-panel">
       <h2>Before you start</h2>
-      <p><strong>{view.level}</strong> · {view.mode === "timed" ? "Timed mode: official block timers run once you start." : "Untimed mode: work without a clock; the same sequence and play limits apply."}</p>
+      <p>
+        <strong>{view.level}</strong> · {view.mode === "timed"
+          ? isFull ? "Timed mode: official block timers run once you start." : `With timer: ${sections[0]?.minutes ?? 0} minutes start when you begin.`
+          : "Untimed mode: work without a clock; the same play limits apply."}
+      </p>
       <ul>
-        {view.exam.sections.map((section) => (
+        {sections.map((section) => (
           <li key={section.id}>
             <strong>{SECTION_LABELS[section.id]}</strong> — {section.parts} {section.parts === 1 ? "part" : "parts"}
             {section.items ? `, ${section.items} items` : ""}, {section.minutes} minutes
           </li>
         ))}
       </ul>
-      <p>Written sections appear in official order. You can move forward to the next section, but not return to an earlier section. Listening audio can only be played the allowed number of times. After submitting the written block you cannot change your answers.</p>
+      <p>
+        {isFull
+          ? "Written sections appear in official order. You can move forward to the next section, but not return to an earlier section. Listening audio can only be played the allowed number of times. After submitting the written block you cannot change your answers."
+          : "This is a single-module practice attempt. Listening audio can only be played the allowed number of times. After submitting, you cannot change your answers."}
+      </p>
       <p>AI writing and speaking feedback require LeseLaut AI to be active. Your answers are saved even if AI feedback is paused.</p>
-      <button type="button" className="exam-button exam-button-primary" onClick={onStart}>Start written exam</button>
+      <button type="button" className="exam-button exam-button-primary" onClick={onStart}>Start {label}</button>
     </section>
   );
 }
@@ -508,6 +588,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
   const [recordedUrl, setRecordedUrl] = useState("");
   const [expiredHandled, setExpiredHandled] = useState("");
+  const [activePart, setActivePart] = useState({ key: "", index: 0 });
 
   const viewRef = useRef<ExamAttemptView | null>(null);
   const queueRef = useRef<Promise<unknown>>(Promise.resolve());
@@ -918,21 +999,47 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     );
   }
 
+  const writtenOrder = writtenOrderForView(view);
   const currentSection = view.written.currentSection;
-  const sectionIndex = currentSection ? view.exam.writtenOrder.indexOf(currentSection) : -1;
-  const isLastSection = sectionIndex === view.exam.writtenOrder.length - 1;
+  const sectionIndex = currentSection ? writtenOrder.indexOf(currentSection) : -1;
+  const isLastSection = sectionIndex === writtenOrder.length - 1;
   const speakingTurns = view.content.speaking.parts.flatMap((part) => part.turns.map((turn) => ({ ...turn, partTitle: part.title })));
   const currentTurn = speakingTurns.find((turn) => turn.id === view.speaking.currentTurnId);
   const currentTurnResult = view.speaking.turns.find((turn) => turn.turnId === view.speaking.currentTurnId);
   const isLastTurn = view.speaking.turns.filter((turn) => turn.confirmed).length >= view.speaking.turns.length - 1;
-  const progressLabel = currentSection ? `${SECTION_LABELS[currentSection]} · Section ${sectionIndex + 1} of ${view.exam.writtenOrder.length}` : "";
+  const progressLabel = currentSection
+    ? view.scope === "full"
+      ? `${SECTION_LABELS[currentSection]} · Section ${sectionIndex + 1} of ${writtenOrder.length}`
+      : `${SECTION_LABELS[currentSection]} practice`
+    : "";
+  const sectionParts = currentSection === "listening"
+    ? view.content.listening.parts
+    : currentSection === "reading"
+      ? view.content.reading.parts
+      : currentSection === "writing"
+        ? view.content.writing.parts
+        : [];
+  const partKey = `${view.attemptId}:${currentSection ?? ""}`;
+  const safePartIndex = sectionParts.length
+    ? Math.min(activePart.key === partKey ? activePart.index : 0, sectionParts.length - 1)
+    : 0;
+  const selectPart = (index: number) => setActivePart({ key: partKey, index });
+  const partLabels = sectionParts.map((_, index) => `Teil ${index + 1}`);
+  const submitLabel = view.scope === "full" ? "Submit written exam" : `Submit ${currentSection ? SECTION_LABELS[currentSection] : "module"}`;
+  const submitConfirm = view.scope === "full"
+    ? "Submit the written exam? You cannot change your answers afterwards."
+    : `Submit ${currentSection ? SECTION_LABELS[currentSection] : "this module"}? You cannot change your answers afterwards.`;
+  const showSpeaking = view.scope === "speaking" || (view.scope === "full" && view.written.status === "submitted");
+  const showWrittenResult = view.written.status === "submitted" && view.scope !== "speaking";
+  const showWritingFeedback = view.written.status === "submitted" && (view.scope === "full" || view.scope === "writing");
+  const showFooter = view.written.status === "submitted" || (view.scope === "speaking" && view.speaking.status === "submitted");
 
   return (
     <div className="exam-workspace">
       <ExamHeader view={view} offset={offset} />
       {error && <p className="exam-error" role="alert">{error}</p>}
 
-      {view.written.status === "not_started" && (
+      {view.written.status === "not_started" && view.scope !== "speaking" && (
         <StartPanel view={view} onStart={() => void act({ action: "start-written" })} />
       )}
 
@@ -956,7 +1063,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
                     await act({ action: "next-section" });
                   })()}
                 >
-                  Next section: {SECTION_LABELS[view.exam.writtenOrder[sectionIndex + 1]]}
+                  Next section: {SECTION_LABELS[writtenOrder[sectionIndex + 1]]}
                 </button>
               ) : (
                 <button
@@ -964,49 +1071,59 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
                   className="exam-button exam-button-primary"
                   disabled={Boolean(busy)}
                   onClick={() => {
-                    if (!window.confirm("Submit the written exam? You cannot change your answers afterwards.")) return;
+                    if (!window.confirm(submitConfirm)) return;
                     void (async () => {
                       if (currentSection === "writing") await flushWriting();
                       await act({ action: "submit-written" });
                     })();
                   }}
                 >
-                  Submit written exam
+                  {submitLabel}
                 </button>
               )}
             </div>
           </div>
 
-          {currentSection === "listening" && (
-            <ListeningOrReading
-              section="listening"
-              content={view.content}
-              answers={view.written.responses.listening}
-              disabled={Boolean(busy)}
-              onAnswer={(itemId, value) => void act({ action: "save-answer", section: "listening", itemId, value })}
-              audioRef={audioRef}
-              playingPart={playingPart}
-              onPlay={(part) => void playPart(part)}
-              onAudioEnded={() => setPlayingPart("")}
-            />
+          {currentSection === "listening" && view.content.listening.parts.length > 0 && (
+            <>
+              <PartTabs labels={partLabels} active={safePartIndex} onSelect={selectPart} />
+              <ListeningOrReading
+                section="listening"
+                content={view.content}
+                answers={view.written.responses.listening}
+                disabled={Boolean(busy)}
+                onAnswer={(itemId, value) => void act({ action: "save-answer", section: "listening", itemId, value })}
+                audioRef={audioRef}
+                playingPart={playingPart}
+                onPlay={(part) => void playPart(part)}
+                onAudioEnded={() => setPlayingPart("")}
+                activePart={view.content.listening.parts[safePartIndex]}
+              />
+            </>
           )}
-          {currentSection === "reading" && (
-            <ListeningOrReading
-              section="reading"
-              content={view.content}
-              answers={view.written.responses.reading}
-              disabled={Boolean(busy)}
-              onAnswer={(itemId, value) => void act({ action: "save-answer", section: "reading", itemId, value })}
-            />
+          {currentSection === "reading" && view.content.reading.parts.length > 0 && (
+            <>
+              <PartTabs labels={partLabels} active={safePartIndex} onSelect={selectPart} />
+              <ListeningOrReading
+                section="reading"
+                content={view.content}
+                answers={view.written.responses.reading}
+                disabled={Boolean(busy)}
+                onAnswer={(itemId, value) => void act({ action: "save-answer", section: "reading", itemId, value })}
+                activePart={view.content.reading.parts[safePartIndex]}
+              />
+            </>
           )}
-          {currentSection === "writing" && (
+          {currentSection === "writing" && view.content.writing.parts.length > 0 && (
             <div className="exam-section">
               <div className="exam-instruction" lang="de">{view.content.writing.instruction}</div>
+              <PartTabs labels={partLabels} active={safePartIndex} onSelect={selectPart} />
               <WritingEditor
                 parts={view.content.writing.parts}
                 forms={formDrafts}
                 texts={textDrafts}
                 disabled={false}
+                activePart={view.content.writing.parts[safePartIndex]}
                 onFormChange={(formId, fieldId, value) => setFormDrafts((previous) => ({
                   ...previous,
                   [formId]: { ...(previous[formId] ?? {}), [fieldId]: value },
@@ -1018,107 +1135,113 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
         </>
       )}
 
-      {view.written.status === "submitted" && (
+      {showWrittenResult && (
         <>
           <WrittenReview view={view} />
-          <WritingFeedbackPanel
-            view={view}
-            busy={busy === "evaluate-writing"}
-            onEvaluate={() => void act({ action: "evaluate-writing", requestId: crypto.randomUUID() })}
-          />
-
-          {view.speaking.status === "not_started" && (
-            <section className="exam-start-panel">
-              <h2>Sprechen</h2>
-              <p lang="de">{view.content.speaking.instruction}</p>
-              <p>{view.mode === "timed" ? `Timed speaking: ${view.exam.speakingMinutes} minutes start when you begin.` : "Untimed speaking: record one answer per turn at your own pace."} Each recording is transcribed once, then you can correct the transcript before confirming. Raw audio is not stored on the server.</p>
-              <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => void act({ action: "start-speaking" })}>
-                Start speaking
-              </button>
-            </section>
-          )}
-
-          {view.speaking.status === "in_progress" && currentTurn && (
-            <section className="exam-speaking-turn">
-              <p className="exam-eyebrow">{currentTurn.partTitle} · Turn {view.speaking.turns.filter((turn) => turn.confirmed).length + 1} of {view.speaking.turns.length}</p>
-              <h2>{currentTurn.title}</h2>
-              <p className="exam-part-instruction" lang="de">{currentTurn.instruction}</p>
-              <div className="exam-speaking-prompt" lang="de">{currentTurn.prompt}</div>
-              {currentTurn.partnerText && <div className="exam-partner-text"><strong>Partnerin / Partner:</strong> <span lang="de">{currentTurn.partnerText}</span></div>}
-
-              {recording ? (
-                <div className="exam-recording-box">
-                  <p role="timer">Recording · {formatTime(recordElapsed)} / {formatTime(currentTurn.maxSeconds)}</p>
-                  <button type="button" className="exam-button exam-button-primary" onClick={stopMedia}>Stop recording</button>
-                </div>
-              ) : currentTurnResult?.status === "transcribed" && currentTurnResult.transcript !== undefined ? (
-                <div className="exam-transcript-box">
-                  {recordedUrl && <audio controls src={recordedUrl}>Your recording</audio>}
-                  <label>
-                    <span>Check the transcript. Correct only speech-recognition mistakes; then confirm.</span>
-                    <textarea lang="de" rows={4} maxLength={2000} value={transcriptDraft} onChange={(event) => setTranscriptDraft(event.target.value)} />
-                  </label>
-                  <div className="exam-actions-row">
-                    <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy) || !transcriptDraft.trim()} onClick={() => void confirmTurn(false)}>
-                      {busy === "confirm-turn" ? "Saving…" : isLastTurn ? "Confirm & finish speaking" : "Confirm & next turn"}
-                    </button>
-                    <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void (async () => {
-                      const turnId = currentTurn.id;
-                      const result = await act({ action: "discard-turn", turnId });
-                      if (result) {
-                        resetLocalRecording();
-                        setRecordElapsed(0);
-                      }
-                    })()}>
-                      Record again
-                    </button>
-                  </div>
-                </div>
-              ) : recordedBlob ? (
-                <div className="exam-recording-box">
-                  {recordedUrl && <audio controls src={recordedUrl}>Your recording</audio>}
-                  <p>{busy === "transcribe-turn" ? "Transcribing your answer…" : "Transcription did not finish. Record again or retry."}</p>
-                  {busy !== "transcribe-turn" && (
-                    <div className="exam-actions-row">
-                      <button type="button" className="exam-button exam-button-primary" onClick={() => {
-                        const newId = crypto.randomUUID();
-                        recordingRequestRef.current = newId;
-                        void transcribe(recordedBlob, currentTurn.id, newId);
-                      }}>Retry transcription</button>
-                      <button type="button" className="exam-button" onClick={() => { resetLocalRecording(); setRecordElapsed(0); }}>Record again</button>
-                    </div>
-                  )}
-                </div>
-              ) : busy === "transcribe-turn" ? (
-                <p className="exam-status-pill">Transcribing your answer…</p>
-              ) : (
-                <div className="exam-actions-row">
-                  <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => startRecording(currentTurn.maxSeconds)}>
-                    Record answer ({currentTurn.maxSeconds}s max)
-                  </button>
-                  <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void confirmTurn(true)}>
-                    Skip this turn
-                  </button>
-                </div>
-              )}
-              <p className="exam-privacy-note">Audio is sent only for transcription and is not stored on the server. Only your confirmed transcript is evaluated. Transcribing and feedback each use exam AI allowance units.</p>
-            </section>
-          )}
-
-          {view.speaking.status === "submitted" && (
-            <SpeakingFeedbackPanel
+          {showWritingFeedback && (
+            <WritingFeedbackPanel
               view={view}
-              busy={busy === "evaluate-speaking"}
-              onEvaluate={() => void act({ action: "evaluate-speaking", requestId: crypto.randomUUID() })}
+              busy={busy === "evaluate-writing"}
+              onEvaluate={() => void act({ action: "evaluate-writing", requestId: crypto.randomUUID() })}
             />
           )}
-
-          <ScorePanel view={view} />
-          <div className="exam-actions-row exam-footer-actions">
-            <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void load()}>Reload saved state</button>
-            <Link className="exam-button" href="/exams">Back to mock exams</Link>
-          </div>
         </>
+      )}
+
+      {showSpeaking && view.speaking.status === "not_started" && (
+        <section className="exam-start-panel">
+          <h2>Sprechen</h2>
+          <p lang="de">{view.content.speaking.instruction}</p>
+          <p>{view.mode === "timed" ? `Timed speaking: ${view.exam.speakingMinutes} minutes start when you begin.` : "Untimed speaking: record one answer per turn at your own pace."} Each recording is transcribed once, then you can correct the transcript before confirming. Raw audio is not stored on the server.</p>
+          <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => void act({ action: "start-speaking" })}>
+            Start speaking
+          </button>
+        </section>
+      )}
+
+      {showSpeaking && view.speaking.status === "in_progress" && currentTurn && (
+        <section className="exam-speaking-turn">
+          <p className="exam-eyebrow">{currentTurn.partTitle} · Turn {view.speaking.turns.filter((turn) => turn.confirmed).length + 1} of {view.speaking.turns.length}</p>
+          <h2>{currentTurn.title}</h2>
+          <p className="exam-part-instruction" lang="de">{currentTurn.instruction}</p>
+          <div className="exam-speaking-prompt" lang="de">{currentTurn.prompt}</div>
+          {currentTurn.partnerText && <div className="exam-partner-text"><strong>Partnerin / Partner:</strong> <span lang="de">{currentTurn.partnerText}</span></div>}
+
+          {recording ? (
+            <div className="exam-recording-box">
+              <p role="timer">Recording · {formatTime(recordElapsed)} / {formatTime(currentTurn.maxSeconds)}</p>
+              <button type="button" className="exam-button exam-button-primary" onClick={stopMedia}>Stop recording</button>
+            </div>
+          ) : currentTurnResult?.status === "transcribed" && currentTurnResult.transcript !== undefined ? (
+            <div className="exam-transcript-box">
+              {recordedUrl && <audio controls src={recordedUrl}>Your recording</audio>}
+              <label>
+                <span>Check the transcript. Correct only speech-recognition mistakes; then confirm.</span>
+                <textarea lang="de" rows={4} maxLength={2000} value={transcriptDraft} onChange={(event) => setTranscriptDraft(event.target.value)} />
+              </label>
+              <div className="exam-actions-row">
+                <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy) || !transcriptDraft.trim()} onClick={() => void confirmTurn(false)}>
+                  {busy === "confirm-turn" ? "Saving…" : isLastTurn ? "Confirm & finish speaking" : "Confirm & next turn"}
+                </button>
+                <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void (async () => {
+                  const turnId = currentTurn.id;
+                  const result = await act({ action: "discard-turn", turnId });
+                  if (result) {
+                    resetLocalRecording();
+                    setRecordElapsed(0);
+                  }
+                })()}>
+                  Record again
+                </button>
+              </div>
+            </div>
+          ) : recordedBlob ? (
+            <div className="exam-recording-box">
+              {recordedUrl && <audio controls src={recordedUrl}>Your recording</audio>}
+              <p>{busy === "transcribe-turn" ? "Transcribing your answer…" : "Transcription did not finish. Record again or retry."}</p>
+              {busy !== "transcribe-turn" && (
+                <div className="exam-actions-row">
+                  <button type="button" className="exam-button exam-button-primary" onClick={() => {
+                    const newId = crypto.randomUUID();
+                    recordingRequestRef.current = newId;
+                    void transcribe(recordedBlob, currentTurn.id, newId);
+                  }}>Retry transcription</button>
+                  <button type="button" className="exam-button" onClick={() => { resetLocalRecording(); setRecordElapsed(0); }}>Record again</button>
+                </div>
+              )}
+            </div>
+          ) : busy === "transcribe-turn" ? (
+            <p className="exam-status-pill">Transcribing your answer…</p>
+          ) : (
+            <div className="exam-actions-row">
+              <button type="button" className="exam-button exam-button-primary" disabled={Boolean(busy)} onClick={() => startRecording(currentTurn.maxSeconds)}>
+                Record answer ({currentTurn.maxSeconds}s max)
+              </button>
+              <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void confirmTurn(true)}>
+                Skip this turn
+              </button>
+            </div>
+          )}
+          <p className="exam-privacy-note">Audio is sent only for transcription and is not stored on the server. Only your confirmed transcript is evaluated. Transcribing and feedback each use exam AI allowance units.</p>
+        </section>
+      )}
+
+      {showSpeaking && view.speaking.status === "submitted" && (
+        <SpeakingFeedbackPanel
+          view={view}
+          busy={busy === "evaluate-speaking"}
+          onEvaluate={() => void act({ action: "evaluate-speaking", requestId: crypto.randomUUID() })}
+        />
+      )}
+
+      {view.scope === "full" && <ScorePanel view={view} />}
+
+      {showFooter && (
+        <div className="exam-actions-row exam-footer-actions">
+          <button type="button" className="exam-button" disabled={Boolean(busy)} onClick={() => void load()}>Reload saved state</button>
+          <Link className="exam-button" href={`/exams/${view.examId}`}>Back to test overview</Link>
+          <Link className="exam-button" href="/exams">All mock tests</Link>
+        </div>
       )}
     </div>
   );

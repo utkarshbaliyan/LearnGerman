@@ -25,6 +25,7 @@ import type {
   ExamDefinition,
   ExamMode,
   ExamQuotaView,
+  ExamScope,
   ExamSummary,
   PublicExamContent,
   PublicPart,
@@ -58,10 +59,28 @@ function allSpeakingTurns(definition: ExamDefinition) {
   return definition.speaking.parts.flatMap((part) => part.turns);
 }
 
-export async function createExamAttempt(db: D1Database, userId: string, examId: string, mode: ExamMode): Promise<StoredExamAttempt> {
+export function recordScope(record: Pick<ExamAttemptRecord, "scope">): ExamScope {
+  return record.scope ?? "full";
+}
+
+const VALID_SCOPES: ExamScope[] = ["full", "listening", "reading", "writing", "speaking"];
+
+export function isExamScope(value: unknown): value is ExamScope {
+  return typeof value === "string" && (VALID_SCOPES as string[]).includes(value);
+}
+
+/** Sections available in this attempt: all written sections for a full exam, otherwise the practised module. */
+export function writtenOrderFor(definition: ExamDefinition, record: Pick<ExamAttemptRecord, "scope">): WrittenSectionId[] {
+  const scope = recordScope(record);
+  if (scope === "full") return definition.writtenOrder;
+  return scope === "speaking" ? [] : [scope];
+}
+
+export async function createExamAttempt(db: D1Database, userId: string, examId: string, mode: ExamMode, scope: ExamScope = "full"): Promise<StoredExamAttempt> {
   const definition = getExamDefinition(examId);
   if (!definition) throw new ExamError("Unknown mock exam.", 404);
   if (mode !== "timed" && mode !== "untimed") throw new ExamError("Choose timed or untimed mode.");
+  if (!isExamScope(scope)) throw new ExamError("Choose a valid exam section.");
   if (await countExamAttempts(db, userId) >= 50) throw new ExamError("You have 50 saved mock-exam attempts. Delete old attempts before starting another.", 409);
   const now = nowIso();
   const record: ExamAttemptRecord = {
@@ -69,6 +88,7 @@ export async function createExamAttempt(db: D1Database, userId: string, examId: 
     examId: definition.id,
     contentVersion: definition.version,
     mode,
+    scope,
     createdAt: now,
     updatedAt: now,
     written: {
@@ -119,10 +139,13 @@ export async function syncExamDeadlines(db: D1Database, userId: string, stored: 
 }
 
 export function publicContent(definition: ExamDefinition, record: ExamAttemptRecord): PublicExamContent {
+  const scope = recordScope(record);
   const written = record.written;
   const submitted = written.status === "submitted";
-  const current = written.status === "in_progress" ? definition.writtenOrder[written.currentIndex] : undefined;
-  const unlocked = (section: WrittenSectionId) => submitted || current === section;
+  const current = written.status === "in_progress" ? writtenOrderFor(definition, record)[written.currentIndex] : undefined;
+  const unlocked = (section: WrittenSectionId) => scope === "full"
+    ? submitted || current === section
+    : scope === section;
   const stripItem = (item: ExamDefinition["reading"]["parts"][number]["items"][number], answered: string | undefined) => ({
     id: item.id,
     number: item.number,
@@ -156,7 +179,9 @@ export function publicContent(definition: ExamDefinition, record: ExamAttemptRec
       ? { ...part, fields: part.fields.map((field) => ({ id: field.id, label: field.label, ...(field.hint ? { hint: field.hint } : {}) })) }
       : part)
     : [];
-  const speakingAvailable = submitted || record.speaking.status !== "not_started";
+  const speakingAvailable = scope === "speaking"
+    ? true
+    : scope === "full" && (submitted || record.speaking.status !== "not_started");
   return {
     listening: { instruction: definition.listening.instruction, parts: listeningParts },
     reading: { instruction: definition.reading.instruction, parts: readingParts },
@@ -167,11 +192,13 @@ export function publicContent(definition: ExamDefinition, record: ExamAttemptRec
 
 export function buildAttemptView(definition: ExamDefinition, stored: StoredExamAttempt, quota?: ExamQuotaView): ExamAttemptView {
   const record = stored.record;
+  const scope = recordScope(record);
+  const writtenOrder = writtenOrderFor(definition, record);
   const written = record.written;
   const speaking = record.speaking;
   const writingEvaluation = written.status === "submitted" ? record.writingEvaluation : undefined;
   const speakingResult = speaking.status === "submitted" ? speaking.result : undefined;
-  const score = written.status === "submitted"
+  const score = scope === "full" && written.status === "submitted"
     ? buildScoreSummary(definition, { responses: written.responses, result: written.result }, writingEvaluation, speakingResult)
     : undefined;
   const currentTurn = speaking.status === "in_progress" ? allSpeakingTurns(definition)[speaking.currentTurnIndex] : undefined;
@@ -180,12 +207,13 @@ export function buildAttemptView(definition: ExamDefinition, stored: StoredExamA
     examId: record.examId,
     level: definition.level,
     mode: record.mode,
+    scope,
     exam: summarizeExam(definition),
     serverNow: nowIso(),
     version: stored.version,
     written: {
       status: written.status,
-      currentSection: written.status === "in_progress" ? definition.writtenOrder[written.currentIndex] : undefined,
+      currentSection: written.status === "in_progress" ? writtenOrder[written.currentIndex] : undefined,
       sectionStartedAt: written.sectionStartedAt,
       sectionDeadlineAt: written.sectionDeadlineAt,
       writtenDeadlineAt: written.writtenDeadlineAt,
@@ -236,10 +264,17 @@ function objectiveItems(definition: ExamDefinition, section: "listening" | "read
 function submitWritten(stored: StoredExamAttempt, definition: ExamDefinition, submittedAt: string, expired = false) {
   const written = stored.record.written;
   if (written.status !== "in_progress") return;
-  const listening = scoreObjective(objectiveItems(definition, "listening"), written.responses.listening);
-  const reading = scoreObjective(objectiveItems(definition, "reading"), written.responses.reading);
-  const form = formPart(definition, "form");
+  const scope = recordScope(stored.record);
+  const includes = (section: WrittenSectionId) => scope === "full" || scope === section;
+  // Only score and return the modules this attempt actually contains. This avoids
+  // leaking correct answers for unattempted sections in module practice.
+  const listening = scoreObjective(includes("listening") ? objectiveItems(definition, "listening") : [], written.responses.listening);
+  const reading = scoreObjective(includes("reading") ? objectiveItems(definition, "reading") : [], written.responses.reading);
+  const form = includes("writing") ? formPart(definition, "form") : undefined;
   const writingForm = form ? scoreWritingForm(form, written.responses.writing.forms[form.id] ?? {}) : undefined;
+  const note = scope === "full"
+    ? expired ? "Zeit abgelaufen: Der schriftliche Teil wurde mit den gespeicherten Antworten abgegeben." : "Schriftlicher Teil abgegeben."
+    : expired ? "Zeit abgelaufen: Das Modul wurde mit den gespeicherten Antworten abgegeben." : "Modul abgegeben.";
   written.result = {
     listening,
     reading,
@@ -248,7 +283,7 @@ function submitWritten(stored: StoredExamAttempt, definition: ExamDefinition, su
     readingRaw: reading.raw,
     writingFormRaw: writingForm?.raw ?? 0,
     objectiveRaw: listening.raw + reading.raw + (writingForm?.raw ?? 0),
-    note: expired ? "Zeit abgelaufen: Der schriftliche Teil wurde mit den gespeicherten Antworten abgegeben." : "Schriftlicher Teil abgegeben.",
+    note,
   };
   written.status = "submitted";
   written.submittedAt = submittedAt;
@@ -285,6 +320,8 @@ export async function applyExamAction(
 ): Promise<ExamActionResult> {
   const record = stored.record;
   const definition = definitionFor(record);
+  const scope = recordScope(record);
+  const writtenOrder = writtenOrderFor(definition, record);
   const action = typeof body.action === "string" ? body.action : "";
   const now = nowIso();
   const written = record.written;
@@ -313,15 +350,17 @@ export async function applyExamAction(
   }
   if (action === "start-written") {
     expectVersion();
+    if (scope === "speaking") throw new ExamError("Start Speaking directly for this module.", 409);
     if (written.status === "in_progress") return { stored };
     if (written.status !== "not_started") throw new ExamError("The written section was already submitted.", 409);
     const started = new Date();
-    const first = definition.writtenOrder[0];
+    const first = writtenOrder[0];
+    const blockMinutes = scope === "full" ? definition.writtenMinutes : definition.sectionMinutes[first];
     written.status = "in_progress";
     written.currentIndex = 0;
     written.startedAt = started.toISOString();
     written.sectionStartedAt = started.toISOString();
-    written.writtenDeadlineAt = record.mode === "timed" ? new Date(started.getTime() + definition.writtenMinutes * 60_000).toISOString() : undefined;
+    written.writtenDeadlineAt = record.mode === "timed" ? new Date(started.getTime() + blockMinutes * 60_000).toISOString() : undefined;
     written.sectionDeadlineAt = record.mode === "timed" ? new Date(started.getTime() + definition.sectionMinutes[first] * 60_000).toISOString() : undefined;
     await save();
     return { stored };
@@ -329,7 +368,7 @@ export async function applyExamAction(
   if (action === "play-listening") {
     expectVersion();
     if (written.status !== "in_progress") throw new ExamError("Start the written section first.", 409);
-    if (definition.writtenOrder[written.currentIndex] !== "listening") throw new ExamError("Listening audio is only available in the listening section.", 409);
+    if (writtenOrder[written.currentIndex] !== "listening") throw new ExamError("Listening audio is only available in the listening section.", 409);
     const partId = typeof body.partId === "string" ? body.partId : "";
     const part = definition.listening.parts.find((candidate) => candidate.id === partId);
     if (!part) throw new ExamError("Unknown listening part.");
@@ -344,7 +383,7 @@ export async function applyExamAction(
     if (written.status !== "in_progress") throw new ExamError("Start the written section first.", 409);
     const section = body.section;
     if (section !== "listening" && section !== "reading") throw new ExamError("Unknown objective section.");
-    if (definition.writtenOrder[written.currentIndex] !== section) throw new ExamError("That section is not open.", 409);
+    if (writtenOrder[written.currentIndex] !== section) throw new ExamError("That section is not open.", 409);
     const itemId = typeof body.itemId === "string" ? body.itemId : "";
     const item = objectiveItems(definition, section).find((candidate) => candidate.id === itemId);
     if (!item) throw new ExamError("Unknown exam item.");
@@ -357,7 +396,7 @@ export async function applyExamAction(
   }
   if (action === "save-form") {
     expectVersion();
-    if (written.status !== "in_progress" || definition.writtenOrder[written.currentIndex] !== "writing") throw new ExamError("The writing section is not open.", 409);
+    if (written.status !== "in_progress" || writtenOrder[written.currentIndex] !== "writing") throw new ExamError("The writing section is not open.", 409);
     const form = formPart(definition, "form");
     if (!form) throw new ExamError("This exam has no form task.");
     const fieldId = typeof body.fieldId === "string" ? body.fieldId : "";
@@ -369,7 +408,7 @@ export async function applyExamAction(
   }
   if (action === "save-text") {
     expectVersion();
-    if (written.status !== "in_progress" || definition.writtenOrder[written.currentIndex] !== "writing") throw new ExamError("The writing section is not open.", 409);
+    if (written.status !== "in_progress" || writtenOrder[written.currentIndex] !== "writing") throw new ExamError("The writing section is not open.", 409);
     const partId = typeof body.taskId === "string" ? body.taskId : "";
     const part = writingTextPart(definition, partId);
     if (!part) throw new ExamError("Unknown writing task.");
@@ -381,9 +420,9 @@ export async function applyExamAction(
   if (action === "next-section") {
     expectVersion();
     if (written.status !== "in_progress") throw new ExamError("Start the written section first.", 409);
-    if (written.currentIndex >= definition.writtenOrder.length - 1) throw new ExamError("This is the last written section. Submit the written exam instead.", 409);
+    if (written.currentIndex >= writtenOrder.length - 1) throw new ExamError("This is the last written section. Submit the written exam instead.", 409);
     written.currentIndex += 1;
-    const current = definition.writtenOrder[written.currentIndex];
+    const current = writtenOrder[written.currentIndex];
     written.sectionStartedAt = now;
     written.sectionDeadlineAt = record.mode === "timed" ? new Date(Date.now() + definition.sectionMinutes[current] * 60_000).toISOString() : undefined;
     await save();
@@ -397,6 +436,7 @@ export async function applyExamAction(
     return { stored };
   }
   if (action === "evaluate-writing") {
+    if (scope !== "full" && scope !== "writing") throw new ExamError("Writing feedback is not available for this module.", 409);
     if (written.status !== "submitted") throw new ExamError("Submit the written section before requesting feedback.", 409);
     const existing = record.writingEvaluation;
     if (existing?.status === "complete") return { stored };
@@ -443,9 +483,10 @@ export async function applyExamAction(
   }
   if (action === "start-speaking") {
     expectVersion();
-    if (written.status !== "submitted") throw new ExamError("Submit the written section before starting Speaking.", 409);
+    if (scope !== "full" && scope !== "speaking") throw new ExamError("Speaking is not part of this module.", 409);
+    if (scope !== "speaking" && written.status !== "submitted") throw new ExamError("Submit the written section before starting Speaking.", 409);
     if (speaking.status === "in_progress" || speaking.status === "submitted") return { stored };
-    if (definition.level === "A1" && record.writingEvaluation?.status === "complete" && written.result) {
+    if (scope === "full" && definition.level === "A1" && record.writingEvaluation?.status === "complete" && written.result) {
       const writtenRaw = written.result.listeningRaw + written.result.readingRaw + written.result.writingFormRaw + writingRaw(record.writingEvaluation);
       if (!a1WrittenPass(writtenRaw)) {
         throw new ExamError("Weniger als 35 Punkte im schriftlichen Teil: Laut offizieller A1-Regel ist die Sprechprüfung nicht sinnvoll erreichbar.", 409);
@@ -553,6 +594,7 @@ export async function applyExamAction(
     return { stored };
   }
   if (action === "evaluate-speaking") {
+    if (scope !== "full" && scope !== "speaking") throw new ExamError("Speaking feedback is not available for this module.", 409);
     if (speaking.status !== "submitted") throw new ExamError("Finish the speaking turns before requesting feedback.", 409);
     const existing = speaking.result;
     if (existing?.status === "complete") return { stored };

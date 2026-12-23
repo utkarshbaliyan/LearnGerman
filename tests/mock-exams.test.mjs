@@ -229,8 +229,9 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
       headers: { ...(user ? { "x-test-user": user } : {}), ...(body ? { "content-type": "application/json" } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
     }), context(attemptId));
-    const create = (user, examId, mode) => attemptsRoute.POST(new Request("https://leselaut.com/api/exams/attempts", {
-      method: "POST", headers: { ...(user ? { "x-test-user": user } : {}), "content-type": "application/json" }, body: JSON.stringify({ examId, mode }),
+    const create = (user, examId, mode, scope) => attemptsRoute.POST(new Request("https://leselaut.com/api/exams/attempts", {
+      method: "POST", headers: { ...(user ? { "x-test-user": user } : {}), "content-type": "application/json" },
+      body: JSON.stringify({ examId, mode, ...(scope === undefined ? {} : { scope }) }),
     }));
     const upload = (user, attemptId, version, turnId, requestId, extra = {}) => {
       const form = new FormData();
@@ -480,6 +481,65 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.equal(view.score.pass, undefined);
     assert.match(view.score.passNote, /Aussprache/);
     assert.equal((await call("GET", "bob", a1Attempt)).status, 404, "attempts are owner isolated in both directions");
+
+    // Module-scoped practice: one section only, no cross-module answer leakage or AI actions.
+    assert.equal((await create("module", "a1-test-1", "untimed", "invalid")).status, 400);
+    response = await create("module", "a1-test-1", "untimed", "listening");
+    assert.equal(response.status, 201); view = await response.json();
+    const moduleAttempt = view.attemptId;
+    assert.equal(view.scope, "listening");
+    assert.equal(view.content.listening.parts.length, 3);
+    assert.equal(view.content.reading.parts.length, 0);
+    assert.equal(view.content.writing.parts.length, 0);
+    assert.equal(view.content.speaking.parts.length, 0);
+    view = await (await call("POST", "module", moduleAttempt, { action: "start-written", version: view.version })).json();
+    assert.equal(view.written.currentSection, "listening");
+    assert.equal(view.written.writtenDeadlineAt, undefined);
+    for (const item of a1.listening.parts.flatMap((part) => part.items)) {
+      response = await call("POST", "module", moduleAttempt, { action: "save-answer", section: "listening", itemId: item.id, value: item.correct, version: view.version });
+      assert.equal(response.status, 200); view = await response.json();
+    }
+    assert.equal((await call("POST", "module", moduleAttempt, { action: "next-section", version: view.version })).status, 409);
+    view = await (await call("POST", "module", moduleAttempt, { action: "submit-written", version: view.version })).json();
+    assert.equal(view.written.status, "submitted");
+    assert.equal(view.written.result.listening.raw, 15);
+    assert.equal(view.written.result.reading.results.length, 0, "unattempted module answers are not returned");
+    assert.equal(view.written.result.writingForm, undefined);
+    assert.equal(view.score, undefined, "module attempts do not show a full-exam score");
+    assert.equal((await call("POST", "module", moduleAttempt, { action: "evaluate-writing", requestId: requestId(), version: view.version })).status, 409);
+    assert.equal((await call("POST", "module", moduleAttempt, { action: "start-speaking", version: view.version })).status, 409);
+    const moduleList = await (await attemptsRoute.GET(new Request("https://leselaut.com/api/exams/attempts", { headers: { "x-test-user": "module" } }))).json();
+    assert.equal(moduleList.attempts[0].scope, "listening");
+
+    // Timed module practice uses only that module's official duration.
+    response = await create("moduletimer", "a1-test-1", "timed", "reading");
+    let moduleTimedView = await response.json();
+    moduleTimedView = await (await call("POST", "moduletimer", moduleTimedView.attemptId, { action: "start-written", version: moduleTimedView.version })).json();
+    assert.equal(moduleTimedView.written.currentSection, "reading");
+    assert.ok(Date.parse(moduleTimedView.written.writtenDeadlineAt) > Date.now() + 24 * 60_000);
+    assert.ok(Date.parse(moduleTimedView.written.writtenDeadlineAt) < Date.now() + 26 * 60_000);
+    assert.ok(Date.parse(moduleTimedView.written.sectionDeadlineAt) > Date.now() + 24 * 60_000);
+
+    // Speaking-only practice starts without the written block.
+    response = await create("speaker", "a1-test-1", "untimed", "speaking");
+    assert.equal(response.status, 201); view = await response.json();
+    const speakerAttempt = view.attemptId;
+    assert.equal(view.scope, "speaking");
+    assert.equal(view.written.status, "not_started");
+    assert.equal(view.content.speaking.parts.length, 3);
+    assert.equal(view.content.writing.parts.length, 0);
+    assert.equal((await call("POST", "speaker", speakerAttempt, { action: "start-written", version: view.version })).status, 409);
+    view = await (await call("POST", "speaker", speakerAttempt, { action: "start-speaking", version: view.version })).json();
+    assert.equal(view.speaking.status, "in_progress");
+    for (const turn of a1.speaking.parts.flatMap((part) => part.turns)) {
+      response = await call("POST", "speaker", speakerAttempt, { action: "confirm-turn", turnId: turn.id, transcript: "Guten Tag.", skip: true, version: view.version });
+      assert.equal(response.status, 200); view = await response.json();
+    }
+    assert.equal(view.speaking.status, "submitted");
+    response = await call("POST", "speaker", speakerAttempt, { action: "evaluate-speaking", requestId: requestId(), version: view.version });
+    assert.equal(response.status, 200); view = await response.json();
+    assert.equal(view.speaking.result.status, "complete");
+    assert.equal(view.score, undefined);
 
     // Daily exam quota fails closed without calling the provider.
     response = await create("quota", "a1-test-1", "untimed");

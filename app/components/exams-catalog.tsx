@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { browserSession } from "@/app/lib/browser-session";
 import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
-import type { ExamMode, ExamSummary } from "@/app/lib/mock-exams/types";
+import type { ExamSummary } from "@/app/lib/mock-exams/types";
 
 type AttemptSummary = {
   attemptId: string;
   examId: string;
   level: string;
   mode: string;
+  scope: string;
   writtenStatus: string;
   speakingStatus: string;
   updatedAt: string;
@@ -21,9 +21,24 @@ const SECTION_LABELS: Record<string, string> = {
   listening: "Hören",
   reading: "Lesen",
   writing: "Schreiben",
+  speaking: "Sprechen",
 };
 
+function attemptScopeLabel(scope: string) {
+  return scope === "full" ? "Full exam" : `${SECTION_LABELS[scope] ?? scope} practice`;
+}
+
 function attemptStatus(attempt: AttemptSummary) {
+  if (attempt.scope === "speaking") {
+    if (attempt.speakingStatus === "not_started") return "Not started";
+    if (attempt.speakingStatus === "in_progress") return "Speaking in progress";
+    return "Speaking submitted";
+  }
+  if (attempt.scope !== "full") {
+    if (attempt.writtenStatus === "not_started") return "Not started";
+    if (attempt.writtenStatus === "in_progress") return `${attemptScopeLabel(attempt.scope)} in progress`;
+    return `${attemptScopeLabel(attempt.scope)} submitted`;
+  }
   if (attempt.writtenStatus === "not_started") return "Not started";
   if (attempt.writtenStatus === "in_progress") return "Written exam in progress";
   if (attempt.speakingStatus === "submitted") return "All sections submitted";
@@ -37,11 +52,17 @@ function attemptTitle(examId: string) {
   return examId;
 }
 
+function testStatus(examId: string, attempts: AttemptSummary[]) {
+  const examAttempts = attempts.filter((attempt) => attempt.examId === examId);
+  if (!examAttempts.length) return "Not started";
+  const latest = examAttempts[0];
+  if (latest.scope === "full" && latest.speakingStatus === "submitted") return "Complete";
+  return attemptStatus(latest);
+}
+
 export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
-  const router = useRouter();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [attempts, setAttempts] = useState<AttemptSummary[]>([]);
-  const [busyId, setBusyId] = useState("");
   const [deletingId, setDeletingId] = useState("");
   const [error, setError] = useState("");
 
@@ -82,31 +103,6 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
     }
   }
 
-  async function start(examId: string, mode: ExamMode) {
-    if (busyId) return;
-    setBusyId(`${examId}:${mode}`);
-    setError("");
-    try {
-      const response = await authenticatedFetch("/api/exams/attempts", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ examId, mode }),
-      });
-      const payload = await response.json() as { attemptId?: string; error?: string };
-      if (response.status === 401) {
-        setSignedIn(false);
-        setError("Sign in to start a mock exam.");
-        return;
-      }
-      if (!response.ok || !payload.attemptId) throw new Error(payload.error ?? "Could not start the mock exam.");
-      router.push(`/exams/attempts/${payload.attemptId}`);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not start the mock exam.");
-    } finally {
-      setBusyId("");
-    }
-  }
-
   const levels: ExamSummary["level"][] = ["A1", "A2"];
 
   return (
@@ -115,10 +111,9 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
         <p className="exam-eyebrow">Goethe-Zertifikat practice</p>
         <h1>Mock exams · A1 and A2</h1>
         <p>
-          Five complete original mock tests for each level. Each test follows the official section order, task types,
-          item counts and timers. Choose <strong>timed</strong> mode for exam conditions or <strong>untimed</strong> mode to
-          work at your own pace. Reading, Listening and the A1 form task are scored automatically. Writing and Speaking
-          receive AI-tutor corrections and practice rubric scores.
+          Five complete original mock tests for each level. Open a test to practise a single module with or without a
+          timer, or take the full exam in official order. Reading, Listening and the A1 form task are scored
+          automatically. Writing and Speaking receive AI-tutor corrections and practice rubric scores.
         </p>
         <p className="exam-disclaimer">
           Practice estimates only: LeseLaut is not affiliated with the Goethe-Institut. Scores are not official Goethe
@@ -140,7 +135,7 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
             {attempts.map((attempt) => (
               <li key={attempt.attemptId}>
                 <div>
-                  <strong>{attemptTitle(attempt.examId)}</strong>
+                  <strong>{attemptTitle(attempt.examId)} · {attemptScopeLabel(attempt.scope)}</strong>
                   <span>{attempt.mode === "timed" ? "Timed" : "Untimed"} · {attemptStatus(attempt)}</span>
                 </div>
                 <div className="exam-attempt-actions">
@@ -156,7 +151,7 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
       )}
 
       {levels.map((level) => (
-        <section key={level} className="exam-catalog-level" aria-labelledby={`exam-level-${level}`}>
+        <section key={level} id={`exam-level-${level.toLowerCase()}`} className="exam-catalog-level" aria-labelledby={`exam-level-${level}`}>
           <div className="exam-catalog-level-head">
             <h2 id={`exam-level-${level}`}>{level} mock tests</h2>
             <p>
@@ -165,46 +160,27 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
                 : "Written exam 90 minutes · Speaking 15 minutes"}
             </p>
           </div>
-          <div className="exam-card-grid">
-            {exams.filter((exam) => exam.level === level).map((exam) => (
-              <article key={exam.id} className="exam-card">
-                <div className="exam-card-head">
-                  <span className={`exam-level-badge exam-level-${exam.level.toLowerCase()}`}>{exam.level}</span>
-                  <h3>{exam.title}</h3>
-                </div>
-                <dl className="exam-card-structure">
-                  {exam.sections.map((section) => (
-                    <div key={section.id}>
-                      <dt>{SECTION_LABELS[section.id] ?? section.label}</dt>
-                      <dd>
-                        {section.parts} {section.parts === 1 ? "part" : "parts"}
-                        {section.items ? ` · ${section.items} items` : ""}
-                        {" · "}
-                        {section.minutes} min
-                      </dd>
+          <div className="exam-test-list">
+            {exams.filter((exam) => exam.level === level).map((exam) => {
+              const status = testStatus(exam.id, attempts);
+              const complete = status === "Complete";
+              return (
+                <Link key={exam.id} href={`/exams/${exam.id}`} className="exam-test-row">
+                  <div className="exam-test-row-main">
+                    <span className={`exam-level-badge exam-level-${exam.level.toLowerCase()}`}>{exam.level}</span>
+                    <div>
+                      <h3>{exam.title}</h3>
+                      <p>
+                        {exam.sections.map((section) => `${SECTION_LABELS[section.id]} ${section.minutes} min`).join(" · ")}
+                      </p>
                     </div>
-                  ))}
-                </dl>
-                <div className="exam-card-actions">
-                  <button
-                    type="button"
-                    className="exam-button exam-button-primary"
-                    disabled={Boolean(busyId) || signedIn === false}
-                    onClick={() => void start(exam.id, "timed")}
-                  >
-                    {busyId === `${exam.id}:timed` ? "Starting…" : "Start timed"}
-                  </button>
-                  <button
-                    type="button"
-                    className="exam-button"
-                    disabled={Boolean(busyId) || signedIn === false}
-                    onClick={() => void start(exam.id, "untimed")}
-                  >
-                    {busyId === `${exam.id}:untimed` ? "Starting…" : "Untimed"}
-                  </button>
-                </div>
-              </article>
-            ))}
+                  </div>
+                  <span className={`exam-test-status ${complete ? "is-complete" : status === "Not started" ? "" : "is-progress"}`}>
+                    {status}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       ))}

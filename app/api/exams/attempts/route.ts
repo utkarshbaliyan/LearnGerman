@@ -1,7 +1,7 @@
 import { getD1 } from "@/db";
 import { getAuthenticatedUser } from "@/app/lib/supabase-auth";
 import { boundedBody } from "@/app/lib/request-body";
-import { createExamAttempt, ExamError, getExamAttemptView } from "@/app/lib/mock-exams/service";
+import { createExamAttempt, ExamError, getExamAttemptView, isExamScope } from "@/app/lib/mock-exams/service";
 import { listExamAttempts, readExamQuota } from "@/app/lib/mock-exams/store";
 import type { ExamMode } from "@/app/lib/mock-exams/types";
 
@@ -23,12 +23,14 @@ export async function POST(request: Request) {
   try {
     const bytes = await boundedBody(request, 4_000);
     if (!bytes) return fail("Invalid mock-exam request.", 413);
-    const body = JSON.parse(new TextDecoder().decode(bytes)) as { examId?: unknown; mode?: unknown };
+    const body = JSON.parse(new TextDecoder().decode(bytes)) as { examId?: unknown; mode?: unknown; scope?: unknown };
     const examId = typeof body.examId === "string" ? body.examId : "";
     const mode = body.mode === "timed" || body.mode === "untimed" ? body.mode as ExamMode : null;
     if (!mode) return fail("Choose timed or untimed mode.");
+    const scope = body.scope === undefined ? "full" : body.scope;
+    if (!isExamScope(scope)) return fail("Choose a valid exam section.");
     const db = await getD1();
-    const stored = await createExamAttempt(db, user.id, examId, mode);
+    const stored = await createExamAttempt(db, user.id, examId, mode, scope);
     const result = await getExamAttemptView(db, user.id, stored.record.attemptId);
     return Response.json(result.view, { status: 201, headers });
   } catch (cause) {
