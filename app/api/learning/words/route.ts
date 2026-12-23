@@ -1,5 +1,6 @@
 import { getAuthenticatedUser } from '@/app/lib/supabase-auth';
 import { ALL_VOCABULARY } from '@/app/vocabulary/data';
+import { ambiguousVocabularyIds } from '@/app/vocabulary/quiz';
 import { vocabularyCardKey, vocabularyProgressKeys } from '@/app/lib/progress-sync';
 import { TRANSLATION_LEVELS } from '@/app/lib/translation-practice';
 import { boundedBody } from '@/app/lib/request-body';
@@ -29,10 +30,10 @@ export async function POST(request: Request) {
     if (!body || !Array.isArray(body.keys) || body.keys.length > 500 || body.keys.some(key => typeof key !== 'string' || !key || key.length > 200)) throw new Error('Invalid keys.');
     keys = body.keys;
   } catch { return Response.json({ error: 'Send up to 500 review word keys.' }, { status: 400, headers }); }
-  const requested = new Set(keys), seen = new Set<string>();
+  const requested = new Set(keys), seen = new Set<string>(), ambiguous = ambiguousVocabularyIds(ALL_VOCABULARY);
   const words = ALL_VOCABULARY.filter(word => vocabularyProgressKeys(word).some(key => requested.has(key))).filter(word => {
     const key = vocabularyCardKey(word);
     if (seen.has(key)) return false; seen.add(key); return true;
-  }).map(word => ({ id: word.id, german: word.german, english: word.english, progressAliases: word.progressAliases }));
+  }).map(word => ({ id: word.id, german: word.german, english: word.english, progressAliases: word.progressAliases, ...(ambiguous.has(word.id) ? { ambiguous: true } : {}) }));
   return Response.json({ words }, { headers });
 }

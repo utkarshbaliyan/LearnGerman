@@ -593,16 +593,19 @@ test("rotates vocabulary quiz questions and records answer progress", async () =
 
 test("quick guesses update status automatically and flashcards obey due dates", async () => {
   const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts"), ...await vite.ssrLoadModule("/app/lib/flashcard-progress.ts") };
-  const { vocabularyPracticeQueue, vocabularyCombinedQueue } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
+  const { vocabularyPracticeQueue, nextPracticeWord } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
   const a = { id: "a", german: "lernen", english: "to learn", level: "A2", category: "Verben" };
   const b = { id: "b", german: "gehen", english: "to go", level: "A1", category: "Verben" };
   let state = p.recordVocabularyGuess(p.emptyVocabularyProgress(), a, false, 1000);
-  assert.deepEqual(vocabularyPracticeQueue([a, b], state, 1000, false), [a]);
-  assert.deepEqual(vocabularyCombinedQueue([a, b], state, 1000), [a, b]);
-  assert.deepEqual(vocabularyCombinedQueue([a, b], state, 1000, "a"), [b]);
-  state = p.recordVocabularyGuess(state, a, true, 2000);
-  assert.equal(p.isVocabularyReview(state, a), false);
-  assert.equal(p.isVocabularyLearned(state, a), true);
+  assert.equal(p.vocabularyReviewDueAt(state, a), 61000, "a missed word returns after one minute");
+  assert.deepEqual(vocabularyPracticeQueue([a, b], state, 61000, false), [a]);
+  assert.equal(nextPracticeWord([a, b], state, 1000, 0), b, "a new word fills the gap before the repeat is due");
+  assert.equal(nextPracticeWord([a, b], state, 61000, 1), a);
+  assert.equal(nextPracticeWord([a, b], state, 61000, 0, "a"), b, "the same word is not repeated back to back");
+  state = p.recordVocabularyGuess(p.emptyVocabularyProgress(), a, true, 2000);
+  assert.equal(p.isVocabularyReview(state, a), true, "one correct guess schedules a review");
+  assert.equal(p.isVocabularyLearned(state, a), false, "one correct guess does not prove a word is known");
+  assert.equal(p.vocabularyReviewDueAt(state, a), 602000);
   assert.deepEqual(vocabularyPracticeQueue([a, b], state, 2000, true), []);
   const scheduled = p.scheduleVocabularyReview(state, a, 1440, 3000);
   const dueAt = 3000 + 86400000;
@@ -617,6 +620,55 @@ test("quick guesses update status automatically and flashcards obey due dates", 
   for (const invalid of [-1, NaN, Infinity, 525601]) assert.throws(() => p.scheduleVocabularyReview(state, a, invalid));
   const secondReview = p.setVocabularyStatus(state, b, "review", 1001);
   assert.deepEqual(vocabularyPracticeQueue([a, b], secondReview, 2000, true, "a"), [b]);
+});
+
+test("practice always shows due cards before new words, longest overdue first", async () => {
+  const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts"), ...await vite.ssrLoadModule("/app/lib/flashcard-progress.ts") };
+  const { nextPracticeWord } = await vite.ssrLoadModule("/app/vocabulary/review-queue.ts");
+  const { ALL_VOCABULARY } = await vite.ssrLoadModule("/app/vocabulary/data.ts");
+  const words = ALL_VOCABULARY.filter((word) => word.level === "A1");
+  const dueWords = [words[700], words[20], words[400]];
+  let state = dueWords.reduce((current, word, index) => p.setVocabularyStatus(current, word, "review", 1000 + index), p.emptyVocabularyProgress());
+  const now = 1_000_000;
+  for (let offset = 0; offset < 50; offset += 1) assert.equal(nextPracticeWord(words, state, now, offset), dueWords[0]);
+  const shown = [];
+  let last;
+  for (let round = 0; round < 4; round += 1) {
+    last = nextPracticeWord(words, state, now, 7919 + round, last?.id);
+    shown.push(last);
+    if (p.isVocabularyReview(state, last)) state = p.rateVocabularyFlashcard(state, last, 3, now);
+  }
+  assert.deepEqual(shown.slice(0, 3), dueWords);
+  assert.equal(p.isVocabularyReview(state, shown[3]), false, "new words follow once nothing is due");
+  assert.equal(nextPracticeWord([], state, now, 0), undefined);
+});
+
+test("later recall counts as learned while the word stays scheduled, and older learned words are untouched", async () => {
+  const p = { ...await vite.ssrLoadModule("/app/lib/progress-sync.ts"), ...await vite.ssrLoadModule("/app/lib/flashcard-progress.ts") };
+  const word = { german: "lernen", english: "to learn" };
+  let state = p.recordVocabularyGuess(p.emptyVocabularyProgress(), word, true, 1000);
+  assert.equal(p.isVocabularyRemembered(state, word), false);
+  state = p.rateVocabularyFlashcard(state, word, 3, p.vocabularyReviewDueAt(state, word));
+  assert.equal(p.isVocabularyRemembered(state, word), true);
+  assert.equal(p.isVocabularyReview(state, word), true);
+  state = p.rateVocabularyFlashcard(state, word, 1, p.vocabularyReviewDueAt(state, word));
+  assert.equal(p.isVocabularyRemembered(state, word), false, "forgetting a word removes it from the learned total");
+  const legacy = { learnedKeys: ["de:lernen"], reviewKeys: [], legacyMigrated: true, cards: { "de:lernen": { status: "learned", updatedAt: 1, dueAt: 1, intervalMinutes: 0, firstLearned: { key: "de:lernen", at: 1 } } } };
+  const loaded = p.readVocabularyProgress({ getItem: () => JSON.stringify(legacy) });
+  assert.equal(p.isVocabularyLearned(loaded, word), true);
+  assert.deepEqual(loaded.cards, legacy.cards);
+});
+
+test("ambiguous English prompts are flagged across the catalogue and kept out of the home sample", async () => {
+  const { ALL_VOCABULARY } = await vite.ssrLoadModule("/app/vocabulary/data.ts");
+  const { ambiguousVocabularyIds } = await vite.ssrLoadModule("/app/vocabulary/quiz.ts");
+  const { homePracticeWords } = await vite.ssrLoadModule("/app/lib/home-practice.ts");
+  const { ReviewDeck } = await vite.ssrLoadModule("/app/components/review-deck.tsx");
+  assert.ok(ReviewDeck);
+  const ambiguous = ambiguousVocabularyIds(ALL_VOCABULARY);
+  assert.ok(ambiguous.has(ALL_VOCABULARY.find((word) => word.german === "antworten").id));
+  assert.ok(!ambiguous.has(ALL_VOCABULARY.find((word) => word.german === "der Herzog").id));
+  assert.deepEqual(homePracticeWords().filter((word) => ambiguous.has(word.id)), []);
 });
 
 test("combines quick guess and flashcards into one practice flow and puts Next below the options", async () => {

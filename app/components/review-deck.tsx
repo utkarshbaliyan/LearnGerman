@@ -27,11 +27,14 @@ function ReviewFlashcard({ word, options, busy, onAction }: {
     setAudioError('');
     void playVocabularyWord(word).then(ok => { if (!ok) setAudioError('Pronunciation is unavailable in this browser.'); });
   }
+  // Ask for the meaning when the English would fit several German words.
+  const reverse = word.ambiguous === true;
+  const [promptLang, prompt, answerLang, answer] = reverse ? ['de', word.german, 'en', word.english] : ['en', word.english, 'de', word.german];
   return <section className="review-flashcard" aria-label="Review flashcard">
-    <span className="reading-eyebrow">Recall the German before turning the card</span>
-    <h3 lang="en">{word.english}</h3>
+    <span className="reading-eyebrow">{reverse ? 'Recall the meaning before turning the card' : 'Recall the German before turning the card'}</span>
+    <h3 lang={promptLang}>{prompt}</h3>
     <div className={`review-flashcard-face${revealed ? ' is-revealed' : ''}`}>
-      {revealed ? <strong lang="de">{word.german}</strong> : <Button disabled={busy} onClick={() => setRevealed(true)}>Show answer</Button>}
+      {revealed ? <strong lang={answerLang}>{answer}</strong> : <Button disabled={busy} onClick={() => setRevealed(true)}>Show answer</Button>}
     </div>
     {revealed && <>
       {word.context && <p className="review-source-sentence" lang="de">{word.context}</p>}

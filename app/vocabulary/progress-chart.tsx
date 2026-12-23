@@ -39,7 +39,7 @@ export function VocabularyProgressChart({ learned, review, unlearned, hydrated, 
       <div className="vocab-progress-copy">
         <h2>Your word progress</h2>
         <p>{scope} · {total.toLocaleString("en")} words</p>
-        <small>{!hydrated ? "Loading your progress…" : total === 0 ? "Collect words while reading to see your progress here." : "Learned means marked familiar. Review words stay in your practice queue."}</small>
+        <small>{!hydrated ? "Loading your progress…" : total === 0 ? "Collect words while reading to see your progress here." : "Learned means marked familiar or remembered in review. Review words stay in your practice queue."}</small>
       </div>
       <dl className="vocab-progress-legend">
         {segments.map(({ key, label, count }) => <div key={key}>
