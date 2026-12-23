@@ -44,7 +44,12 @@ test('sitemap covers the published catalog once and excludes private, filtered a
       assert.ok(seo.title.length <= 52, `title too long: ${seo.title}`); assert.ok(seo.description.length <= 160, `description too long: ${id}`);
       assert.deepEqual(resolveGrammarLessonParam(seo.slug), { id, redirect: false }); assert.deepEqual(resolveGrammarLessonParam(id), { id, redirect: true });
     }
-    assert.deepEqual(resolveGrammarLessonParam('c1-1-1'), { id: 'c1-1-1', redirect: false });
+    for (const lesson of ALL_GRAMMAR_LESSONS.filter(item => item.released)) assert.ok(GRAMMAR_SEO[lesson.id], `${lesson.id} needs a readable slug and title`);
+    for (const path of ['/exams', '/exams/a1', '/exams/a2']) assert.ok(urls.has(`https://leselaut.com${path}`), path);
+    assert.ok(!urls.has('https://leselaut.com/exams/a1-test-1'), 'exam start screens stay out of the sitemap');
+    const { storyKeyWords } = await vite.ssrLoadModule('/app/lib/story-key-words.ts');
+    assert.deepEqual(storyKeyWords('Gestern kaufte Mia einen Kohl und Gemüse. Danach kochte Mia das Gemüse.', { einen: 'a / one', gestern: 'yesterday', kaufte: 'bought', gemüse: 'vegetables', danach: 'afterwards', kochte: 'cooked' }),
+      [{ german: 'kaufte', english: 'bought' }, { german: 'Gemüse', english: 'vegetables' }, { german: 'kochte', english: 'cooked' }]);
     for (const story of READING_STORIES) assert.ok(urls.has(`https://leselaut.com/stories/${story.id}`), story.id);
     for (const base of ['/books/a1/der-schluessel-im-blauen-korb', '/books/a2/nicht-nur-ein-profil', '/books/b1/zwischen-hoersaal-und-arbeitswelt']) {
       assert.ok(urls.has(`https://leselaut.com${base}`));

@@ -111,7 +111,7 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
     <div className="exam-catalog">
       <section className="exam-catalog-intro">
         <p className="exam-eyebrow">Goethe-Zertifikat practice</p>
-        <h1>Mock exams · A1 and A2</h1>
+        <h1>Goethe mock exams for A1 and A2</h1>
         <p>
           Five complete original mock tests for each level. Open a test to practise a single module with or without a
           timer, or take the full exam in official order. Reading, Listening and the A1 form task are scored
@@ -123,6 +123,10 @@ export function ExamsCatalog({ exams }: { exams: ExamSummary[] }) {
         <p className="exam-disclaimer">
           LeseLaut is not affiliated with the Goethe-Institut. Scores are for practice only. You need a free account to
           start or resume an attempt.
+        </p>
+        <p className="exam-guide-links">
+          <Link href="/exams/a1">A1 exam format and sample tasks</Link>
+          <Link href="/exams/a2">A2 exam format and sample tasks</Link>
         </p>
         {signedIn === false && (
           <p className="exam-signin-note">

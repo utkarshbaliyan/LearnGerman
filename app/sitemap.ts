@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...READING_LEVELS.map(storyLevelPath), ...READING_STORIES.map(story => `/stories/${story.id}`),
     ...podcastCompanionPaths(),
     // Grammar lessons, video-course hubs and full-practice episodes are public.
-    '/grammar/lessons',
+    '/grammar/lessons', '/exams/a1', '/exams/a2',
     ...videoCourseSitemapPaths(VIDEO_COURSE_PUBLIC),
     ...ALL_GRAMMAR_LESSONS.filter(lesson => lesson.released).map(lesson => grammarLessonPath(lesson.id))];
   // Book contents pages only; single pages are noindex (see bookPageMetadata).
