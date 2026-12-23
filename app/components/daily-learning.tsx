@@ -15,7 +15,7 @@ export function DailyLearning({ summary, story, level, signedIn, variant = 'defa
   const hero = variant === 'hero';
   const goals = [
     { title: 'Discover a new story', detail: 'Complete one story you haven’t finished before.', count: summary.stories, target: 1, href: story ? `/stories/${story.id}` : '/stories', action: 'Read a story', Icon: BookOpen },
-    { title: 'Make five words familiar', detail: 'Mark new words learned, or recall them correctly.', count: summary.words, target: DAILY_WORD_GOAL, href: `/vocabulary?level=${level}&goal=daily`, action: 'Learn words', Icon: Sprout },
+    { title: 'Practise five new words', detail: 'Answer new words in the quiz, or mark ones you know.', count: summary.words, target: DAILY_WORD_GOAL, href: `/vocabulary?level=${level}&goal=daily`, action: 'Learn words', Icon: Sprout },
   ];
   return <section className={`daily-learning${hero ? ' daily-learning--hero' : ''}`} aria-labelledby="daily-learning-heading">
     <div className="daily-learning-heading"><div><h2 id="daily-learning-heading">A little German, every day</h2><p>Complete either task to keep your streak going.</p></div><div className="daily-streak"><Flame aria-hidden="true" /><div><strong>{summary.streak}</strong><span>day{summary.streak === 1 ? '' : 's'} in a row</span></div></div></div>

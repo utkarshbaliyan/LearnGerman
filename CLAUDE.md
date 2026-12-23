@@ -97,7 +97,7 @@ has its own runtime configuration. Do not point local tests at live learner data
 
 - Keep stable story/book/card IDs, progress scopes, account-switch cleanup,
   merge rules, bookmarks, FSRS history and Safari-compatible audio range support.
-- A daily goal is one newly completed story OR five newly learned words. Both
+- A daily goal is one newly completed story OR five newly practised words. Both
   together earn one day. Imported achievements get no invented streak history.
 - Keep the shared light/dark palette in `app/platform-colours.css`; responsive
   overrides follow in `app/responsive.css`. Check both themes and narrow layouts.

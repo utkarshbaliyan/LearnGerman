@@ -154,7 +154,7 @@ function DailyHabit() {
     <div className="home-habit-grid">
       <article className="home-habit-card">
         <span className="home-habit-icon"><Flame aria-hidden="true" /></span>
-        <div><h3>One small daily goal</h3><p>Finish one new story or make five words familiar. Either task keeps your streak going.</p></div>
+        <div><h3>One small daily goal</h3><p>Finish one new story or practise five new words. Either task keeps your streak going.</p></div>
       </article>
       <article className="home-habit-card">
         <span className="home-habit-icon"><CalendarDays aria-hidden="true" /></span>

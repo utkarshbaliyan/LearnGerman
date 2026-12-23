@@ -1,5 +1,5 @@
 import { connectedVocabulary } from './saved-vocabulary';
-import { isVocabularyLearned, isVocabularyReview, mergeGrammarProgressWithCourse, type GrammarProgress, type StoredCourseProgress, type VocabularyProgress } from './progress-sync';
+import { isVocabularyLearned, isVocabularyRemembered, isVocabularyReview, mergeGrammarProgressWithCourse, type GrammarProgress, type StoredCourseProgress, type VocabularyProgress } from './progress-sync';
 import type { VocabularyWord } from '@/app/vocabulary/data';
 
 export type VocabularyOverview = { total: number; learned: number; review: number; unlearned: number };
@@ -10,7 +10,7 @@ export function vocabularyOverview(catalog: VocabularyWord[], progress: Vocabula
   const words = connectedVocabulary(catalog, progress);
   let learned = 0, review = 0;
   for (const word of words) {
-    if (isVocabularyLearned(progress, word)) learned++;
+    if (isVocabularyLearned(progress, word) || isVocabularyRemembered(progress, word)) learned++;
     else if (isVocabularyReview(progress, word)) review++;
   }
   return { total: words.length, learned, review, unlearned: words.length - learned - review };
