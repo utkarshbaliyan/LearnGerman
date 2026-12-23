@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { browserSession } from "@/app/lib/browser-session";
-import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
+import { examFetch } from "@/app/lib/exam-request";
 import type { ExamMode, ExamScope, ExamSectionId, ExamSummary } from "@/app/lib/mock-exams/types";
 
 const ENGLISH_LABELS: Record<ExamSectionId, string> = {
@@ -16,17 +15,8 @@ const ENGLISH_LABELS: Record<ExamSectionId, string> = {
 
 export function ExamOverview({ exam }: { exam: ExamSummary }) {
   const router = useRouter();
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    void browserSession(AbortSignal.timeout(8_000)).then((session) => {
-      if (active) setSignedIn(Boolean(session));
-    }, () => { if (active) setSignedIn(false); });
-    return () => { active = false; };
-  }, []);
 
   async function start(mode: ExamMode, scope: ExamScope) {
     if (busyId) return;
@@ -34,17 +24,12 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
     setBusyId(key);
     setError("");
     try {
-      const response = await authenticatedFetch("/api/exams/attempts", {
+      const response = await examFetch("/api/exams/attempts", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ examId: exam.id, mode, scope }),
       });
       const payload = await response.json() as { attemptId?: string; error?: string };
-      if (response.status === 401) {
-        setSignedIn(false);
-        setError("Sign in to start a mock exam.");
-        return;
-      }
       if (!response.ok || !payload.attemptId) throw new Error(payload.error ?? "Could not start the mock exam.");
       router.push(`/exams/attempts/${payload.attemptId}`);
     } catch (cause) {
@@ -54,7 +39,7 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
     }
   }
 
-  const locked = Boolean(busyId) || signedIn === false;
+  const locked = Boolean(busyId);
   const totalMinutes = exam.writtenMinutes + exam.speakingMinutes;
 
   return (
@@ -69,12 +54,8 @@ export function ExamOverview({ exam }: { exam: ExamSummary }) {
       </p>
       <p className="exam-disclaimer">
         Practice estimate only: LeseLaut is not affiliated with the Goethe-Institut. Scores are not official Goethe results.
+        Progress is saved in this browser.
       </p>
-      {signedIn === false && (
-        <p className="exam-signin-note">
-          <Link href="/account">Sign in</Link> to start a mock exam and save your progress.
-        </p>
-      )}
       {error && <p className="exam-error" role="alert">{error}</p>}
 
       <div className="exam-module-list">

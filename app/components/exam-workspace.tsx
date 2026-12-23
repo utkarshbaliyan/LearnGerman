@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { browserSession } from "@/app/lib/browser-session";
-import { authenticatedFetch } from "@/app/lib/authenticated-fetch";
+import { examFetch } from "@/app/lib/exam-request";
 import { MAX_SPEAKING_AUDIO_BYTES, speakingAudioFile, speakingAudioProblem } from "@/app/lib/speaking-audio";
 import type {
   ExamAttemptView,
@@ -669,7 +669,7 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     const generation = ++epochRef.current;
     if (showLoading) setLoading(true);
     try {
-      const response = await authenticatedFetch(`/api/exams/attempts/${attemptId}`);
+      const response = await examFetch(`/api/exams/attempts/${attemptId}`);
       const payload = await response.json() as ExamAttemptView & { error?: string };
       if (generation !== epochRef.current) return;
       if (response.status === 401) {
@@ -697,17 +697,11 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
     void browserSession(AbortSignal.timeout(8_000)).then((session) => {
       if (!active) return;
       ownerRef.current = session?.user.id ?? null;
-      if (!session) {
-        setLoading(false);
-        setUnauthorized(true);
-        return;
-      }
       return load(true);
     }, () => {
       if (!active) return;
       ownerRef.current = null;
-      setLoading(false);
-      setUnauthorized(true);
+      return load(true);
     });
     void import("@/app/lib/supabase-client").then(({ supabase }) => {
       if (!active) return;
@@ -725,11 +719,6 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
         setView(null);
         setError("");
         setPlayingPart("");
-        if (!id) {
-          setUnauthorized(true);
-          setLoading(false);
-          return;
-        }
         void load(true);
       });
       unsubscribe = () => data.subscription.unsubscribe();
@@ -765,14 +754,14 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
           form.set("turnId", String(body.turnId ?? ""));
           form.set("requestId", String(body.requestId ?? ""));
           form.set("consent", "true");
-          response = await authenticatedFetch(`/api/exams/attempts/${attemptId}`, {
+          response = await examFetch(`/api/exams/attempts/${attemptId}`, {
             method: "POST",
             body: form,
             signal: AbortSignal.timeout(65_000),
           });
         } else {
           const longAction = action === "evaluate-writing" || action === "evaluate-speaking";
-          response = await authenticatedFetch(`/api/exams/attempts/${attemptId}`, {
+          response = await examFetch(`/api/exams/attempts/${attemptId}`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ ...body, version: current.version }),
@@ -982,8 +971,8 @@ export function ExamWorkspace({ attemptId }: { attemptId: string }) {
   if (unauthorized) {
     return (
       <div className="exam-workspace exam-workspace-message">
-        <h1>Sign in required</h1>
-        <p><Link href="/account">Sign in or create an account</Link> to open this mock exam.</p>
+        <h1>Mock exam unavailable</h1>
+        <p>This browser could not be matched to the attempt. Reload the page or start the mock exam again.</p>
         <p><Link href="/exams">Back to mock exams</Link></p>
       </div>
     );

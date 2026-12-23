@@ -1,8 +1,8 @@
 import { getD1 } from "@/db";
-import { getAuthenticatedUser } from "@/app/lib/supabase-auth";
 import { boundedBody } from "@/app/lib/request-body";
 import { speakingAudioFile, speakingAudioProblem } from "@/app/lib/speaking-audio";
 import { applyExamAction, buildAttemptView, ExamError, getExamAttemptView } from "@/app/lib/mock-exams/service";
+import { examOwnerId } from "@/app/lib/mock-exams/owner";
 import { deleteExamAttempt, readExamQuota } from "@/app/lib/mock-exams/store";
 import { getExamDefinition } from "@/app/lib/mock-exams/registry";
 
@@ -16,16 +16,12 @@ function attemptIdFrom(context: RouteContext) {
   return Promise.resolve(context?.params).then((params) => params?.attemptId ?? "");
 }
 
-async function requestUser(request: Request) {
-  return getAuthenticatedUser(request);
-}
-
 export async function GET(request: Request, context: RouteContext) {
-  const user = await requestUser(request);
-  if (!user) return fail("Sign in to open your mock exam.", 401);
+  const ownerId = await examOwnerId(request);
+  if (!ownerId) return fail("Open the mock exams in a browser to continue.", 401);
   try {
     const attemptId = await attemptIdFrom(context);
-    const result = await getExamAttemptView(await getD1(), user.id, attemptId);
+    const result = await getExamAttemptView(await getD1(), ownerId, attemptId);
     return Response.json(result.view, { headers });
   } catch (cause) {
     if (cause instanceof ExamError) return fail(cause.message, cause.status);
@@ -34,11 +30,11 @@ export async function GET(request: Request, context: RouteContext) {
 }
 
 export async function DELETE(request: Request, context: RouteContext) {
-  const user = await requestUser(request);
-  if (!user) return fail("Sign in to delete your mock exam.", 401);
+  const ownerId = await examOwnerId(request);
+  if (!ownerId) return fail("Open the mock exams in a browser to delete an attempt.", 401);
   try {
     const attemptId = await attemptIdFrom(context);
-    const deleted = await deleteExamAttempt(await getD1(), user.id, attemptId);
+    const deleted = await deleteExamAttempt(await getD1(), ownerId, attemptId);
     if (!deleted) return fail("Mock-exam attempt not found.", 404);
     return Response.json({ deleted: true }, { headers });
   } catch {
@@ -47,8 +43,8 @@ export async function DELETE(request: Request, context: RouteContext) {
 }
 
 export async function POST(request: Request, context: RouteContext) {
-  const user = await requestUser(request);
-  if (!user) return fail("Sign in to continue your mock exam.", 401);
+  const ownerId = await examOwnerId(request);
+  if (!ownerId) return fail("Open the mock exams in a browser to continue.", 401);
   let body: Record<string, unknown>, audio: File | undefined;
   try {
     const type = request.headers.get("content-type") ?? "";
@@ -79,12 +75,12 @@ export async function POST(request: Request, context: RouteContext) {
   try {
     const attemptId = await attemptIdFrom(context);
     const db = await getD1();
-    const loaded = await getExamAttemptView(db, user.id, attemptId);
+    const loaded = await getExamAttemptView(db, ownerId, attemptId);
     const stored = loaded.stored;
-    const result = await applyExamAction(db, user.id, stored, body, audio);
+    const result = await applyExamAction(db, ownerId, stored, body, audio);
     const definition = getExamDefinition(result.stored.record.examId);
     if (!definition) throw new ExamError("Unknown mock exam.", 404);
-    const quota = await readExamQuota(db, user.id);
+    const quota = await readExamQuota(db, ownerId);
     const view = buildAttemptView(definition, result.stored, quota);
     if (result.warning) return Response.json({ error: result.warning.message, ...view }, { status: result.warning.status, headers });
     return Response.json(view, { headers });
