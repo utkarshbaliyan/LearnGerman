@@ -37,7 +37,7 @@ export const a2Test5: ExamDefinition = {
       {
         id: "a2-t5-l1",
         instruction: "Teil 1: Sie hören fünf kurze Texte zweimal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-5/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a2-test-5/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 1. Guten Tag, hier ist der Paketdienst. Wir wollten Ihnen heute ein Paket zustellen, aber leider war niemand zu Hause. Sie können es ab morgen in unserer Filiale in der Gartenstraße abholen. Bitte bringen Sie einen Ausweis mit.",
@@ -57,7 +57,7 @@ export const a2Test5: ExamDefinition = {
       {
         id: "a2-t5-l2",
         instruction: "Teil 2: Sie hören ein Gespräch einmal. Was machen die Personen in der Woche? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal.",
-        audioSrc: "/audio/exams/a2-test-5/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a2-test-5/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Frau: Wir möchten am Samstag ein Fest für unsere Nachbarn im Garten machen. Am Montag schreibe ich die Einladungen.",
@@ -79,7 +79,7 @@ export const a2Test5: ExamDefinition = {
       {
         id: "a2-t5-l3",
         instruction: "Teil 3: Sie hören fünf kurze Gespräche einmal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-5/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a2-test-5/hoeren-teil3-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 11. Kellner: Was möchten Sie trinken? Gast: Ein Mineralwasser, bitte. Und ich nehme die Suppe als Vorspeise. Kellner: Und danach? Gast: Den Fisch mit Reis.",
@@ -99,7 +99,7 @@ export const a2Test5: ExamDefinition = {
       {
         id: "a2-t5-l4",
         instruction: "Teil 4: Sie hören ein Interview zweimal. Kreuzen Sie an: Richtig oder Falsch.",
-        audioSrc: "/audio/exams/a2-test-5/hoeren-teil4.mp3",
+        audioSrc: "/audio/exams/a2-test-5/hoeren-teil4-v2.mp3",
         playLimit: 2,
         transcript: [
           "Moderator: Max, du arbeitest in deinen Sommerferien im Tierpark. Wie gefällt dir die Arbeit?",

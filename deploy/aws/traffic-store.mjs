@@ -71,7 +71,7 @@ export function sectionForPath(path) {
   if (clean === '/') return 'Home';
   if (clean === '/stories' || clean.startsWith('/stories/')) return 'Stories';
   if (clean === '/books' || clean.startsWith('/books/')) return 'Books';
-  if (clean === '/grammar' || clean.startsWith('/grammar/')) return 'Grammar';
+  if (clean === '/grammar' || clean.startsWith('/grammar/') || clean === '/maps') return 'Grammar';
   if (clean === '/vocabulary' || clean.startsWith('/vocabulary/')) return 'Vocabulary';
   if (clean === '/course' || clean.startsWith('/course/')) return 'Course';
   if (clean === '/video-course' || clean.startsWith('/video-course/')) return 'Video course';

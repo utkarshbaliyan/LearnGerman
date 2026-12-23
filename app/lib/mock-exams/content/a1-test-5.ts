@@ -33,7 +33,7 @@ export const a1Test5: ExamDefinition = {
       {
         id: "a1-t5-l1",
         instruction: "Teil 1: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-5/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a1-test-5/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Beispiel: Frau: Guten Tag, ich suche den Stadtpark. Mann: Gehen Sie hier geradeaus, der Park ist dann links. Frage: Wohin möchte die Frau? Antwort b.",
@@ -57,7 +57,7 @@ export const a1Test5: ExamDefinition = {
       {
         id: "a1-t5-l2",
         instruction: "Teil 2: Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
-        audioSrc: "/audio/exams/a1-test-5/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a1-test-5/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 7. Achtung, liebe Fahrgäste des Busses 42: Wegen einer Umleitung fährt der Bus heute nicht über den Marktplatz. Die Haltestelle am Markt wird heute nicht bedient.",
@@ -75,7 +75,7 @@ export const a1Test5: ExamDefinition = {
       {
         id: "a1-t5-l3",
         instruction: "Teil 3: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-5/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a1-test-5/hoeren-teil3-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 11. Guten Tag, Frau Sommer, hier ist Frau Richter von der Musikschule. Der Klavierunterricht von Lea findet ab jetzt immer dienstags um 16 Uhr statt, nicht mehr montags.",

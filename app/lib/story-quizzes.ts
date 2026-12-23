@@ -1,6 +1,6 @@
 import quizzes from './reading-quizzes.json';
 
-export type ReadingQuestion = { prompt: string; options: string[]; answer: number; explanation: string };
+export type ReadingQuestion = { prompt: string; options: string[]; answer: number; explanation: string; english?: { prompt: string; options: string[] } };
 type QuizStory = { id: string; questions: ReadingQuestion[] };
 const questionsByStory = quizzes as Record<string, ReadingQuestion[]>;
 

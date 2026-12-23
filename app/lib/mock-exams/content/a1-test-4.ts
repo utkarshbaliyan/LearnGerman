@@ -33,7 +33,7 @@ export const a1Test4: ExamDefinition = {
       {
         id: "a1-t4-l1",
         instruction: "Teil 1: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-4/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a1-test-4/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Beispiel: Frau: Entschuldigung, wo ist der Supermarkt? Mann: Er ist direkt neben der Post. Frage: Wo ist der Supermarkt? Antwort b.",
@@ -57,7 +57,7 @@ export const a1Test4: ExamDefinition = {
       {
         id: "a1-t4-l2",
         instruction: "Teil 2: Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
-        audioSrc: "/audio/exams/a1-test-4/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a1-test-4/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 7. Achtung, eine Durchsage des Stadtmuseums: Wir sind heute bis 17 Uhr geöffnet. Ab 16:30 Uhr ist kein Einlass mehr möglich.",
@@ -75,7 +75,7 @@ export const a1Test4: ExamDefinition = {
       {
         id: "a1-t4-l3",
         instruction: "Teil 3: Was ist richtig? Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
-        audioSrc: "/audio/exams/a1-test-4/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a1-test-4/hoeren-teil3-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 11. Guten Tag, hier ist die Stadtbibliothek. Ihre bestellten Bücher sind ab morgen für Sie abholbar. Bitte bringen Sie Ihren Ausweis mit.",

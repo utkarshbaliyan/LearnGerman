@@ -1,0 +1,170 @@
+[
+  {
+    "n": 1,
+    "slug": "episode-1",
+    "title": "Hallo! Wie heißt du?",
+    "english": "Hello! What's your name?",
+    "practice": true
+  },
+  {
+    "n": 2,
+    "slug": "episode-2",
+    "title": "Woher kommst du?",
+    "english": "Where are you from?",
+    "practice": true
+  },
+  {
+    "n": 3,
+    "slug": "episode-3",
+    "title": "Was machst du gern?",
+    "english": "What do you like doing?",
+    "practice": true
+  },
+  {
+    "n": 4,
+    "slug": "episode-4",
+    "title": "Was sind Sie von Beruf?",
+    "english": "What do you do for a living?",
+    "practice": true
+  },
+  {
+    "n": 5,
+    "slug": "episode-5",
+    "title": "Meine Stadt",
+    "english": "My city",
+    "practice": true
+  },
+  {
+    "n": 6,
+    "slug": "episode-6",
+    "title": "Wie komme ich zum Bahnhof?",
+    "english": "How do I get to the station?",
+    "practice": true
+  },
+  {
+    "n": 7,
+    "slug": "episode-7",
+    "title": "Im Supermarkt",
+    "english": "At the supermarket",
+    "practice": true
+  },
+  {
+    "n": 8,
+    "slug": "episode-8",
+    "title": "Beim Bäcker",
+    "english": "At the bakery",
+    "practice": true
+  },
+  {
+    "n": 9,
+    "slug": "episode-9",
+    "title": "Mein Tag",
+    "english": "My day",
+    "practice": false
+  },
+  {
+    "n": 10,
+    "slug": "episode-10",
+    "title": "Meine Familie",
+    "english": "My family",
+    "practice": false
+  },
+  {
+    "n": 11,
+    "slug": "episode-11",
+    "title": "Kommst du mit?",
+    "english": "Are you coming along?",
+    "practice": false
+  },
+  {
+    "n": 12,
+    "slug": "episode-12",
+    "title": "Im Restaurant",
+    "english": "At the restaurant",
+    "practice": false
+  },
+  {
+    "n": 13,
+    "slug": "episode-13",
+    "title": "Im Büro",
+    "english": "At the office",
+    "practice": false
+  },
+  {
+    "n": 14,
+    "slug": "episode-14",
+    "title": "Bei der Bank",
+    "english": "At the bank",
+    "practice": false
+  },
+  {
+    "n": 15,
+    "slug": "episode-15",
+    "title": "Im Fitnessstudio",
+    "english": "At the gym",
+    "practice": false
+  },
+  {
+    "n": 16,
+    "slug": "episode-16",
+    "title": "Beim Arzt",
+    "english": "At the doctor's",
+    "practice": false
+  },
+  {
+    "n": 17,
+    "slug": "episode-17",
+    "title": "Die Wohnungssuche",
+    "english": "Flat hunting",
+    "practice": false
+  },
+  {
+    "n": 18,
+    "slug": "episode-18",
+    "title": "Wo ist mein Handy?",
+    "english": "Where's my phone?",
+    "practice": false
+  },
+  {
+    "n": 19,
+    "slug": "episode-19",
+    "title": "Das Vorstellungsgespräch",
+    "english": "The job interview",
+    "practice": false
+  },
+  {
+    "n": 20,
+    "slug": "episode-20",
+    "title": "Am Flughafen",
+    "english": "At the airport",
+    "practice": false
+  },
+  {
+    "n": 21,
+    "slug": "episode-21",
+    "title": "Welche Jacke?",
+    "english": "Which jacket?",
+    "practice": false
+  },
+  {
+    "n": 22,
+    "slug": "episode-22",
+    "title": "Das steht dir gut!",
+    "english": "That suits you!",
+    "practice": false
+  },
+  {
+    "n": 23,
+    "slug": "episode-23",
+    "title": "Am Bahnhof",
+    "english": "At the station",
+    "practice": false
+  },
+  {
+    "n": 24,
+    "slug": "episode-24",
+    "title": "Im Hotel",
+    "english": "At the hotel",
+    "practice": false
+  }
+]

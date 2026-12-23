@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -282,7 +283,7 @@ test("mock-exam API enforces ownership, play limits, section locks, deadlines, q
     assert.equal(view.content.listening.parts.length, 3);
     assert.equal(view.content.listening.parts[0].items[0].correct, undefined);
     assert.equal(view.content.listening.parts[0].transcript, undefined);
-    assert.equal(view.content.listening.parts[0].audioSrc, "/audio/exams/a1-test-1/hoeren-teil1.mp3");
+    assert.equal(view.content.listening.parts[0].audioSrc, "/audio/exams/a1-test-1/hoeren-teil1-v2.mp3");
     assert.ok(!publicJson.includes(a1.listening.parts[0].transcript.slice(0, 30)));
     assert.equal(view.content.reading.parts.length, 0);
     assert.equal(view.content.writing.parts.length, 0);
@@ -719,4 +720,40 @@ test("with exam AI off nothing reaches a provider, answers stay hidden until sub
     await vite.close();
     sqlite.close();
   }
+});
+
+test("listening voices match the transcripts, and speakers in one text sound different", async () => {
+  const plan = JSON.parse(readFileSync(`${root}/content/exams/listening-voices.json`, "utf8"));
+  const vite = await createServer({ configFile: false, root, resolve: { alias: { "@": root } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null }, appType: "custom" });
+  try {
+    const { EXAM_IDS, getExamDefinition } = await vite.ssrLoadModule("/app/lib/mock-exams/registry.ts");
+    const parts = EXAM_IDS.flatMap((id) => getExamDefinition(id).listening.parts);
+    assert.equal(parts.length, 35);
+    assert.deepEqual(parts.map((part) => part.audioSrc).sort(), Object.keys(plan.parts).map((key) => `/audio/exams/${key}-v2.mp3`).sort());
+    for (const part of parts) {
+      const key = part.audioSrc.slice("/audio/exams/".length, -"-v2.mp3".length);
+      const entry = plan.parts[key];
+      assert.equal(entry.transcriptHash, createHash("sha256").update(part.transcript).digest("hex"), `${key}: the transcript changed, so record this part again`);
+      // Everything in the transcript is spoken, except the speaker labels.
+      let rest = part.transcript;
+      for (const segment of entry.segments) {
+        const lines = segment.lines;
+        for (const { voice, text, say } of lines) {
+          assert.ok(plan.voices[voice], `${key}: unknown voice ${voice}`);
+          const at = rest.indexOf(text);
+          assert.ok(at >= 0, `${key}: not in the transcript: ${text}`);
+          assert.match(rest.slice(0, at), /^\s*(?:(?:Beispiel:|Nummer \d+\.)\s*)?(?:[A-ZÄÖÜ][a-zäöüß]+(?: [A-ZÄÖÜ][a-zäöüß]+)?:)?\s*$/, `${key}: skipped text before: ${text}`);
+          rest = rest.slice(at + text.length);
+          assert.doesNotMatch(say ?? text, /\d/, `${key}: write numbers as they are spoken`);
+          assert.doesNotMatch(text, /^(?:Frau|Mann|Moderator|Kunde|Kundin|Gast|Arzt):/, `${key}: a label would be read aloud`);
+        }
+        const dialogue = lines.filter((line) => line.voice !== "narrator");
+        if (segment.setting === "dialogue" || segment.setting === "interview") {
+          assert.ok(new Set(dialogue.map((line) => line.voice)).size === 2, `${key} ${segment.label ?? ""}: two people need two voices`);
+          dialogue.slice(1).forEach((line, index) => assert.notEqual(line.voice, dialogue[index].voice, `${key}: a new speaker needs a new voice`));
+        } else assert.equal(lines.length, 1, key);
+      }
+      assert.equal(rest.trim(), "", `${key}: text without a voice`);
+    }
+  } finally { await vite.close(); }
 });

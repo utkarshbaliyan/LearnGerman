@@ -37,7 +37,7 @@ export const a2Test4: ExamDefinition = {
       {
         id: "a2-t4-l1",
         instruction: "Teil 1: Sie hören fünf kurze Texte zweimal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-4/hoeren-teil1.mp3",
+        audioSrc: "/audio/exams/a2-test-4/hoeren-teil1-v2.mp3",
         playLimit: 2,
         transcript: [
           "Nummer 1. Guten Tag, hier ist das Restaurant Lindenhof. Ihre Tischreservierung für Samstag um 19 Uhr ist bestätigt. Wir haben Ihnen einen Tisch am Fenster reserviert. Falls Sie sich verspäten, rufen Sie uns bitte kurz an.",
@@ -57,7 +57,7 @@ export const a2Test4: ExamDefinition = {
       {
         id: "a2-t4-l2",
         instruction: "Teil 2: Sie hören ein Gespräch einmal. Was machen die Personen in der Woche? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal.",
-        audioSrc: "/audio/exams/a2-test-4/hoeren-teil2.mp3",
+        audioSrc: "/audio/exams/a2-test-4/hoeren-teil2-v2.mp3",
         playLimit: 1,
         transcript: [
           "Frau: Lukas, wir wollen diese Woche etwas unternehmen. Am Montag gehe ich nach der Arbeit in die Bibliothek.",
@@ -80,7 +80,7 @@ export const a2Test4: ExamDefinition = {
       {
         id: "a2-t4-l3",
         instruction: "Teil 3: Sie hören fünf kurze Gespräche einmal. Was ist richtig? Kreuzen Sie an: a, b oder c.",
-        audioSrc: "/audio/exams/a2-test-4/hoeren-teil3.mp3",
+        audioSrc: "/audio/exams/a2-test-4/hoeren-teil3-v2.mp3",
         playLimit: 1,
         transcript: [
           "Nummer 11. Kellner: Möchten Sie zusammen oder getrennt bezahlen? Frau: Bitte getrennt. Und ich möchte den Kuchen mitnehmen, danke.",
@@ -100,7 +100,7 @@ export const a2Test4: ExamDefinition = {
       {
         id: "a2-t4-l4",
         instruction: "Teil 4: Sie hören ein Interview zweimal. Kreuzen Sie an: Richtig oder Falsch.",
-        audioSrc: "/audio/exams/a2-test-4/hoeren-teil4.mp3",
+        audioSrc: "/audio/exams/a2-test-4/hoeren-teil4-v2.mp3",
         playLimit: 2,
         transcript: [
           "Moderator: Frau Neumann, Sie haben vor zwei Jahren eine Fahrradwerkstatt in Leipzig eröffnet. Wie sind Sie dazu gekommen?",

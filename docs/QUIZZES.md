@@ -1,6 +1,7 @@
 # Story comprehension quizzes
 
-All 654 story quizzes use a separately reviewed question bank:
+All 654 story quizzes come from one question bank. **No German teacher has reviewed
+any of them.** The site says so under every quiz and on the About page.
 
 | Level | Stories | Questions per story | Total questions |
 | --- | ---: | ---: | ---: |
@@ -10,44 +11,50 @@ All 654 story quizzes use a separately reviewed question bank:
 | B2 | 200 | 6 | 1,200 |
 | Total | 654 | | 3,016 |
 
-Each quiz has two more questions than its previous edition. The questions use
-sequence, speaker and reference tracking, cause, inference, perspective, summary
-and links between details. Alternatives distinguish events from intentions,
-competing interpretations and limits of what the story establishes. English
-question wording remains appropriate to the reading level. Explanations appear
-after checking, and answer positions vary across the bank.
+## Rules per level
 
-## Source review and compilation
+- **A1 and A2:** short questions about what the story says, mostly in its own words.
+  A1 questions have at most 8 words and A2 at most 10. "Show English help" adds
+  English to every question and answer. The explanation quotes the story.
+- **B1 and B2:** cause, sequence, reference, inference, perspective and summary. At
+  least three skills and two questions that connect two source excerpts per quiz.
+- Answer length must not give the answer away: in every level the longest option is
+  correct in at most 40% of questions, and so is the shortest.
 
-`content/reading/quizzes/reviewed.json` retains the editorial record, German source
-excerpts and skill tags. Each row records a hash of the unchanged story and an
-independent peer review tied to the source and question hashes. Review includes
-the full story, all alternatives and the explanation, not only whether a quoted
-sentence occurs. This is an editorial review, not independent CEFR certification
-or a full teacher review of the curriculum.
+`tests/story-quizzes.test.mjs` enforces these limits, plus the average question length
+per level and the share of quiz words that are not in the story (A1/A2).
 
-`scripts/compile-story-quizzes.mjs` requires all 654 rows together. It rejects
-incorrect counts, stale story hashes, missing independent reviews, edits after
-review, repeated prompts, invalid alternatives and evidence absent from the
-source. At least three comprehension skills and two questions connecting source
-excerpts are required in every quiz. Compilation deterministically redistributes
-correct-answer positions and writes `app/lib/reading-quizzes.json`, which includes
-only the existing learner-facing fields. Run with Node 22:
+## Editing questions
+
+A1 and A2 questions are written in `content/reading/quizzes/simple/*.txt`:
+
+```
+#12
+German question = English | right answer = English | wrong = English | wrong = English | words from the story
+```
+
+The right answer always comes first; the compiler spreads the positions. The last field
+is an exact excerpt, and the whole sentence around it becomes the evidence and the
+explanation. B1 and B2 questions are edited in `content/reading/quizzes/reviewed.json`.
+Then run, with Node 22:
 
 ```sh
 node scripts/compile-story-quizzes.mjs
 ```
 
-A new editorial bank can be supplied explicitly with `--source=path/to/bank.json`.
-The full bank must pass validation before either output is written. Tests verify
-full coverage, the additional question counts, answer distribution, source and
-peer-review binding, matching runtime data, and rejection without overwriting
-published data when the candidate is incomplete or its review is stale.
+It writes `reviewed.json` and `app/lib/reading-quizzes.json` together, or neither.
 
-Release validation: 177 tests, the production build and migration verification
-passed. Local browser checks covered four- and six-question completion, an
-incorrect answer, retry reset, reload persistence and preservation of an earlier
-completion after an incorrect repeat attempt.
+## What "reviewed" means here
+
+- `revision: 1` rows keep their earlier automated peer review, tied to the story and
+  question hashes.
+- `revision: 2` rows were written or edited later by an AI assistant and checked by
+  script. They record `teacherReviewed: false`. In B1 and B2, only answer options were
+  shortened (`shortenedAnswers` counts them).
+
+Editing a B1/B2 question breaks its hash on purpose, so the record has to be updated too.
+After a real teacher review, update `teacherReviewed`, its test and the notice on the site
+together.
 
 ## Preservation
 

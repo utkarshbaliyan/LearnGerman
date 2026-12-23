@@ -1,5 +1,5 @@
 import { isVocabularyLearned, isVocabularyReview, vocabularyReviewDueAt, type VocabularyProgress } from "@/app/lib/progress-sync";
-import type { VocabularyWord } from "@/app/vocabulary/data";
+import type { VocabularyWord } from "@/app/vocabulary/model";
 
 export function vocabularyGuessQueue(words: VocabularyWord[], progress: VocabularyProgress) {
   return words.filter((word) => !isVocabularyLearned(progress, word) && !isVocabularyReview(progress, word));
