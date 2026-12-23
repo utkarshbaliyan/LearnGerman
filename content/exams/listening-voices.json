@@ -27,8 +27,8 @@
    "pitch": [150, 200]
   },
   "lena": {
-   "instruct": "Young adult woman, about 23, light, friendly, medium-pitched female voice, not squeaky. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
-   "sample": "Hey, stell dir vor, ich habe die Wohnung wirklich bekommen! Willst du sie dir am Wochenende mal ansehen?",
+   "instruct": "Young woman, about 28, soft, medium-low, calm female voice, friendly. Speaks slowly, relaxed and clearly, with short pauses, natural like in a quiet conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Hallo, hier bin ich. Ich habe heute etwas länger gearbeitet, aber jetzt habe ich Zeit. Wollen wir später zusammen kochen?",
    "pitch": [200, 265]
   },
   "ingrid": {
@@ -47,8 +47,8 @@
    "pitch": [75, 115]
   },
   "felix": {
-   "instruct": "Young adult man, about 24, clearly male voice, light baritone, casual and friendly. Speaks slowly and clearly, with short pauses, as if to someone who is still learning German, but natural and friendly like in a real conversation. Native standard High German without accent. Clean studio recording.",
-   "sample": "Alles klar, kein Problem! Ich bringe einfach noch jemanden mit, dann wird das bestimmt richtig lustig.",
+   "instruct": "Young man, about 27, medium-low, soft, calm male voice, friendly. Speaks slowly, relaxed and clearly, with short pauses, natural like in a quiet conversation. Native standard High German without accent. Clean studio recording.",
+   "sample": "Ja, das ist kein Problem. Ich komme heute Abend vorbei, und dann sehen wir uns das zusammen an. Bis später.",
    "pitch": [115, 170]
   },
   "heinrich": {
