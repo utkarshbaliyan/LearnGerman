@@ -94,7 +94,8 @@ export function VocabularyLibrary({ starterWords, levelCounts }: { starterWords:
   const [pronunciationUnavailable, setPronunciationUnavailable] = useState(false);
   const { progress: vocabularyProgress, hydrated: progressReady, isLearned, isReview, setLearned, setReview, rateFlashcard, recordGuess, storageError } = useVocabularyProgress(fullCatalogue ?? undefined);
   const hydrated = progressReady && fullCatalogue !== null;
-  const starterReady = useMemo(() => progressReady && (vocabularyProgress.legacyMigrated || !VOCABULARY_LEGACY_STORAGE_KEYS.some(key => localStorage.getItem(key))), [progressReady, vocabularyProgress.legacyMigrated]);
+  // Reading storage throws when the browser blocks it, so stop at a storage error.
+  const starterReady = useMemo(() => progressReady && !storageError && (vocabularyProgress.legacyMigrated || !VOCABULARY_LEGACY_STORAGE_KEYS.some(key => localStorage.getItem(key))), [progressReady, storageError, vocabularyProgress.legacyMigrated]);
   const rowReady = (word: VocabularyWord) => hydrated || (starterReady && !word.progressAliases?.length && !vocabularyProgress.words?.[vocabularyCardKey(word)]);
   const deferredQuery = useDeferredValue(query);
   const [openedAt] = useState(() => Date.now());
