@@ -4,7 +4,7 @@ import { SiteMenu, type SiteMenuLink } from "@/app/components/site-menu";
 import { ACTIVE_LEARNING_ENABLED, VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 
 type SiteHeaderProps = {
-  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "exams" | "account" | "info";
+  active: "today" | "review" | "active-learning" | "course" | "podcasts" | "stories" | "books" | "vocabulary" | "grammar" | "exams" | "output" | "account" | "info";
 };
 
 export function SiteHeader({ active }: SiteHeaderProps) {
@@ -16,6 +16,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
     ...(ACTIVE_LEARNING_ENABLED ? [{ href: "/active-learning", label: "Active Learning", active: active === "active-learning" }] : []),
     { href: "/vocabulary", label: "Vocabulary", active: active === "vocabulary" },
     { href: "/grammar", label: "Grammar", active: active === "grammar" },
+    { href: "/writing-speaking", label: "Writing & speaking", active: active === "output" },
     { href: "/exams", label: "Mock exams", active: active === "exams" },
   ];
   return (

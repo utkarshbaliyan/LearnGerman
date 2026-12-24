@@ -47,7 +47,7 @@ function assertStoryAudio(html) {
 }
 
 test('public pages expose one canonical, crawlable topic guides and private-page noindex in server HTML', async () => {
-  for (const path of ['/course', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/genitive-verbs-and-double-accusative', '/exams', '/exams/a1', '/exams/a2']) {
+  for (const path of ['/course', '/study-in-germany', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/genitive-verbs-and-double-accusative', '/exams', '/exams/a1', '/exams/a2', '/writing-speaking']) {
     const response = await renderRoute(path); assert.equal(response.status, 200, path);
     const html = await response.text();
     const canonicals = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(match => match[1]);
@@ -63,6 +63,13 @@ test('public pages expose one canonical, crawlable topic guides and private-page
   const xml = await sitemap.text(); assert.match(xml, /<loc>https:\/\/leselaut.com\/grammar\/lessons\/dative-case-basics<\/loc>/); assert.doesNotMatch(xml, /\/grammar\/lessons\/a1-4-1</); assert.doesNotMatch(xml, /der-schluessel-im-blauen-korb\/\d+</); assert.match(xml, /\/video-course\/a1\/episode-0</); assert.match(xml, /\/video-course\/a1\/episode-1</); assert.match(xml, /\/video-course\/a1\/episode-8</); assert.doesNotMatch(xml, /\/video-course\/a1\/episode-(?:9|1\d|2\d)</); assert.doesNotMatch(xml, /\/stories\/practice\/reception-/); assert.doesNotMatch(xml, /<loc>[^<]*(?:\/auth\/|\/account|cloudfront|chatgpt)/);
   const robots = await renderRoute('/robots.txt'); assert.equal(robots.status, 200); assert.match(await robots.text(), /Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
   assert.equal((await renderRoute('/grammar/lessons/not-a-lesson')).status, 404);
+  const study = await (await renderRoute('/study-in-germany')).text();
+  assert.match(study, /href="\/exams#exam-level-a1"/); assert.match(study, /href="\/exams#exam-level-a2"/);
+  assert.doesNotMatch(study, /href="\/exams#exam-level-b/, 'link only to mock exams that exist');
+  const task = await renderRoute('/writing-speaking/a2-3-4'); assert.equal(task.status, 200); const taskHtml = await task.text();
+  assert.match(taskHtml, /<h1>Change an appointment<\/h1>/); assert.match(taskHtml, /<meta name="robots" content="noindex, follow"/); assert.match(taskHtml, /href="\/grammar\/lessons\/weil-dass-da-verb-at-end"/);
+  assert.equal((await renderRoute('/writing-speaking/a1-1-1')).status, 404);
+  assert.match(await (await renderRoute('/grammar/lessons/weil-dass-da-verb-at-end')).text(), /href="\/writing-speaking\/a2-3-4"/);
   const vocab = await renderRoute('/vocabulary/a1'); assert.equal(vocab.status, 200); const vocabHtml = await vocab.text();
   assert.match(vocabHtml, /<h1>A1 German vocabulary list<\/h1>/); assert.match(vocabHtml, /<td lang="de">der Abend<\/td><td>evening<\/td>/); assert.match(vocabHtml, /rel="canonical" href="https:\/\/leselaut.com\/vocabulary\/a1"/);
   assert.equal((await renderRoute('/vocabulary/c9')).status, 404); assert.equal((await renderRoute('/vocabulary/sources')).status, 200);
@@ -250,6 +257,19 @@ test("grammar exposes complete, accessible case recall tables without loading ex
   assert.match(await grammar.text(), /href="\/grammar\/cheat-sheets"/);
 });
 
+test("free grammar maps are public, indexable and link to files that exist", async () => {
+  const response = await renderRoute("/maps");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<h1>Free German grammar maps<\/h1>/);
+  assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
+  const files = new Set([...html.matchAll(/(?:href|src)="(\/maps\/[^"]+)"/g)].map(match => match[1]));
+  assert.equal(files.size, 2, "one PDF and its preview");
+  for (const file of files) assert.ok(readFileSync(new URL(`../public${file}`, import.meta.url)).byteLength > 10_000, file);
+  assert.match(html, /href="\/grammar\/lessons\/two-way-prepositions-wechselpraepositionen"/);
+  assert.match(await (await renderRoute("/grammar/cheat-sheets")).text(), /href="\/maps"/);
+});
+
 
 test("shows paused Active Learning without practice controls and redirects retired task links", async () => {
   const home = await renderRoute("/active-learning"); assert.equal(home.status, 200);
@@ -413,7 +433,7 @@ test('SEO completeness: FAQ schema, creator bio, breadcrumbs, linked practice hu
   const wwwSub = await worker.fetch(new Request('https://www.leselaut.com/stories/a1', { headers: { accept: 'text/html', cookie: member.cookie } }), { ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
   assert.ok([301, 308].includes(wwwSub.status), `www subpath should permanently redirect, got ${wwwSub.status}`);
   assert.equal(wwwSub.headers.get('location'), 'https://leselaut.com/stories/a1');
-  for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
+  for (const path of ['/books', '/grammar', '/grammar/reference', '/grammar/cheat-sheets', '/maps', '/vocabulary', '/vocabulary/sources', '/stories/practice', '/about', '/privacy', '/support']) {
     const res = await renderRoute(path);
     assert.equal(res.status, 200, path);
     assert.match(await res.text(), /"@type":"BreadcrumbList"/, `missing BreadcrumbList on ${path}`);

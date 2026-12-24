@@ -21,10 +21,12 @@
 - [All Grammar Lessons](https://leselaut.com/grammar/lessons): Index of canonical A1–C1 grammar lesson guides
 - [German Grammar Reference](https://leselaut.com/grammar/reference): Structured grammar reference and source attribution
 - [German Case Cheat Sheets](https://leselaut.com/grammar/cheat-sheets): Quick tables for Nominative, Accusative, Dative, and Genitive
+- [Free German Grammar Maps](https://leselaut.com/maps): Printable one-page PDF on two-way prepositions (Akkusativ or Dativ)
 - [German Vocabulary Practice (A1–C1)](https://leselaut.com/vocabulary): Free flashcards and CEFR word lists
 - [A1 German Vocabulary List](https://leselaut.com/vocabulary/a1): 930 A1 German words with der/die/das and English meanings
 - [A2 German Vocabulary List](https://leselaut.com/vocabulary/a2): 1,079 A2 German words with der/die/das and English meanings
 - [B1 German Vocabulary List](https://leselaut.com/vocabulary/b1): 2,148 B1 German words with der/die/das and English meanings
+- [German Writing and Speaking Practice (A2–B1)](https://leselaut.com/writing-speaking): 48 free tasks with useful phrases, example answers and self-checks
 - [Goethe A1 Mock Exam](https://leselaut.com/exams/a1): Exam format, sample tasks with answers and 5 free A1 mock tests
 - [Goethe A2 Mock Exam](https://leselaut.com/exams/a2): Exam format, sample tasks with answers and 5 free A2 mock tests
 - [Self-Study German Course](https://leselaut.com/course): Structured daily path combining stories, grammar, and review

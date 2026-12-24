@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp, Bookmark, Check, Volume2 } from "lucide-react";
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
-import { vocabularyVerbType, vocabularyWordClass, VOCABULARY_VERB_TYPE_LABELS, VOCABULARY_WORD_CLASS_LABELS, type VocabularyWord } from "./data";
+import { vocabularyVerbType, vocabularyWordClass, VOCABULARY_VERB_TYPE_LABELS, VOCABULARY_WORD_CLASS_LABELS, type VocabularyWord } from "@/app/vocabulary/model";
 import type { CollectedVocabularyWord } from "@/app/lib/progress-sync";
 
 export type VocabularySortDirection = "asc" | "desc";

@@ -5,7 +5,7 @@ import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { isVocabularyReview, vocabularyCardKey, vocabularyReviewDueAt, type VocabularyProgress } from "@/app/lib/progress-sync";
 import { FLASHCARD_RATINGS, flashcardOptions, flashcardInterval, type FlashcardRating } from "@/app/lib/flashcard-scheduler";
-import type { VocabularyWord } from "@/app/vocabulary/data";
+import type { VocabularyWord } from "@/app/vocabulary/model";
 import {
   ambiguousVocabularyIds,
   buildVocabularyQuiz,

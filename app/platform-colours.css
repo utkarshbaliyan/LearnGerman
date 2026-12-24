@@ -99,7 +99,7 @@ body {
 }
 /* Section identity is the same in navigation, home cards and nested routes. */
 body:has(.topbar[data-section="vocabulary"]) { --section-soft: var(--tone-sky); --section-ink: var(--tone-sky-ink); }
-body:has(.topbar[data-section="grammar"]), body:has(.topbar[data-section="active-learning"]) { --section-soft: var(--tone-lilac); --section-ink: var(--tone-lilac-ink); }
+body:has(.topbar[data-section="grammar"]), body:has(.topbar[data-section="active-learning"]), body:has(.topbar[data-section="output"]) { --section-soft: var(--tone-lilac); --section-ink: var(--tone-lilac-ink); }
 body:has(.topbar[data-section="books"]) { --section-soft: var(--tone-peach); --section-ink: var(--tone-peach-ink); }
 body:has(.topbar[data-section="today"]), body:has(.topbar[data-section="review"]) { --section-soft: var(--tone-butter); --section-ink: var(--tone-butter-ink); }
 

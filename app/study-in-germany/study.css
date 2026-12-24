@@ -1,0 +1,33 @@
+.study-page h3{font-size:1.4rem;margin:2rem 0 .6rem}
+.study-page .discovery-level h3,.study-page .discovery-level h4{font-size:1.25rem;line-height:1.3;margin:0 0 .6rem}
+.study-page [id]{scroll-margin-top:96px}
+.study-warning{padding:1rem 1.2rem;border-radius:14px;background:var(--section-soft)}
+.study-note{font-size:.88rem;color:var(--muted-foreground)}
+.study-progress{padding:1.5rem;margin:0 0 3rem;border:1px solid var(--border);border-radius:20px;background:var(--card)}
+.study-progress h2{margin:0 0 .6rem}
+.study-progress p{line-height:1.65}
+.study-progress .study-note{margin-bottom:0}
+.study-progress-levels{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.5rem 0 1rem;padding:0}
+.study-progress-levels li{display:grid;gap:.35rem;font-size:.88rem}
+.study-progress-levels a{font-size:1rem;font-weight:700}
+.study-progress-levels progress{width:100%;height:8px;accent-color:var(--section-ink)}
+.study-stages{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0;padding:0}
+.study-steps{padding-left:1.4rem;line-height:1.75}
+.study-exams{margin-top:3rem}
+.study-exam dl{margin:1rem 0}
+.study-exam dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.study-exam dd{margin:0;text-align:right;color:var(--muted-foreground)}
+.study-page .discovery-level a,.study-page .discovery-guide a{overflow-wrap:anywhere}
+@media(max-width:650px){.study-stages{grid-template-columns:1fr}.study-progress{padding:1.2rem}.study-progress-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.study-page p+p,.study-exam dl+p{margin-top:.75rem}
+.study-page :is(p,li) a:not(.discovery-actions a),.study-stages li a{color:var(--section-ink);text-decoration:underline;text-underline-offset:3px}
+.study-stages li a{font-weight:650}
+.study-page .discovery-guide h2:not(:first-child){margin-top:2.25rem}
+.study-exams>h2{margin-bottom:1rem}
+.study-page .study-steps{list-style:decimal}
+.study-page .study-steps li{padding:.2rem 0}
+.study-progress-levels progress{appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--section-soft)}
+.study-progress-levels progress::-webkit-progress-bar{background:var(--section-soft)}
+.study-progress-levels progress::-webkit-progress-value{background:var(--section-ink)}
+.study-progress-levels progress::-moz-progress-bar{background:var(--section-ink)}
+.study-exam dd{flex-shrink:0;max-width:62%}
