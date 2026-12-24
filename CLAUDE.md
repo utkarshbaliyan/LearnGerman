@@ -1,8 +1,11 @@
 # LeseLaut — start here
 
+Read `docs/STATUS.md` first: what is done, what comes next, open decisions and
+lessons learned. Update it in every PR that finishes work or changes a priority.
 Read `docs/DEVELOPMENT_HANDOFF.md` before the first implementation change. It
 contains the architecture, laptop storage layout, development commands, known
-documentation errors and verification evidence. Snapshot: 14 November 2026.
+documentation errors and verification evidence. Snapshot: 14 November 2026; where
+the two disagree on progress, `docs/STATUS.md` is newer.
 Also review `docs/SECURITY_HARDENING.md` (updated 24 November 2026) before
 modifying auth, API routes, proxy/IP handling, or progress merge logic.
 
