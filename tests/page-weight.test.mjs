@@ -99,3 +99,27 @@ test('the service worker answers page loads only and stores nothing but the offl
   assert.deepEqual({ ...await send({ mode: 'navigate', method: 'GET' }) }, { offline: '/offline.html' });
   assert.deepEqual(stored, ['/offline.html']);
 });
+
+test('a long page waits for its own data instead of downloading it twice', async () => {
+  const { waitForInitialData } = await import('../build/initial-data-vite-plugin.ts');
+  const id = resolve(root, 'node_modules/vinext/dist/server/app-browser-entry.js');
+  const fail = message => { throw new Error(message); };
+  const run = code => waitForInitialData().transform.call({ error: fail }, code, id);
+  const { code } = run(readFileSync(id, 'utf8'));
+  const guard = code.match(/async function readInitialRscStream\(\) \{\s*(\{[\s\S]*?\n\t\})/)[1];
+  const start = async (readyState, globals) => {
+    let ready, done = false;
+    const document = { readyState, addEventListener: (name, resolve) => { assert.equal(name, 'DOMContentLoaded'); ready = resolve; } };
+    const finished = vm.runInNewContext(`(async () => ${guard})()`, { document, getVinextBrowserGlobal: () => globals }).then(() => { done = true; });
+    await new Promise(setImmediate);
+    const waited = !done;
+    ready?.();
+    await finished;
+    return waited;
+  };
+  assert.equal(await start('loading', {}), true, 'waits while the HTML is still arriving');
+  assert.equal(await start('loading', { __VINEXT_RSC_CHUNKS__: [] }), false, 'starts at once when the data is there');
+  assert.equal(await start('interactive', {}), false, 'a page without data still falls back to the download');
+  assert.throws(() => run('changed'), /initial data reader changed/);
+  assert.match(readFileSync(resolve(root, 'vite.config.ts'), 'utf8'), /waitForInitialData\(\)[\s\S]*waitForInitialData\(\)/, 'both builds use it');
+});
