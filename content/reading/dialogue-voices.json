@@ -9006,7 +9006,7 @@
     ]
   },
   "reading-a1-93-v1": {
-    "textHash": "c0336d5cd795ca1396153501aae425b213e5bfa41c88d567d294fd8a8581f208",
+    "textHash": "562ac34063c7c599b68cfec8262da889b30ee46e15617c5e292d7dc4042181bd",
     "assignments": [
       {
         "index": 0,
@@ -9018,7 +9018,7 @@
         "index": 1,
         "voice": "female",
         "speaker": "Mutter",
-        "evidence": "Nach dem Satz \"Sie sagt:\" wird das Zitat \"Ich gebe es Ihnen morgen, wenn Herr Müller zurückkommt.\" direkt der Mutter zugeordnet, die weiblich ist."
+        "evidence": "Nach dem Satz \"Sie sagt:\" wird das Zitat \"Ich gebe es ihm morgen, wenn Herr Müller zurückkommt.\" direkt der Mutter zugeordnet, die weiblich ist."
       },
       {
         "index": 2,
@@ -9050,7 +9050,7 @@
         "speaker": "Narrator"
       },
       {
-        "text": "„Ich gebe es Ihnen morgen, wenn Herr Müller zurückkommt.“",
+        "text": "„Ich gebe es ihm morgen, wenn Herr Müller zurückkommt.“",
         "voice": "female",
         "speaker": "Mutter"
       },
@@ -13732,11 +13732,11 @@
     "reviewed": true
   },
   "reading-a2-120-v1": {
-    "textHash": "8e4253a2dc7713eddb14cf1b63119638a6479275ffd30e40ff5c24b597970154",
+    "textHash": "4829e1b57c68d5f9e1d8a1309179b31af658b0f8454c4b9258ccb97c847bfab6",
     "assignments": [],
     "segments": [
       {
-        "text": "Ich habe mir an einem regnerischen Freitagabend ein großes Puzzle von meinem Cousin geliehen, weil ich die Zeit bis zum Wochenende sinnvoll nutzen wollte. Die ersten beiden Abende verläuft alles glatt: Ich lege die Teile aus, finde passende Stücke und setze das Bild Stück für Stück zusammen. Am dritten Abend merke ich, dass nur noch ein einziges Teil fehlt. Ich lege das restliche Puzzle auf den Couchtisch und fange an, überall zu suchen. Ich schiebe die Sofakissen zur Seite, hebe den Tisch an und schaue unter den Stuhl, doch das Teil bleibt verschwunden.\n\nWährend ich noch ein wenig weitergrabe, klingelt mein Handy. Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich ihr letzte Woche ausgeliehen habe. Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will. Dann höre ich ein leises Klirren vom Schrank, weil ich den Deckel der Puzzlekiste versehentlich geöffnet habe. Unter dem Deckel liegt das fehlende Teil, das ich übersehen hatte. Ich atme erleichtert auf, setze das Stück ein und das Bild ist endlich fertig. \n\nIch schließe die Schachtel, nehme das fertige Puzzle heraus und lege es auf den Tisch, um ein Foto zu machen. Ich tippe das Bild in mein Handy, schreibe eine kurze Nachricht und schicke das Foto an meinen Cousin, damit er sehen kann, dass ich das Puzzle komplett habe. Dann packe ich alles wieder ein, lege das Paket in die Versandtasche und bringe es zur Post, bevor ich am nächsten Morgen das Buch zu Anna bringe.",
+        "text": "Ich habe mir an einem regnerischen Freitagabend ein großes Puzzle von meinem Cousin geliehen, weil ich die Zeit bis zum Wochenende sinnvoll nutzen wollte. Die ersten beiden Abende verläuft alles glatt: Ich lege die Teile aus, finde passende Stücke und setze das Bild Stück für Stück zusammen. Am dritten Abend merke ich, dass nur noch ein einziges Teil fehlt. Ich lege das restliche Puzzle auf den Couchtisch und fange an, überall zu suchen. Ich schiebe die Sofakissen zur Seite, hebe den Tisch an und schaue unter den Stuhl, doch das Teil bleibt verschwunden.\n\nWährend ich noch ein wenig weitergrabe, klingelt mein Handy. Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich letzte Woche von ihr ausgeliehen habe. Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will. Dann höre ich ein leises Klirren vom Schrank, weil ich den Deckel der Puzzlekiste versehentlich geöffnet habe. Unter dem Deckel liegt das fehlende Teil, das ich übersehen hatte. Ich atme erleichtert auf, setze das Stück ein und das Bild ist endlich fertig. \n\nIch schließe die Schachtel, nehme das fertige Puzzle heraus und lege es auf den Tisch, um ein Foto zu machen. Ich tippe das Bild in mein Handy, schreibe eine kurze Nachricht und schicke das Foto an meinen Cousin, damit er sehen kann, dass ich das Puzzle komplett habe. Dann packe ich alles wieder ein, lege das Paket in die Versandtasche und bringe es zur Post, bevor ich am nächsten Morgen das Buch zu Anna bringe.",
         "voice": "female",
         "speaker": "Narrator"
       }

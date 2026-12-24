@@ -13202,14 +13202,14 @@
         ]
       },
       {
-        "source": "Während ich noch ein wenig weitergrabe, klingelt mein Handy. Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich ihr letzte Woche ausgeliehen habe. Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will. Dann höre ich ein leises Klirren vom Schrank, weil ich den Deckel der Puzzlekiste versehentlich geöffnet habe. Unter dem Deckel liegt das fehlende Teil, das ich übersehen hatte. Ich atme erleichtert auf, setze das Stück ein und das Bild ist endlich fertig. ",
+        "source": "Während ich noch ein wenig weitergrabe, klingelt mein Handy. Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich letzte Woche von ihr ausgeliehen habe. Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will. Dann höre ich ein leises Klirren vom Schrank, weil ich den Deckel der Puzzlekiste versehentlich geöffnet habe. Unter dem Deckel liegt das fehlende Teil, das ich übersehen hatte. Ich atme erleichtert auf, setze das Stück ein und das Bild ist endlich fertig. ",
         "sentences": [
           {
             "de": "Während ich noch ein wenig weitergrabe, klingelt mein Handy.",
             "en": "While I am still digging around, my cell phone rings."
           },
           {
-            "de": "Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich ihr letzte Woche ausgeliehen habe.",
+            "de": "Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich letzte Woche von ihr ausgeliehen habe.",
             "en": "It's my colleague Anna, asking if I can give her back the book that I borrowed from her last week."
           },
           {
