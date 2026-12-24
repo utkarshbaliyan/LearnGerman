@@ -679,11 +679,11 @@
     "duration": 40.65
   },
   "reading-a1-93-v1": {
-    "src": "/media/stories/compatible/reading-a1-93-v1-c0336d5cd795-aac48-2c2814baeb39.m4a",
-    "sourceSrc": "/audio/reading/reading-a1-93-v1-c0336d5cd795-c4ee306a-qwen-dialogue-opus24.webm",
-    "sourceSha256": "c8fccb686210a6f59df1186ccc7b37489026e2260f7b0f53c85864c1edf73c77",
-    "textHash": "c0336d5cd795ca1396153501aae425b213e5bfa41c88d567d294fd8a8581f208",
-    "duration": 38.49
+    "src": "/media/stories/compatible/reading-a1-93-v1-562ac34063c7-aac48-5819ed12073e.m4a",
+    "sourceSrc": "/audio/reading/reading-a1-93-v1-562ac34063c7-4e7d486b-qwen-dialogue-opus24.webm",
+    "sourceSha256": "496c61642295c1a7ffa61bedb173ba9a1b2a89e804762555f980d1f59f45039e",
+    "textHash": "562ac34063c7c599b68cfec8262da889b30ee46e15617c5e292d7dc4042181bd",
+    "duration": 38.55
   },
   "reading-a1-94-v1": {
     "src": "/media/stories/compatible/reading-a1-94-v1-e1fa0ada2039-aac48-ecf1c0963c8d.m4a",
@@ -952,11 +952,11 @@
     "duration": 73.05
   },
   "reading-a2-120-v1": {
-    "src": "/media/stories/compatible/reading-a2-120-v1-8e4253a2dc77-aac48-1b684260b115.m4a",
-    "sourceSrc": "/audio/reading/reading-a2-120-v1-8e4253a2dc77-0b1998d0-qwen-dialogue-opus24.webm",
-    "sourceSha256": "bbd5d8f373af60ec2418954229ca7124e161851c28b3e69afd43f00c71c7d298",
-    "textHash": "8e4253a2dc7713eddb14cf1b63119638a6479275ffd30e40ff5c24b597970154",
-    "duration": 82.47
+    "src": "/media/stories/compatible/reading-a2-120-v1-4829e1b57c68-aac48-440d593aa588.m4a",
+    "sourceSrc": "/audio/reading/reading-a2-120-v1-4829e1b57c68-d950a3bf-qwen-dialogue-opus24.webm",
+    "sourceSha256": "9ed99d61a246d3c4fccdbc45814e4e3d7b9285229d8ceeb83ea2fcedac98c8d4",
+    "textHash": "4829e1b57c68d5f9e1d8a1309179b31af658b0f8454c4b9258ccb97c847bfab6",
+    "duration": 85.49
   },
   "reading-a2-121-v1": {
     "src": "/media/stories/compatible/reading-a2-121-v1-c461542ffc74-aac48-cd39be372fc5.m4a",

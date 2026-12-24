@@ -13711,7 +13711,7 @@
   "reading-a1-93-v1": {
     "revision": 2,
     "level": "A1",
-    "sourceHash": "c0336d5cd795ca1396153501aae425b213e5bfa41c88d567d294fd8a8581f208",
+    "sourceHash": "562ac34063c7c599b68cfec8262da889b30ee46e15617c5e292d7dc4042181bd",
     "questions": [
       {
         "skill": "detail",
@@ -24641,7 +24641,7 @@
   "reading-a2-120-v1": {
     "revision": 2,
     "level": "A2",
-    "sourceHash": "8e4253a2dc7713eddb14cf1b63119638a6479275ffd30e40ff5c24b597970154",
+    "sourceHash": "4829e1b57c68d5f9e1d8a1309179b31af658b0f8454c4b9258ccb97c847bfab6",
     "questions": [
       {
         "skill": "detail",
@@ -24718,10 +24718,10 @@
           "Ein Foto."
         ],
         "answer": 1,
-        "explanation": "Im Text: „Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will.“ … „Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich ihr letzte Woche ausgeliehen habe.“",
+        "explanation": "Im Text: „Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will.“ … „Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich letzte Woche von ihr ausgeliehen habe.“",
         "evidence": [
           "Ich verspreche ihr, es morgen zu bringen, weil ich zuerst das Puzzle beenden will.",
-          "Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich ihr letzte Woche ausgeliehen habe."
+          "Es ist meine Kollegin Anna, die fragt, ob ich ihr das Buch zurückgeben kann, das ich letzte Woche von ihr ausgeliehen habe."
         ],
         "english": {
           "prompt": "What will Anna get tomorrow?",
@@ -24738,7 +24738,7 @@
       "writtenBy": "AI assistant",
       "checkedBy": "automatic checks against the story text",
       "teacherReviewed": false,
-      "quizHash": "f9121f7ccbaed4e1c4cb95a6315887a3dc461a2056d85fbe52d00c48035080f0"
+      "quizHash": "4e56e05785c4a07c185eed94c67d0dbeed25dfdc7cd8ee54317e0d2b89e3a92c"
     }
   },
   "reading-a2-121-v1": {

@@ -812,11 +812,11 @@
     "duration": 40.64
   },
   "reading-a1-93-v1": {
-    "src": "/audio/reading/reading-a1-93-v1-c0336d5cd795-c4ee306a-qwen-dialogue-opus24.webm",
-    "timingSrc": "/audio/reading/reading-a1-93-v1-c0336d5cd795-c4ee306a-qwen-dialogue-opus24.json",
-    "textHash": "c0336d5cd795ca1396153501aae425b213e5bfa41c88d567d294fd8a8581f208",
+    "src": "/audio/reading/reading-a1-93-v1-562ac34063c7-4e7d486b-qwen-dialogue-opus24.webm",
+    "timingSrc": "/audio/reading/reading-a1-93-v1-562ac34063c7-4e7d486b-qwen-dialogue-opus24.json",
+    "textHash": "562ac34063c7c599b68cfec8262da889b30ee46e15617c5e292d7dc4042181bd",
     "wordCount": 110,
-    "duration": 38.48
+    "duration": 38.56
   },
   "reading-a1-94-v1": {
     "src": "/audio/reading/reading-a1-94-v1-e1fa0ada2039-565e7ad9-qwen-dialogue-opus24.webm",
@@ -1561,11 +1561,11 @@
     "duration": 86.06
   },
   "reading-a2-120-v1": {
-    "src": "/audio/reading/reading-a2-120-v1-8e4253a2dc77-0b1998d0-qwen-dialogue-opus24.webm",
-    "timingSrc": "/audio/reading/reading-a2-120-v1-8e4253a2dc77-0b1998d0-qwen-dialogue-opus24.json",
-    "textHash": "8e4253a2dc7713eddb14cf1b63119638a6479275ffd30e40ff5c24b597970154",
-    "wordCount": 254,
-    "duration": 82.46
+    "src": "/audio/reading/reading-a2-120-v1-4829e1b57c68-d950a3bf-qwen-dialogue-opus24.webm",
+    "timingSrc": "/audio/reading/reading-a2-120-v1-4829e1b57c68-d950a3bf-qwen-dialogue-opus24.json",
+    "textHash": "4829e1b57c68d5f9e1d8a1309179b31af658b0f8454c4b9258ccb97c847bfab6",
+    "wordCount": 255,
+    "duration": 85.5
   },
   "reading-a2-121-v1": {
     "src": "/audio/reading/reading-a2-121-v1-c461542ffc74-7c85f7ce-qwen-dialogue-opus24.webm",
