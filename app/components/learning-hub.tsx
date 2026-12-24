@@ -52,6 +52,7 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
     {member ? (
       <>
         <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} practiceWords={practiceWords} />
+        <OutputNote />
         <StudyNote />
       </>
     ) : (
@@ -59,6 +60,7 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
         <HomeWordPractice words={practiceWords} member={false} />
         <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={storiesCount} grammarCount={grammarCount} catalogCounts={catalogCounts} />
         <LevelPath stories={stories} storyLevels={catalogCounts.storyLevels} />
+        <OutputNote />
         <StudyNote />
         <HowItWorks />
         <DailyHabit />
@@ -122,6 +124,16 @@ function LevelPath({ stories, storyLevels }: { stories: HomeStorySummary[]; stor
         </Link>;
       })}
     </div>
+  </section>;
+}
+
+function OutputNote() {
+  return <section className="home-signin" aria-labelledby="home-output-title">
+    <div className="home-signin-copy">
+      <h2 id="home-output-title">Write and speak your own German</h2>
+      <p>Try short A2 and B1 tasks, record your answers and compare them with examples.</p>
+    </div>
+    <Link className="home-signin-cta" href="/writing-speaking">Choose a task <ArrowRight aria-hidden="true" /></Link>
   </section>;
 }
 
