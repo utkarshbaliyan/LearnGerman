@@ -47,7 +47,7 @@ function assertStoryAudio(html) {
 }
 
 test('public pages expose one canonical, crawlable topic guides and private-page noindex in server HTML', async () => {
-  for (const path of ['/course', '/study-in-germany', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/genitive-verbs-and-double-accusative', '/exams', '/exams/a1', '/exams/a2']) {
+  for (const path of ['/course', '/study-in-germany', '/stories/a2', '/grammar/lessons', '/grammar/lessons/dative-case-basics', '/grammar/lessons/genitive-verbs-and-double-accusative', '/exams', '/exams/a1', '/exams/a2', '/writing-speaking']) {
     const response = await renderRoute(path); assert.equal(response.status, 200, path);
     const html = await response.text();
     const canonicals = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(match => match[1]);
@@ -66,6 +66,10 @@ test('public pages expose one canonical, crawlable topic guides and private-page
   const study = await (await renderRoute('/study-in-germany')).text();
   assert.match(study, /href="\/exams#exam-level-a1"/); assert.match(study, /href="\/exams#exam-level-a2"/);
   assert.doesNotMatch(study, /href="\/exams#exam-level-b/, 'link only to mock exams that exist');
+  const task = await renderRoute('/writing-speaking/a2-3-4'); assert.equal(task.status, 200); const taskHtml = await task.text();
+  assert.match(taskHtml, /<h1>Change an appointment<\/h1>/); assert.match(taskHtml, /<meta name="robots" content="noindex, follow"/); assert.match(taskHtml, /href="\/grammar\/lessons\/weil-dass-da-verb-at-end"/);
+  assert.equal((await renderRoute('/writing-speaking/a1-1-1')).status, 404);
+  assert.match(await (await renderRoute('/grammar/lessons/weil-dass-da-verb-at-end')).text(), /href="\/writing-speaking\/a2-3-4"/);
   const vocab = await renderRoute('/vocabulary/a1'); assert.equal(vocab.status, 200); const vocabHtml = await vocab.text();
   assert.match(vocabHtml, /<h1>A1 German vocabulary list<\/h1>/); assert.match(vocabHtml, /<td lang="de">der Abend<\/td><td>evening<\/td>/); assert.match(vocabHtml, /rel="canonical" href="https:\/\/leselaut.com\/vocabulary\/a1"/);
   assert.equal((await renderRoute('/vocabulary/c9')).status, 404); assert.equal((await renderRoute('/vocabulary/sources')).status, 200);

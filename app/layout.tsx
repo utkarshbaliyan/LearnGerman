@@ -20,6 +20,7 @@ import './account/account-simple.css';
 import './vocabulary/word-list.css';
 import './platform-colours.css';
 import './exams/exams.css';
+import './writing-speaking/writing-speaking.css';
 import './video-course/video-course.css';
 import './stories/podcast-companion.css';
 import './responsive.css';

@@ -6,6 +6,7 @@ import { GRAMMAR_MODULES, LIVE_GRAMMAR_LESSONS } from '@/app/grammar/course';
 import { bookForLevel } from '@/app/lib/book-catalog';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 import { listExamSummaries } from '@/app/lib/mock-exams/registry';
+import { OUTPUT_TASKS } from '@/app/lib/output-practice';
 import { READING_STORIES } from '@/app/lib/reading-path';
 import { breadcrumbs, pageMetadata } from '@/app/lib/seo';
 import { storyLevelPath } from '@/app/lib/story-levels';
@@ -48,7 +49,7 @@ export default function StudyInGermanyPage() {
     <section aria-labelledby="stages-title">
       <h2 id="stages-title">The four stages</h2>
       <ol className="study-stages">{stages.map(({ level, storyIds, grammar }) => {
-        const book = bookForLevel(level), copy = STUDY_STAGE_COPY[level], mocks = mockExams.filter(exam => exam.level === level).length;
+        const book = bookForLevel(level), copy = STUDY_STAGE_COPY[level], mocks = mockExams.filter(exam => exam.level === level).length, tasks = OUTPUT_TASKS.filter(task => task.level === level).length;
         return <li className="discovery-level" id={level.toLowerCase()} key={level}>
           <h3>{level}: {copy.title}</h3>
           <p>{copy.goal}</p>
@@ -59,6 +60,7 @@ export default function StudyInGermanyPage() {
             <li><Link href={`/vocabulary?level=${level}`}>{level} vocabulary</Link><span>{VOCABULARY_LEVEL_COUNTS[level].toLocaleString('en')} words to practise</span></li>
             {book ? <li><Link href={book.path}>{book.title}</Link><span>{book.pages}-page {level} book: {book.englishTitle}</span></li>
               : <li>No {level} book yet<span>Use the stories for longer reading.</span></li>}
+            {tasks > 0 && <li><Link href={`/writing-speaking#${level.toLowerCase()}`}>{level} writing and speaking</Link><span>{tasks} tasks with example answers to compare</span></li>}
             {mocks > 0 && <li><Link href={`/exams#exam-level-${level.toLowerCase()}`}>{level} mock exams</Link><span>{mocks} Goethe-style tests to check your level (free account needed)</span></li>}
           </ul>
         </li>;
