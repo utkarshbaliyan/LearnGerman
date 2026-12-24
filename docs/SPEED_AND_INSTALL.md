@@ -13,6 +13,8 @@
   `data/episode-index.json`.
 - `build/initial-data-vite-plugin.ts` stops Vinext 0.0.50 from downloading a long page's data
   twice when its script starts before the HTML has finished. Review it when upgrading Vinext.
+- Vocabulary has no `loading.tsx`: a loading screen hides the server-sent words until all of
+  them have arrived. Its heading loads `topic-shopping.webp`, not the whole topic atlas.
 - `tests/page-weight.test.mjs` fails if any of these drift.
 
 ## Install and offline
