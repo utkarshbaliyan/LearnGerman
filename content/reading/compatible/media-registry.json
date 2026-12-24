@@ -484,9 +484,9 @@
     "sha256": "c3476f07d4db9449b39d05a1565404f4404a6c01ae5ae0bd0d8cce7ad65c9870",
     "contentType": "audio/mp4"
   },
-  "stories/compatible/reading-a1-93-v1-c0336d5cd795-aac48-2c2814baeb39.m4a": {
-    "bytes": 249497,
-    "sha256": "2c2814baeb39758077864f173c2215815ad448c440766b27384f8f4bd668fcf3",
+  "stories/compatible/reading-a1-93-v1-562ac34063c7-aac48-5819ed12073e.m4a": {
+    "bytes": 228853,
+    "sha256": "5819ed12073e8dd3f50ee697da327ef9afdb8003887da9482ef2a3559644f051",
     "contentType": "audio/mp4"
   },
   "stories/compatible/reading-a1-94-v1-e1fa0ada2039-aac48-ecf1c0963c8d.m4a": {
@@ -679,9 +679,9 @@
     "sha256": "a988da51db6e5a1fe8b76f72bbaed648599cb5f619635fe0e8c49afbb0a4de4a",
     "contentType": "audio/mp4"
   },
-  "stories/compatible/reading-a2-120-v1-8e4253a2dc77-aac48-1b684260b115.m4a": {
-    "bytes": 528705,
-    "sha256": "1b684260b115b404c61ea17caddd52ec257a36866da35b991fd6b38b2c44e365",
+  "stories/compatible/reading-a2-120-v1-4829e1b57c68-aac48-440d593aa588.m4a": {
+    "bytes": 514723,
+    "sha256": "440d593aa58811f998b6d0063c8d39723d4c9da9fba82ac1486f555b39c877b0",
     "contentType": "audio/mp4"
   },
   "stories/compatible/reading-a2-121-v1-c461542ffc74-aac48-cd39be372fc5.m4a": {
