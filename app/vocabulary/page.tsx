@@ -3,7 +3,7 @@ import { VocabularyLibrary } from '@/app/vocabulary/vocabulary-library';
 
 export default function VocabularyPage() {
   return <>
-    <link rel="preload" as="image" href="/illustrations/topic-atlas.webp" />
+    <link rel="preload" as="image" href="/illustrations/topic-shopping.webp" fetchPriority="high" />
     <VocabularyLibrary starterWords={A1_VOCABULARY} levelCounts={VOCABULARY_LEVEL_COUNTS} />
   </>;
 }

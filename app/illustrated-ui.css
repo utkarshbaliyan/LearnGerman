@@ -156,6 +156,7 @@ h1, h2, h3, h4 { font-optical-sizing: auto; }
 .vocab-page-heading p { font-size: 14px; }
 .topic-art--sticker { width: 110px; min-height: 110px; border-radius: 45% 42% 48% 39%; transform: rotate(-5deg); }
 .topic-art--sticker .topic-art-picture { width: 100px; }
+.vocab-page-heading .topic-art-picture { background-image: url("/illustrations/topic-shopping.webp"); background-size: 100% 100%; }
 .vocab-progress-strip { padding: 18px 22px; background: var(--accent); border: 0; border-radius: 16px; }
 .word-grid .word-card, .practice-boxes > section { border-radius: 16px; }
 .module-kicker { display: flex; align-items: center; justify-content: space-between; gap: 18px; }

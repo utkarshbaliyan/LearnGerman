@@ -533,6 +533,8 @@ await sharp(Buffer.from(podcastCover())).resize(1280, 720).webp({ quality: 88 })
 
 writeFileSync(`${SOURCE}/topic-atlas.svg`, atlas);
 await sharp(Buffer.from(atlas)).webp({ quality: 90 }).toFile(`${PUBLIC}/topic-atlas.webp`);
+// The Vocabulary heading shows one drawing, so it does not need the whole atlas.
+await sharp(Buffer.from(atlas)).extract({ left: 0, top: cell, width: cell, height: cell }).webp({ quality: 90 }).toFile(`${PUBLIC}/topic-shopping.webp`);
 
 /* ---------- Home and learning-hub illustrations (flat editorial) ---------- */
 function homeHouses() {

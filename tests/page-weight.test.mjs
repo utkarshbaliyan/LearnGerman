@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import test, { after } from 'node:test';
 import vm from 'node:vm';
@@ -122,4 +122,11 @@ test('a long page waits for its own data instead of downloading it twice', async
   assert.equal(await start('interactive', {}), false, 'a page without data still falls back to the download');
   assert.throws(() => run('changed'), /initial data reader changed/);
   assert.match(readFileSync(resolve(root, 'vite.config.ts'), 'utf8'), /waitForInitialData\(\)[\s\S]*waitForInitialData\(\)/, 'both builds use it');
+});
+
+test('the Vocabulary page shows its words as they arrive and loads only its own drawing', () => {
+  assert.equal(existsSync(resolve(root, 'app/vocabulary/loading.tsx')), false, 'a loading screen hides the words until all of them have arrived');
+  assert.match(readFileSync(resolve(root, 'app/vocabulary/page.tsx'), 'utf8'), /rel="preload" as="image" href="\/illustrations\/topic-shopping\.webp"/);
+  assert.match(readFileSync(resolve(root, 'app/illustrated-ui.css'), 'utf8'), /\.vocab-page-heading \.topic-art-picture \{[^}]*topic-shopping\.webp/);
+  assert.ok(statSync(resolve(root, 'public/illustrations/topic-shopping.webp')).size < 10_000);
 });
