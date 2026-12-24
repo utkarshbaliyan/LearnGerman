@@ -3,6 +3,9 @@
 Prepared for continuing development with Claude Code on **14 November 2026**.
 This document contains no credentials or private learner records.
 
+> **Snapshot from 14 November 2026.** For current progress, priorities and open pull
+> requests, read [STATUS.md](STATUS.md). It is newer where the two disagree.
+
 ## 1. Verified baseline
 
 Before creating this documentation branch, local `main`, GitHub `main` and the
@@ -134,7 +137,7 @@ The working directory is:
 | `content/` | Editorial source, audio plans/manifests, transcripts and generation inputs/assets |
 | `public/` | Static assets, packaged narration/media, artwork, icons and analytics navigation guard |
 | `db/` | Drizzle schema and database access boundary |
-| `drizzle/` | Versioned SQL migrations; current tracked series runs from 0000 through 0005 |
+| `drizzle/` | Versioned SQL migrations; current tracked series runs from 0000 through 0006 |
 | `deploy/aws/` | Infrastructure, SQLite/S3 adapters, provisioning, runtime configuration, release/backup helpers and operations |
 | `deploy/supabase/emails/` | Maintained confirmation/recovery email template sources and application procedure |
 | `deploy/cloudflare/analytics-public.json` | Public ingestion-only beacon configuration; not a Cloudflare administration credential |
@@ -407,25 +410,12 @@ Prefer fresh source, health, protected workflow and cloud configuration over an
 older narrative. Never solve a documentation mismatch by redeploying the legacy
 host, overwriting a populated database, deleting progress or enabling AI.
 
-## 10. Open maintenance work at the handoff date
+## 10. Open maintenance work
 
-GitHub also has unmerged Dependabot PRs. Their existence does not mean those
-versions are running in production, and some proposed versions are already in
-current main through other changes. Check the actual diff and current lockfile
-before choosing one as development work; do not merge the whole queue blindly.
-
-| PR | Proposal |
-| --- | --- |
-| #36 | Compatible dependency group across 28 updates |
-| #21 | `@types/node` from the Node 22 series to the Node 26 series |
-| #19 | `satori` and Vinext updates |
-| #18 / #17 | GitHub checkout/setup-node action updates |
-| #16 / #15 / #14 | Next, fast-uri and Zod updates |
-
-These were only inventoried, not reviewed or merged for this handoff. In
-particular, align Node types with the intended runtime and preserve the locked
-Vinext compatibility fixes until replacement behavior has been verified.
-This handoff itself is [PR #37](https://github.com/utkarshbaliyan/LearnGerman/pull/37).
+Current priorities and open pull requests are in [STATUS.md](STATUS.md). Check the
+actual diff and the current lockfile before merging a Dependabot pull request; do not
+merge the whole queue blindly. Align Node types with the intended runtime, and preserve
+the locked Vinext compatibility fixes until replacement behavior has been verified.
 
 ## Mock exams (December 2026)
 
