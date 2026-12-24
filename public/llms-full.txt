@@ -1,25 +1,31 @@
 # LeseLaut — Full Learning Catalog & Platform Overview
 
-> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an animated A1 cartoon video course with PDF worksheets, LeseLaut Café podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with pronunciation audio and spaced repetition (FSRS) — catalogs and story text are open to browse.
+> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an A1 course with interactive lessons, PDF worksheets and a cartoon video for Episode 0, LeseLaut Café podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with pronunciation audio and spaced repetition (FSRS) — catalogs and story text are open to browse.
 
 ## Platform Summary
 
 - **Canonical URL:** https://leselaut.com
 - **Languages:** English interface teaching German (`en`, `de`)
-- **Pricing:** Free to browse and learn. Video lessons, worksheet PDFs, podcasts, story texts and vocabulary lists are open without an account; sign in for story narration, book chapters, progress sync, practice exams and the personal review deck.
+- **Pricing:** Free to browse and learn. Course lessons, worksheet PDFs, podcasts, story texts and vocabulary lists are open without an account; sign in for story narration, book chapters, progress sync, practice exams and the personal review deck.
 - **Creator:** Utkarsh Baliyan (https://github.com/utkarshbaliyan)
 - **Source Repository:** https://github.com/utkarshbaliyan/LearnGerman
 - **Contact:** leselaut.team@gmail.com
 
 ## A1 German Cartoon Video Course
 
-Animated A1 beginner lessons following Frau Weber's class, pairing YouTube episodes with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets.
+A1 beginner lessons following Frau Weber's class, with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets. Episode 0 has a cartoon video; Episodes 1 to 8 are interactive lessons without video for now.
 
 - [A1 German Video Course Hub](https://leselaut.com/video-course)
 - [Absolute Beginner Starter Course & Free PDF](https://leselaut.com/video-course/first-week)
 - [Episode 0: Alphabet, 5 Tricky Sounds & Numbers 0–100](https://leselaut.com/video-course/a1/episode-0)
 - [Episode 1: Hallo! Wie heißt du? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-1)
-- [Episode 2: Woher kommst du? (video, interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-2)
+- [Episode 2: Woher kommst du? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-2)
+- [Episode 3: Was machst du gern? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-3)
+- [Episode 4: Was sind Sie von Beruf? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-4)
+- [Episode 5: Meine Stadt (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-5)
+- [Episode 6: Wie komme ich zum Bahnhof? (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-6)
+- [Episode 7: Im Supermarkt (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-7)
+- [Episode 8: Beim Bäcker (interactive practice & PDF)](https://leselaut.com/video-course/a1/episode-8)
 
 ## LeseLaut Café German Podcasts
 
@@ -62,7 +68,7 @@ Three complete 200-page novels (~1 minute per page) with cross-browser synced au
 Free CEFR word lists with definite articles (`der`, `die`, `das`), English meanings, topic groupings, audio pronunciation, and spaced-repetition flashcards.
 
 - [Vocabulary Practice & Flashcards](https://leselaut.com/vocabulary)
-- [A1 German Vocabulary List (930 words)](https://leselaut.com/vocabulary/a1)
+- [A1 German Vocabulary List (929 words)](https://leselaut.com/vocabulary/a1)
 - [A2 German Vocabulary List (1,079 words)](https://leselaut.com/vocabulary/a2)
 - [B1 German Vocabulary List (2,148 words)](https://leselaut.com/vocabulary/b1)
 - [Vocabulary Sources & Level Guidance](https://leselaut.com/vocabulary/sources)

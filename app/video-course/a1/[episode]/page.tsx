@@ -39,9 +39,8 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-const VIDEO_META: Record<number, { uploadDate: string; duration: string }> = {
-  2: { uploadDate: '2026-12-17T17:00:01+05:30', duration: 'PT9M5S' },
-};
+// Upload date and length for VideoObject markup. Add an entry when an episode's video is public.
+const VIDEO_META: Record<number, { uploadDate: string; duration: string }> = {};
 
 function GrammarCard({ e }: { e: Episode }) {
   return <div className="vc-grammar-card">
@@ -62,17 +61,17 @@ export default async function EpisodePage({ params }: Props) {
   const main = courseWords(e, ['core', 'topic', 'sentence']), bonus = courseWords(e, ['website']);
   // scripts/build-video-course-pdf.py writes one PDF per episode with full practice.
   const pdf = hasFullPractice(e.n) ? `/video-course/pdf/a1-episode-${e.n}.pdf` : null;
+  const ytId = youtubeIdFor(e.n);
   const extras = {
     words: <>
       <Flashcards episode={e.n} words={main} source={source} />
       <p className="vc-vocab-link">Words you add to review are saved in your <Link href="/vocabulary">Vocabulary</Link>.</p>
       <details className="vc-wordlist-toggle"><summary>Word list · {main.length + bonus.length} words in this lesson</summary><LessonWords words={[...main, ...bonus]} source={source} /></details>
-      {bonus.length > 0 && <details className="vc-bonus"><summary>Bonus flashcards: {bonus.length} extra words (not in the video)</summary><Flashcards episode={e.n} words={bonus} source={source} track={false} /></details>}
+      {bonus.length > 0 && <details className="vc-bonus"><summary>Bonus flashcards: {bonus.length} extra words{ytId ? ' (not in the video)' : ''}</summary><Flashcards episode={e.n} words={bonus} source={source} track={false} /></details>}
     </>,
     grammar: <GrammarCard e={e} />,
   };
 
-  const ytId = youtubeIdFor(e.n);
   const thumb = episodeThumbnail(e.n);
   const lessonSchema = {
     '@context': 'https://schema.org',
@@ -126,7 +125,7 @@ export default async function EpisodePage({ params }: Props) {
     <EpisodeBlocks episode={e.n} blocks={blocks} extras={extras} playable={Boolean(ytId)}
       next={next ? { href: episodePath(next.n), title: `Episode ${next.n}: ${next.title}` } : undefined}
       story={matchingStory ? { href: `/stories/${matchingStory.id}`, title: matchingStory.title } : undefined} />
-    {!hasFullPractice(e.n) && <p className="vc-note">Full practice for this episode (video questions, grammar, listening, reading, writing, speaking and the test) is coming soon.</p>}
+    {!hasFullPractice(e.n) && <p className="vc-note">Full practice for this episode ({ytId ? 'video questions, ' : ''}grammar, listening, reading, writing, speaking and the test) is coming soon.</p>}
 
     <section id="review" className="vc-block vc-review" aria-label="Your mistakes"><h2>Review</h2><MistakesReview episode={e.n} playable={Boolean(ytId)} /></section>
 

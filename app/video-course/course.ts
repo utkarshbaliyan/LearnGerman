@@ -48,9 +48,16 @@ export const videoCourseSitemapPaths = (isPublic: boolean) =>
 export const flashcardWords = (e: Episode) => e.vocab.filter(v => ['core', 'topic', 'sentence'].includes(v.section));
 export const bonusWords = (e: Episode) => e.vocab.filter(v => v.section === 'website');
 
+/** The practice files are written for episodes with a video. Without one, drop the lines that point to it. */
+const withoutVideoWording = (block: Block): Block => ({
+  ...block,
+  intro: block.intro?.replace(/ Got one wrong\? Rewatch the part of the video[^.]*\./, ''),
+  sections: block.sections.map(section => ({ ...section, title: section.title.replace(' · not in the video', '') })),
+});
+
 /** Full hand-written practice when available, otherwise vocabulary sets generated from the word list. */
 export function blocksFor(e: Episode): Block[] {
-  if (CONTENT[e.n]) return CONTENT[e.n].blocks;
+  if (CONTENT[e.n]) return hasPlayableVideo(e.n) ? CONTENT[e.n].blocks : CONTENT[e.n].blocks.map(withoutVideoWording);
   const blocks: Block[] = [{ id: 'words', title: 'Words', intro: 'Learn the words with the flashcards, then test yourself.', flashcards: true, sections: [
     { id: 'articles', title: 'der, die or das?', instructions: 'Choose the article for each noun.', items:
       e.exercises.articles.map(a => ({ type: 'choice' as const, prompt: `___ ${a.word}`, options: ['der', 'die', 'das'], answer: a.answer, note: a.en })) },

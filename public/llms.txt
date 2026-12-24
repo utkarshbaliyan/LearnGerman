@@ -1,14 +1,21 @@
 # LeseLaut
 
-> Free self-study German platform with 654 A1–B2 German stories with audio and English translations, 3 graded 200-page German novels (A1–B1) with audio, an animated A1 cartoon video course, LeseLaut Café survival podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with audio and flashcards.
+> Free self-study German platform with 654 A1–B2 German stories with audio and English translations, 3 graded 200-page German novels (A1–B1) with audio, an A1 course with interactive lessons and a cartoon video for Episode 0, LeseLaut Café survival podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with audio and flashcards.
 
 ## Core Learning Paths
 
 - [Home](https://leselaut.com/): Interactive German story preview and study overview
-- [A1 German Video Course](https://leselaut.com/video-course): Free animated A1 cartoon lessons with audio flashcards, exercises, and printable PDF worksheets
+- [A1 German Video Course](https://leselaut.com/video-course): Free A1 lessons with audio flashcards, exercises, and printable PDF worksheets
 - [A1 Absolute Beginner Starter Course](https://leselaut.com/video-course/first-week): Free interactive alphabet, numbers, survival phrases, and printable starter PDF
 - [A1 Episode 0: Start Here](https://leselaut.com/video-course/a1/episode-0): Free alphabet, tricky sounds and numbers 0–100 video lesson with cheat sheet
-- [A1 Episode 2: Woher kommst du?](https://leselaut.com/video-course/a1/episode-2): Free Bürgeramt video lesson with interactive practice and PDF worksheet
+- [A1 Episode 1: Hallo! Wie heißt du?](https://leselaut.com/video-course/a1/episode-1): Free interactive lesson (Hello! What's your name) with practice and PDF worksheet
+- [A1 Episode 2: Woher kommst du?](https://leselaut.com/video-course/a1/episode-2): Free interactive lesson (Where are you from) with practice and PDF worksheet
+- [A1 Episode 3: Was machst du gern?](https://leselaut.com/video-course/a1/episode-3): Free interactive lesson (What do you like doing) with practice and PDF worksheet
+- [A1 Episode 4: Was sind Sie von Beruf?](https://leselaut.com/video-course/a1/episode-4): Free interactive lesson (What do you do for a living) with practice and PDF worksheet
+- [A1 Episode 5: Meine Stadt](https://leselaut.com/video-course/a1/episode-5): Free interactive lesson (My city) with practice and PDF worksheet
+- [A1 Episode 6: Wie komme ich zum Bahnhof?](https://leselaut.com/video-course/a1/episode-6): Free interactive lesson (How do I get to the station) with practice and PDF worksheet
+- [A1 Episode 7: Im Supermarkt](https://leselaut.com/video-course/a1/episode-7): Free interactive lesson (At the supermarket) with practice and PDF worksheet
+- [A1 Episode 8: Beim Bäcker](https://leselaut.com/video-course/a1/episode-8): Free interactive lesson (At the bakery) with practice and PDF worksheet
 - [LeseLaut Café German Podcasts](https://leselaut.com/podcasts): Free everyday German survival podcasts with bilingual transcripts, vocabulary, and listening quizzes
 - [Kann ich mit Karte zahlen? — Slow German A1 Podcast (Ep 1)](https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei): Free A1 podcast with bilingual transcript, vocabulary and listening quiz
 - [German Stories (A1–B2)](https://leselaut.com/stories): 654 free German stories with narration, English translations, and quizzes
@@ -23,7 +30,7 @@
 - [German Case Cheat Sheets](https://leselaut.com/grammar/cheat-sheets): Quick tables for Nominative, Accusative, Dative, and Genitive
 - [Free German Grammar Maps](https://leselaut.com/maps): Printable one-page PDF on two-way prepositions (Akkusativ or Dativ)
 - [German Vocabulary Practice (A1–C1)](https://leselaut.com/vocabulary): Free flashcards and CEFR word lists
-- [A1 German Vocabulary List](https://leselaut.com/vocabulary/a1): 930 A1 German words with der/die/das and English meanings
+- [A1 German Vocabulary List](https://leselaut.com/vocabulary/a1): 929 A1 German words with der/die/das and English meanings
 - [A2 German Vocabulary List](https://leselaut.com/vocabulary/a2): 1,079 A2 German words with der/die/das and English meanings
 - [B1 German Vocabulary List](https://leselaut.com/vocabulary/b1): 2,148 B1 German words with der/die/das and English meanings
 - [German Writing and Speaking Practice (A2–B1)](https://leselaut.com/writing-speaking): 48 free tasks with useful phrases, example answers and self-checks

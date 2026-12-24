@@ -78,6 +78,23 @@ test('public pages expose one canonical, crawlable topic guides and private-page
   const bookPage = await (await renderRoute('/books/a1/der-schluessel-im-blauen-korb/1')).text(); assert.match(bookPage, /<meta name="robots" content="noindex, follow"/);
 });
 
+test('exam guides are linked from the pages learners start on', async () => {
+  const links = async (path, cookie) => {
+    const response = await renderRoute(path, cookie); assert.equal(response.status, 200, path);
+    const html = await response.text();
+    return ['a1', 'a2'].filter(level => html.includes(`href="/exams/${level}"`)).join();
+  };
+  for (const path of ['/', '/course', '/video-course']) assert.equal(await links(path), 'a1,a2', path);
+  assert.equal(await links('/', ''), 'a1,a2', 'guest home');
+  for (const level of ['a1', 'a2']) {
+    assert.equal(await links(`/stories/${level}`), level);
+    assert.equal(await links(`/vocabulary/${level}`), level);
+  }
+  assert.equal(await links('/grammar/lessons/dative-case-basics'), 'a1');
+  assert.equal(await links('/grammar/lessons/dative-prepositions'), 'a2');
+  for (const path of ['/stories/b1', '/vocabulary/b1', '/grammar/lessons/genitive-verbs-and-double-accusative']) assert.equal(await links(path), '', path);
+});
+
 test("Home previews a story for new visitors, highlights word practice and keeps a combined review entry", async () => {
   const response = await renderRoute("/");
   assert.equal(response.status, 200);

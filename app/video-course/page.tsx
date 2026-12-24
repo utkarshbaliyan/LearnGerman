@@ -35,7 +35,7 @@ export default function VideoCoursePage() {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: 'LeseLaut German A1 Video Course',
-    description: 'Watch animated German A1 cartoon lessons in Frau Weber’s class starting with the Absolute Beginner Starter Pack and Episode 0 (Alphabet, Sounds & Numbers), then practise vocabulary, grammar, listening, reading, writing and speaking with instant feedback and downloadable worksheet PDFs.',
+    description: 'Learn German A1 in Frau Weber’s class, starting with the Absolute Beginner Starter Pack and Episode 0 (Alphabet, Sounds & Numbers), then practise vocabulary, grammar, listening, reading, writing and speaking with instant feedback and downloadable worksheet PDFs.',
     url: absoluteUrl('/video-course'),
     image: absoluteUrl('/video-course/thumbs/e00.webp'),
     inLanguage: ['de', 'en'],
@@ -79,6 +79,7 @@ export default function VideoCoursePage() {
             <div className="vc-head">
               <h1 id="vc-curriculum-heading">A1 German course ({PUBLISHED_EPISODES.length} interactive lessons)</h1>
               <p>Follow the story-driven lessons in order from your first greeting to everyday life in Germany. Each full-practice lesson includes interactive exercises and a printable PDF. Lessons marked ▶ Video also have a cartoon video, and more videos are on the way.</p>
+              <p className="exam-hint">Preparing for an exam? Try the <Link href="/exams/a1">Goethe A1 mock exam</Link> or the <Link href="/exams/a2">Goethe A2 mock exam</Link>.</p>
             </div>
 
             <div className="vc-modules">

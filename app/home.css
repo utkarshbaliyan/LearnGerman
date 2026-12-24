@@ -535,6 +535,11 @@
   font-size: 14px;
   line-height: 1.6;
 }
+.learning-hub .home-signin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .learning-hub .home-signin-cta {
   display: inline-flex;
   align-items: center;

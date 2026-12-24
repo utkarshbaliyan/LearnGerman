@@ -126,15 +126,21 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.doesNotMatch(ep1Html, /"@type":"VideoObject"|Play video:|PlayCircle/);
     const ep2Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-2' }) });
     assert.equal(ep2Meta.alternates.canonical, 'https://leselaut.com/video-course/a1/episode-2');
-    assert.match(ep2Meta.title.absolute ?? ep2Meta.title, /German Video Lesson/);
+    assert.match(ep2Meta.title.absolute ?? ep2Meta.title, /German Interactive Lesson/);
     assert.doesNotMatch(ep1Html, /"Video lesson"/);
     const ep2Html = renderToStaticMarkup(await epModule.default({ params: Promise.resolve({ episode: 'episode-2' }) }));
-    assert.match(ep2Html, /"@type":"VideoObject"/);
-    assert.match(ep2Html, /"embedUrl":"https:\/\/www\.youtube-nocookie\.com\/embed\/Nc1h3R3MNV8"/);
-    assert.match(ep2Html, /"uploadDate":"2026-12-17T17:00:01\+05:30"/);
-    assert.match(ep2Html, /"duration":"PT9M5S"/);
-    assert.match(ep2Html, /aria-label="Play video: LeseLaut A1 Episode 2/);
-    assert.doesNotMatch(ep2Html, /<iframe/);
+    // Episode 2's YouTube video is private, so it is offered as an interactive lesson only.
+    for (const html of [ep1Html, ep2Html]) {
+      assert.match(html, /Video not published yet/);
+      assert.doesNotMatch(html, /"@type":"VideoObject"|Play video:|youtube-nocookie|<iframe/);
+      assert.doesNotMatch(html, /Rewatch|in the video|video questions/i, 'no video wording without a video');
+    }
+    assert.match(ep2Html, /Bonus flashcards/);
+    // The practice text keeps its video wording for the day a video is public.
+    for (const e of course.A1_EPISODES) {
+      const text = JSON.stringify(course.blocksFor(e));
+      assert.equal(/Rewatch|in the video/i.test(text), course.hasPlayableVideo(e.n) && course.hasFullPractice(e.n), `episode ${e.n} video wording`);
+    }
 
     const { VideoEmbed } = await vite.ssrLoadModule('/app/video-course/video-embed.tsx');
     const upcoming = renderToStaticMarkup(React.createElement(VideoEmbed, { youtubeId: '', title: 'Episode 1', chapters: [{ t: '0:00', title: 'Start' }], posterUrl: '/video-course/thumbs/e01.webp' }));
@@ -161,7 +167,7 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.equal(e1State.practice, 'full');
     assert.equal(e1State.indexable, true);
     const e2State = course.episodeReleaseState(2, true);
-    assert.equal(e2State.hasVideo, true);
+    assert.equal(e2State.hasVideo, false);
     assert.equal(e2State.practice, 'full');
     const e9State = course.episodeReleaseState(9, true);
     assert.equal(e9State.practice, 'partial');
