@@ -6,6 +6,7 @@ import { ALL_GRAMMAR_LESSONS, LIVE_GRAMMAR_LESSONS } from '../../course';
 import { lessonArticle, lessonGuideExamples, lessonGuideTables } from '../../lesson-guide-data';
 import { GRAMMAR_BRIEF_RULES } from '../../brief-rules';
 import { pageMetadata, PRIVATE_PAGE_METADATA, breadcrumbs, absoluteUrl, faqPage } from '@/app/lib/seo';
+import { hasOutputTask, outputTaskPath } from '@/app/lib/output-practice';
 import { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } from '../../seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -34,7 +35,7 @@ export default async function GrammarLesson({ params }: { params: Promise<{ less
     <section className="discovery-guide"><h2>Common mistakes</h2>{content.mistakes.map((mistake, i) => <div className="grammar-public-example" key={i}><p>Incorrect: <span lang="de">{mistake.wrong}</span></p><p>Correct: <strong lang="de">{mistake.right}</strong></p><p>{mistake.why}</p></div>)}</section>
     {article.details.length > 0 && <section className="discovery-guide"><h2>Details and useful distinctions</h2>{article.details.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>}
     {faqs && <section className="discovery-guide"><h2>Quick questions</h2>{faqs.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</section>}
-    <section className="discovery-guide"><h2>Practise this grammar</h2><p>{article.memoryTip}</p><p><Link className="discovery-more" href={`/grammar?lesson=${lessonId}#lesson`} rel="nofollow">Open {lesson.title} exercises →</Link></p><p>Need a quick table? See the <Link href="/grammar/cheat-sheets">German cases cheat sheet</Link> or <Link href="/grammar/reference">grammar reference</Link>. You can <Link href="/support">report a correction</Link> if an explanation or example seems wrong.</p></section>
+    <section className="discovery-guide"><h2>Practise this grammar</h2><p>{article.memoryTip}</p><p><Link className="discovery-more" href={`/grammar?lesson=${lessonId}#lesson`} rel="nofollow">Open {lesson.title} exercises →</Link></p>{hasOutputTask(lessonId) && <p><Link className="discovery-more" href={outputTaskPath(lessonId)} rel="nofollow">Write and speak with this grammar →</Link></p>}<p>Need a quick table? See the <Link href="/grammar/cheat-sheets">German cases cheat sheet</Link> or <Link href="/grammar/reference">grammar reference</Link>. You can <Link href="/support">report a correction</Link> if an explanation or example seems wrong.</p></section>
     <nav className="discovery-guide" aria-label="Related grammar lessons"><h2>Continue learning</h2><ul>{[...(next?.released ? [next] : []), ...related.slice(0, 3)].filter((item, i, list) => list.findIndex(other => other.id === item.id) === i).map(item => <li key={item.id}><Link href={grammarLessonPath(item.id)}>{item.title}</Link></li>)}</ul><Link href="/grammar/lessons">All German grammar lessons →</Link></nav>
   </main></div>;
 }
