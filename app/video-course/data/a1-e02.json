@@ -4,7 +4,7 @@
     {
       "id": "words",
       "title": "Words",
-      "intro": "Learn the words with the flashcards, then use them. Got one wrong? Rewatch the part of the video where Frau Weber teaches it.",
+      "intro": "Learn the words with the flashcards, then use them. Got one wrong? Go back to its flashcard and try again.",
       "flashcards": true,
       "sections": [
         {
@@ -425,7 +425,7 @@
         },
         {
           "id": "bonus",
-          "title": "Bonus words · not in the video",
+          "title": "Bonus words · extra practice",
           "instructions": "Words you need at the Bürgeramt. Learn them with the bonus flashcards above.",
           "items": [
             {

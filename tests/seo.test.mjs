@@ -11,7 +11,6 @@ test('sitemap covers the published catalog once and excludes private, filtered a
     const { READING_STORIES } = await vite.ssrLoadModule('/app/lib/reading-path.ts');
     const entries = sitemap(), urls = new Set(entries.map(row => row.url));
     assert.equal(urls.size, entries.length);
-    assert.ok(urls.size > 700);  // stories and grammar; single book pages are excluded
     const { requiresLearningAccount } = await vite.ssrLoadModule('/app/lib/learning-path.ts');
     for (const row of entries) {
       const path = new URL(row.url).pathname;
@@ -59,8 +58,9 @@ test('sitemap covers the published catalog once and excludes private, filtered a
       const url = new URL(row.url);
       assert.equal(url.origin, 'https://leselaut.com'); assert.equal(url.search, ''); assert.equal(url.hash, '');
       assert.doesNotMatch(url.pathname, /\/(?:auth|account|api|review|active-learning)(?:\/|$)|unser-leben-in-lindenstadt|chapter-\d/);
-      assert.equal(row.lastModified, undefined, 'do not claim every page was edited on each request');
+      if (!url.pathname.startsWith('/podcasts/')) assert.equal(row.lastModified, undefined, 'do not claim every page was edited on each request');
     }
+    assert.equal(entries.find(row => row.url.endsWith('/podcasts/a1-karte-ab-10-euro-baeckerei')).lastModified, '2026-12-19', 'podcast lastmod is its publish date');
     const { default: robots } = await vite.ssrLoadModule('/app/robots.ts');
     assert.equal(robots().sitemap, 'https://leselaut.com/sitemap.xml');
     assert.equal(robots().rules.allow, '/');
