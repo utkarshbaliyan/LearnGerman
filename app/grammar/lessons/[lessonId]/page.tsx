@@ -7,6 +7,7 @@ import { lessonArticle, lessonGuideExamples, lessonGuideTables } from '../../les
 import { GRAMMAR_BRIEF_RULES } from '../../brief-rules';
 import { pageMetadata, PRIVATE_PAGE_METADATA, breadcrumbs, absoluteUrl, faqPage } from '@/app/lib/seo';
 import { hasOutputTask, outputTaskPath } from '@/app/lib/output-practice';
+import { storiesForLesson } from '@/app/lib/story-grammar';
 import { GRAMMAR_FAQS, GRAMMAR_SEO, grammarLessonPath, resolveGrammarLessonParam } from '../../seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -23,7 +24,7 @@ export default async function GrammarLesson({ params }: { params: Promise<{ less
   const level = lessonId.split('-')[0].toUpperCase(), article = lessonArticle(content), tables = lessonGuideTables(content), examples = lessonGuideExamples(content);
   const related = ALL_GRAMMAR_LESSONS.filter(item => item.released && item.id !== lessonId && item.id.split('-')[0] === lessonId.split('-')[0]);
   const index = ALL_GRAMMAR_LESSONS.findIndex(item => item.id === lessonId), next = ALL_GRAMMAR_LESSONS[index + 1];
-  const faqs = GRAMMAR_FAQS[lessonId];
+  const faqs = GRAMMAR_FAQS[lessonId], stories = storiesForLesson(lessonId);
   return <div className="site-shell"><SiteHeader active="grammar" /><main className="discovery-page grammar-public-guide"><StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Grammar lessons', path: '/grammar/lessons' }, { name: lesson.title, path: grammarLessonPath(lessonId) }])} />
     {faqs && <StructuredData data={faqPage(faqs)} />}
     <Link href={`/grammar/lessons#${level.toLowerCase()}`}>← {level} grammar lessons</Link>
@@ -36,6 +37,7 @@ export default async function GrammarLesson({ params }: { params: Promise<{ less
     {article.details.length > 0 && <section className="discovery-guide"><h2>Details and useful distinctions</h2>{article.details.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>}
     {faqs && <section className="discovery-guide"><h2>Quick questions</h2>{faqs.map(item => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}</section>}
     <section className="discovery-guide"><h2>Practise this grammar</h2><p>{article.memoryTip}</p><p><Link className="discovery-more" href={`/grammar?lesson=${lessonId}#lesson`} rel="nofollow">Open {lesson.title} exercises →</Link></p>{hasOutputTask(lessonId) && <p><Link className="discovery-more" href={outputTaskPath(lessonId)} rel="nofollow">Write and speak with this grammar →</Link></p>}<p>Need a quick table? See the <Link href="/grammar/cheat-sheets">German cases cheat sheet</Link> or <Link href="/grammar/reference">grammar reference</Link>. You can <Link href="/support">report a correction</Link> if an explanation or example seems wrong.</p>{(level === 'A1' || level === 'A2') && <p>Preparing for an exam? Try the <Link href={`/exams/${level.toLowerCase()}`}>Goethe {level} mock exam</Link>.</p>}</section>
+    {stories.length > 0 && <section className="discovery-guide"><h2>{level} German stories to read</h2><ul>{stories.map(story => <li key={story.id}><Link href={`/stories/${story.id}`} lang="de">{story.title}</Link></li>)}</ul></section>}
     <nav className="discovery-guide" aria-label="Related grammar lessons"><h2>Continue learning</h2><ul>{[...(next?.released ? [next] : []), ...related.slice(0, 3)].filter((item, i, list) => list.findIndex(other => other.id === item.id) === i).map(item => <li key={item.id}><Link href={grammarLessonPath(item.id)}>{item.title}</Link></li>)}</ul><Link href="/grammar/lessons">All German grammar lessons →</Link></nav>
   </main></div>;
 }

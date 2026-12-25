@@ -17,6 +17,8 @@ import { readingMinutes } from '@/app/lib/book-catalog';
 import { StructuredData } from '@/app/components/structured-data';
 import { StoryStudyNotes } from '@/app/components/story-study-notes';
 import { storyKeyWords } from '@/app/lib/story-key-words';
+import { lessonsForStory } from '@/app/lib/story-grammar';
+import { GRAMMAR_SEO, grammarLessonPath } from '@/app/grammar/seo';
 import { getPodcastCompanion } from '@/app/lib/podcast-companions';
 import { resolvePodcastSlug } from '@/app/lib/podcast-aliases';
 
@@ -73,6 +75,8 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
   const related = [...section.slice(position + 1), ...section.slice(0, position)]
     .filter(item => section.length === 2 || item.id !== next?.id).slice(0, 2);
   const words = readingWordCount(story.text);
+  const lessonIds = lessonsForStory(story.id);
+  const exam = story.level === 'A1' || story.level === 'A2' ? story.level : null;
   const nextHint = next ? { id: next.id, title: next.title, level: next.level, wordCount: readingWordCount(next.text) } : undefined;
   return <div className="site-shell"><SiteHeader active="stories" /><main className="reading-reader" key={story.id}>
     <StructuredData data={breadcrumbs([{ name: 'Home', path: '/' }, { name: `${story.level} German stories`, path: storyLevelPath(story.level) }, { name: story.title, path: `/stories/${story.id}` }])} />
@@ -83,7 +87,7 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     <div id="story-audio" data-member-content={member ? "" : undefined}>
       {member || isFreeAudioStory(story) ? <ReadingAudio storyId={story.id} asset={content.audio} /> : content.audio && (
         <div data-guest-audio=""><div className="discovery-actions">
-          <a className="discovery-action-primary" href={learningSignIn(`/stories/${story.id}#story-audio`)}>Sign in to listen</a>
+          <a className="discovery-action-primary" href={learningSignIn(`/stories/${story.id}#story-audio`)} rel="nofollow">Sign in to listen</a>
         </div><p>Free account. The first {FREE_AUDIO_STORIES_PER_LEVEL} stories of each level play without one.</p></div>
       )}
     </div>
@@ -91,6 +95,10 @@ export default async function StoryPage({ params }: { params: Promise<{ storyId:
     </ReadingNarrationProvider>
     <ReadingCheck key={`check-${story.id}`} story={story} nextStory={nextHint} />
     <StoryStudyNotes title={story.title} words={storyKeyWords(story.text, glosses)} translations={sentenceTranslations} english={story.english} />
+    <section className="reception-teaser" aria-labelledby="story-grammar"><h2 id="story-grammar">{story.level} German grammar to practise</h2>
+      <ul>{lessonIds.map(id => <li key={id}><Link href={grammarLessonPath(id)}>{GRAMMAR_SEO[id].title}</Link></li>)}</ul>
+      {exam && <Link href={`/exams/${exam.toLowerCase()}`}>Try the Goethe {exam} mock exam →</Link>}
+    </section>
     {companion && <section className="reception-teaser"><h2>Use this in everyday life</h2><Link href={`/stories/practice/${companion.id}`}>Try a practical reading and listening task →</Link></section>}
     {related.length > 0 && <section className="reception-teaser" aria-labelledby="related-stories">
       <h2 id="related-stories">More from {READING_SECTIONS[story.level][story.section - 1]}</h2>

@@ -134,6 +134,17 @@ test("Home previews a story for new visitors, highlights word practice and keeps
   assert.match(html, /<span>Podcasts<\/span>/);
 });
 
+test('stories and grammar lessons of one level link to each other', async () => {
+  const story = await (await renderRoute('/stories/reading-b1-02-v2')).text();
+  assert.match(story, /href="\/grammar\/lessons\/genitive-case"/);
+  const lesson = await (await renderRoute('/grammar/lessons/genitive-case')).text();
+  assert.match(lesson, /href="\/stories\/reading-b1-02-v2"/);
+  assert.equal(new Set(lesson.match(/href="\/stories\/reading-b1-[^"]+/g)).size, 3);
+  assert.match(await (await renderRoute('/stories/reading-a1-55-v1')).text(), /href="\/exams\/a1"/);
+  const guest = await (await renderRoute('/stories/reading-a1-55-v1', '')).text();
+  assert.match(guest, /<a[^>]*rel="nofollow"[^>]*>Sign in to listen|<a[^>]*href="\/account[^"]*"[^>]*rel="nofollow"/);
+});
+
 test('story pages carry their vocabulary and translation in server HTML', async () => {
   const story = await (await renderRoute('/stories/reading-a1-55-v1')).text(), body = story.replace(/<script[\s\S]*?<\/script>/g, '');
   assert.match(body, /<h2>Useful words from this story<\/h2>/);
