@@ -85,6 +85,7 @@ export default async function VocabularyLevelList({ params }: { params: Promise<
       <ul>
         <li><Link href={`/stories/${slug}`}>Practise with {level} German short stories and audio</Link></li>
         <li><Link href="/grammar/cheat-sheets">Review German case tables (der, die, das)</Link></li>
+        {(level === 'A1' || level === 'A2') && <li><Link href={`/exams/${slug}`}>Try the Goethe {level} mock exam</Link></li>}
         {others.map(([key, name]) => <li key={key}><Link href={`/vocabulary/${key}`}>{name} German vocabulary list</Link></li>)}
       </ul>
       <p>See how levels and sources are selected on the <Link href="/vocabulary/sources">sources and level guidance</Link> page.</p>

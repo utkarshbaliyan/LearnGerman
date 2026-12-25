@@ -102,7 +102,11 @@ test('metadata uses the preferred HTTPS origin and structured data cannot escape
       assert.ok(llmsTxt.includes(requiredUrl), `llms.txt includes ${requiredUrl}`);
       assert.ok(llmsFullTxt.includes(requiredUrl), `llms-full.txt includes ${requiredUrl}`);
     }
-    assert.ok(llmsFullTxt.includes('https://leselaut.com/video-course/a1/episode-1'), 'llms-full.txt links to public Episode 1 practice');
+    for (const text of [llmsTxt, llmsFullTxt]) {
+      for (let n = 0; n <= 8; n++) assert.ok(text.includes(`https://leselaut.com/video-course/a1/episode-${n})`), `discovery files link Episode ${n}`);
+      assert.doesNotMatch(text, /Episode [1-8]:[^\n]*video(?!-course)/i, 'no video is promised for episodes without one');
+      assert.ok(!text.includes('930'), 'A1 vocabulary count matches the page');
+    }
     assert.ok(llmsFullTxt.includes('https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei'));
     assert.ok(llmsTxt.includes('https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei'));
     for (const text of [llmsTxt, llmsFullTxt]) assert.ok(!text.includes('a1-first-24-hours-germany'), 'retired podcast slug stays out of discovery files');

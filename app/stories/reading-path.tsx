@@ -30,7 +30,7 @@ export function ReadingPath({ stories, initialLevel }: {
   const filtering = topic !== 'all' || !!query.trim() || unreadOnly;
   return <div className="site-shell"><SiteHeader active="stories" /><main className="reading-path level-library">
     <div className="level-intro">
-      <header className="reading-heading"><p className="reading-breadcrumb"><Link href="/stories">German stories</Link> <span aria-hidden="true">›</span> {level}</p><h1>{level} German stories with audio</h1><p>{STORY_LEVELS[level].introduction}</p><p>{stories.length} free {level} stories with narration, English translations, word meanings and comprehension quizzes.</p></header>
+      <header className="reading-heading"><p className="reading-breadcrumb"><Link href="/stories">German stories</Link> <span aria-hidden="true">›</span> {level}</p><h1>{level} German stories with audio</h1><p>{STORY_LEVELS[level].introduction}</p><p>{stories.length} free {level} stories with narration, English translations, word meanings and comprehension quizzes.</p>{(level === 'A1' || level === 'A2') && <p className="exam-hint">Preparing for an exam? Try the <Link href={`/exams/${level.toLowerCase()}`}>Goethe {level} mock exam</Link>.</p>}</header>
       <figure className="reading-level-banner"><img src={`/illustrations/stories-level-${level.toLowerCase()}.webp`} alt={`${level} German stories illustration`} width="1200" height="900" loading="eager" decoding="async" /></figure>
     </div>
     <div className="reading-filters" role="search" aria-label="Find a story">

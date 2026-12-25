@@ -53,6 +53,7 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
       <>
         <TodayDashboard preview={preview} stories={stories} grammarLessons={grammarLessons} initialReview={initialView === 'review'} practiceWords={practiceWords} />
         <OutputNote />
+        <ExamNote />
         <StudyNote />
       </>
     ) : (
@@ -61,6 +62,7 @@ export function LearningHub({ stories, initialView, grammarLessons, preview, mem
         <ExploreFormats showVideoCourse={showVideoCourse} storiesCount={storiesCount} grammarCount={grammarCount} catalogCounts={catalogCounts} />
         <LevelPath stories={stories} storyLevels={catalogCounts.storyLevels} />
         <OutputNote />
+        <ExamNote />
         <StudyNote />
         <HowItWorks />
         <DailyHabit />
@@ -134,6 +136,19 @@ function OutputNote() {
       <p>Try short A2 and B1 tasks, record your answers and compare them with examples.</p>
     </div>
     <Link className="home-signin-cta" href="/writing-speaking">Choose a task <ArrowRight aria-hidden="true" /></Link>
+  </section>;
+}
+
+function ExamNote() {
+  return <section className="home-signin" aria-labelledby="home-exam-title">
+    <div className="home-signin-copy">
+      <h2 id="home-exam-title">Preparing for a Goethe exam?</h2>
+      <p>See the exam format, try sample tasks and take free A1 and A2 practice tests.</p>
+    </div>
+    <div className="home-signin-actions">
+      <Link className="home-signin-cta" href="/exams/a1">A1 mock exam <ArrowRight aria-hidden="true" /></Link>
+      <Link className="home-signin-cta" href="/exams/a2">A2 mock exam <ArrowRight aria-hidden="true" /></Link>
+    </div>
   </section>;
 }
 

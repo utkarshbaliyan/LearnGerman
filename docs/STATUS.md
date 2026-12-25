@@ -35,6 +35,7 @@ All of this is merged and live. Pull request numbers refer to `utkarshbaliyan/Le
 | Writing and speaking | `/writing-speaking` with 48 A2/B1 tasks, no AI and no account needed | #124 | `app/writing-speaking/` |
 | Story translations | English corrected across all 654 stories | #126 | the pull request |
 | Deploy tools | Newer upload and download actions, replacing #48 and #49 | #119 | `.github/workflows/ci-deploy.yml` |
+| Search fixes | A1/A2 exam guides linked from learning pages; no video offered or mentioned for Episode 2, which stays an interactive lesson; `llms.txt` files updated | #129 | `docs/SEO.md` |
 
 #122, #123, #124 and #126 came from other sessions. #123 was read and measured in the session
 that wrote this file. The code of #122, #124 and #126 was not reviewed there.

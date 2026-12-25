@@ -1859,3 +1859,4 @@ html[data-theme="dark"] .chapter-tables th { background: #090a0d; color: #f7f7f8
 .vocabulary-sources-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin: 1.5rem 0; }
 .vocabulary-sources-content h2 { margin-top: 2rem; font-size: 1.35rem; }
 .vocabulary-sources-content p { margin: 1rem 0; }
+.exam-hint a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}

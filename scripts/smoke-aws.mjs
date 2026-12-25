@@ -100,13 +100,9 @@ try{
     const canonicals=[...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(canonicals,[`https://leselaut.com${path}`],`canonical ${path}`);
     if(path==='/video-course/a1/episode-9') assert.match(html,/<meta name="robots" content="[^"]*noindex/,'coming-soon episode stays out of the index');
-    if(path==='/video-course/a1/episode-2'){
-      assert.match(html,/aria-label="Play video: LeseLaut A1 Episode 2/,'published Episode 2 shows a play control');
-      assert.ok(html.includes('youtube-nocookie.com/embed/Nc1h3R3MNV8'),'Episode 2 embeds the verified public video');
-    }
     if(path==='/video-course/a1/episode-0') assert.ok(html.includes('youtube-nocookie.com/embed/K56AYZaMz7U'),'Episode 0 embeds the verified public video');
-    if(path==='/video-course/a1/episode-1'){
-      assert.doesNotMatch(html,/Play video:|youtube-nocookie\.com\/embed\//,'unpublished Episode 1 must not expose play controls');
+    if(path==='/video-course/a1/episode-1'||path==='/video-course/a1/episode-2'){
+      assert.doesNotMatch(html,/Play video:|youtube-nocookie\.com\/embed\//,'episodes without a public video must not expose play controls');
       assert.match(html,/Video not published yet/);
     }
   }
