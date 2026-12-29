@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Check, Headphones, Languages, NotebookText, CheckCircle2, Eye, EyeOff, HelpCircle, Sparkles } from 'lucide-react';
-import type { PodcastCompanion, PublishedPodcast } from '@/app/lib/podcast-companions';
+import type { PodcastCompanion } from '@/app/lib/podcast-companions';
 import { VideoEmbed } from '@/app/video-course/video-embed';
 import { PROGRESS_SYNCED_EVENT } from '@/app/lib/cloud-progress-keys';
 import { queueCloudProgress } from '@/app/lib/cloud-progress-save';
@@ -32,7 +32,7 @@ export function PodcastCompanionView({
   otherEpisodes,
   episodePermalink,
 }: {
-  companion: PublishedPodcast;
+  companion: PodcastCompanion;
   otherEpisodes: Pick<PodcastCompanion, 'slug' | 'title' | 'level'>[];
   episodePermalink?: string;
 }) {
@@ -86,6 +86,8 @@ export function PodcastCompanionView({
     }
   }
 
+  const hasVideo = !!companion.youtubeId;
+
   const quizScore = companion.quiz.reduce(
     (sum, q, idx) => sum + (quizAnswers[idx] === q.answerIndex ? 1 : 0),
     0,
@@ -101,21 +103,24 @@ export function PodcastCompanionView({
         <h1>{companion.title}</h1>
         <div className="pod-meta">
           <span className={`pod-level-badge pod-level-${companion.level.toLowerCase()}`}>{companion.level}</span>
-          {formatMinutes(companion.durationSec)} min · {companion.hosts.join(' & ')}
+          {hasVideo && `${formatMinutes(companion.durationSec)} min · `}{companion.hosts.join(' & ')}
         </div>
-        <div className="pod-episode-progress">
+        {companion.videoPending && !hasVideo && <p className="pod-meta">Text version for now. The audio is not out yet.</p>}
+        {hasVideo && <div className="pod-episode-progress">
           {progressReady && (listened
             ? <span className="pod-listened"><Check aria-hidden="true" /> Episode listened</span>
             : <button type="button" className="pod-btn-secondary" onClick={() => markListened(true)}><Check aria-hidden="true" /> Mark episode listened</button>)}
-        </div>
+        </div>}
       </header>
       <div className="pod-workspace">
-        <VideoEmbed
-          youtubeId={companion.youtubeId}
-          title={companion.youtubeTitle}
-          chapters={companion.chapters}
-          posterUrl={PODCAST_POSTERS[companion.slug]}
-        />
+        {companion.youtubeId && (
+          <VideoEmbed
+            youtubeId={companion.youtubeId}
+            title={companion.youtubeTitle}
+            chapters={companion.chapters}
+            posterUrl={PODCAST_POSTERS[companion.slug]}
+          />
+        )}
         <div className="pod-tools">
           {scenes.length > 0 && (
             <details>
@@ -180,7 +185,7 @@ export function PodcastCompanionView({
             </details>
           )}
           <details>
-            <summary><CheckCircle2 aria-hidden="true" />Listening practice</summary>
+            <summary><CheckCircle2 aria-hidden="true" />{hasVideo ? 'Listening practice' : 'Practice'}</summary>
             {companion.spotTheMistake?.prompt && (
               <section className="pod-card pod-callout" aria-labelledby="spot-heading">
                 <div className="pod-card-head">
@@ -247,7 +252,7 @@ export function PodcastCompanionView({
             )}
             {companion.quiz.length > 0 && (
               <section className="reading-check pod-quiz" aria-labelledby="quiz-heading">
-                <h2 id="quiz-heading">Listening quiz</h2>
+                <h2 id="quiz-heading">{hasVideo ? 'Listening quiz' : 'Story quiz'}</h2>
                 {companion.quiz.map((q, qIdx) => (
                   <fieldset key={qIdx}>
                     <legend>
@@ -288,7 +293,7 @@ export function PodcastCompanionView({
                     type="button"
                     className="pod-btn-primary"
                     disabled={!allQuizAnswered}
-                    onClick={() => { setQuizSubmitted(true); if (!listened) markListened(true); }}
+                    onClick={() => { setQuizSubmitted(true); if (hasVideo && !listened) markListened(true); }}
                   >
                     Check my answers
                   </button>

@@ -1,0 +1,772 @@
+{
+  "id": "A1-P02",
+  "slug": "a1-bon-oder-bonbon-pfand",
+  "kind": "podcast",
+  "level": "A1",
+  "publishDate": "2026-12-29",
+  "title": "Bon oder Bonbon? | German A1 Podcast (Ep 2)",
+  "youtubeTitle": "Bon oder Bonbon? | German A1 Podcast (Ep 2)",
+  "videoPending": true,
+  "thumbHook": "5 € IM MÜLL?!",
+  "pillar": "Daily Life & Real Situations",
+  "grammarFocus": "ein / kein, eine / keine",
+  "hosts": [
+    "Frau Weber",
+    "Arjun"
+  ],
+  "guests": [
+    "Yuki",
+    "Frau Schulz",
+    "Kassiererin"
+  ],
+  "durationSec": 490,
+  "storySpeed": 1,
+  "dualSubtitles": true,
+  "chapters": [
+    {
+      "t": "0:00",
+      "title": "Hook"
+    },
+    {
+      "t": "0:19",
+      "title": "Welcome to the back table"
+    },
+    {
+      "t": "1:16",
+      "title": "Scene 1: Halt!"
+    },
+    {
+      "t": "1:59",
+      "title": "Money in a bottle"
+    },
+    {
+      "t": "2:50",
+      "title": "The little word with a K"
+    },
+    {
+      "t": "3:48",
+      "title": "Scene 2: Bon! Bon!"
+    },
+    {
+      "t": "4:41",
+      "title": "Your turn"
+    },
+    {
+      "t": "5:37",
+      "title": "Scene 3: Wo ist der Bon?"
+    },
+    {
+      "t": "6:27",
+      "title": "The story again, only in German"
+    },
+    {
+      "t": "6:54",
+      "title": "Three questions and Arjun sagt's nochmal"
+    }
+  ],
+  "evidenceCards": [
+    {
+      "id": "ev1",
+      "type": "card",
+      "badge": "ZWEI WÖRTER",
+      "title": "BON ODER BONBON?",
+      "subtitle": "Two words that sound close",
+      "rows": [
+        [
+          "der Bon",
+          "slip, receipt"
+        ],
+        [
+          "das Bonbon",
+          "sweet, candy"
+        ]
+      ],
+      "accent": "#c62828"
+    },
+    {
+      "id": "ev2",
+      "type": "card",
+      "badge": "PFAND",
+      "title": "AUTOMAT UND KASSE",
+      "subtitle": "What you say and hear",
+      "rows": [
+        [
+          "Wo ist der Pfandautomat?",
+          "Where's the bottle machine?"
+        ],
+        [
+          "Ich habe einen Bon.",
+          "I have a slip."
+        ],
+        [
+          "Brauchen Sie den Bon?",
+          "Do you need the receipt?"
+        ]
+      ],
+      "accent": "#1565c0"
+    },
+    {
+      "id": "ev3",
+      "type": "card",
+      "badge": "EIN / KEIN",
+      "title": "DAS IST KEIN MÜLL",
+      "subtitle": "Put a k in front of ein or eine to say no or not a",
+      "rows": [
+        [
+          "ein Bon",
+          "kein Bon"
+        ],
+        [
+          "eine Flasche",
+          "keine Flasche"
+        ]
+      ],
+      "accent": "#2e7d32"
+    }
+  ],
+  "vocab": [
+    {
+      "de": "die Flasche",
+      "article": "die",
+      "en": "bottle",
+      "example_de": "Die Flasche ist leer.",
+      "example_en": "The bottle is empty."
+    },
+    {
+      "de": "leer",
+      "article": "adjective",
+      "en": "empty",
+      "example_de": "Sind die Flaschen leer?",
+      "example_en": "Are the bottles empty?"
+    },
+    {
+      "de": "das Pfand",
+      "article": "das",
+      "en": "deposit",
+      "example_de": "Das ist Pfand.",
+      "example_en": "There's a deposit on it."
+    },
+    {
+      "de": "der Müll",
+      "article": "der",
+      "en": "rubbish; bin",
+      "example_de": "Das ist kein Müll.",
+      "example_en": "That's not rubbish."
+    },
+    {
+      "de": "der Automat",
+      "article": "der",
+      "en": "machine",
+      "example_de": "Wo ist der Pfandautomat?",
+      "example_en": "Where's the bottle machine?"
+    },
+    {
+      "de": "der Bon",
+      "article": "der",
+      "en": "slip, receipt",
+      "example_de": "Ich habe einen Bon.",
+      "example_en": "I have a slip."
+    },
+    {
+      "de": "das Bonbon",
+      "article": "das",
+      "en": "sweet, candy",
+      "example_de": "Das ist ein Bonbon.",
+      "example_en": "That's a sweet."
+    },
+    {
+      "de": "brauchen",
+      "article": "verb",
+      "en": "to need",
+      "example_de": "Wir brauchen Kaffee.",
+      "example_en": "We need coffee."
+    },
+    {
+      "de": "die Kasse",
+      "article": "die",
+      "en": "checkout, till",
+      "example_de": "Und jetzt die Kasse.",
+      "example_en": "And now the checkout."
+    },
+    {
+      "de": "der Kassenbon",
+      "article": "der",
+      "en": "till receipt",
+      "example_de": "Arjun, das sind Kassenbons!",
+      "example_en": "Arjun, these are till receipts!"
+    },
+    {
+      "de": "der Knopf",
+      "article": "der",
+      "en": "button",
+      "example_de": "Das ist mein Knopf!",
+      "example_en": "That's my button!"
+    },
+    {
+      "de": "die Erdbeere",
+      "article": "die",
+      "en": "strawberry",
+      "example_de": "Hm. Erdbeere.",
+      "example_en": "Hm. Strawberry."
+    }
+  ],
+  "wordGlosses": {
+    "die Flasche": "bottle",
+    "leer": "empty",
+    "das Pfand": "deposit",
+    "der Müll": "rubbish; bin",
+    "der Automat": "machine",
+    "der Bon": "slip, receipt",
+    "das Bonbon": "sweet, candy",
+    "brauchen": "to need",
+    "die Kasse": "checkout, till",
+    "der Kassenbon": "till receipt",
+    "der Knopf": "button",
+    "die Erdbeere": "strawberry"
+  },
+  "storyText": "Szene 1: Halt!\nArjun: Guten Morgen, Yuki! Wo ist der Tisch?\nYuki: Unter den Flaschen.\nArjun: Oh! Sind sie alle leer?\nYuki: Ja. Leer.\nArjun: Gut! Ich mache sauber. Alles in den Müll!\nYuki: Halt!\nArjun: Was ist los?\nYuki: Das ist kein Müll. Das ist Geld.\nArjun: Geld? Yuki, das ist Plastik!\nYuki: Das ist Pfand. Du bekommst fünfundzwanzig Cent.\nArjun: Für eine Flasche? Und für vier?\nYuki: Einen Euro.\nArjun: Und für zwanzig Flaschen?\nYuki: Fünf Euro Pfand!\nArjun: Fünf Euro! Und eine Flasche ist im Müll!\nArjun: Hier ist sie! Oh. Jetzt ist sie platt.\nYuki: Im Supermarkt ist ein Automat.\nYuki: Und die Kaffeedose ist leer. Wir brauchen Kaffee.\nArjun: Kein Kaffee?! Ich gehe sofort!\nYuki: Drei. Zwei. Eins.\nArjun: Ich brauche Schuhe!\n\nSzene 2: Bon! Bon!\nArjun: Eins! Zwei! Drei!\nFrau Schulz: Guten Tag, Herr Sharma. Wie viele Flaschen haben Sie?\nArjun: Guten Tag, Frau Schulz! Zwanzig! Alle leer! Und Sie?\nFrau Schulz: Eine.\nArjun: Eine? Dann bitte, Frau Schulz! Sie zuerst!\nFrau Schulz: Nein. Sie sind Nummer eins. Ich bin Nummer zwei.\nArjun: Okay! Achtzehn! Neunzehn!\nArjun: Und zwanzig!\nArjun: Aber die Flasche ist leer!\nFrau Schulz: Leer, ja. Aber sie ist platt!\nArjun: Moment!\nFrau Schulz: Herr Sharma! Was machen Sie?!\nArjun: Ich rette fünfundzwanzig Cent!\nArjun: Zwanzig! Und wo ist jetzt mein Geld?\nArjun: Hm. Kein Geld. Nur Papier.\nFrau Schulz: Herr Sharma! Ihr Bon! Bon!\nArjun: Ein Bonbon? Gern, Frau Schulz! Hier, bitte!\nFrau Schulz: Nein! Kein Bonbon! Der Bon!\nArjun: Das Papier? Ach so! Das ist Müll!\nArjun: Tschüss, Frau Schulz! Ich brauche Kaffee!\nFrau Schulz: Hm. Erdbeere.\n\nSzene 3: Wo ist der Bon?\nKassiererin: Hallo! Der Kaffee kostet fünf Euro.\nArjun: Kein Problem! Zwanzig Flaschen!\nKassiererin: Super! Haben Sie den Bon?\nArjun: Nein. Frau Schulz hat das Bonbon.\nFrau Schulz: Mhm.\nKassiererin: Nicht das Bonbon! Den Bon! Den Pfandbon!\nKassiererin: Er ist klein. Er ist weiß. Er ist aus Papier.\nArjun: Oh nein! Mein Bon ist im Müll!\nArjun: Eine Banane! Eine Zeitung! Kein Bon!\nFrau Schulz: Herr Sharma.\nArjun: Moment, Frau Schulz! Ich brauche den Bon!\nFrau Schulz: Herr Sharma. Was ist das hier?\nArjun: Das ist er! Das ist mein Bon!\nFrau Schulz: Ein Bon ist kein Müll. Merken Sie sich das!\nKassiererin: Kaffee: fünf Euro. Pfand: fünf Euro. Alles bezahlt!\nKassiererin: Brauchen Sie den Bon?\nArjun: Noch ein Bon?! Ja, bitte! Ich brauche alle!\nKassiererin: Alle?! Äh. Bitte schön!\nFrau Schulz: Herr Sharma? Noch ein Bonbon, bitte.",
+  "transcript": [
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Morgen, Yuki! Wo ist der Tisch?",
+      "en": "Good morning, Yuki! Where's the table?"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Unter den Flaschen.",
+      "en": "Under the bottles."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh! Sind sie alle leer?",
+      "en": "Oh! Are they all empty?"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Ja. Leer.",
+      "en": "Yes. Empty."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Gut! Ich mache sauber. Alles in den Müll!",
+      "en": "Good! I'll clean up. Everything in the bin!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Halt!",
+      "en": "Stop!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Was ist los?",
+      "en": "What's wrong?"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Das ist kein Müll. Das ist Geld.",
+      "en": "That's not rubbish. That's money."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Geld? Yuki, das ist Plastik!",
+      "en": "Money? Yuki, that's plastic!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Das ist Pfand. Du bekommst fünfundzwanzig Cent.",
+      "en": "There's a deposit on it. You get twenty-five cents."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Für eine Flasche? Und für vier?",
+      "en": "For one bottle? And for four?"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Einen Euro.",
+      "en": "One euro."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Und für zwanzig Flaschen?",
+      "en": "And for twenty bottles?"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Fünf Euro Pfand!",
+      "en": "Five euros deposit!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Fünf Euro! Und eine Flasche ist im Müll!",
+      "en": "Five euros! And one bottle is in the bin!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Hier ist sie! Oh. Jetzt ist sie platt.",
+      "en": "Here it is! Oh. Now it's flat."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Im Supermarkt ist ein Automat.",
+      "en": "There's a machine in the supermarket."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Und die Kaffeedose ist leer. Wir brauchen Kaffee.",
+      "en": "And the coffee tin is empty. We need coffee."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Kein Kaffee?! Ich gehe sofort!",
+      "en": "No coffee?! I'm going right now!"
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "Y",
+      "speaker": "Yuki",
+      "de": "Drei. Zwei. Eins.",
+      "en": "Three. Two. One."
+    },
+    {
+      "scene": "Szene 1: Halt!",
+      "location": "flat",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ich brauche Schuhe!",
+      "en": "I need shoes!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Eins! Zwei! Drei!",
+      "en": "One! Two! Three!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Guten Tag, Herr Sharma. Wie viele Flaschen haben Sie?",
+      "en": "Good day, Herr Sharma. How many bottles do you have?"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Guten Tag, Frau Schulz! Zwanzig! Alle leer! Und Sie?",
+      "en": "Good day, Frau Schulz! Twenty! All empty! And you?"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Eine.",
+      "en": "One."
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Eine? Dann bitte, Frau Schulz! Sie zuerst!",
+      "en": "One? Then please, Frau Schulz! You first!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Nein. Sie sind Nummer eins. Ich bin Nummer zwei.",
+      "en": "No. You are number one. I am number two."
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Okay! Achtzehn! Neunzehn!",
+      "en": "OK! Eighteen! Nineteen!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Und zwanzig!",
+      "en": "And twenty!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Aber die Flasche ist leer!",
+      "en": "But the bottle is empty!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Leer, ja. Aber sie ist platt!",
+      "en": "Empty, yes. But flat!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Moment!",
+      "en": "One moment!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Herr Sharma! Was machen Sie?!",
+      "en": "Herr Sharma! What are you doing?!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ich rette fünfundzwanzig Cent!",
+      "en": "I'm saving twenty-five cents!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Zwanzig! Und wo ist jetzt mein Geld?",
+      "en": "Twenty! And where's my money now?"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Hm. Kein Geld. Nur Papier.",
+      "en": "Hm. No money. Only paper."
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Herr Sharma! Ihr Bon! Bon!",
+      "en": "Herr Sharma! Your slip! Slip!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Ein Bonbon? Gern, Frau Schulz! Hier, bitte!",
+      "en": "A sweet? With pleasure, Frau Schulz! Here you are!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Nein! Kein Bonbon! Der Bon!",
+      "en": "No! Not a sweet! The slip!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Das Papier? Ach so! Das ist Müll!",
+      "en": "The paper? Oh, I see! That's rubbish!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Tschüss, Frau Schulz! Ich brauche Kaffee!",
+      "en": "Bye, Frau Schulz! I need coffee!"
+    },
+    {
+      "scene": "Szene 2: Bon! Bon!",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Hm. Erdbeere.",
+      "en": "Hm. Strawberry."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Hallo! Der Kaffee kostet fünf Euro.",
+      "en": "Hello! The coffee costs five euros."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Kein Problem! Zwanzig Flaschen!",
+      "en": "No problem! Twenty bottles!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Super! Haben Sie den Bon?",
+      "en": "Great! Do you have the slip?"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Nein. Frau Schulz hat das Bonbon.",
+      "en": "No. Frau Schulz has the sweet."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Mhm.",
+      "en": "Mhm."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Nicht das Bonbon! Den Bon! Den Pfandbon!",
+      "en": "Not the sweet! The slip! The deposit slip!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Er ist klein. Er ist weiß. Er ist aus Papier.",
+      "en": "It's small. It's white. It's made of paper."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Oh nein! Mein Bon ist im Müll!",
+      "en": "Oh no! My slip is in the bin!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Eine Banane! Eine Zeitung! Kein Bon!",
+      "en": "A banana! A newspaper! No slip!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Herr Sharma.",
+      "en": "Herr Sharma."
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Moment, Frau Schulz! Ich brauche den Bon!",
+      "en": "One moment, Frau Schulz! I need the slip!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Herr Sharma. Was ist das hier?",
+      "en": "Herr Sharma. What is this?"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Das ist er! Das ist mein Bon!",
+      "en": "That's it! That's my slip!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Ein Bon ist kein Müll. Merken Sie sich das!",
+      "en": "A slip is not rubbish. Remember that!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Kaffee: fünf Euro. Pfand: fünf Euro. Alles bezahlt!",
+      "en": "Coffee: five euros. Deposit: five euros. All paid!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Brauchen Sie den Bon?",
+      "en": "Do you need the receipt?"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "A",
+      "speaker": "Arjun",
+      "de": "Noch ein Bon?! Ja, bitte! Ich brauche alle!",
+      "en": "Another slip?! Yes, please! I need all of them!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "C",
+      "speaker": "Kassiererin",
+      "de": "Alle?! Äh. Bitte schön!",
+      "en": "All of them?! Er. Here you go!"
+    },
+    {
+      "scene": "Szene 3: Wo ist der Bon?",
+      "location": "shop",
+      "who": "S",
+      "speaker": "Frau Schulz",
+      "de": "Herr Sharma? Noch ein Bonbon, bitte.",
+      "en": "Herr Sharma? Another sweet, please."
+    }
+  ],
+  "dilemma": {
+    "prompt_en": "What would you do? You have twenty empty bottles at home. A, B, or C?",
+    "options": [
+      "A) Alles in den Müll!",
+      "B) Wo ist der Pfandautomat?",
+      "C) Alles auf den Balkon!"
+    ],
+    "best_index": 1
+  },
+  "germanyFacts": [
+    {
+      "title": "Pfand is money you get back",
+      "detail": "Deposit-marked single-use bottles and cans carry 25 cents. Reusable bottles usually carry 8 to 15 cents."
+    },
+    {
+      "title": "Cash the slip where you got it",
+      "detail": "The deposit slip is cashed in the branch that printed it. You get the money without having to buy anything."
+    },
+    {
+      "title": "Keep bottles in shape",
+      "detail": "Machines refuse bottles that are crushed or whose code can't be read. Staff then take them by hand and pay the deposit."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Wie viel Pfand bekommt Arjun für zwanzig Flaschen?",
+      "options": [
+        "Fünf Euro",
+        "Einen Euro",
+        "Fünfundzwanzig Cent"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "question": "Frau Schulz sagt: „Bon! Bon!“ Was hört Arjun?",
+      "options": [
+        "Automat",
+        "Bonbon",
+        "Flasche"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "question": "Wo ist der Bon am Ende von Szene zwei?",
+      "options": [
+        "Bei der Kassiererin",
+        "Auf dem Balkon",
+        "Im Müll"
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "listenerQuestion": "Do bottles cost a deposit where you live?",
+  "aiTutorPrompt": ""
+}

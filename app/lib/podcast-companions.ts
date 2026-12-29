@@ -1,3 +1,4 @@
+import a1Bon from '@/app/stories/podcast-data/a1-bon-oder-bonbon-pfand.json';
 import a1Current from '@/app/stories/podcast-data/a1-karte-ab-10-euro-baeckerei.json';
 import a1Legacy from '@/app/stories/podcast-data/a1-first-24-hours-germany.json';
 import { resolvePodcastSlug } from '@/app/lib/podcast-aliases';
@@ -71,6 +72,8 @@ export interface PodcastCompanion {
   title: string;
   youtubeTitle: string;
   youtubeId?: string;
+  /** Text page released before its video is public: no player until youtubeId is added. */
+  videoPending?: boolean;
   thumbHook: string;
   pillar: string;
   grammarFocus: string;
@@ -95,16 +98,20 @@ export interface PodcastCompanion {
   aiTutorPrompt: string;
 }
 
-// Add only confirmed public YouTube releases. Keep scheduled material out of the bundle.
+// Add only confirmed public YouTube IDs. An episode page may precede its video only with `videoPending`.
 export type PublishedPodcast = PodcastCompanion & { youtubeId: string };
 // Kept for compatibility with existing learner progress and archived links; never published.
 export const LEGACY_PODCAST_COMPANIONS = ([a1Legacy] as PodcastCompanion[]);
-export const PODCAST_COMPANIONS = ([a1Current] as PodcastCompanion[])
-  .filter((item): item is PublishedPodcast => item.slug !== 'a1-first-24-hours-germany' && !!item.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(item.youtubeId))
+const hasVideo = (item: PodcastCompanion): item is PublishedPodcast => !!item.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(item.youtubeId);
+/** Every public episode page, with or without a video. */
+export const PODCAST_PAGES = ([a1Current, a1Bon] as PodcastCompanion[])
+  .filter((item) => item.slug !== 'a1-first-24-hours-germany' && (hasVideo(item) || (item.videoPending === true && !item.youtubeId)))
   .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
+/** Episodes with a public video: the ones that can be listened to and counted as progress. */
+export const PODCAST_COMPANIONS = PODCAST_PAGES.filter(hasVideo);
 
 export function getPodcastCompanion(slug: string) {
-  return PODCAST_COMPANIONS.find(item => item.slug === slug);
+  return PODCAST_PAGES.find(item => item.slug === slug);
 }
 
 export function podcastRedirectTarget(slug: string): string | null {
@@ -113,5 +120,5 @@ export function podcastRedirectTarget(slug: string): string | null {
 }
 
 export function podcastCompanionPaths(): string[] {
-  return PODCAST_COMPANIONS.map((item) => `/podcasts/${item.slug}`);
+  return PODCAST_PAGES.map((item) => `/podcasts/${item.slug}`);
 }
