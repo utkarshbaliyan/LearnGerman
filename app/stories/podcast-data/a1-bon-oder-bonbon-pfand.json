@@ -88,7 +88,7 @@
       "type": "card",
       "badge": "PFAND",
       "title": "AUTOMAT UND KASSE",
-      "subtitle": "What you ask and hear",
+      "subtitle": "What you say and hear",
       "rows": [
         [
           "Wo ist der Pfandautomat?",
@@ -720,7 +720,7 @@
     "options": [
       "A) Alles in den Müll!",
       "B) Wo ist der Pfandautomat?",
-      "C) Auf dem Balkon."
+      "C) Alles auf den Balkon!"
     ],
     "best_index": 1
   },
@@ -749,7 +749,7 @@
       "answerIndex": 0
     },
     {
-      "question": "Frau Schulz sagt „Bon“. Was hört Arjun?",
+      "question": "Frau Schulz sagt: „Bon! Bon!“ Was hört Arjun?",
       "options": [
         "Automat",
         "Bonbon",

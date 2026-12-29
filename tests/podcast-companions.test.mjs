@@ -86,6 +86,7 @@ test('only the published podcast appears in routes and the compact inline player
     assert.match(pendingHtml, /Bon oder Bonbon\?/);
     assert.match(pendingHtml, /Transcript <small>/);
     assert.match(pendingHtml, /Story quiz/);
+    assert.match(pendingHtml, /Text version for now\. The audio is not out yet\./);
     assert.doesNotMatch(pendingHtml.slice(pendingHtml.indexOf('<main')), /<iframe|Play video|youtu|Mark episode listened|Listening quiz|listening quiz|timeRequired/i, 'no player or video link before the video is public');
     await assert.rejects(Story({ params: Promise.resolve({ storyId: slug }) }),
       error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
@@ -107,6 +108,7 @@ test('only the published podcast appears in routes and the compact inline player
     assert.ok(indexHtml.includes(`href="/podcasts/${PENDING_SLUG}"`), 'podcasts index must link to the text-only episode');
     assert.match(episodeHtml, /"@type":"PodcastEpisode"/);
     for (const html of [indexHtml, episodeHtml]) {
+      assert.doesNotMatch(html, /The audio is not out yet/);
       assert.match(html, /aria-label="Play video: Kann ich mit Karte zahlen\?/);
       assert.doesNotMatch(html, /coming soon|\/stories\/a1-first|a1-first-24-hours-germany|a2-german-landlord|b1-brutto|<iframe|First 24 Hours/i);
       assert.match(html, /<details><summary>[^]*?Transcript <small>/);

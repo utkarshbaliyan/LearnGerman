@@ -34,6 +34,10 @@
   margin-top: 1.3rem;
 }
 
+.pod-tools:only-child {
+  grid-column: 1 / -1;
+}
+
 .pod-tools {
   border-block-end: 1px solid var(--line);
 }
