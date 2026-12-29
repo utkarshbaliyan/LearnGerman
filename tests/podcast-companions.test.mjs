@@ -5,9 +5,11 @@ import path from 'node:path';
 
 const DATA_DIR = path.resolve('app/stories/podcast-data');
 const CURRENT_SLUG = 'a1-karte-ab-10-euro-baeckerei';
+const PENDING_SLUG = 'a1-bon-oder-bonbon-pfand';
 const LEGACY_SLUG = 'a1-first-24-hours-germany';
 const EXPECTED_SLUGS = [
   CURRENT_SLUG,
+  PENDING_SLUG,
   LEGACY_SLUG,
   'a2-german-landlord-trap',
   'b1-brutto-vs-netto-2027',
@@ -68,7 +70,7 @@ test('only the published podcast appears in routes and the compact inline player
   const { renderToStaticMarkup } = await import('react-dom/server');
   const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false } });
   try {
-    const { getPodcastCompanion, podcastCompanionPaths, LEGACY_PODCAST_COMPANIONS, PODCAST_COMPANIONS } = await vite.ssrLoadModule('/app/lib/podcast-companions.ts');
+    const { getPodcastCompanion, podcastCompanionPaths, LEGACY_PODCAST_COMPANIONS, PODCAST_COMPANIONS, PODCAST_PAGES } = await vite.ssrLoadModule('/app/lib/podcast-companions.ts');
     const { default: Podcasts } = await vite.ssrLoadModule('/app/podcasts/page.tsx');
     const { default: Episode, generateMetadata } = await vite.ssrLoadModule('/app/podcasts/[slug]/page.tsx');
     const { default: Story } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
@@ -78,7 +80,13 @@ test('only the published podcast appears in routes and the compact inline player
     assert.equal(PODCAST_COMPANIONS[0].slug, slug);
     assert.equal(getPodcastCompanion(slug).youtubeId, 'xXo-_69yJ78');
     assert.equal(getPodcastCompanion(LEGACY_SLUG), undefined, 'retired companion URL is not published directly');
-    assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${slug}`]);
+    assert.deepEqual(PODCAST_PAGES.map(item => item.slug), [PENDING_SLUG, slug]);
+    assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${PENDING_SLUG}`, `/podcasts/${slug}`]);
+    const pendingHtml = renderToStaticMarkup(await Episode({ params: Promise.resolve({ slug: PENDING_SLUG }) }));
+    assert.match(pendingHtml, /Bon oder Bonbon\?/);
+    assert.match(pendingHtml, /Transcript <small>/);
+    assert.match(pendingHtml, /Story quiz/);
+    assert.doesNotMatch(pendingHtml.slice(pendingHtml.indexOf('<main')), /<iframe|Play video|youtu|Mark episode listened|Listening quiz|listening quiz|timeRequired/i, 'no player or video link before the video is public');
     await assert.rejects(Story({ params: Promise.resolve({ storyId: slug }) }),
       error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
     await assert.rejects(Story({ params: Promise.resolve({ storyId: LEGACY_SLUG }) }),
@@ -96,6 +104,7 @@ test('only the published podcast appears in routes and the compact inline player
     const indexHtml = renderToStaticMarkup(Podcasts());
     const episodeHtml = renderToStaticMarkup(await Episode(props));
     assert.ok(indexHtml.includes(`href="/podcasts/${slug}"`), 'podcasts index must link to its episode page');
+    assert.ok(indexHtml.includes(`href="/podcasts/${PENDING_SLUG}"`), 'podcasts index must link to the text-only episode');
     assert.match(episodeHtml, /"@type":"PodcastEpisode"/);
     for (const html of [indexHtml, episodeHtml]) {
       assert.match(html, /aria-label="Play video: Kann ich mit Karte zahlen\?/);

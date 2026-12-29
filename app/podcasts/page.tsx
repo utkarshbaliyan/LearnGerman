@@ -1,7 +1,7 @@
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, absoluteUrl, organization } from '@/app/lib/seo';
-import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { PODCAST_COMPANIONS, PODCAST_PAGES } from '@/app/lib/podcast-companions';
 import { PodcastCompanionView } from './podcast-companion-view';
 
 export const metadata = pageMetadata(
@@ -11,7 +11,8 @@ export const metadata = pageMetadata(
 );
 
 export default function PodcastsPage() {
-  const [latest, ...others] = PODCAST_COMPANIONS;
+  const latest = PODCAST_COMPANIONS[0];
+  const others = PODCAST_PAGES.filter(ep => ep.slug !== latest?.slug);
   return (
     <div className="site-shell">
       <SiteHeader active="podcasts" />
@@ -22,7 +23,7 @@ export default function PodcastsPage() {
         url: absoluteUrl('/podcasts'),
         inLanguage: 'de',
         publisher: organization,
-        episode: PODCAST_COMPANIONS.map(ep => ({
+        episode: PODCAST_PAGES.map(ep => ({
           '@type': 'PodcastEpisode',
           name: ep.title,
           url: absoluteUrl(`/podcasts/${ep.slug}`),

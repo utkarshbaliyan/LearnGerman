@@ -81,7 +81,7 @@ try{
   }
   const sitemap=await fetch(base+'/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/xml/);
   const xml=await sitemap.text();assert.ok([...xml.matchAll(/<loc>/g)].length>700);assert.doesNotMatch(xml,/<loc>[^<]*(?:account|auth\/|cloudfront|chatgpt|\?)/);assert.doesNotMatch(xml,/<loc>[^<]*(?:\/stories\/practice\/[^<])/,'account-gated practice URLs stay out of sitemap');
-  for(const p of ['/video-course/a1/episode-0','/video-course/a1/episode-1','/video-course/a1/episode-8','/podcasts/a1-karte-ab-10-euro-baeckerei']) assert.ok(xml.includes(`<loc>https://leselaut.com${p}</loc>`),`sitemap includes ${p}`);
+  for(const p of ['/video-course/a1/episode-0','/video-course/a1/episode-1','/video-course/a1/episode-8','/podcasts/a1-karte-ab-10-euro-baeckerei','/podcasts/a1-bon-oder-bonbon-pfand']) assert.ok(xml.includes(`<loc>https://leselaut.com${p}</loc>`),`sitemap includes ${p}`);
   for(const p of ['/video-course/a1/episode-9','/podcasts/a1-first-24-hours-germany']) assert.ok(!xml.includes(`<loc>https://leselaut.com${p}</loc>`),`sitemap excludes ${p}`);
   const robots=await fetch(base+'/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/leselaut.com\/sitemap.xml/);
   for(const path of ['/llms.txt','/llms-full.txt','/.well-known/ai-catalog.json']){
