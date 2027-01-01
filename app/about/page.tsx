@@ -6,7 +6,7 @@ import { pageMetadata, breadcrumbs, creator, organization, absoluteUrl } from '@
 import { READING_STORIES } from '@/app/lib/reading-path';
 import { ALL_GRAMMAR_LESSONS } from '@/app/grammar/course';
 import { A1_EPISODES, LIVE_VIDEO_COUNT, PUBLISHED_EPISODES } from '@/app/video-course/course';
-import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { PODCAST_COMPANIONS, PODCAST_PAGES } from '@/app/lib/podcast-companions';
 
 export const metadata = pageMetadata(
   'About — German Stories, Video Course & Podcasts',
@@ -36,7 +36,8 @@ export default function AboutPage() {
   const grammarCount = ALL_GRAMMAR_LESSONS.filter(l => l.released).length;
   const episodeCount = A1_EPISODES.length;
   const readyEpisodeCount = PUBLISHED_EPISODES.length;
-  const podcastCount = PODCAST_COMPANIONS.length;
+  const hasPodcastAudio = PODCAST_COMPANIONS.length > 0;
+  const podcastCount = hasPodcastAudio ? PODCAST_COMPANIONS.length : PODCAST_PAGES.length;
 
   return (
     <div className="site-shell">
@@ -54,7 +55,7 @@ export default function AboutPage() {
             </p>
             <ul className="vc-showcase-pills" aria-label="LeseLaut highlights">
               <li><PlayCircle size={16} aria-hidden="true" /> {episodeCount}-episode A1 video course</li>
-              <li><Headphones size={16} aria-hidden="true" /> Dual-subtitle podcasts</li>
+              <li><Headphones size={16} aria-hidden="true" /> Bilingual podcast transcripts</li>
               <li><BookOpen size={16} aria-hidden="true" /> {storyCount} leveled stories</li>
               <li><CheckCircle2 size={16} aria-hidden="true" /> Free to browse</li>
             </ul>
@@ -90,13 +91,13 @@ export default function AboutPage() {
           <div className="discovery-levels">
             <article className="discovery-level">
               <h3><Link href="/video-course"><PlayCircle size={18} aria-hidden="true" className="ll-inline-icon" /> A1 Animated Video Course</Link></h3>
-              <p>Start from zero with Episode 0 (Alphabet, Sounds &amp; Numbers) and a plan of {episodeCount} story-driven episodes in Frau Weber&apos;s class. {readyEpisodeCount} are ready now with full interactive practice, audio flashcards and printable PDF worksheets; {LIVE_VIDEO_COUNT} cartoon {LIVE_VIDEO_COUNT === 1 ? 'video is' : 'videos are'} live so far.</p>
-              <Link className="discovery-more" href="/video-course">Watch A1 Video Course →</Link>
+              <p>Start from zero with Episode 0 (Alphabet, Sounds &amp; Numbers) and a plan of {episodeCount} story-driven episodes in Frau Weber&apos;s class. {readyEpisodeCount} are ready now with full interactive practice, audio flashcards and printable PDF worksheets{LIVE_VIDEO_COUNT > 0 ? `; ${LIVE_VIDEO_COUNT} cartoon ${LIVE_VIDEO_COUNT === 1 ? 'video is' : 'videos are'} live so far` : '; cartoon videos will follow'}.</p>
+              <Link className="discovery-more" href="/video-course">Open A1 Video Course →</Link>
             </article>
             <article className="discovery-level">
               <h3><Link href="/podcasts"><Headphones size={18} aria-hidden="true" className="ll-inline-icon" /> LeseLaut Café Podcasts</Link></h3>
-              <p>Listen to everyday German in {podcastCount} {podcastCount === 1 ? 'episode' : 'episodes'} with German and English transcripts, vocabulary and quizzes.</p>
-              <Link className="discovery-more" href="/podcasts">Listen to Podcasts →</Link>
+              <p>{hasPodcastAudio ? 'Listen to' : 'Read'} everyday German in {podcastCount} {podcastCount === 1 ? 'episode' : 'episodes'} with German and English transcripts, vocabulary and quizzes.</p>
+              <Link className="discovery-more" href="/podcasts">Open Podcasts →</Link>
             </article>
             <article className="discovery-level">
               <h3><Link href="/stories"><BookOpen size={18} aria-hidden="true" className="ll-inline-icon" /> Leveled Stories &amp; Novels</Link></h3>

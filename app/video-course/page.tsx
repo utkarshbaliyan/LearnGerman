@@ -3,7 +3,7 @@ import { BookOpen } from 'lucide-react';
 import { SiteHeader } from '@/app/components/site-header';
 import { StructuredData } from '@/app/components/structured-data';
 import { pageMetadata, breadcrumbs, absoluteUrl, organization } from '@/app/lib/seo';
-import { A1_EPISODES, A1_MOCKS, PUBLISHED_EPISODES, episodePath, hasFullPractice, youtubeIdFor } from '@/app/video-course/course';
+import { A1_EPISODES, A1_MOCKS, LIVE_VIDEO_COUNT, PUBLISHED_EPISODES, episodePath, hasFullPractice, youtubeIdFor } from '@/app/video-course/course';
 import { EpisodeProgressBadge } from '@/app/video-course/episode-progress';
 import { CourseDashboard } from '@/app/video-course/course-dashboard';
 import { VideoCourseGate } from '@/app/video-course/owner-gate';
@@ -78,7 +78,7 @@ export default function VideoCoursePage() {
           <section id="vc-curriculum" className="vc-curriculum-section" aria-labelledby="vc-curriculum-heading">
             <div className="vc-head">
               <h1 id="vc-curriculum-heading">A1 German course ({PUBLISHED_EPISODES.length} interactive lessons)</h1>
-              <p>Follow the story-driven lessons in order from your first greeting to everyday life in Germany. Each full-practice lesson includes interactive exercises and a printable PDF. Lessons marked ▶ Video also have a cartoon video, and more videos are on the way.</p>
+              <p>Follow the story-driven lessons in order from your first greeting to everyday life in Germany. Each full-practice lesson includes interactive exercises and a printable PDF. {LIVE_VIDEO_COUNT > 0 ? 'Lessons marked ▶ Video also have a cartoon video, and more videos are on the way.' : 'Cartoon videos are on the way.'}</p>
               <p className="exam-hint">Preparing for an exam? Try the <Link href="/exams/a1">Goethe A1 mock exam</Link> or the <Link href="/exams/a2">Goethe A2 mock exam</Link>.</p>
             </div>
 
@@ -111,7 +111,7 @@ export default function VideoCoursePage() {
                       <span className="vc-ep-num">00</span>
                       <span className="vc-ep-body">
                         <strong lang="de">Alphabet, 5 Tricky Sounds &amp; Zahlen 0–100</strong>
-                        <span>Start Here · 10 min foundation lesson &amp; printable cheat sheet</span>
+                        <span>Start Here · Foundation lesson &amp; printable cheat sheet</span>
                       </span>
                       <span className="vc-ep-meta">
                         <span className="vc-tag">Cheat sheet</span>

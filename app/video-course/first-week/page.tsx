@@ -63,7 +63,7 @@ export default function FirstWeekPage() {
           <nav className="vc-pager" aria-label="Course navigation">
             <Link href="/video-course">← Full A1 Course</Link>
             <Link href="/video-course/a1/episode-0">
-              Next: Episode 0 (Video) <ArrowRight size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom' }} />
+              Next: Episode 0 (Cheat sheet) <ArrowRight size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: 'text-bottom' }} />
             </Link>
           </nav>
           <p className="vc-note" style={{ marginTop: '0.5rem', fontSize: '0.88rem' }}>

@@ -45,7 +45,8 @@ test('all podcast companion JSONs exist and pass schema checks', () => {
     assert.notEqual(data.youtubeId, 'uWqdo0aLC38', `${slug} must not embed removed YouTube ID`);
   }
   const current = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${CURRENT_SLUG}.json`), 'utf8'));
-  assert.equal(current.youtubeId, 'xXo-_69yJ78');
+  assert.equal(current.youtubeId, undefined, 'the first video was taken down');
+  assert.equal(current.videoPending, true);
   assert.equal(current.durationSec, 395);
   assert.equal(current.publishDate, '2026-12-19');
   assert.equal(current.title, 'Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)');
@@ -65,7 +66,7 @@ test('podcast quiz answer positions are balanced across options 0, 1, and 2', ()
   }
 });
 
-test('only the published podcast appears in routes and the compact inline player', async () => {
+test('episode pages stay public as text when no podcast video is public', async () => {
   const { createServer } = await import('vite');
   const { renderToStaticMarkup } = await import('react-dom/server');
   const vite = await createServer({ configFile: false, resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, ws: false } });
@@ -76,9 +77,8 @@ test('only the published podcast appears in routes and the compact inline player
     const { default: Story } = await vite.ssrLoadModule('/app/stories/[storyId]/page.tsx');
     const slug = CURRENT_SLUG;
     assert.equal(LEGACY_PODCAST_COMPANIONS.length, 1);
-    assert.equal(PODCAST_COMPANIONS.length, 1);
-    assert.equal(PODCAST_COMPANIONS[0].slug, slug);
-    assert.equal(getPodcastCompanion(slug).youtubeId, 'xXo-_69yJ78');
+    assert.equal(PODCAST_COMPANIONS.length, 0);
+    assert.equal(getPodcastCompanion(slug).youtubeId, undefined);
     assert.equal(getPodcastCompanion(LEGACY_SLUG), undefined, 'retired companion URL is not published directly');
     assert.deepEqual(PODCAST_PAGES.map(item => item.slug), [PENDING_SLUG, slug]);
     assert.deepEqual(podcastCompanionPaths(), [`/podcasts/${PENDING_SLUG}`, `/podcasts/${slug}`]);
@@ -86,7 +86,7 @@ test('only the published podcast appears in routes and the compact inline player
     assert.match(pendingHtml, /Bon oder Bonbon\?/);
     assert.match(pendingHtml, /Transcript <small>/);
     assert.match(pendingHtml, /Story quiz/);
-    assert.match(pendingHtml, /Text version for now\. The audio is not out yet\./);
+    assert.match(pendingHtml, /Text version only\. There is no audio for this episode right now\./);
     assert.doesNotMatch(pendingHtml.slice(pendingHtml.indexOf('<main')), /<iframe|Play video|youtu|Mark episode listened|Listening quiz|listening quiz|timeRequired/i, 'no player or video link before the video is public');
     await assert.rejects(Story({ params: Promise.resolve({ storyId: slug }) }),
       error => error.digest?.includes(`https://leselaut.com/podcasts/${slug}`) && error.digest.includes('308'));
@@ -108,14 +108,13 @@ test('only the published podcast appears in routes and the compact inline player
     assert.ok(indexHtml.includes(`href="/podcasts/${PENDING_SLUG}"`), 'podcasts index must link to the text-only episode');
     assert.match(episodeHtml, /"@type":"PodcastEpisode"/);
     for (const html of [indexHtml, episodeHtml]) {
-      assert.doesNotMatch(html, /The audio is not out yet/);
-      assert.match(html, /aria-label="Play video: Kann ich mit Karte zahlen\?/);
+      assert.match(html, /There is no audio for this episode right now/);
+      assert.doesNotMatch(html.slice(html.indexOf('<main')), /Play video|youtu|Mark episode listened|listening quiz/i, 'no player for a video that is not public');
       assert.doesNotMatch(html, /coming soon|\/stories\/a1-first|a1-first-24-hours-germany|a2-german-landlord|b1-brutto|<iframe|First 24 Hours/i);
       assert.match(html, /<details><summary>[^]*?Transcript <small>/);
       assert.match(html, /<details><summary>[^]*?Vocabulary <small>/);
       assert.doesNotMatch(html, /<details open/);
       assert.doesNotMatch(html, /first-week-starter-pack/);
-      assert.match(html, /\/video-course\/thumbs\/a1-p01\.webp/);
     }
   } finally {
     await vite.close();

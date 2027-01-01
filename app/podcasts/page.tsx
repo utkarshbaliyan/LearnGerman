@@ -6,12 +6,14 @@ import { PodcastCompanionView } from './podcast-companion-view';
 
 export const metadata = pageMetadata(
   'LeseLaut Café German Podcasts',
-  'Listen to everyday German in LeseLaut Café podcasts and practise with bilingual transcripts, key vocabulary, cultural notes and listening quizzes.',
+  PODCAST_COMPANIONS.length > 0
+    ? 'Listen to everyday German in LeseLaut Café podcasts and practise with bilingual transcripts, key vocabulary, cultural notes and listening quizzes.'
+    : 'Read everyday German conversations from LeseLaut Café episodes and practise with bilingual transcripts, key vocabulary, cultural notes and quizzes.',
   '/podcasts',
 );
 
 export default function PodcastsPage() {
-  const latest = PODCAST_COMPANIONS[0];
+  const latest = PODCAST_COMPANIONS[0] ?? PODCAST_PAGES[0];
   const others = PODCAST_PAGES.filter(ep => ep.slug !== latest?.slug);
   return (
     <div className="site-shell">

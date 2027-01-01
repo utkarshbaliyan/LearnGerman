@@ -111,7 +111,14 @@ test('pre-launch SEO, sitemap gating, JSON-LD, and homepage video-course entry w
     assert.match(courseHtml, /"educationalLevel":"CEFR A1"/);
     assert.match(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-0"/);
     assert.match(courseHtml, /"@type":"ListItem"[^}]*"url":"https:\/\/leselaut\.com\/video-course\/a1\/episode-2"/);
-    assert.match(courseHtml, /10 min foundation lesson/);
+    assert.match(courseHtml, /Foundation lesson/);
+    assert.doesNotMatch(courseHtml, /▶ Video/);
+    const { default: EpisodeZeroPage } = await vite.ssrLoadModule('/app/video-course/a1/episode-0/page.tsx');
+    const ep0Html = renderToStaticMarkup(React.createElement(EpisodeZeroPage));
+    // Episode 0's first video was taken down; the cheat sheet page stays without a player.
+    assert.match(ep0Html, /Video not published yet/);
+    assert.match(ep0Html, /Cheat Sheet/);
+    assert.doesNotMatch(ep0Html, /"@type":"VideoObject"|Play video:|youtube-nocookie|<iframe|Live on YouTube|Watch this/);
 
     const epModule = await vite.ssrLoadModule('/app/video-course/a1/[episode]/page.tsx');
     const ep1Meta = await epModule.generateMetadata({ params: Promise.resolve({ episode: 'episode-1' }) });
