@@ -1,5 +1,12 @@
 # AWS cost audit — 23 October 2026
 
+> **Update, 1 January 2027:** AWS extended the `t4g.small` trial to
+> **31 December 2027** ([EC2 FAQ](https://aws.amazon.com/ec2/faqs/)). Release
+> archives had grown to 103 copies (52 GB), so the 93 oldest were deleted and an
+> `ExpireOldReleases` rule now expires `releases/` objects after 60 days. Deleted
+> copies stay recoverable, and billable, for about 14 days. Media, bootstrap files
+> and database backups are unaffected. The figures below are the October snapshot.
+
 The project remains on AWS, account `941377117901`, region `ap-south-1`.
 This audit used live resource inventories and the AWS pricing catalog. The
 application release, media quality, AI models and learner database were unchanged.
@@ -15,8 +22,8 @@ application release, media quality, AI models and learner database were unchange
 | CloudFront / monitoring | Public asset caching; dynamic APIs uncached; basic EC2 monitoring; seven-day application logs | Assumes low traffic within applicable shared free allowances |
 
 The initial fixed/storage baseline is therefore approximately **$5.4/month
-before tax**, with variable usage additional. The compute trial currently ends
-on **31 December 2026**, after which roughly $8.18/month is added at current
+before tax**, with variable usage additional. At the time of this audit, the
+compute trial ended on **31 December 2026**, after which roughly $8.18/month is added at current
 prices. These are estimates, not a spending cap or a production-load forecast.
 AI provider charges, domain purchase, email service, and any paid Supabase or
 Sites subscription are separate. CloudFront and trial allowances can be shared
