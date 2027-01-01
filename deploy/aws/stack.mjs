@@ -27,7 +27,7 @@ export const template = {
     HasCustomDomain:{'Fn::And':[{'Fn::Not':[{'Fn::Equals':[ref('CustomDomainName'),'']}]},{'Fn::Not':[{'Fn::Equals':[ref('CustomCertificateArn'),'']}]}]}},
   Resources:{
     ArtifactBucket:bucket({LifecycleConfiguration:{Rules:[{Id:'OldVersions',Status:'Enabled',NoncurrentVersionExpiration:{NoncurrentDays:14}},
-      {Id:'ExpireOldReleases',Status:'Enabled',Prefix:'releases/',ExpirationInDays:60}]}}),
+      {Id:'ExpireOldReleases',Status:'Enabled',Prefix:'releases/',ExpirationInDays:14}]}}),
     MediaBucket:bucket(),
     BackupBucket:bucket({LifecycleConfiguration:{Rules:[{Id:'BackupRetention',Status:'Enabled',ExpirationInDays:30,NoncurrentVersionExpiration:{NoncurrentDays:7}}]}}),
     GitHubOidc:{Type:'AWS::IAM::OIDCProvider',Properties:{Url:'https://token.actions.githubusercontent.com',ClientIdList:['sts.amazonaws.com']}},
