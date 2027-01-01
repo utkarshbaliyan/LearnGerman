@@ -84,9 +84,9 @@ for this drill. To undo a bad application change, revert it in a new PR, pass th
 checks, and merge; the new main commit follows this same pipeline. Restoring data
 from backup is a separate destructive recovery operation requiring owner approval.
 
-S3 release archives expire 60 days after upload and stay recoverable as
+S3 release archives expire 14 days after upload and stay recoverable as
 noncurrent versions for about 14 more days. The running site uses its extracted
-copy on disk. After 60 days without a deploy, rebuilding the server needs a fresh
+copy on disk. After 14 days without a deploy, rebuilding the server needs a fresh
 deploy from git.
 
 A restart causes a brief service interruption on this single server. Old generated

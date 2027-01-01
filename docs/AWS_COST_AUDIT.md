@@ -3,7 +3,7 @@
 > **Update, 1 January 2027:** AWS extended the `t4g.small` trial to
 > **31 December 2027** ([EC2 FAQ](https://aws.amazon.com/ec2/faqs/)). Release
 > archives had grown to 103 copies (52 GB), so the 93 oldest were deleted and an
-> `ExpireOldReleases` rule now expires `releases/` objects after 60 days. Deleted
+> `ExpireOldReleases` rule now expires `releases/` objects after 14 days. Deleted
 > copies stay recoverable, and billable, for about 14 days. Media, bootstrap files
 > and database backups are unaffected. The figures below are the October snapshot.
 

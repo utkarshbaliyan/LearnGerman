@@ -17,10 +17,10 @@ test('AWS cleanup preserves completed media, versioning and database backup rete
   assert.equal(backups.NoncurrentVersionExpiration.NoncurrentDays, 7);
 });
 
-test('release archives expire after 60 days without affecting bootstrap files', () => {
+test('release archives expire after 14 days without affecting bootstrap files', () => {
   const rules = template.Resources.ArtifactBucket.Properties.LifecycleConfiguration.Rules;
   const expiring = rules.filter(r => r.ExpirationInDays || r.ExpirationDate);
-  assert.deepEqual(expiring, [{Id: 'ExpireOldReleases', Status: 'Enabled', Prefix: 'releases/', ExpirationInDays: 60}]);
+  assert.deepEqual(expiring, [{Id: 'ExpireOldReleases', Status: 'Enabled', Prefix: 'releases/', ExpirationInDays: 14}]);
   assert.equal(rules.find(r => r.Id === 'OldVersions').NoncurrentVersionExpiration.NoncurrentDays, 14);
 });
 
