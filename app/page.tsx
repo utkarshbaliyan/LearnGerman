@@ -8,7 +8,7 @@ import { pageMetadata, SITE_DESCRIPTION, website } from './lib/seo';
 import { StructuredData } from './components/structured-data';
 import { storyPreview } from './lib/story-preview';
 import { BOOK_CATALOG } from './lib/book-catalog';
-import { PODCAST_COMPANIONS } from './lib/podcast-companions';
+import { PODCAST_PAGES } from './lib/podcast-companions';
 import { VOCABULARY_LEVEL_COUNTS } from './vocabulary/data';
 import { homePracticeWords } from './lib/home-practice';
 
@@ -24,5 +24,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const stories = member ? READING_STORIES.map(homeStorySummary) : [];
   const storyLevels = { A1: 0, A2: 0, B1: 0, B2: 0 };
   for (const story of READING_STORIES) storyLevels[story.level] = (storyLevels[story.level] ?? 0) + 1;
-  return <div className="site-shell" data-guest-home={member ? undefined : ""} data-member-content={member ? "" : undefined}><StructuredData data={website} /><SiteHeader active="today" /><LearningHub member={member} preview={storyPreview(READING_STORIES[0], READING_STORIES.length, 3)} initialView={view === 'review' ? 'review' : 'today'} stories={stories} grammarLessons={grammarLessons} catalogCounts={{ books: BOOK_CATALOG.length, podcasts: PODCAST_COMPANIONS.length, vocabulary: VOCABULARY_LEVEL_COUNTS.all, stories: READING_STORIES.length, grammar: releasedGrammar.length, storyLevels }} practiceWords={homePracticeWords()} /></div>;
+  return <div className="site-shell" data-guest-home={member ? undefined : ""} data-member-content={member ? "" : undefined}><StructuredData data={website} /><SiteHeader active="today" /><LearningHub member={member} preview={storyPreview(READING_STORIES[0], READING_STORIES.length, 3)} initialView={view === 'review' ? 'review' : 'today'} stories={stories} grammarLessons={grammarLessons} catalogCounts={{ books: BOOK_CATALOG.length, podcasts: PODCAST_PAGES.length, vocabulary: VOCABULARY_LEVEL_COUNTS.all, stories: READING_STORIES.length, grammar: releasedGrammar.length, storyLevels }} practiceWords={homePracticeWords()} /></div>;
 }

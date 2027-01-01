@@ -9,10 +9,10 @@
       "title": "Alphabet & the 5 tricky sounds",
       "minutes": "15 min",
       "goal": "Learn how German letters actually sound so you can read any word aloud with confidence.",
-      "actionLabel": "Watch Episode 0",
+      "actionLabel": "Open Episode 0",
       "actionHref": "/video-course/a1/episode-0",
       "checklist": [
-        "Watch Episode 0 (10 min) with dual subtitles",
+        "Read the Episode 0 cheat sheet",
         "Practice Ä, Ö, Ü, ß and ei vs. ie aloud"
       ]
     },
@@ -84,18 +84,18 @@
       "actionLabel": "LeseLaut Podcasts",
       "actionHref": "/podcasts",
       "checklist": [
-        "Listen to one A1 LeseLaut Café episode",
+        "Read one A1 LeseLaut Café episode",
         "Skim the Starter PDF and tick off words you know"
       ]
     }
   ],
   "onSiteResources": [
     {
-      "tag": "Video · 10 min",
+      "tag": "Cheat sheet",
       "title": "Episode 0: Alphabet, Sounds & Numbers",
-      "description": "Hear every tricky German sound and number pronounced clearly before starting Episode 1.",
+      "description": "See how every tricky German sound and number works before starting Episode 1.",
       "href": "/video-course/a1/episode-0",
-      "cta": "Watch Episode 0",
+      "cta": "Open Episode 0",
       "tone": "sage"
     },
     {

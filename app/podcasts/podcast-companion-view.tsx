@@ -105,7 +105,7 @@ export function PodcastCompanionView({
           <span className={`pod-level-badge pod-level-${companion.level.toLowerCase()}`}>{companion.level}</span>
           {hasVideo && `${formatMinutes(companion.durationSec)} min · `}{companion.hosts.join(' & ')}
         </div>
-        {companion.videoPending && !hasVideo && <p className="pod-meta">Text version for now. The audio is not out yet.</p>}
+        {companion.videoPending && !hasVideo && <p className="pod-meta">Text version only. There is no audio for this episode right now.</p>}
         {hasVideo && <div className="pod-episode-progress">
           {progressReady && (listened
             ? <span className="pod-listened"><Check aria-hidden="true" /> Episode listened</span>

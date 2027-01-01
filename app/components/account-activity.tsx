@@ -16,7 +16,7 @@ import { isRememberedCard, readGrammarProgress } from '@/app/lib/progress-sync';
 import { readAllEpisodes } from '@/app/video-course/progress';
 import { PUBLISHED_EPISODES } from '@/app/video-course/episode-index';
 import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
-import { PODCAST_COMPANIONS } from '@/app/lib/podcast-companions';
+import { PODCAST_COMPANIONS, PODCAST_PAGES } from '@/app/lib/podcast-companions';
 import { PODCAST_PROGRESS_STORAGE_KEY, podcastProgressSummary, readPodcastProgress } from '@/app/lib/podcast-progress';
 import { BOOK_CATALOG, type BookCatalogEntry } from '@/app/lib/book-catalog';
 import { BOOK_PAGE_COUNT, readBookBookmark } from '@/app/lib/book-bookmark';
@@ -210,7 +210,7 @@ export function AccountActivity() {
       </Link>
       <Link className="account-progress-card" href={PODCAST_COMPANIONS[0] ? `/podcasts/${PODCAST_COMPANIONS[0].slug}` : '/podcasts'}>
         <span className="account-progress-icon"><Headphones aria-hidden="true" /></span>
-        <div><span>Podcasts</span><strong>{extra.podcasts} of {PODCAST_COMPANIONS.length} episodes listened</strong><small>Follow a transcript and check the quiz.</small></div>
+        <div><span>Podcasts</span><strong>{PODCAST_COMPANIONS.length > 0 ? `${extra.podcasts} of ${PODCAST_COMPANIONS.length} episodes listened` : `${PODCAST_PAGES.length} episodes to read`}</strong><small>Follow a transcript and check the quiz.</small></div>
         <ArrowUpRight aria-hidden="true" />
       </Link>
     </div>

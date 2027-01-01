@@ -465,7 +465,7 @@ export function StarterCourse({ words }: { words: CourseWord[] }) {
               <CheckCircle2 size={20} aria-hidden="true" />
               <div>
                 <strong>Starter Check passed!</strong> You&apos;re ready for{' '}
-                <Link href="/video-course/a1/episode-0">Episode 0 (Video)</Link> or{' '}
+                <Link href="/video-course/a1/episode-0">Episode 0 (Cheat sheet)</Link> or{' '}
                 <Link href="/video-course/a1/episode-1">Episode 1 (Im Café)</Link>.
               </div>
             </div>

@@ -98,7 +98,7 @@ export interface PodcastCompanion {
   aiTutorPrompt: string;
 }
 
-// Add only confirmed public YouTube IDs. An episode page may precede its video only with `videoPending`.
+// Add only confirmed public YouTube IDs. An episode page without a public video (not out yet, or taken down) needs `videoPending`.
 export type PublishedPodcast = PodcastCompanion & { youtubeId: string };
 // Kept for compatibility with existing learner progress and archived links; never published.
 export const LEGACY_PODCAST_COMPANIONS = ([a1Legacy] as PodcastCompanion[]);

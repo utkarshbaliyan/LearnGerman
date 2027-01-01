@@ -1,6 +1,6 @@
 # LeseLaut — Full Learning Catalog & Platform Overview
 
-> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an A1 course with interactive lessons, PDF worksheets and a cartoon video for Episode 0, LeseLaut Café podcasts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with pronunciation audio and spaced repetition (FSRS) — catalogs and story text are open to browse.
+> LeseLaut (https://leselaut.com) is a free, open self-study German platform created by Utkarsh Baliyan. Learners read and listen to 654 graded A1–B2 German stories with audio and English translations, three 200-page graded novels (A1, A2, B1) with synced narration, an A1 course with interactive lessons and PDF worksheets, LeseLaut Café podcast episodes as bilingual texts, 144 A1–C1 grammar lessons, and 17,457 CEFR vocabulary words with pronunciation audio and spaced repetition (FSRS) — catalogs and story text are open to browse.
 
 ## Platform Summary
 
@@ -13,7 +13,7 @@
 
 ## A1 German Cartoon Video Course
 
-A1 beginner lessons following Frau Weber's class, with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets. Episode 0 has a cartoon video; Episodes 1 to 8 are interactive lessons without video for now.
+A1 beginner lessons following Frau Weber's class, with interactive dialogue breakdowns, audio vocabulary flashcards, practice exercises, and free downloadable PDF worksheets. The lessons have no video for now.
 
 - [A1 German Video Course Hub](https://leselaut.com/video-course)
 - [Absolute Beginner Starter Course & Free PDF](https://leselaut.com/video-course/first-week)
@@ -29,7 +29,7 @@ A1 beginner lessons following Frau Weber's class, with interactive dialogue brea
 
 ## LeseLaut Café German Podcasts
 
-Everyday German situational podcasts with bilingual transcripts, key vocabulary breakdowns, cultural notes, and listening comprehension quizzes.
+Everyday German conversations with bilingual transcripts, key vocabulary breakdowns, cultural notes, and comprehension quizzes. Text only for now, without audio.
 
 - [LeseLaut Café Podcasts](https://leselaut.com/podcasts)
 - [Kann ich mit Karte zahlen? | Slow German A1 Podcast (Ep 1)](https://leselaut.com/podcasts/a1-karte-ab-10-euro-baeckerei)

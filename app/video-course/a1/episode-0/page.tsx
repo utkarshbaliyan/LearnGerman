@@ -12,7 +12,7 @@ import { VIDEO_COURSE_PUBLIC } from '@/app/lib/feature-availability';
 export const metadata = {
   ...pageMetadata(
     'Episode 0: German Alphabet, 5 Tricky Sounds & Numbers 0–100 (Start Here)',
-    'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 in 10 minutes with dual subtitles and a free printable cheat sheet.',
+    'Master the German alphabet, Ä/Ö/Ü/ß, the 5 tricky sounds (ei vs ie, W vs V, Z, sch, ch), and numbers 0–100 with a free printable cheat sheet.',
     '/video-course/a1/episode-0',
     { url: '/video-course/thumbs/e00.webp', width: 1280, height: 720, alt: 'LeseLaut A1 Episode 0 Start Here: German Alphabet, 5 Tricky Sounds & Numbers 0–100' },
   ),
@@ -95,7 +95,7 @@ export default function EpisodeZeroPage() {
             <div className="vc-head">
               <span className="reading-eyebrow">Prerequisite · Episode 0 · Start Here{e00YoutubeId ? ' · Live on YouTube' : ''}</span>
               <h1 id="vc-start-here-heading">German Alphabet, 5 Tricky Sounds &amp; Numbers 0–100</h1>
-              <p>Watch this 10-minute foundation lesson first, then use the free printable cheat sheet below before jumping into Episode 1.</p>
+              <p>{e00YoutubeId ? 'Watch this 10-minute foundation lesson first, then use' : 'Use'} the free printable cheat sheet below before jumping into Episode 1.</p>
             </div>
 
             <VideoEmbed
@@ -103,13 +103,14 @@ export default function EpisodeZeroPage() {
               title="Start Here: How to Learn German A1 from Scratch (Ep 0)"
               chapters={E00_CHAPTERS}
               posterUrl="/video-course/thumbs/e00.webp"
+              fallbackNote="The cheat sheet below is ready now."
             />
 
             <div id="cheat-sheet" className="vc-cheat-sheet">
               <div className="vc-cheat-head">
                 <div>
                   <h2>Free Alphabet, 5 Sounds &amp; Numbers 0–100 Cheat Sheet</h2>
-                  <p>Keep this open while watching Episode 0 or print/save it as a PDF for quick reference.</p>
+                  <p>Keep this open while you practise, or print/save it as a PDF for quick reference.</p>
                 </div>
                 <div className="vc-cheat-actions">
                   <PrintButton />
